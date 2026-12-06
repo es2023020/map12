@@ -237,7 +237,7 @@ export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: P
             Request Live Price List
           </a>
           <span className="text-[11px] font-medium text-muted-foreground bg-secondary/50 border border-border px-3 py-1 rounded-lg">
-            Developer Feed: {data.developer}
+            Developer: {data.developer}
           </span>
         </div>
       </div>

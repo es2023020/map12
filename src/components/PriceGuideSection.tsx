@@ -15,7 +15,7 @@ function price(min?: number, max?: number, currency: any = "EGP") {
 }
 
 /**
- * Price guide by unit type, from the developer's price list.
+ * Price guide by unit type.
  * These are unit types, not individual units: no availability counts are shown.
  */
 export function PriceGuideSection({ slug }: { slug: string }) {
@@ -80,7 +80,7 @@ export function PriceGuideSection({ slug }: { slug: string }) {
         </table>
       </div>
       {data.note && <p className="mt-3 text-xs text-muted-foreground">{data.note}</p>}
-      <p className="mt-2 text-[11px] text-muted-foreground/80">Source: {data.source}. Prices are per unit type, not a list of available units.</p>
+      <p className="mt-2 text-[11px] text-muted-foreground/80">Prices are per unit type, not a list of available units.</p>
     </div>
   );
 }

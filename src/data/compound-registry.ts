@@ -1,7 +1,7 @@
 /**
  * Authoritative corrections for compound metadata.
- * Overrides PDF / scraped data when Nawy, developer sites, or Sahel directory disagree.
- * Sources: Sahel Project Directory, Nawy.com, official developer sites, verified coordinates (Jul 2026).
+ * Overrides PDF / scraped data when the developer site or Sahel directory disagrees.
+ * Sources: Sahel Project Directory, official developer sites, verified coordinates (Jul 2026).
  */
 export type CompoundRegistryEntry = {
   name?: string;

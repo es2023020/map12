@@ -335,11 +335,11 @@ function UnitTypePage() {
                   Available Listings ({filteredUnits.length} shown)
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Filter and sort current live developer feeds.
+                  Filter and sort current live availability.
                 </p>
               </div>
               <span className="text-xs text-muted-foreground bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1 dark:bg-emerald-950/20 dark:border-emerald-900/40">
-                Verified: {initialAvail?.developer || compound.developer} ·{" "}
+                Developer: {initialAvail?.developer || compound.developer} · Updated{" "}
                 {initialAvail?.lastUpdated || "Live"}
               </span>
             </div>

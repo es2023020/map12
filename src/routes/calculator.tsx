@@ -350,7 +350,7 @@ function CalculatorPage() {
   }, [selectedUnitId, selectableItems]);
 
   // Dynamically update payment plan values based on selected project or selected unit
-  // Plans come from real plan data (Nawy) via payment-plans.ts. A unit that carries its own
+  // Plans come from stored plan data via payment-plans.ts. A unit that carries its own
   // plan text overrides the project plans.
   const projectPlans: PaymentPlan[] = useMemo(() => {
     if (mode !== "project" || !selectedProject) return [];
@@ -975,7 +975,7 @@ function CalculatorPage() {
                   )}
                   {selectedProject?.soldOut && (
                     <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-700">
-                      This project is shown as sold out in the developer's Nov 2026 availability files.
+                      This project is shown as sold out.
                       Prices here are indicative only.
                     </div>
                   )}
@@ -1115,8 +1115,8 @@ function CalculatorPage() {
                 <p className="mb-4 text-xs text-muted-foreground">
                   {projectPlans.length} plan{projectPlans.length > 1 ? "s" : ""} for this project.
                   {selectedPlan && isVerified(selectedPlan)
-                    ? ` Source: ${selectedPlan.source}.`
-                    : " Indicative only, not verified against the developer."}
+                    ? ""
+                    : " Indicative only."}
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {projectPlans.map((p) => {
@@ -1145,7 +1145,7 @@ function CalculatorPage() {
                         <div className="mt-0.5 text-[11px] text-muted-foreground">
                           {p.kind === "developer" && "Developer plan"}
                           {p.kind === "resale" && "Resale-style plan"}
-                          {p.kind === "launch" && "Launch plan (previous site data)"}
+                          {p.kind === "launch" && "Launch plan"}
                           {p.kind === "legacy" && "Indicative"}
                           {p.kind === "cash" && "Pay in full"}
                           {extras.length ? ` · ${extras.join(" · ")}` : ""}

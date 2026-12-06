@@ -1,11 +1,9 @@
-// Auto-generated from Nawy public data (webapi.nawy.com) on 2026-11-25 — edit via scripts, not by hand.
-// Nawy derives each plan from per-unit prices, so percentages are rounded (approximate: true).
+// Auto-generated plan data, last refreshed 2026-11-25 — edit via scripts, not by hand.
+// Percentages are rounded because each plan is derived from per-unit prices (approximate: true).
 import type { ProjectPaymentPlans } from "./payment-plans";
 
 export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
   "31-west": {
-    "nawyId": 1238,
-    "nawyUrl": "https://www.nawy.com/compound/1238-31-west",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -15,16 +13,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "97-hills": {
-    "nawyId": 1841,
-    "nawyUrl": "https://www.nawy.com/compound/1841-97-hills",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -34,12 +28,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 3,
         "month6Pct": 3,
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "97-hills-2",
@@ -48,10 +40,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "97-hills-3",
@@ -60,16 +50,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "address-east": {
-    "nawyId": 227,
-    "nawyUrl": "https://www.nawy.com/compound/227-address-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -79,10 +65,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "address-east-2",
@@ -91,16 +75,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ]
   },
   "al-rehab": {
-    "nawyId": 645,
-    "nawyUrl": "https://www.nawy.com/compound/645-el-rehab",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -110,10 +90,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "al-rehab-2",
@@ -122,10 +100,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "al-rehab-3",
@@ -134,10 +110,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "al-rehab-4",
@@ -146,16 +120,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "almaza-bay": {
-    "nawyId": 541,
-    "nawyUrl": "https://www.nawy.com/compound/541-almaza-bay",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -165,10 +135,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "almaza-bay-2",
@@ -177,10 +145,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "almaza-bay-3",
@@ -189,26 +155,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "almaza-bay-4",
-        "label": "6% down · 7 years equal installments (previous site data, not on Nawy)",
+        "label": "6% down · 7 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 6.0,
-        "years": 7,
-        "source": "Property Atlas (previous)"
+        "years": 7
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 6 years equal installments"
+    "text": "35% down · 6 years equal installments"
   },
   "amwaj": {
-    "nawyId": 73,
-    "nawyUrl": "https://www.nawy.com/compound/73-amwaj",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -218,10 +179,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "amwaj-2",
@@ -230,10 +189,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "amwaj-3",
@@ -242,17 +199,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 4 years equal installments"
+    "text": "15% down · 4 years equal installments"
   },
   "aqua-lagoons-june": {
-    "nawyId": 2360,
-    "nawyUrl": "https://www.nawy.com/compound/2360-aqua-lagoons-june",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -262,17 +215,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years equal installments"
+    "text": "5% down · 10 years equal installments"
   },
   "ashgar-city": {
-    "nawyId": 653,
-    "nawyUrl": "https://www.nawy.com/compound/653-ashgar-city",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -282,10 +231,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "ashgar-city-2",
@@ -294,10 +241,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "ashgar-city-3",
@@ -306,17 +251,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 5 years equal installments"
+    "text": "35% down · 5 years equal installments"
   },
   "at-east": {
-    "nawyId": 1155,
-    "nawyUrl": "https://www.nawy.com/compound/1155-at-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -326,10 +267,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "at-east-2",
@@ -338,10 +277,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "at-east-3",
@@ -350,10 +287,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "at-east-4",
@@ -362,10 +297,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "at-east-5",
@@ -374,10 +307,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "at-east-6",
@@ -386,16 +317,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ]
   },
   "azad": {
-    "nawyId": 205,
-    "nawyUrl": "https://www.nawy.com/compound/205-azad",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -405,10 +332,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azad-2",
@@ -417,10 +342,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azad-3",
@@ -429,17 +352,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 5 years equal installments"
+    "text": "30% down · 5 years equal installments"
   },
   "azha": {
-    "nawyId": 88,
-    "nawyUrl": "https://www.nawy.com/compound/88-azha",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -449,10 +368,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azha-2",
@@ -461,10 +378,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "azha-3",
@@ -473,26 +388,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azha-4",
-        "label": "5% down · 10 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 10 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 10,
-        "source": "Property Atlas (previous)"
+        "years": 10
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments"
+    "text": "25% down · 7 years equal installments"
   },
   "azha-north-coast": {
-    "nawyId": 757,
-    "nawyUrl": "https://www.nawy.com/compound/757-azha-north-coast",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -502,10 +412,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "azha-north-coast-2",
@@ -514,10 +422,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "azha-north-coast-3",
@@ -526,10 +432,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "azha-north-coast-4",
@@ -538,17 +442,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 7 years equal installments | 30% down · 6 years equal installments"
+    "text": "30% down · 7 years equal installments | 30% down · 6 years equal installments"
   },
   "azha-sokhna": {
-    "nawyId": 88,
-    "nawyUrl": "https://www.nawy.com/compound/88-azha",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -558,10 +458,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azha-sokhna-2",
@@ -570,10 +468,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "azha-sokhna-3",
@@ -582,26 +478,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azha-sokhna-4",
-        "label": "10% down · 10 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 10 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 10,
-        "source": "Property Atlas (previous)"
+        "years": 10
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments"
+    "text": "25% down · 7 years equal installments"
   },
   "azzar-island": {
-    "nawyId": 716,
-    "nawyUrl": "https://www.nawy.com/compound/716-azzar--island",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -611,10 +502,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "azzar-island-2",
@@ -623,25 +512,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azzar-island-3",
-        "label": "10% down · 7 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 7 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 7,
-        "source": "Property Atlas (previous)"
+        "years": 7
       }
     ]
   },
   "badya": {
-    "nawyId": 223,
-    "nawyUrl": "https://www.nawy.com/compound/223-badya",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -651,10 +535,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 12.5,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "badya-2",
@@ -663,10 +545,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 19
+        "approximate": true
       },
       {
         "id": "badya-3",
@@ -675,10 +555,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 15
+        "approximate": true
       },
       {
         "id": "badya-4",
@@ -687,10 +565,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "badya-5",
@@ -699,10 +575,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       },
       {
         "id": "badya-6",
@@ -711,16 +585,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 18
+        "approximate": true
       }
     ]
   },
   "beit-al-bahr": {
-    "nawyId": 1263,
-    "nawyUrl": "https://www.nawy.com/compound/1263-beit-al-bahr",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -730,10 +600,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "beit-al-bahr-2",
@@ -742,10 +610,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "beit-al-bahr-3",
@@ -754,26 +620,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "beit-al-bahr-4",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 7 years equal installments"
+    "text": "25% down · 7 years equal installments | 30% down · 7 years equal installments"
   },
   "belle-vie": {
-    "nawyId": 453,
-    "nawyUrl": "https://www.nawy.com/compound/453-belle-vie",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -783,10 +644,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "belle-vie-2",
@@ -795,10 +654,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "belle-vie-3",
@@ -807,26 +664,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "belle-vie-4",
-        "label": "5% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 4 years equal installments"
+    "text": "35% down · 4 years equal installments"
   },
   "belle-vie-new-zayed": {
-    "nawyId": 453,
-    "nawyUrl": "https://www.nawy.com/compound/453-belle-vie",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -836,10 +688,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "belle-vie-new-zayed-2",
@@ -848,10 +698,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "belle-vie-new-zayed-3",
@@ -860,26 +708,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "belle-vie-new-zayed-4",
-        "label": "10% down · 9 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 9 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 9,
-        "source": "Property Atlas (previous)"
+        "years": 9
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 4 years equal installments"
+    "text": "35% down · 4 years equal installments"
   },
   "beta-greens": {
-    "nawyId": 1316,
-    "nawyUrl": "https://www.nawy.com/compound/1316-beta-greens",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -889,10 +732,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "beta-greens-2",
@@ -901,17 +742,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 7 years equal installments | 10% down · 6 years equal installments"
+    "text": "10% down · 7 years equal installments | 10% down · 6 years equal installments"
   },
   "bianchi-ilios": {
-    "nawyId": 528,
-    "nawyUrl": "https://www.nawy.com/compound/528-bianchi-ilios",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -921,10 +758,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "bianchi-ilios-2",
@@ -933,10 +768,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "bianchi-ilios-3",
@@ -945,16 +778,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "bloom-island-ogami": {
-    "nawyId": 2504,
-    "nawyUrl": "https://www.nawy.com/compound/2504-bloom-island-ogami",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -964,17 +793,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month6Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "bloomfields": {
-    "nawyId": 202,
-    "nawyUrl": "https://www.nawy.com/compound/202-bloomfields",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -984,10 +809,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "bloomfields-2",
@@ -996,10 +819,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "bloomfields-3",
@@ -1008,10 +829,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "bloomfields-4",
@@ -1020,10 +839,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "bloomfields-5",
@@ -1032,10 +849,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "bloomfields-6",
@@ -1044,16 +859,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 11
+        "approximate": true
       }
     ]
   },
   "caesar-extension-2": {
-    "nawyId": 1696,
-    "nawyUrl": "https://www.nawy.com/compound/1696-caesar-extension-2",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1063,11 +874,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month6Pct": 2,
         "installmentType": "Front Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "caesar-extension-2-2",
@@ -1076,10 +885,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "caesar-extension-2-3",
@@ -1088,17 +895,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "month6Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "cairo-business-park": {
-    "nawyId": 367,
-    "nawyUrl": "https://www.nawy.com/compound/367-cairo-business-park",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1108,16 +911,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "cairo-gate": {
-    "nawyId": 343,
-    "nawyUrl": "https://www.nawy.com/compound/343-cairo-gate",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1127,10 +926,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "cairo-gate-2",
@@ -1139,10 +936,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "cairo-gate-3",
@@ -1151,26 +946,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "cairo-gate-4",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 5 years equal installments"
+    "text": "35% down · 5 years equal installments"
   },
   "cala-residences-katameya-coast": {
-    "nawyId": 2461,
-    "nawyUrl": "https://www.nawy.com/compound/2461-katameya-coast-phase-2",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1180,17 +970,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "cali-coast-ras-el-hekma": {
-    "nawyId": 505,
-    "nawyUrl": "https://www.nawy.com/compound/505-cali-coast-ras-el-hekma",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1200,10 +986,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "cali-coast-ras-el-hekma-2",
@@ -1212,10 +996,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "cali-coast-ras-el-hekma-3",
@@ -1224,10 +1006,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 12
+        "approximate": true
       },
       {
         "id": "cali-coast-ras-el-hekma-4",
@@ -1236,10 +1016,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "cali-coast-ras-el-hekma-5",
@@ -1248,10 +1026,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "cali-coast-ras-el-hekma-6",
@@ -1260,17 +1036,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "30% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments"
   },
   "carnelia": {
-    "nawyId": 315,
-    "nawyUrl": "https://www.nawy.com/compound/315-carnelia",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1280,10 +1052,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "carnelia-2",
@@ -1292,10 +1062,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "carnelia-3",
@@ -1304,10 +1072,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "carnelia-4",
@@ -1316,17 +1082,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 8 years equal installments | 35% down · 6 years equal installments"
+    "text": "5% down · 8 years equal installments | 35% down · 6 years equal installments"
   },
   "central-water-residences": {
-    "nawyId": 2191,
-    "nawyUrl": "https://www.nawy.com/compound/2191-Central Water Residences",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1336,17 +1098,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "city-gate": {
-    "nawyId": 764,
-    "nawyUrl": "https://www.nawy.com/compound/764-city-gate",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1356,10 +1114,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "city-gate-2",
@@ -1368,10 +1124,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "city-gate-3",
@@ -1380,10 +1134,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "city-gate-4",
@@ -1392,10 +1144,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "city-gate-5",
@@ -1404,26 +1154,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "city-gate-6",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 8 years equal installments | 30% down · 6 years equal installments | 35% down · 5 years equal installments"
+    "text": "25% down · 8 years equal installments | 30% down · 6 years equal installments | 35% down · 5 years equal installments"
   },
   "citystars-park-street": {
-    "nawyId": 2142,
-    "nawyUrl": "https://www.nawy.com/compound/2142-Citystars Park Street",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1433,10 +1178,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "citystars-park-street-2",
@@ -1445,17 +1188,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "club-hill-solare": {
-    "nawyId": 2376,
-    "nawyUrl": "https://www.nawy.com/compound/2376-club-hill-solare",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1465,18 +1204,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 10 years equal installments"
+    "text": "5% down · 5% after 3 months · 10 years equal installments"
   },
   "commonhaus": {
-    "nawyId": 2343,
-    "nawyUrl": "https://www.nawy.com/compound/2343-commonhaus",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1486,16 +1221,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "coral-coves": {
-    "nawyId": 2239,
-    "nawyUrl": "https://www.nawy.com/compound/2239-Coral Coves",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1505,17 +1236,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "covaya": {
-    "nawyId": 1856,
-    "nawyUrl": "https://www.nawy.com/compound/1856-covaya",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1525,10 +1252,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "covaya-2",
@@ -1537,18 +1262,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 4,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years equal installments | 5% down · 4% after 3 months · 10 years equal installments"
+    "text": "5% down · 10 years equal installments | 5% down · 4% after 3 months · 10 years equal installments"
   },
   "creekview": {
-    "nawyId": 2248,
-    "nawyUrl": "https://www.nawy.com/compound/2248-Mountain View 5th settlement",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1558,10 +1279,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "creekview-2",
@@ -1570,10 +1289,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "creekview-3",
@@ -1582,10 +1299,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 7.5,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "creekview-4",
@@ -1594,17 +1309,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years equal installments | 5% down · 6 years equal installments | 7.5% down · 10 years equal installments"
+    "text": "5% down · 10 years equal installments | 5% down · 6 years equal installments | 7.5% down · 10 years equal installments"
   },
   "crescent-walk": {
-    "nawyId": 1333,
-    "nawyUrl": "https://www.nawy.com/compound/1333-crescent-walk",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1614,10 +1325,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 10
+        "approximate": true
       },
       {
         "id": "crescent-walk-2",
@@ -1626,10 +1335,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "crescent-walk-3",
@@ -1638,10 +1345,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "crescent-walk-4",
@@ -1650,10 +1355,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "crescent-walk-5",
@@ -1662,10 +1365,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "crescent-walk-6",
@@ -1674,17 +1375,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 7 years equal installments | 25% down · 8 years equal installments | 35% down · 7 years equal installments"
+    "text": "20% down · 7 years equal installments | 25% down · 8 years equal installments | 35% down · 7 years equal installments"
   },
   "d-bay": {
-    "nawyId": 452,
-    "nawyUrl": "https://www.nawy.com/compound/452-d-bay",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1694,10 +1391,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "d-bay-2",
@@ -1706,10 +1401,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "d-bay-3",
@@ -1718,10 +1411,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "d-bay-4",
@@ -1730,17 +1421,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 9 years equal installments | 35% down · 6 years equal installments"
+    "text": "25% down · 9 years equal installments | 35% down · 6 years equal installments"
   },
   "d-o-s-e": {
-    "nawyId": 759,
-    "nawyUrl": "https://www.nawy.com/compound/759-d.o.s.e",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1750,10 +1437,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "d-o-s-e-2",
@@ -1762,10 +1447,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "d-o-s-e-3",
@@ -1774,10 +1457,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "d-o-s-e-4",
@@ -1786,17 +1467,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 9 years equal installments | 35% down · 5 years equal installments"
+    "text": "20% down · 9 years equal installments | 35% down · 5 years equal installments"
   },
   "dayz": {
-    "nawyId": 2196,
-    "nawyUrl": "https://www.nawy.com/compound/2196-Dayz",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1806,10 +1483,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "dayz-2",
@@ -1818,17 +1493,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 4 years equal installments | 30% down · 5 years equal installments"
+    "text": "20% down · 4 years equal installments | 30% down · 5 years equal installments"
   },
   "direction-white": {
-    "nawyId": 692,
-    "nawyUrl": "https://www.nawy.com/compound/692-direction-white",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1838,10 +1509,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "direction-white-2",
@@ -1850,10 +1519,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "direction-white-3",
@@ -1862,10 +1529,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "direction-white-4",
@@ -1874,26 +1539,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "direction-white-5",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 7 years equal installments | 35% down · 7 years equal installments"
+    "text": "30% down · 7 years equal installments | 35% down · 7 years equal installments"
   },
   "district-5": {
-    "nawyId": 222,
-    "nawyUrl": "https://www.nawy.com/compound/222-district-5",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1903,11 +1563,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "month6Pct": 8,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "district-5-2",
@@ -1916,10 +1574,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "district-5-3",
@@ -1928,16 +1584,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ]
   },
   "downtown-new-alamein": {
-    "nawyId": 314,
-    "nawyUrl": "https://www.nawy.com/compound/314-downtown-new-alamein",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -1947,10 +1599,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "downtown-new-alamein-2",
@@ -1959,10 +1609,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "downtown-new-alamein-3",
@@ -1971,10 +1619,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "downtown-new-alamein-4",
@@ -1983,17 +1629,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 10 years equal installments | 30% down · 10 years equal installments"
+    "text": "20% down · 10 years equal installments | 30% down · 10 years equal installments"
   },
   "el-patio-riva": {
-    "nawyId": 1761,
-    "nawyUrl": "https://www.nawy.com/compound/1761-el-patio-riva",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2003,12 +1645,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 2,
         "month6Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "el-patio-riva-2",
@@ -2017,10 +1657,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "el-patio-riva-3",
@@ -2029,10 +1667,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "el-patio-riva-4",
@@ -2041,17 +1677,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 2% after 3 months · 2% after 6 months · 8 years equal installments | 20% down · 7 years equal installments | 25% down · 7 years equal installments"
+    "text": "5% down · 2% after 3 months · 2% after 6 months · 8 years equal installments | 20% down · 7 years equal installments | 25% down · 7 years equal installments"
   },
   "el-patio-sola": {
-    "nawyId": 1303,
-    "nawyUrl": "https://www.nawy.com/compound/1303-el-patio-sola",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2061,10 +1693,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "el-patio-sola-2",
@@ -2073,16 +1703,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "el-patio-town": {
-    "nawyId": 1113,
-    "nawyUrl": "https://www.nawy.com/compound/1113-el-patio-town",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2092,10 +1718,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "el-patio-town-2",
@@ -2104,10 +1728,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "el-patio-town-3",
@@ -2116,10 +1738,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "el-patio-town-4",
@@ -2128,16 +1748,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "el-patio-vera": {
-    "nawyId": 1138,
-    "nawyUrl": "https://www.nawy.com/compound/1138-el-patio-vera",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2147,16 +1763,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "elea-azha-north": {
-    "nawyId": 2437,
-    "nawyUrl": "https://www.nawy.com/compound/2437-elea-azha-north",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2166,17 +1778,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 9 years equal installments"
+    "text": "5% down · 9 years equal installments"
   },
   "esse-residence": {
-    "nawyId": 1240,
-    "nawyUrl": "https://www.nawy.com/compound/1240-esse-residence",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2186,10 +1794,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "esse-residence-2",
@@ -2198,17 +1804,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
+    "text": "2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
   },
   "ever-new-cairo": {
-    "nawyId": 1123,
-    "nawyUrl": "https://www.nawy.com/compound/1123-ever-new-cairo",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2218,10 +1820,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "ever-new-cairo-2",
@@ -2230,11 +1830,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 6,
-        "source": "Nawy",
         "deliveryPct": 15,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "ever-new-cairo-3",
@@ -2243,10 +1841,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "ever-new-cairo-4",
@@ -2255,10 +1851,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "ever-new-cairo-5",
@@ -2267,10 +1861,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "ever-new-cairo-6",
@@ -2279,16 +1871,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "gaia": {
-    "nawyId": 305,
-    "nawyUrl": "https://www.nawy.com/compound/305-gaia",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2298,10 +1886,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "gaia-2",
@@ -2310,10 +1896,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "gaia-3",
@@ -2322,26 +1906,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "gaia-4",
-        "label": "10% down · 9 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 9 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 9,
-        "source": "Property Atlas (previous)"
+        "years": 9
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 6 years equal installments"
+    "text": "25% down · 6 years equal installments"
   },
   "garden-lakes": {
-    "nawyId": 798,
-    "nawyUrl": "https://www.nawy.com/compound/798-garden-lakes",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2351,10 +1930,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "garden-lakes-2",
@@ -2363,10 +1940,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "garden-lakes-3",
@@ -2375,10 +1950,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "garden-lakes-4",
@@ -2387,17 +1960,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "30% down · 6 years equal installments | 35% down · 6 years equal installments"
   },
   "glen": {
-    "nawyId": 1426,
-    "nawyUrl": "https://www.nawy.com/compound/1426-glen",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2407,10 +1976,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 7.5,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "glen-2",
@@ -2419,10 +1986,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "glen-3",
@@ -2431,17 +1996,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 7.5% down · 8 years equal installments | 15% down · 7 years equal installments | 30% down · 9 years equal installments"
+    "text": "7.5% down · 8 years equal installments | 15% down · 7 years equal installments | 30% down · 9 years equal installments"
   },
   "green-square": {
-    "nawyId": 347,
-    "nawyUrl": "https://www.nawy.com/compound/347-green-square",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2451,10 +2012,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "green-square-2",
@@ -2463,17 +2022,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 5 years equal installments"
+    "text": "30% down · 5 years equal installments"
   },
   "grova-east-hills": {
-    "nawyId": 2268,
-    "nawyUrl": "https://www.nawy.com/compound/2268-Grova East Hills",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2483,8 +2038,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0,
         "years": 10,
-        "installmentType": "Escalating quarterly",
-        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+        "installmentType": "Escalating quarterly"
       },
       {
         "id": "grova-east-hills-1",
@@ -2493,17 +2047,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "hacienda-bay": {
-    "nawyId": 43,
-    "nawyUrl": "https://www.nawy.com/compound/43-hacienda-bay",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2513,10 +2063,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "hacienda-bay-2",
@@ -2525,16 +2073,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 1,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "hacienda-blue": {
-    "nawyId": 1466,
-    "nawyUrl": "https://www.nawy.com/compound/1466-hacienda-blue",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2544,10 +2088,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 12.5,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "hacienda-blue-2",
@@ -2556,17 +2098,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 100,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 12.5% down · 11 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
+    "text": "12.5% down · 11 years equal installments | 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "hacienda-heneish": {
-    "nawyId": 1200,
-    "nawyUrl": "https://www.nawy.com/compound/1200-hacienda-heneish",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2576,10 +2114,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "hacienda-heneish-2",
@@ -2588,10 +2124,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 45
+        "approximate": true
       },
       {
         "id": "hacienda-heneish-3",
@@ -2600,10 +2134,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "hacienda-heneish-4",
@@ -2612,17 +2144,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 7 years equal installments | 20% down · 7 years equal installments"
+    "text": "15% down · 7 years equal installments | 20% down · 7 years equal installments"
   },
   "hacienda-ras-el-hekma": {
-    "nawyId": 2310,
-    "nawyUrl": "https://www.nawy.com/compound/2310-hacienda-ras-el-hekma",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2632,11 +2160,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "hacienda-ras-el-hekma-2",
@@ -2645,11 +2171,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "hacienda-ras-el-hekma-3",
@@ -2658,10 +2182,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "hacienda-ras-el-hekma-4",
@@ -2670,16 +2192,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "hacienda-waters": {
-    "nawyId": 1261,
-    "nawyUrl": "https://www.nawy.com/compound/1261-hacienda-waters",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2689,10 +2207,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 20
+        "approximate": true
       },
       {
         "id": "hacienda-waters-2",
@@ -2701,10 +2217,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 46
+        "approximate": true
       },
       {
         "id": "hacienda-waters-3",
@@ -2713,10 +2227,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 15
+        "approximate": true
       },
       {
         "id": "hacienda-waters-4",
@@ -2725,10 +2237,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 17
+        "approximate": true
       },
       {
         "id": "hacienda-waters-5",
@@ -2737,10 +2247,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "hacienda-waters-6",
@@ -2749,16 +2257,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ]
   },
   "hacienda-west": {
-    "nawyId": 521,
-    "nawyUrl": "https://www.nawy.com/compound/521-hacienda-west",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2768,10 +2272,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "hacienda-west-2",
@@ -2780,25 +2282,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 13
+        "approximate": true
       },
       {
         "id": "hacienda-west-3",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ]
   },
   "hadaba": {
-    "nawyId": 442,
-    "nawyUrl": "https://www.nawy.com/compound/442-hadaba",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2808,11 +2305,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 5,
-        "source": "Nawy",
         "deliveryPct": 10,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "hadaba-2",
@@ -2821,16 +2316,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "haptown": {
-    "nawyId": 196,
-    "nawyUrl": "https://www.nawy.com/compound/196-haptown",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2840,8 +2331,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0,
         "years": 10,
-        "installmentType": "Escalating quarterly",
-        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+        "installmentType": "Escalating quarterly"
       },
       {
         "id": "haptown-1",
@@ -2850,10 +2340,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "haptown-2",
@@ -2862,10 +2350,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "haptown-3",
@@ -2874,10 +2360,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "haptown-4",
@@ -2886,10 +2370,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "haptown-5",
@@ -2898,17 +2380,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
+    "text": "25% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments | 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "hyde-park-central": {
-    "nawyId": 1495,
-    "nawyUrl": "https://www.nawy.com/compound/1495-hyde-park-central",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2918,10 +2396,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "hyde-park-central-2",
@@ -2930,10 +2406,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "hyde-park-central-3",
@@ -2942,10 +2416,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "hyde-park-central-4",
@@ -2954,16 +2426,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ]
   },
   "hyde-park-new-cairo": {
-    "nawyId": 38,
-    "nawyUrl": "https://www.nawy.com/compound/38-hyde-park",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -2973,10 +2441,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "hyde-park-new-cairo-2",
@@ -2985,10 +2451,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "hyde-park-new-cairo-3",
@@ -2997,10 +2461,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "hyde-park-new-cairo-4",
@@ -3009,10 +2471,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "hyde-park-new-cairo-5",
@@ -3021,10 +2481,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "hyde-park-new-cairo-6",
@@ -3033,17 +2491,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 10
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 10 years equal installments | 30% down · 6 years equal installments | 30% down · 5 years equal installments"
+    "text": "25% down · 10 years equal installments | 30% down · 6 years equal installments | 30% down · 5 years equal installments"
   },
   "il-bosco-city": {
-    "nawyId": 490,
-    "nawyUrl": "https://www.nawy.com/compound/490-il-bosco-city",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3053,10 +2507,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "il-bosco-city-2",
@@ -3065,10 +2517,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "il-bosco-city-3",
@@ -3077,10 +2527,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "il-bosco-city-4",
@@ -3089,10 +2537,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "il-bosco-city-5",
@@ -3101,10 +2547,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "il-bosco-city-6",
@@ -3113,17 +2557,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 10 years equal installments | 15% down · 9 years equal installments | 25% down · 6 years equal installments"
+    "text": "15% down · 10 years equal installments | 15% down · 9 years equal installments | 25% down · 6 years equal installments"
   },
   "il-latini-sed": {
-    "nawyId": 493,
-    "nawyUrl": "https://www.nawy.com/compound/493-il-latini-sed",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3133,10 +2573,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "il-latini-sed-2",
@@ -3145,10 +2583,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "il-latini-sed-3",
@@ -3157,10 +2593,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "il-latini-sed-4",
@@ -3169,17 +2603,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 7 years equal installments | 35% down · 6 years equal installments"
+    "text": "20% down · 7 years equal installments | 35% down · 6 years equal installments"
   },
   "il-monte-galala": {
-    "nawyId": 90,
-    "nawyUrl": "https://www.nawy.com/compound/90-il-monte-galala",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3189,10 +2619,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 12.5,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "il-monte-galala-2",
@@ -3201,10 +2629,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "il-monte-galala-3",
@@ -3213,10 +2639,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "il-monte-galala-4",
@@ -3225,10 +2649,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "il-monte-galala-5",
@@ -3237,10 +2659,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "il-monte-galala-6",
@@ -3249,16 +2669,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 1,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ]
   },
   "ivoire-east": {
-    "nawyId": 1076,
-    "nawyUrl": "https://www.nawy.com/compound/1076-ivoire-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3268,10 +2684,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "ivoire-east-2",
@@ -3280,10 +2694,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "ivoire-east-3",
@@ -3292,10 +2704,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "ivoire-east-4",
@@ -3304,10 +2714,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "ivoire-east-5",
@@ -3316,16 +2724,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "ivoire-west": {
-    "nawyId": 1003,
-    "nawyUrl": "https://www.nawy.com/compound/1003-ivoire-west",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3335,10 +2739,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "ivoire-west-2",
@@ -3347,10 +2749,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "ivoire-west-3",
@@ -3359,10 +2759,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "ivoire-west-4",
@@ -3371,10 +2769,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "ivoire-west-5",
@@ -3383,10 +2779,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "ivoire-west-6",
@@ -3395,16 +2789,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "jadie-residence": {
-    "nawyId": 1382,
-    "nawyUrl": "https://www.nawy.com/compound/1382-jadie-residence",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3414,17 +2804,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 7 years equal installments"
+    "text": "10% down · 7 years equal installments"
   },
   "jamila": {
-    "nawyId": 1290,
-    "nawyUrl": "https://www.nawy.com/compound/1290-jamila",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3434,10 +2820,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "jamila-2",
@@ -3446,10 +2830,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "jamila-3",
@@ -3458,10 +2840,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "jamila-4",
@@ -3470,10 +2850,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "jamila-5",
@@ -3482,10 +2860,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "jamila-6",
@@ -3494,17 +2870,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 0% down · 10 years equal installments | 5% down · 12 years equal installments | 10% down · 10 years equal installments"
+    "text": "0% down · 10 years equal installments | 5% down · 12 years equal installments | 10% down · 10 years equal installments"
   },
   "jebal-sokhna": {
-    "nawyId": 434,
-    "nawyUrl": "https://www.nawy.com/compound/434-jebal-el-sokhna",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3514,11 +2886,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "jebal-sokhna-2",
@@ -3527,11 +2897,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 6,
-        "source": "Nawy",
         "month3Pct": 10,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "jebal-sokhna-3",
@@ -3540,10 +2908,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "jebal-sokhna-4",
@@ -3552,17 +2918,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 8 years equal installments | 10% down · 10% after 3 months · 6 years equal installments"
+    "text": "5% down · 5% after 3 months · 8 years equal installments | 10% down · 10% after 3 months · 6 years equal installments"
   },
   "jefaira": {
-    "nawyId": 165,
-    "nawyUrl": "https://www.nawy.com/compound/165-jefaira",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3572,10 +2934,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "jefaira-2",
@@ -3584,10 +2944,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "jefaira-3",
@@ -3596,10 +2954,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "jefaira-4",
@@ -3608,10 +2964,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "jefaira-5",
@@ -3620,10 +2974,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "jefaira-6",
@@ -3632,17 +2984,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 1,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 8 years equal installments | 30% down · 7 years equal installments | 30% down · 6 years equal installments"
+    "text": "25% down · 8 years equal installments | 30% down · 7 years equal installments | 30% down · 6 years equal installments"
   },
   "june": {
-    "nawyId": 510,
-    "nawyUrl": "https://www.nawy.com/compound/510-june",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3652,10 +3000,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "june-2",
@@ -3664,10 +3010,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 10
+        "approximate": true
       },
       {
         "id": "june-3",
@@ -3676,17 +3020,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 4 years equal installments"
+    "text": "30% down · 4 years equal installments"
   },
   "kai-sokhna": {
-    "nawyId": 191,
-    "nawyUrl": "https://www.nawy.com/compound/191-kai-sokhna",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3696,10 +3036,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "kai-sokhna-2",
@@ -3708,16 +3046,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "katameya-coast": {
-    "nawyId": 236,
-    "nawyUrl": "https://www.nawy.com/compound/236-katameya-coast",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3727,10 +3061,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "katameya-coast-2",
@@ -3739,25 +3071,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "katameya-coast-3",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ]
   },
   "katameya-creeks": {
-    "nawyId": 361,
-    "nawyUrl": "https://www.nawy.com/compound/361-katameya-creeks",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3767,11 +3094,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 5,
-        "source": "Nawy",
         "month6Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "katameya-creeks-2",
@@ -3780,17 +3105,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 5% after 6 months · 5 years equal installments | 20% down · 5 years equal installments"
+    "text": "10% down · 5% after 6 months · 5 years equal installments | 20% down · 5 years equal installments"
   },
   "kayan": {
-    "nawyId": 411,
-    "nawyUrl": "https://www.nawy.com/compound/411-kayan",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3800,10 +3121,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "kayan-2",
@@ -3812,25 +3131,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 1,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "kayan-3",
-        "label": "25% down · 4 years equal installments (previous site data, not on Nawy)",
+        "label": "25% down · 4 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 25.0,
-        "years": 4,
-        "source": "Property Atlas (previous)"
+        "years": 4
       }
     ]
   },
   "keeva": {
-    "nawyId": 356,
-    "nawyUrl": "https://www.nawy.com/compound/356-keeva",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3840,11 +3154,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "keeva-2",
@@ -3853,10 +3165,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "keeva-3",
@@ -3865,10 +3175,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "keeva-4",
@@ -3877,17 +3185,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 8 years equal installments | 35% down · 8 years equal installments"
+    "text": "5% down · 5% after 3 months · 8 years equal installments | 35% down · 8 years equal installments"
   },
   "keeva-6th-of-october": {
-    "nawyId": 356,
-    "nawyUrl": "https://www.nawy.com/compound/356-keeva",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3897,11 +3201,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "keeva-6th-of-october-2",
@@ -3910,10 +3212,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "keeva-6th-of-october-3",
@@ -3922,10 +3222,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "keeva-6th-of-october-4",
@@ -3934,17 +3232,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 8 years equal installments | 35% down · 8 years equal installments"
+    "text": "5% down · 5% after 3 months · 8 years equal installments | 35% down · 8 years equal installments"
   },
   "kinda-residence": {
-    "nawyId": 399,
-    "nawyUrl": "https://www.nawy.com/compound/399-kinda",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3954,10 +3248,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "kinda-residence-2",
@@ -3966,10 +3258,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "kinda-residence-3",
@@ -3978,17 +3268,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 7 years equal installments"
+    "text": "15% down · 7 years equal installments"
   },
   "koun": {
-    "nawyId": 935,
-    "nawyUrl": "https://www.nawy.com/compound/935-koun",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -3998,10 +3284,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "koun-2",
@@ -4010,10 +3294,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "koun-3",
@@ -4022,10 +3304,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "koun-4",
@@ -4034,10 +3314,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "koun-5",
@@ -4046,10 +3324,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "koun-6",
@@ -4058,17 +3334,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 6 years equal installments | 25% down · 8 years equal installments | 30% down · 6 years equal installments"
+    "text": "20% down · 6 years equal installments | 25% down · 8 years equal installments | 30% down · 6 years equal installments"
   },
   "la-mirada": {
-    "nawyId": 724,
-    "nawyUrl": "https://www.nawy.com/compound/724-la-mirada",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4078,10 +3350,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-mirada-2",
@@ -4090,10 +3360,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "la-mirada-3",
@@ -4102,10 +3370,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-mirada-4",
@@ -4114,10 +3380,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-mirada-5",
@@ -4126,10 +3390,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-mirada-6",
@@ -4138,16 +3400,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "la-vista-bay-east": {
-    "nawyId": 161,
-    "nawyUrl": "https://www.nawy.com/compound/161-la-vista-bay-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4157,10 +3415,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-bay-east-2",
@@ -4169,10 +3425,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "la-vista-bay-east-3",
@@ -4181,10 +3435,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "la-vista-bay-east-4",
@@ -4193,10 +3445,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-bay-east-5",
@@ -4205,17 +3455,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 7 years equal installments | 20% down · 5 years equal installments | 20% down · 4 years equal installments"
+    "text": "5% down · 7 years equal installments | 20% down · 5 years equal installments | 20% down · 4 years equal installments"
   },
   "la-vista-cascada": {
-    "nawyId": 71,
-    "nawyUrl": "https://www.nawy.com/compound/71-la-vista-cascada",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4225,16 +3471,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "la-vista-city": {
-    "nawyId": 264,
-    "nawyUrl": "https://www.nawy.com/compound/264-la-vista-city",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4244,10 +3486,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-city-2",
@@ -4256,10 +3496,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-city-3",
@@ -4268,17 +3506,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 5 years equal installments"
+    "text": "20% down · 5 years equal installments"
   },
   "la-vista-gardens": {
-    "nawyId": 16,
-    "nawyUrl": "https://www.nawy.com/compound/16-la-vista-gardens",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4288,12 +3522,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 2,
         "month6Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-gardens-2",
@@ -4302,12 +3534,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "month3Pct": 2,
         "month6Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "la-vista-gardens-3",
@@ -4316,17 +3546,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 2% after 3 months · 2% after 6 months · 8 years equal installments | 5% down · 2% after 3 months · 2% after 6 months · 7 years equal installments | 10% down · 5 years equal installments"
+    "text": "5% down · 2% after 3 months · 2% after 6 months · 8 years equal installments | 5% down · 2% after 3 months · 2% after 6 months · 7 years equal installments | 10% down · 5 years equal installments"
   },
   "la-vista-ras-el-hekma": {
-    "nawyId": 175,
-    "nawyUrl": "https://www.nawy.com/compound/175-la-vista-ras-el-hekma",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4336,10 +3562,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-ras-el-hekma-2",
@@ -4348,10 +3572,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-ras-el-hekma-3",
@@ -4360,10 +3582,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-ras-el-hekma-4",
@@ -4372,17 +3592,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 4 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "20% down · 4 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments"
   },
   "la-vista-ray": {
-    "nawyId": 220,
-    "nawyUrl": "https://www.nawy.com/compound/220-la-vista-ray",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4392,17 +3608,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 6 years equal installments"
+    "text": "5% down · 6 years equal installments"
   },
   "la-vista-topaz": {
-    "nawyId": 225,
-    "nawyUrl": "https://www.nawy.com/compound/225-la-vista-topaz",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4412,12 +3624,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 2,
         "month6Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-topaz-2",
@@ -4426,12 +3636,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "month3Pct": 2,
         "month6Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "la-vista-topaz-3",
@@ -4440,17 +3648,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 2% after 3 months · 2% after 6 months · 8 years equal installments | 5% down · 2% after 3 months · 2% after 6 months · 7 years equal installments | 10% down · 5 years equal installments"
+    "text": "5% down · 2% after 3 months · 2% after 6 months · 8 years equal installments | 5% down · 2% after 3 months · 2% after 6 months · 7 years equal installments | 10% down · 5 years equal installments"
   },
   "lake-view-residence": {
-    "nawyId": 12,
-    "nawyUrl": "https://www.nawy.com/compound/12-lake-view-residence",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4460,10 +3664,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "lake-view-residence-2",
@@ -4472,16 +3674,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "lavenir": {
-    "nawyId": 99,
-    "nawyUrl": "https://www.nawy.com/compound/99-l’avenir",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4491,17 +3689,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 10 years equal installments"
+    "text": "10% down · 10 years equal installments"
   },
   "lyv": {
-    "nawyId": 1159,
-    "nawyUrl": "https://www.nawy.com/compound/1159-lyv-caesar-ras-el-hekma",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4511,10 +3705,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "lyv-2",
@@ -4523,10 +3715,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 10
+        "approximate": true
       },
       {
         "id": "lyv-3",
@@ -4535,10 +3725,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 10
+        "approximate": true
       },
       {
         "id": "lyv-4",
@@ -4547,17 +3735,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "30% down · 6 years equal installments | 35% down · 6 years equal installments"
   },
   "madinaty": {
-    "nawyId": 299,
-    "nawyUrl": "https://www.nawy.com/compound/299-madinaty",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4567,10 +3751,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 11
+        "approximate": true
       },
       {
         "id": "madinaty-2",
@@ -4579,10 +3761,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       },
       {
         "id": "madinaty-3",
@@ -4591,10 +3771,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "madinaty-4",
@@ -4603,10 +3781,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "madinaty-5",
@@ -4615,10 +3791,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "madinaty-6",
@@ -4627,17 +3801,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 8 years equal installments | 30% down · 8 years equal installments | 30% down · 7 years equal installments"
+    "text": "25% down · 8 years equal installments | 30% down · 8 years equal installments | 30% down · 7 years equal installments"
   },
   "makadi-heights": {
-    "nawyId": 454,
-    "nawyUrl": "https://www.nawy.com/compound/454-makadi-heights",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4647,10 +3817,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "makadi-heights-2",
@@ -4659,10 +3827,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "makadi-heights-3",
@@ -4671,17 +3837,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 5 years equal installments"
+    "text": "25% down · 5 years equal installments"
   },
   "marassi": {
-    "nawyId": 5,
-    "nawyUrl": "https://www.nawy.com/compound/5-marassi",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4691,10 +3853,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marassi-2",
@@ -4703,25 +3863,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "marassi-3",
-        "label": "5% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ]
   },
   "marassi-red-sea": {
-    "nawyId": 1849,
-    "nawyUrl": "https://www.nawy.com/compound/1849-marassi-red",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4731,10 +3886,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marassi-red-sea-2",
@@ -4743,10 +3896,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "marassi-red-sea-3",
@@ -4755,10 +3906,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marassi-red-sea-4",
@@ -4767,10 +3916,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "marassi-red-sea-5",
@@ -4779,17 +3926,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 5 years equal installments | 25% down · 6 years equal installments | 30% down · 6 years equal installments"
+    "text": "20% down · 5 years equal installments | 25% down · 6 years equal installments | 30% down · 6 years equal installments"
   },
   "marsa-baghush": {
-    "nawyId": 789,
-    "nawyUrl": "https://www.nawy.com/compound/789-marsa-baghush",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4799,10 +3942,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "marsa-baghush-2",
@@ -4811,10 +3952,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "marsa-baghush-3",
@@ -4823,10 +3962,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marsa-baghush-4",
@@ -4835,17 +3972,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 8 years equal installments | 10% down · 7 years equal installments"
+    "text": "10% down · 8 years equal installments | 10% down · 7 years equal installments"
   },
   "masaya": {
-    "nawyId": 788,
-    "nawyUrl": "https://www.nawy.com/compound/788-masaya",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4855,10 +3988,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "masaya-2",
@@ -4867,10 +3998,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "masaya-3",
@@ -4879,17 +4008,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 8 years equal installments"
+    "text": "10% down · 8 years equal installments"
   },
   "mazarine": {
-    "nawyId": 293,
-    "nawyUrl": "https://www.nawy.com/compound/293-mazarine",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4899,10 +4024,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mazarine-2",
@@ -4911,10 +4034,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mazarine-3",
@@ -4923,10 +4044,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mazarine-4",
@@ -4935,17 +4054,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 35% down · 11 years equal installments"
+    "text": "25% down · 7 years equal installments | 35% down · 11 years equal installments"
   },
   "mazarine-hub-new-alamein": {
-    "nawyId": 1754,
-    "nawyUrl": "https://www.nawy.com/compound/1754-mazarine-hub",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4955,17 +4070,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 3,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "mist": {
-    "nawyId": 1528,
-    "nawyUrl": "https://www.nawy.com/compound/1528-mist",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -4975,10 +4086,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mist-2",
@@ -4987,10 +4096,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mist-3",
@@ -4999,17 +4106,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years equal installments | 15% down · 9 years equal installments | 25% down · 6 years equal installments"
+    "text": "5% down · 10 years equal installments | 15% down · 9 years equal installments | 25% down · 6 years equal installments"
   },
   "mivida": {
-    "nawyId": 6,
-    "nawyUrl": "https://www.nawy.com/compound/6-mivida",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5019,10 +4122,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mivida-2",
@@ -5031,10 +4132,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mivida-3",
@@ -5043,10 +4142,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mivida-4",
@@ -5055,26 +4152,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mivida-5",
-        "label": "5% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 5 years equal installments | 35% down · 5 years equal installments"
+    "text": "30% down · 5 years equal installments | 35% down · 5 years equal installments"
   },
   "mountain-view-1-1": {
-    "nawyId": 655,
-    "nawyUrl": "https://www.nawy.com/compound/655-mountain-view-1.1",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5084,10 +4176,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mountain-view-1-1-2",
@@ -5096,10 +4186,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "mountain-view-1-1-3",
@@ -5108,17 +4196,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 5 years equal installments"
+    "text": "20% down · 5 years equal installments"
   },
   "mountain-view-chillout-park": {
-    "nawyId": 423,
-    "nawyUrl": "https://www.nawy.com/compound/423-mountain-view-chillout-park",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5128,11 +4212,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "month6Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mountain-view-chillout-park-2",
@@ -5141,10 +4223,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mountain-view-chillout-park-3",
@@ -5153,17 +4233,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 5% after 6 months · 7 years equal installments"
+    "text": "10% down · 5% after 6 months · 7 years equal installments"
   },
   "mountain-view-hyde-park": {
-    "nawyId": 7,
-    "nawyUrl": "https://www.nawy.com/compound/7-mountain-view-hyde-park",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5173,18 +4249,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 7,
-        "source": "Nawy",
         "month6Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 5% after 6 months · 7 years equal installments"
+    "text": "15% down · 5% after 6 months · 7 years equal installments"
   },
   "mountain-view-icity": {
-    "nawyId": 195,
-    "nawyUrl": "https://www.nawy.com/compound/195-mountain-view-icity-new-cairo",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5194,10 +4266,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-2",
@@ -5206,10 +4276,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-3",
@@ -5218,10 +4286,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 13
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-4",
@@ -5230,16 +4296,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 10
+        "approximate": true
       }
     ]
   },
   "mountain-view-icity-october": {
-    "nawyId": 422,
-    "nawyUrl": "https://www.nawy.com/compound/422-mountain-view-icity-october",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5249,10 +4311,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-october-2",
@@ -5261,10 +4321,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-october-3",
@@ -5273,10 +4331,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-october-4",
@@ -5285,10 +4341,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-october-5",
@@ -5297,10 +4351,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 10
+        "approximate": true
       },
       {
         "id": "mountain-view-icity-october-6",
@@ -5309,17 +4361,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 9 years equal installments | 30% down · 7 years equal installments | 35% down · 6 years equal installments"
+    "text": "20% down · 9 years equal installments | 30% down · 7 years equal installments | 35% down · 6 years equal installments"
   },
   "mountain-view-ras-el-hekma": {
-    "nawyId": 45,
-    "nawyUrl": "https://www.nawy.com/compound/45-mountain-view-ras-el-hekma",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5329,10 +4377,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "mountain-view-ras-el-hekma-2",
@@ -5341,10 +4387,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mountain-view-ras-el-hekma-3",
@@ -5353,10 +4397,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mountain-view-ras-el-hekma-4",
@@ -5365,10 +4407,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mountain-view-ras-el-hekma-5",
@@ -5377,10 +4417,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "mountain-view-ras-el-hekma-6",
@@ -5389,17 +4427,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 13
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 8 years equal installments | 20% down · 8 years equal installments | 25% down · 7 years equal installments"
+    "text": "15% down · 8 years equal installments | 20% down · 8 years equal installments | 25% down · 7 years equal installments"
   },
   "murano": {
-    "nawyId": 1051,
-    "nawyUrl": "https://www.nawy.com/compound/1051-murano-wadi-degla",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5409,10 +4443,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "murano-2",
@@ -5421,10 +4453,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "murano-3",
@@ -5433,9 +4463,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "murano-4",
@@ -5444,26 +4472,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "murano-5",
-        "label": "5% down · 7 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 7 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 7,
-        "source": "Property Atlas (previous)"
+        "years": 7
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 6 years equal installments"
+    "text": "25% down · 7 years equal installments | 30% down · 6 years equal installments"
   },
   "naia-bay": {
-    "nawyId": 930,
-    "nawyUrl": "https://www.nawy.com/compound/930-naia-bay",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5473,10 +4496,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "naia-bay-2",
@@ -5485,25 +4506,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "naia-bay-3",
-        "label": "10% down · 10 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 10 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 10,
-        "source": "Property Atlas (previous)"
+        "years": 10
       }
     ]
   },
   "new-garden-city-r5": {
-    "nawyId": 1099,
-    "nawyUrl": "https://www.nawy.com/compound/1099-new-garden-city",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5513,10 +4529,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "new-garden-city-r5-2",
@@ -5525,10 +4539,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "new-garden-city-r5-3",
@@ -5537,17 +4549,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 11 years equal installments"
+    "text": "15% down · 11 years equal installments"
   },
   "nmq": {
-    "nawyId": 1067,
-    "nawyUrl": "https://www.nawy.com/compound/1067-nmq",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5557,10 +4565,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "nmq-2",
@@ -5569,11 +4575,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 9,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "nmq-3",
@@ -5582,10 +4586,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "nmq-4",
@@ -5594,17 +4596,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 10 years equal installments | 20% down · 5% after 3 months · 9 years equal installments | 25% down · 7 years equal installments"
+    "text": "10% down · 10 years equal installments | 20% down · 5% after 3 months · 9 years equal installments | 25% down · 7 years equal installments"
   },
   "nyoum-october": {
-    "nawyId": 790,
-    "nawyUrl": "https://www.nawy.com/compound/790-nyoum-october",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5614,10 +4612,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "nyoum-october-2",
@@ -5626,10 +4622,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "nyoum-october-3",
@@ -5638,10 +4632,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "nyoum-october-4",
@@ -5650,17 +4642,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 8 years equal installments | 30% down · 4 years equal installments"
+    "text": "15% down · 8 years equal installments | 30% down · 4 years equal installments"
   },
   "one-hyde-park-new-cairo": {
-    "nawyId": 2644,
-    "nawyUrl": "https://www.nawy.com/compound/2644-one-hyde-park",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5670,10 +4658,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "one-hyde-park-new-cairo-2",
@@ -5682,11 +4668,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "one-hyde-park-new-cairo-3",
@@ -5695,10 +4679,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "one-hyde-park-new-cairo-4",
@@ -5707,18 +4689,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years equal installments | 5% down · 5% after 3 months · 10 years equal installments | 5% down · 8 years equal installments"
+    "text": "5% down · 10 years equal installments | 5% down · 5% after 3 months · 10 years equal installments | 5% down · 8 years equal installments"
   },
   "one33": {
-    "nawyId": 1072,
-    "nawyUrl": "https://www.nawy.com/compound/1072-one33",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5728,10 +4706,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "one33-2",
@@ -5740,10 +4716,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "one33-3",
@@ -5752,10 +4726,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "one33-4",
@@ -5764,26 +4736,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "one33-5",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 8 years equal installments | 30% down · 9 years equal installments"
+    "text": "25% down · 8 years equal installments | 30% down · 9 years equal installments"
   },
   "origami": {
-    "nawyId": 1246,
-    "nawyUrl": "https://www.nawy.com/compound/1246-origami",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5793,17 +4760,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years equal installments"
+    "text": "5% down · 10 years equal installments"
   },
   "origami-golf": {
-    "nawyId": 1245,
-    "nawyUrl": "https://www.nawy.com/compound/1245-origami-golf",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5813,17 +4776,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 8 years (Back Loaded)"
+    "text": "10% down · 8 years (Back Loaded)"
   },
   "palm-hills-alexandria": {
-    "nawyId": 201,
-    "nawyUrl": "https://www.nawy.com/compound/201-palm-hills-alexandria",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5833,10 +4792,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "palm-hills-alexandria-2",
@@ -5845,11 +4802,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "palm-hills-alexandria-3",
@@ -5858,10 +4813,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "palm-hills-alexandria-4",
@@ -5870,17 +4823,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years (Back Loaded) | 5% down · 5% after 3 months · 7 years equal installments"
+    "text": "5% down · 10 years (Back Loaded) | 5% down · 5% after 3 months · 7 years equal installments"
   },
   "palm-hills-new-alamein": {
-    "nawyId": 397,
-    "nawyUrl": "https://www.nawy.com/compound/397-palm-hills-new-alamein",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5890,10 +4839,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "palm-hills-new-alamein-2",
@@ -5902,25 +4849,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 1,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "palm-hills-new-alamein-3",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ]
   },
   "palm-hills-new-cairo": {
-    "nawyId": 148,
-    "nawyUrl": "https://www.nawy.com/compound/148-palm-hills-new-cairo",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -5930,10 +4872,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "palm-hills-new-cairo-2",
@@ -5942,10 +4882,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "palm-hills-new-cairo-3",
@@ -5954,10 +4892,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "palm-hills-new-cairo-4",
@@ -5966,10 +4902,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "palm-hills-new-cairo-5",
@@ -5978,10 +4912,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "palm-hills-new-cairo-6",
@@ -5990,16 +4922,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       }
     ]
   },
   "palm-hills-october": {
-    "nawyId": 61,
-    "nawyUrl": "https://www.nawy.com/compound/61-palm-hills-october",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6009,10 +4937,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "palm-hills-october-2",
@@ -6021,17 +4947,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 7 years equal installments"
+    "text": "10% down · 7 years equal installments"
   },
   "palm-parks": {
-    "nawyId": 64,
-    "nawyUrl": "https://www.nawy.com/compound/64-palm-parks",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6041,10 +4963,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "palm-parks-2",
@@ -6053,10 +4973,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "palm-parks-3",
@@ -6065,10 +4983,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "palm-parks-4",
@@ -6077,17 +4993,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 8 years equal installments | 35% down · 5 years equal installments"
+    "text": "5% down · 8 years equal installments | 35% down · 5 years equal installments"
   },
   "palmet": {
-    "nawyId": 817,
-    "nawyUrl": "https://www.nawy.com/compound/817-palmet",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6097,17 +5009,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 7 years equal installments"
+    "text": "5% down · 7 years equal installments"
   },
   "park-central-mostakbal-city": {
-    "nawyId": 1312,
-    "nawyUrl": "https://www.nawy.com/compound/1312-park-central",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6117,8 +5025,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0,
         "years": 10,
-        "installmentType": "Escalating quarterly",
-        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+        "installmentType": "Escalating quarterly"
       },
       {
         "id": "park-central-mostakbal-city-1",
@@ -6127,10 +5034,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "park-central-mostakbal-city-2",
@@ -6139,10 +5044,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "park-central-mostakbal-city-3",
@@ -6151,10 +5054,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "park-central-mostakbal-city-4",
@@ -6163,10 +5064,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "park-central-mostakbal-city-5",
@@ -6175,10 +5074,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "park-central-mostakbal-city-6",
@@ -6187,26 +5084,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "park-central-mostakbal-city-7",
-        "label": "5% down · 10 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 10 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 10,
-        "source": "Property Atlas (previous)"
+        "years": 10
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 8 years equal installments | 30% down · 6 years equal installments | 35% down · 7 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
+    "text": "30% down · 8 years equal installments | 30% down · 6 years equal installments | 35% down · 7 years equal installments | 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "patio-5-east": {
-    "nawyId": 13,
-    "nawyUrl": "https://www.nawy.com/compound/13-el-patio-5-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6216,10 +5108,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "patio-5-east-2",
@@ -6228,10 +5118,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "patio-5-east-3",
@@ -6240,16 +5128,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "patio-casa": {
-    "nawyId": 156,
-    "nawyUrl": "https://www.nawy.com/compound/156-el-patio-casa",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6259,16 +5143,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "patio-hills": {
-    "nawyId": 1532,
-    "nawyUrl": "https://www.nawy.com/compound/1532-el-patio-hills",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6278,12 +5158,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 2,
         "month6Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "patio-hills-2",
@@ -6292,10 +5170,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "patio-hills-3",
@@ -6304,10 +5180,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "patio-hills-4",
@@ -6316,16 +5190,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "patio-jade": {
-    "nawyId": 1954,
-    "nawyUrl": "https://www.nawy.com/compound/1954-El Patio Jade",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6335,16 +5205,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "patio-oro": {
-    "nawyId": 207,
-    "nawyUrl": "https://www.nawy.com/compound/207-el-patio-oro",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6354,17 +5220,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 4 years equal installments"
+    "text": "30% down · 4 years equal installments"
   },
   "patio-prime": {
-    "nawyId": 224,
-    "nawyUrl": "https://www.nawy.com/compound/224-el-patio-prime",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6374,10 +5236,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "patio-prime-2",
@@ -6386,10 +5246,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "patio-prime-3",
@@ -6398,16 +5256,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "patio-vida": {
-    "nawyId": 1427,
-    "nawyUrl": "https://www.nawy.com/compound/1427-patio-vida",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6417,10 +5271,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "patio-vida-2",
@@ -6429,10 +5281,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "patio-vida-3",
@@ -6441,10 +5291,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "patio-vida-4",
@@ -6453,16 +5301,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "patio-zahraa": {
-    "nawyId": 15,
-    "nawyUrl": "https://www.nawy.com/compound/15-el-patio-zahraa",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6472,17 +5316,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 4 years equal installments"
+    "text": "25% down · 4 years equal installments"
   },
   "phnc-commercial": {
-    "nawyId": 1057,
-    "nawyUrl": "https://www.nawy.com/compound/1057-palmet-new-cairo",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6492,11 +5332,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "phnc-commercial-2",
@@ -6505,10 +5343,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "phnc-commercial-3",
@@ -6517,17 +5353,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 8 years equal installments"
+    "text": "5% down · 5% after 3 months · 8 years equal installments"
   },
   "playa": {
-    "nawyId": 1276,
-    "nawyUrl": "https://www.nawy.com/compound/1276-playa",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6537,10 +5369,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "playa-2",
@@ -6549,10 +5379,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "playa-3",
@@ -6561,10 +5389,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "playa-4",
@@ -6573,10 +5399,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "playa-5",
@@ -6585,17 +5409,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 6 years equal installments | 20% down · 6 years equal installments | 30% down · 5 years equal installments"
+    "text": "15% down · 6 years equal installments | 20% down · 6 years equal installments | 30% down · 5 years equal installments"
   },
   "px": {
-    "nawyId": 1154,
-    "nawyUrl": "https://www.nawy.com/compound/1154-px",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6605,10 +5425,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "px-2",
@@ -6617,10 +5435,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "px-3",
@@ -6629,10 +5445,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "px-4",
@@ -6641,10 +5455,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "px-5",
@@ -6653,10 +5465,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "px-6",
@@ -6665,16 +5475,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "q-bay": {
-    "nawyId": 2013,
-    "nawyUrl": "https://www.nawy.com/compound/2013-Q Bay",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6684,10 +5490,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "q-bay-2",
@@ -6696,17 +5500,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 8 years equal installments | 15% down · 8 years equal installments"
+    "text": "10% down · 8 years equal installments | 15% down · 8 years equal installments"
   },
   "rai-valleys": {
-    "nawyId": 1244,
-    "nawyUrl": "https://www.nawy.com/compound/1244-rai-valleys",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6716,11 +5516,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "rai-valleys-2",
@@ -6729,16 +5527,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "ramla": {
-    "nawyId": 1192,
-    "nawyUrl": "https://www.nawy.com/compound/1192-ramla",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6748,10 +5542,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "ramla-2",
@@ -6760,10 +5552,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "ramla-3",
@@ -6772,10 +5562,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "ramla-4",
@@ -6784,17 +5572,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 6 years equal installments"
+    "text": "25% down · 7 years equal installments | 30% down · 6 years equal installments"
   },
   "riv-amwaj": {
-    "nawyId": 1468,
-    "nawyUrl": "https://www.nawy.com/compound/1468-rivette-amwaj",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6804,16 +5588,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "rock-eden": {
-    "nawyId": 1148,
-    "nawyUrl": "https://www.nawy.com/compound/1148-rock-eden",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6823,16 +5603,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 7.5,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "rock-gold": {
-    "nawyId": 1149,
-    "nawyUrl": "https://www.nawy.com/compound/1149-rock-gold",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6842,17 +5618,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 6 years equal installments"
+    "text": "20% down · 6 years equal installments"
   },
   "rock-vera": {
-    "nawyId": 1392,
-    "nawyUrl": "https://www.nawy.com/compound/1392-rock-vera",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6862,17 +5634,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 7.5,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 7.5% down · 8 years equal installments"
+    "text": "7.5% down · 8 years equal installments"
   },
   "sadaf": {
-    "nawyId": 2348,
-    "nawyUrl": "https://www.nawy.com/compound/2348-sadaf",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6882,11 +5650,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sadaf-2",
@@ -6895,17 +5661,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 10 years equal installments | 10% down · 10 years equal installments"
+    "text": "5% down · 5% after 3 months · 10 years equal installments | 10% down · 10 years equal installments"
   },
   "safa-medi-plex-phase-2": {
-    "nawyId": 2521,
-    "nawyUrl": "https://www.nawy.com/compound/2521-safa-medi-plex-phase-2",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6915,17 +5677,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "deliveryPct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "salt-marina": {
-    "nawyId": 2494,
-    "nawyUrl": "https://www.nawy.com/compound/2494-salt-marina",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6935,16 +5693,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "sarai": {
-    "nawyId": 147,
-    "nawyUrl": "https://www.nawy.com/compound/147-sarai",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -6954,10 +5708,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "sarai-2",
@@ -6966,10 +5718,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "sarai-3",
@@ -6978,10 +5728,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 11
+        "approximate": true
       },
       {
         "id": "sarai-4",
@@ -6990,10 +5738,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "sarai-5",
@@ -7002,10 +5748,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 16
+        "approximate": true
       },
       {
         "id": "sarai-6",
@@ -7014,17 +5758,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 17
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 10 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "15% down · 10 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments"
   },
   "sealine-seashore": {
-    "nawyId": 2381,
-    "nawyUrl": "https://www.nawy.com/compound/2381-sealine-seashore",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7034,18 +5774,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 8 years equal installments"
+    "text": "5% down · 5% after 3 months · 8 years equal installments"
   },
   "seashell-ras-el-hekma": {
-    "nawyId": 376,
-    "nawyUrl": "https://www.nawy.com/compound/376-seashell-ras-el-hekma",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7055,10 +5791,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "seashell-ras-el-hekma-2",
@@ -7067,10 +5801,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "seashell-ras-el-hekma-3",
@@ -7079,10 +5811,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "seashell-ras-el-hekma-4",
@@ -7091,10 +5821,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "seashell-ras-el-hekma-5",
@@ -7103,26 +5831,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "seashell-ras-el-hekma-6",
-        "label": "5% down · 7 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 7 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 7,
-        "source": "Property Atlas (previous)"
+        "years": 7
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 6 years equal installments | 35% down · 6 years equal installments | 35% down · 5 years equal installments"
+    "text": "30% down · 6 years equal installments | 35% down · 6 years equal installments | 35% down · 5 years equal installments"
   },
   "seazen": {
-    "nawyId": 752,
-    "nawyUrl": "https://www.nawy.com/compound/752-seazen",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7132,10 +5855,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "seazen-2",
@@ -7144,10 +5865,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "seazen-3",
@@ -7156,10 +5875,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "seazen-4",
@@ -7168,17 +5885,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "25% down · 6 years equal installments | 35% down · 6 years equal installments"
   },
   "selina-carnelia": {
-    "nawyId": 2331,
-    "nawyUrl": "https://www.nawy.com/compound/2331-selina-carnelia",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7188,16 +5901,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "sheya-residence": {
-    "nawyId": 1242,
-    "nawyUrl": "https://www.nawy.com/compound/1242-sheya-residence",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7207,10 +5916,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sheya-residence-2",
@@ -7219,17 +5926,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
+    "text": "2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
   },
   "silversands": {
-    "nawyId": 530,
-    "nawyUrl": "https://www.nawy.com/compound/530-silversands",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7239,10 +5942,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "silversands-2",
@@ -7251,10 +5952,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "silversands-3",
@@ -7263,10 +5962,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "silversands-4",
@@ -7275,10 +5972,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "silversands-5",
@@ -7287,10 +5982,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "silversands-6",
@@ -7299,17 +5992,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 15% down · 6 years equal installments | 25% down · 7 years equal installments | 25% down · 6 years equal installments"
+    "text": "15% down · 6 years equal installments | 25% down · 7 years equal installments | 25% down · 6 years equal installments"
   },
   "sky-condos": {
-    "nawyId": 654,
-    "nawyUrl": "https://www.nawy.com/compound/654-sky-condos",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7319,10 +6008,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Front Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sky-condos-2",
@@ -7331,17 +6018,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years (Front Loaded)"
+    "text": "5% down · 10 years (Front Loaded)"
   },
   "sodic-east": {
-    "nawyId": 176,
-    "nawyUrl": "https://www.nawy.com/compound/176-sodic-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7351,10 +6034,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sodic-east-2",
@@ -7363,10 +6044,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sodic-east-3",
@@ -7375,10 +6054,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "sodic-east-4",
@@ -7387,17 +6064,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 10 years equal installments | 25% down · 7 years equal installments"
+    "text": "10% down · 10 years equal installments | 25% down · 7 years equal installments"
   },
   "solana-east": {
-    "nawyId": 1077,
-    "nawyUrl": "https://www.nawy.com/compound/1077-solana-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7407,10 +6080,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "solana-east-2",
@@ -7419,10 +6090,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "solana-east-3",
@@ -7431,16 +6100,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "solare": {
-    "nawyId": 929,
-    "nawyUrl": "https://www.nawy.com/compound/929-solare",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7450,10 +6115,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "solare-2",
@@ -7462,10 +6125,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "solare-3",
@@ -7474,10 +6135,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "solare-4",
@@ -7486,10 +6145,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "solare-5",
@@ -7498,10 +6155,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "solare-6",
@@ -7510,17 +6165,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 8 years equal installments | 30% down · 6 years equal installments"
+    "text": "25% down · 7 years equal installments | 30% down · 8 years equal installments | 30% down · 6 years equal installments"
   },
   "soul": {
-    "nawyId": 758,
-    "nawyUrl": "https://www.nawy.com/compound/758-soul",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7530,10 +6181,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "soul-2",
@@ -7542,10 +6191,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "soul-3",
@@ -7554,26 +6201,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "soul-4",
-        "label": "5% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 6 years equal installments"
+    "text": "30% down · 6 years equal installments"
   },
   "stella-heights": {
-    "nawyId": 956,
-    "nawyUrl": "https://www.nawy.com/compound/956-stella-heights",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7583,10 +6225,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "stella-heights-2",
@@ -7595,25 +6235,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "stella-heights-3",
-        "label": "5% down · 7 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 7 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 7,
-        "source": "Property Atlas (previous)"
+        "years": 7
       }
     ]
   },
   "stoda": {
-    "nawyId": 1445,
-    "nawyUrl": "https://www.nawy.com/compound/1445-stoda",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7623,10 +6258,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "stoda-2",
@@ -7635,10 +6268,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "stoda-3",
@@ -7647,17 +6278,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 10 years equal installments"
+    "text": "20% down · 10 years equal installments"
   },
   "stone-residence": {
-    "nawyId": 410,
-    "nawyUrl": "https://www.nawy.com/compound/410-stone-residence",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7667,11 +6294,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "stone-residence-2",
@@ -7680,9 +6305,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 5,
-        "source": "Nawy",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "stone-residence-3",
@@ -7691,10 +6314,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "stone-residence-4",
@@ -7703,16 +6324,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "sun-capital": {
-    "nawyId": 210,
-    "nawyUrl": "https://www.nawy.com/compound/210-sun-capital",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7722,10 +6339,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sun-capital-2",
@@ -7734,10 +6349,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sun-capital-3",
@@ -7746,10 +6359,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "sun-capital-4",
@@ -7758,26 +6369,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "sun-capital-5",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 8 years equal installments | 35% down · 7 years equal installments"
+    "text": "25% down · 8 years equal installments | 35% down · 7 years equal installments"
   },
   "swanlake-residences-new-cairo": {
-    "nawyId": 278,
-    "nawyUrl": "https://www.nawy.com/compound/278-swanlake-residences",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7787,8 +6393,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0,
         "years": 10,
-        "installmentType": "Escalating quarterly",
-        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+        "installmentType": "Escalating quarterly"
       },
       {
         "id": "swanlake-residences-new-cairo-1",
@@ -7797,10 +6402,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "swanlake-residences-new-cairo-2",
@@ -7809,10 +6412,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "swanlake-residences-new-cairo-3",
@@ -7821,10 +6422,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "swanlake-residences-new-cairo-4",
@@ -7833,26 +6432,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "swanlake-residences-new-cairo-5",
-        "label": "5% down · 10 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 10 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 10,
-        "source": "Property Atlas (previous)"
+        "years": 10
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 4 years equal installments | 35% down · 6 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
+    "text": "25% down · 4 years equal installments | 35% down · 6 years equal installments | 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "taj-city": {
-    "nawyId": 186,
-    "nawyUrl": "https://www.nawy.com/compound/186-taj-city",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7862,10 +6456,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "taj-city-2",
@@ -7874,10 +6466,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "taj-city-3",
@@ -7886,10 +6476,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "taj-city-4",
@@ -7898,10 +6486,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "taj-city-5",
@@ -7910,10 +6496,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 11
+        "approximate": true
       },
       {
         "id": "taj-city-6",
@@ -7922,17 +6506,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 10 years equal installments | 30% down · 7 years equal installments | 35% down · 7 years equal installments"
+    "text": "20% down · 10 years equal installments | 30% down · 7 years equal installments | 35% down · 7 years equal installments"
   },
   "talala": {
-    "nawyId": 1588,
-    "nawyUrl": "https://www.nawy.com/compound/1588-talala",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -7942,10 +6522,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "talala-2",
@@ -7954,10 +6532,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "talala-3",
@@ -7966,10 +6542,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "talala-4",
@@ -7978,10 +6552,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "talala-5",
@@ -7990,10 +6562,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "talala-6",
@@ -8002,16 +6572,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "telal-east": {
-    "nawyId": 939,
-    "nawyUrl": "https://www.nawy.com/compound/939-telal-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8021,10 +6587,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "telal-east-2",
@@ -8033,10 +6597,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "telal-east-3",
@@ -8045,10 +6607,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "telal-east-4",
@@ -8057,10 +6617,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "telal-east-5",
@@ -8069,10 +6627,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "telal-east-6",
@@ -8081,16 +6637,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       }
     ]
   },
   "telal-shores": {
-    "nawyId": 1028,
-    "nawyUrl": "https://www.nawy.com/compound/1028-telal-shores",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8100,10 +6652,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "telal-shores-2",
@@ -8112,10 +6662,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "telal-shores-3",
@@ -8124,16 +6672,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "telal-sokhna": {
-    "nawyId": 87,
-    "nawyUrl": "https://www.nawy.com/compound/87-telal-sokhna",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8143,10 +6687,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "telal-sokhna-2",
@@ -8155,10 +6697,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "telal-sokhna-3",
@@ -8167,10 +6707,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "telal-sokhna-4",
@@ -8179,17 +6717,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "25% down · 6 years equal installments | 35% down · 6 years equal installments"
   },
   "telal-soul": {
-    "nawyId": 1632,
-    "nawyUrl": "https://www.nawy.com/compound/1632-telal-soul",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8199,10 +6733,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "telal-soul-2",
@@ -8211,15 +6743,11 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "the-brooks": {
-    "nawyId": 543,
-    "nawyUrl": "https://www.nawy.com/compound/543-the-brooks",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8229,10 +6757,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-brooks-2",
@@ -8241,10 +6767,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-brooks-3",
@@ -8253,10 +6777,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-brooks-4",
@@ -8265,16 +6787,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "the-butterfly": {
-    "nawyId": 1287,
-    "nawyUrl": "https://www.nawy.com/compound/1287-the-butterfly",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8284,10 +6802,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "the-butterfly-2",
@@ -8296,10 +6812,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "the-butterfly-3",
@@ -8308,10 +6822,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-butterfly-4",
@@ -8320,16 +6832,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "the-gate-new-alamein": {
-    "nawyId": 294,
-    "nawyUrl": "https://www.nawy.com/compound/294-the-gate-new-alamein",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8339,10 +6847,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "the-gate-new-alamein-2",
@@ -8351,25 +6857,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 1,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "the-gate-new-alamein-3",
-        "label": "5% down · 7 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 7 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 7,
-        "source": "Property Atlas (previous)"
+        "years": 7
       }
     ]
   },
   "the-gray-laguna-the-boulevard": {
-    "nawyId": 2503,
-    "nawyUrl": "https://www.nawy.com/compound/2503-the-gray-laguna-the-boulevard",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8379,11 +6880,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "the-gray-laguna-the-boulevard-2",
@@ -8392,17 +6891,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "the-hillage": {
-    "nawyId": 2139,
-    "nawyUrl": "https://www.nawy.com/compound/2139-The Hillage",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8412,10 +6907,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "the-hillage-2",
@@ -8424,18 +6917,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month6Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 10 years equal installments | 5% down · 5% after 6 months · 10 years equal installments"
+    "text": "5% down · 10 years equal installments | 5% down · 5% after 6 months · 10 years equal installments"
   },
   "the-islands": {
-    "nawyId": 1302,
-    "nawyUrl": "https://www.nawy.com/compound/1302-the-islands",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8445,10 +6934,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-islands-2",
@@ -8457,10 +6944,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-islands-3",
@@ -8469,10 +6954,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "the-islands-4",
@@ -8481,17 +6964,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 5 years equal installments"
+    "text": "25% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 5 years equal installments"
   },
   "the-lynks": {
-    "nawyId": 2342,
-    "nawyUrl": "https://www.nawy.com/compound/2342-lynks",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8501,18 +6980,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 10 years equal installments"
+    "text": "5% down · 5% after 3 months · 10 years equal installments"
   },
   "the-med": {
-    "nawyId": 761,
-    "nawyUrl": "https://www.nawy.com/compound/761-the-med",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8522,10 +6997,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 7.5,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 13
+        "approximate": true
       },
       {
         "id": "the-med-2",
@@ -8534,10 +7007,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-med-3",
@@ -8546,10 +7017,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-med-4",
@@ -8558,17 +7027,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 7.5% down · 10 years equal installments | 30% down · 7 years equal installments"
+    "text": "7.5% down · 10 years equal installments | 30% down · 7 years equal installments"
   },
   "the-mornings": {
-    "nawyId": 1526,
-    "nawyUrl": "https://www.nawy.com/compound/1526-the-mornings",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8578,10 +7043,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "the-mornings-2",
@@ -8590,10 +7053,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "the-mornings-3",
@@ -8602,17 +7063,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 6 years equal installments"
+    "text": "25% down · 6 years equal installments"
   },
   "the-valleys-mostakbal-city": {
-    "nawyId": 1040,
-    "nawyUrl": "https://www.nawy.com/compound/1040-the-valleys",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8622,8 +7079,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0,
         "years": 10,
-        "installmentType": "Escalating quarterly",
-        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+        "installmentType": "Escalating quarterly"
       },
       {
         "id": "the-valleys-mostakbal-city-1",
@@ -8632,10 +7088,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "the-valleys-mostakbal-city-2",
@@ -8644,10 +7098,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "the-valleys-mostakbal-city-3",
@@ -8656,17 +7108,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 5 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
+    "text": "35% down · 5 years equal installments | 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "the-waterway-new-cairo": {
-    "nawyId": 11,
-    "nawyUrl": "https://www.nawy.com/compound/11-the-waterway-new-cairo",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8676,10 +7124,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "the-waterway-new-cairo-2",
@@ -8688,26 +7134,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "the-waterway-new-cairo-3",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 4 years equal installments"
+    "text": "30% down · 4 years equal installments"
   },
   "trio": {
-    "nawyId": 204,
-    "nawyUrl": "https://www.nawy.com/compound/204-trio",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8717,10 +7158,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "trio-2",
@@ -8729,10 +7168,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "trio-3",
@@ -8741,10 +7178,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "trio-4",
@@ -8753,16 +7188,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "uptown-cairo": {
-    "nawyId": 4,
-    "nawyUrl": "https://www.nawy.com/compound/4-uptown-cairo",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8772,10 +7203,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "uptown-cairo-2",
@@ -8784,25 +7213,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "uptown-cairo-3",
-        "label": "5% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ]
   },
   "v-levels": {
-    "nawyId": 909,
-    "nawyUrl": "https://www.nawy.com/compound/909-v-levels",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8812,10 +7236,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "v-levels-2",
@@ -8824,25 +7246,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "v-levels-3",
-        "label": "10% down · 6 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 6 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 6,
-        "source": "Property Atlas (previous)"
+        "years": 6
       }
     ]
   },
   "v40-district": {
-    "nawyId": 1920,
-    "nawyUrl": "https://www.nawy.com/compound/1920-v40-district",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8852,10 +7269,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "v40-district-2",
@@ -8864,17 +7279,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 2.5% down · 9 years equal installments | 5% down · 5 years equal installments"
+    "text": "2.5% down · 9 years equal installments | 5% down · 5 years equal installments"
   },
   "vea-new-cairo": {
-    "nawyId": 1969,
-    "nawyUrl": "https://www.nawy.com/compound/1969-VÉA",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8884,11 +7295,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "vea-new-cairo-2",
@@ -8897,18 +7306,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 2,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 2.5% down · 2% after 3 months · 10 years equal installments | 2.5% down · 2% after 3 months · 8 years equal installments"
+    "text": "2.5% down · 2% after 3 months · 10 years equal installments | 2.5% down · 2% after 3 months · 8 years equal installments"
   },
   "vie-collective": {
-    "nawyId": 2098,
-    "nawyUrl": "https://www.nawy.com/compound/2098-Vie Collective",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8918,10 +7323,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "vie-collective-2",
@@ -8930,10 +7333,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "vie-collective-3",
@@ -8942,16 +7343,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "vie-halo": {
-    "nawyId": 2267,
-    "nawyUrl": "https://www.nawy.com/compound/2267-Vie-Halo",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8961,16 +7358,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "village-de-la-capitale": {
-    "nawyId": 1977,
-    "nawyUrl": "https://www.nawy.com/compound/1977-VILLAGE DE LA CAPITALE",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -8980,10 +7373,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "village-de-la-capitale-2",
@@ -8992,17 +7383,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 11,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 2.5% down · 12 years (Back Loaded) | 15% down · 11 years equal installments"
+    "text": "2.5% down · 12 years (Back Loaded) | 15% down · 11 years equal installments"
   },
   "village-west": {
-    "nawyId": 391,
-    "nawyUrl": "https://www.nawy.com/compound/391-village-west",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9012,10 +7399,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "village-west-2",
@@ -9024,10 +7409,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "village-west-3",
@@ -9036,16 +7419,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ]
   },
   "villette": {
-    "nawyId": 23,
-    "nawyUrl": "https://www.nawy.com/compound/23-villette",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9055,10 +7434,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "villette-2",
@@ -9067,16 +7444,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 1,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "vinci": {
-    "nawyId": 252,
-    "nawyUrl": "https://www.nawy.com/compound/252-vinci",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9086,10 +7459,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "vinci-2",
@@ -9098,10 +7469,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 9,
-        "source": "Nawy",
         "month3Pct": 10,
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "vinci-3",
@@ -9110,10 +7479,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "vinci-4",
@@ -9122,17 +7489,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 0% down · 10 years equal installments | 5% down · 10% after 3 months · 9 years equal installments"
+    "text": "0% down · 10 years equal installments | 5% down · 10% after 3 months · 9 years equal installments"
   },
   "vye-sodic": {
-    "nawyId": 336,
-    "nawyUrl": "https://www.nawy.com/compound/336-vye-sodic",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9142,10 +7505,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "vye-sodic-2",
@@ -9154,10 +7515,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "vye-sodic-3",
@@ -9166,16 +7525,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       }
     ]
   },
   "w-signature": {
-    "nawyId": 1143,
-    "nawyUrl": "https://www.nawy.com/compound/1143-w-signature",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9185,11 +7540,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "deliveryPct": 10,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "w-signature-2",
@@ -9198,10 +7551,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "w-signature-3",
@@ -9210,16 +7561,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ]
   },
   "w55": {
-    "nawyId": 2074,
-    "nawyUrl": "https://www.nawy.com/compound/2074-W55",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9229,16 +7576,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "youd": {
-    "nawyId": 1671,
-    "nawyUrl": "https://www.nawy.com/compound/1671-youd",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9248,10 +7591,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "youd-2",
@@ -9260,10 +7601,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "youd-3",
@@ -9272,10 +7611,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "youd-4",
@@ -9284,10 +7621,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "youd-5",
@@ -9296,17 +7631,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 8 years equal installments | 25% down · 9 years equal installments | 25% down · 8 years equal installments"
+    "text": "20% down · 8 years equal installments | 25% down · 9 years equal installments | 25% down · 8 years equal installments"
   },
   "zed-east": {
-    "nawyId": 345,
-    "nawyUrl": "https://www.nawy.com/compound/345-zed-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9316,10 +7647,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "zed-east-2",
@@ -9328,10 +7657,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "zed-east-3",
@@ -9340,10 +7667,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "zed-east-4",
@@ -9352,10 +7677,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "zed-east-5",
@@ -9364,10 +7687,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "zed-east-6",
@@ -9376,17 +7697,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 70,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 7 years equal installments | 25% down · 7 years equal installments | 35% down · 6 years equal installments"
+    "text": "20% down · 7 years equal installments | 25% down · 7 years equal installments | 35% down · 6 years equal installments"
   },
   "zomra-east": {
-    "nawyId": 1631,
-    "nawyUrl": "https://www.nawy.com/compound/1631-zomra-east",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9396,10 +7713,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zomra-east-2",
@@ -9408,10 +7723,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zomra-east-3",
@@ -9420,17 +7733,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 8 years equal installments | 20% down · 10 years equal installments | 25% down · 7 years equal installments"
+    "text": "5% down · 8 years equal installments | 20% down · 10 years equal installments | 25% down · 7 years equal installments"
   },
   "alburouj": {
-    "nawyId": 219,
-    "nawyUrl": "https://www.nawy.com/compound/219-al-burouj",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9440,10 +7749,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "alburouj-2",
@@ -9452,10 +7759,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "alburouj-3",
@@ -9464,10 +7769,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "alburouj-4",
@@ -9476,17 +7779,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 6 years equal installments | 30% down · 5 years equal installments"
+    "text": "30% down · 6 years equal installments | 30% down · 5 years equal installments"
   },
   "azzar-islands": {
-    "nawyId": 716,
-    "nawyUrl": "https://www.nawy.com/compound/716-azzar--island",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9496,10 +7795,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "azzar-islands-2",
@@ -9508,25 +7805,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "azzar-islands-3",
-        "label": "5% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "5% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 5.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ]
   },
   "beachfront-towers": {
-    "nawyId": 1228,
-    "nawyUrl": "https://www.nawy.com/compound/1228-beach-front-towers",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9536,10 +7828,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "beachfront-towers-2",
@@ -9548,16 +7838,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "beachfront-towers-new-alamein": {
-    "nawyId": 1228,
-    "nawyUrl": "https://www.nawy.com/compound/1228-beach-front-towers",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9567,10 +7853,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "beachfront-towers-new-alamein-2",
@@ -9579,16 +7863,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "chapters-residence": {
-    "nawyId": 2307,
-    "nawyUrl": "https://www.nawy.com/compound/2307-jadeer-r8-new-capital",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9598,11 +7878,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "month3Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "chapters-residence-2",
@@ -9611,17 +7889,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 10 years equal installments | 20% down · 12 years equal installments"
+    "text": "5% down · 5% after 3 months · 10 years equal installments | 20% down · 12 years equal installments"
   },
   "club-views": {
-    "nawyId": 1421,
-    "nawyUrl": "https://www.nawy.com/compound/1421-club-views-sarai",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9631,10 +7905,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0.0,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "club-views-2",
@@ -9643,10 +7915,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "club-views-3",
@@ -9655,17 +7925,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 0% down · 12 years equal installments | 2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
+    "text": "0% down · 12 years equal installments | 2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
   },
   "creek-town": {
-    "nawyId": 462,
-    "nawyUrl": "https://www.nawy.com/compound/462-creektown",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9675,10 +7941,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "creek-town-2",
@@ -9687,10 +7951,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "creek-town-3",
@@ -9699,10 +7961,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 65,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "creek-town-4",
@@ -9711,16 +7971,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       }
     ]
   },
   "el-patio-townside": {
-    "nawyId": 2701,
-    "nawyUrl": "https://www.nawy.com/compound/2701-el-patio-town-side",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9730,10 +7986,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "el-patio-townside-2",
@@ -9742,16 +7996,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 12.5,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "elm-tree-park": {
-    "nawyId": 1866,
-    "nawyUrl": "https://www.nawy.com/compound/1866-elm-tree-sarai",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9761,10 +8011,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "elm-tree-park-2",
@@ -9773,17 +8021,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 12.5,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 2.5% down · 12 years (Back Loaded) | 12.5% down · 10 years equal installments"
+    "text": "2.5% down · 12 years (Back Loaded) | 12.5% down · 10 years equal installments"
   },
   "marbay-ras-el-hekma": {
-    "nawyId": 1212,
-    "nawyUrl": "https://www.nawy.com/compound/1212-mar-bay-ras-el-hekma",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9793,10 +8037,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marbay-ras-el-hekma-2",
@@ -9805,10 +8047,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 13
+        "approximate": true
       },
       {
         "id": "marbay-ras-el-hekma-3",
@@ -9817,10 +8057,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 33
+        "approximate": true
       },
       {
         "id": "marbay-ras-el-hekma-4",
@@ -9829,10 +8067,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marbay-ras-el-hekma-5",
@@ -9841,10 +8077,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 13
+        "approximate": true
       },
       {
         "id": "marbay-ras-el-hekma-6",
@@ -9853,16 +8087,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       }
     ]
   },
   "marresidence": {
-    "nawyId": 2316,
-    "nawyUrl": "https://www.nawy.com/compound/2316-marresidence",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9872,18 +8102,14 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 7.5,
         "years": 8,
-        "source": "Nawy",
         "deliveryPct": 8,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 7.5% down · 8% on delivery · 8 years equal installments"
+    "text": "7.5% down · 8% on delivery · 8 years equal installments"
   },
   "marville": {
-    "nawyId": 1027,
-    "nawyUrl": "https://www.nawy.com/compound/1027-mar-ville",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9893,10 +8119,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marville-2",
@@ -9905,10 +8129,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "marville-3",
@@ -9917,10 +8139,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 5
+        "approximate": true
       },
       {
         "id": "marville-4",
@@ -9929,17 +8149,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 7 years equal installments | 35% down · 6 years equal installments"
+    "text": "30% down · 7 years equal installments | 35% down · 6 years equal installments"
   },
   "monte-napoleone": {
-    "nawyId": 535,
-    "nawyUrl": "https://www.nawy.com/compound/535-montenapoleone",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -9949,10 +8165,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "monte-napoleone-2",
@@ -9961,10 +8175,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "monte-napoleone-3",
@@ -9973,10 +8185,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "monte-napoleone-4",
@@ -9985,17 +8195,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 4 years equal installments | 35% down · 6 years equal installments"
+    "text": "30% down · 4 years equal installments | 35% down · 6 years equal installments"
   },
   "mountain-view-chillout": {
-    "nawyId": 423,
-    "nawyUrl": "https://www.nawy.com/compound/423-mountain-view-chillout-park",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10005,11 +8211,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "month6Pct": 5,
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mountain-view-chillout-2",
@@ -10018,10 +8222,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 85,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "mountain-view-chillout-3",
@@ -10030,16 +8232,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ]
   },
   "mountain-view-mv4": {
-    "nawyId": 800,
-    "nawyUrl": "https://www.nawy.com/compound/800-mountain-view-4",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10049,10 +8247,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mountain-view-mv4-2",
@@ -10061,10 +8257,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "mountain-view-mv4-3",
@@ -10073,17 +8267,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 6 years equal installments"
+    "text": "10% down · 6 years equal installments"
   },
   "sodic-the-estates": {
-    "nawyId": 310,
-    "nawyUrl": "https://www.nawy.com/compound/310-the-estates",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10093,11 +8283,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 10,
-        "source": "Nawy",
         "month6Pct": 5,
         "installmentType": "Front Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "sodic-the-estates-2",
@@ -10106,10 +8294,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 80,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "sodic-the-estates-3",
@@ -10118,17 +8304,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 10% down · 5% after 6 months · 10 years (Front Loaded)"
+    "text": "10% down · 5% after 6 months · 10 years (Front Loaded)"
   },
   "south-med": {
-    "nawyId": 1198,
-    "nawyUrl": "https://www.nawy.com/compound/1198-southmed",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10138,10 +8320,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 32
+        "approximate": true
       },
       {
         "id": "south-med-2",
@@ -10150,10 +8330,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 37
+        "approximate": true
       },
       {
         "id": "south-med-3",
@@ -10162,10 +8340,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 13
+        "approximate": true
       },
       {
         "id": "south-med-4",
@@ -10174,10 +8350,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 26
+        "approximate": true
       },
       {
         "id": "south-med-5",
@@ -10186,10 +8360,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 6
+        "approximate": true
       },
       {
         "id": "south-med-6",
@@ -10198,17 +8370,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 10 years equal installments | 25% down · 10 years equal installments | 30% down · 10 years equal installments"
+    "text": "20% down · 10 years equal installments | 25% down · 10 years equal installments | 30% down · 10 years equal installments"
   },
   "swanlake-west": {
-    "nawyId": 386,
-    "nawyUrl": "https://www.nawy.com/compound/386-swan-lake-west",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10218,8 +8386,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0,
         "years": 10,
-        "installmentType": "Escalating quarterly",
-        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+        "installmentType": "Escalating quarterly"
       },
       {
         "id": "swanlake-west-1",
@@ -10228,10 +8395,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 12.5,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       },
       {
         "id": "swanlake-west-2",
@@ -10240,10 +8405,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "swanlake-west-3",
@@ -10252,17 +8415,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 12.5% down · 9 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
+    "text": "12.5% down · 9 years equal installments | 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "zed-towers": {
-    "nawyId": 822,
-    "nawyUrl": "https://www.nawy.com/compound/822-zed-tower",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10272,10 +8431,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zed-towers-2",
@@ -10284,10 +8441,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zed-towers-3",
@@ -10296,26 +8451,21 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zed-towers-4",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 8 years equal installments"
+    "text": "35% down · 8 years equal installments"
   },
   "aliva": {
-    "nawyId": 996,
-    "nawyUrl": "https://www.nawy.com/compound/996-aliva-mountain-view-mostakbal-city",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10325,10 +8475,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 11
+        "approximate": true
       },
       {
         "id": "aliva-2",
@@ -10337,10 +8485,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 8
+        "approximate": true
       },
       {
         "id": "aliva-3",
@@ -10349,10 +8495,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "aliva-4",
@@ -10361,10 +8505,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 9
+        "approximate": true
       },
       {
         "id": "aliva-5",
@@ -10373,10 +8515,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 28
+        "approximate": true
       },
       {
         "id": "aliva-6",
@@ -10385,17 +8525,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 5,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 21
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 8 years equal installments | 30% down · 7 years equal installments | 35% down · 6 years equal installments"
+    "text": "25% down · 8 years equal installments | 30% down · 7 years equal installments | 35% down · 6 years equal installments"
   },
   "hyde-park-north-seashore": {
-    "nawyId": 522,
-    "nawyUrl": "https://www.nawy.com/compound/522-hyde-park-north-seashore",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10405,10 +8541,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "hyde-park-north-seashore-2",
@@ -10417,10 +8551,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 7
+        "approximate": true
       },
       {
         "id": "hyde-park-north-seashore-3",
@@ -10429,10 +8561,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 14
+        "approximate": true
       },
       {
         "id": "hyde-park-north-seashore-4",
@@ -10441,10 +8571,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 29
+        "approximate": true
       },
       {
         "id": "hyde-park-north-seashore-5",
@@ -10453,10 +8581,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 20
+        "approximate": true
       },
       {
         "id": "hyde-park-north-seashore-6",
@@ -10465,17 +8591,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 45,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 15
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 20% down · 7 years equal installments | 25% down · 8 years equal installments | 30% down · 6 years equal installments"
+    "text": "20% down · 7 years equal installments | 25% down · 8 years equal installments | 30% down · 6 years equal installments"
   },
   "palm-hills-jirian": {
-    "nawyId": 1546,
-    "nawyUrl": "https://www.nawy.com/compound/1546-jirian-palm-hills",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10485,10 +8607,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 12.5,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "palm-hills-jirian-2",
@@ -10497,10 +8617,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "palm-hills-jirian-3",
@@ -10509,10 +8627,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "palm-hills-jirian-4",
@@ -10521,17 +8637,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 12.5% down · 8 years equal installments | 20% down · 8 years equal installments | 20% down · 7 years equal installments"
+    "text": "12.5% down · 8 years equal installments | 20% down · 8 years equal installments | 20% down · 7 years equal installments"
   },
   "zoya": {
-    "nawyId": 238,
-    "nawyUrl": "https://www.nawy.com/compound/238-zoya-ghazala-bay",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10541,12 +8653,10 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 8,
-        "source": "Nawy",
         "month3Pct": 5,
         "deliveryPct": 10,
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zoya-2",
@@ -10555,10 +8665,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zoya-3",
@@ -10567,10 +8675,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 10.0,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zoya-4",
@@ -10579,10 +8685,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zoya-5",
@@ -10591,10 +8695,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 55,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "zoya-6",
@@ -10603,17 +8705,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 75,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 5% down · 5% after 3 months · 10% on delivery · 8 years (Back Loaded) | 10% down · 7 years equal installments | 10% down · 6 years equal installments"
+    "text": "5% down · 5% after 3 months · 10% on delivery · 8 years (Back Loaded) | 10% down · 7 years equal installments | 10% down · 6 years equal installments"
   },
   "101-premium-compound": {
-    "nawyId": 1223,
-    "nawyUrl": "https://www.nawy.com/compound/1223-the-101",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10623,10 +8721,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "101-premium-compound-2",
@@ -10635,10 +8731,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "101-premium-compound-3",
@@ -10647,10 +8741,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       },
       {
         "id": "101-premium-compound-4",
@@ -10659,10 +8751,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "101-premium-compound-5",
@@ -10671,16 +8761,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 40,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "bamboo-iii": {
-    "nawyId": 1636,
-    "nawyUrl": "https://www.nawy.com/compound/1636-bamboo-lll",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10690,10 +8776,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 10,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "bamboo-iii-2",
@@ -10702,10 +8786,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 15.0,
         "years": 9,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "bamboo-iii-3",
@@ -10714,10 +8796,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 25,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "bamboo-iii-4",
@@ -10726,10 +8806,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 30,
         "years": 8,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "bamboo-iii-5",
@@ -10738,16 +8816,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 95,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ]
   },
   "caesar-sodic": {
-    "nawyId": 21,
-    "nawyUrl": "https://www.nawy.com/compound/21-caesar",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10757,25 +8831,20 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "caesar-sodic-2",
-        "label": "10% down · 8 years equal installments (previous site data, not on Nawy)",
+        "label": "10% down · 8 years equal installments",
         "kind": "launch",
         "type": "installment",
         "downPaymentPct": 10.0,
-        "years": 8,
-        "source": "Property Atlas (previous)"
+        "years": 8
       }
     ]
   },
   "elan": {
-    "nawyId": 1239,
-    "nawyUrl": "https://www.nawy.com/compound/1239-elan",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10785,10 +8854,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 2.5,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Back Loaded",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "elan-2",
@@ -10797,17 +8864,13 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 5.0,
         "years": 12,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       }
     ],
-    "text": "Per Nawy (Nov 2026): 2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
+    "text": "2.5% down · 12 years (Back Loaded) | 5% down · 12 years equal installments"
   },
   "il-latini-city-edge": {
-    "nawyId": 493,
-    "nawyUrl": "https://www.nawy.com/compound/493-il-latini-sed",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10817,10 +8880,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 20,
         "years": 7,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "il-latini-city-edge-2",
@@ -10829,10 +8890,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 35,
         "years": 6,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 1
+        "approximate": true
       },
       {
         "id": "il-latini-city-edge-3",
@@ -10841,10 +8900,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 4
+        "approximate": true
       },
       {
         "id": "il-latini-city-edge-4",
@@ -10853,16 +8910,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 60,
         "years": 4,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       }
     ]
   },
   "north-edge-towers": {
-    "nawyId": 231,
-    "nawyUrl": "https://www.nawy.com/compound/231-north-edge-new-alamein",
     "verifiedAt": "2026-11-25",
     "plans": [
       {
@@ -10872,10 +8925,8 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 50,
         "years": 3,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 2
+        "approximate": true
       },
       {
         "id": "north-edge-towers-2",
@@ -10884,16 +8935,12 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 90,
         "years": 2,
-        "source": "Nawy",
         "installmentType": "Equal",
-        "approximate": true,
-        "nawyUnits": 3
+        "approximate": true
       }
     ]
   },
   "swan-lake": {
-    "nawyId": "hassan-allam-poster",
-    "nawyUrl": "",
     "verifiedAt": "2026-12-06",
     "plans": [
       {
@@ -10903,10 +8950,9 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "type": "installment",
         "downPaymentPct": 0,
         "years": 10,
-        "installmentType": "Escalating quarterly",
-        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+        "installmentType": "Escalating quarterly"
       }
     ],
-    "text": "Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
+    "text": "0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   }
 };

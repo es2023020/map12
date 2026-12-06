@@ -15,14 +15,10 @@ export type PaymentPlan = {
   maintenancePct?: number;
   cashDiscountPct?: number;
   installmentType?: string;
-  source: string;
-  approximate?: boolean; // percentages rounded from per-unit Nawy data
-  nawyUnits?: number; // number of Nawy sample units behind this plan
+  approximate?: boolean; // percentages rounded from per-unit prices
 };
 
 export type ProjectPaymentPlans = {
-  nawyId: number | string;
-  nawyUrl: string;
   verifiedAt: string;
   plans: PaymentPlan[];
   text?: string; // replacement display text for the compound's paymentPlan
@@ -46,11 +42,10 @@ export function parseLegacyPlan(text?: string): PaymentPlan {
     kind: "legacy",
     downPaymentPct: dp,
     years,
-    source: "Property Atlas (not verified against the developer)",
   };
 }
 
-/** All plans for a project: Nawy plans when we have them, otherwise one indicative plan from the text. */
+/** All plans for a project: stored plans when we have them, otherwise one indicative plan from the text. */
 export function getPaymentPlans(c: { slug: string; paymentPlan?: string; paymentPlans?: PaymentPlan[] }): PaymentPlan[] {
   if (c.paymentPlans && c.paymentPlans.length) return c.paymentPlans;
   const g = paymentPlansBySlug[c.slug];

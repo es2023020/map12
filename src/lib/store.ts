@@ -606,9 +606,7 @@ export const useStore = create<State>()(
         agentNotes: "### Agent Scratchpad\n",
         agentTasks: [],
         salesTarget: 0,
-        customShortcuts: [
-          { id: "s1", label: "Developer Portals", url: "https://www.nawy.com/developers" },
-        ],
+        customShortcuts: [],
         usersDatabase: seedUsers,
         customBrochures: [],
         customProfiles: [],

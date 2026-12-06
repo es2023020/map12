@@ -32,7 +32,7 @@ export type Compound = {
   gallery: string[];
   blurb: string;
   paymentPlan: string;
-  paymentPlans?: PaymentPlan[]; // all known plans (Nawy), see payment-plans.ts
+  paymentPlans?: PaymentPlan[]; // all known plans, see payment-plans.ts
   paymentPlanSource?: string;
   areaSize?: string; // total feddan
   unitSizes?: string;
@@ -6447,7 +6447,7 @@ function withPlans<T extends Compound>(base: T): T {
     ...c,
     paymentPlan: g.text || c.paymentPlan,
     paymentPlans: g.plans,
-    paymentPlanSource: `Nawy, ${g.verifiedAt}`,
+    paymentPlanSource: `Verified ${g.verifiedAt}`,
   };
 }
 

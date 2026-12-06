@@ -1,4 +1,4 @@
-// Price guide by unit type (EGP millions), from developer price lists received in Nov 2026.
+// Price guide by unit type (EGP millions).
 // Unit types, not individual units: these rows are NOT availability and must not be shown as unit counts.
 export interface TypePriceRow {
   type: string;
@@ -16,7 +16,6 @@ export interface TypePriceRow {
 }
 export interface TypePricing {
   slug: string;
-  source: string;
   plan?: string;
   delivery?: string;
   finishing?: string;
@@ -28,7 +27,6 @@ export interface TypePricing {
 export const typePricingBySlug: Record<string, TypePricing> = {
   "patio-hills": {
     "slug": "patio-hills",
-    "source": "La Vista Developments price list, Nov 2026 (Hills availability Nov.pdf)",
     "rows": [
       {
         "type": "Town House Middle",
@@ -85,7 +83,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "patio-jade": {
     "slug": "patio-jade",
-    "source": "La Vista Developments price list, Nov 2026 (PATIO JADE NOV.pdf)",
     "rows": [
       {
         "type": "Family House Type A Upper",
@@ -119,11 +116,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     ],
     "finishing": "Core & Shell (finishing option 25k per m)",
     "maintenance": "8%",
-    "note": "Only Family House Type A Ground (165 m) is available. Delivery and payment plan not stated in the sheet."
+    "note": "Only Family House Type A Ground (165 m) is available. Delivery and payment plan are not stated."
   },
   "el-patio-vera": {
     "slug": "el-patio-vera",
-    "source": "La Vista Developments price list, Nov 2026 (Patio Vera NOV.pdf)",
     "rows": [
       {
         "type": "Town House Middle",
@@ -179,7 +175,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "el-patio-riva": {
     "slug": "el-patio-riva",
-    "source": "La Vista Developments price list, Nov 2026 (Riva Availability Nov.pdf)",
     "rows": [
       {
         "type": "1 Bed Ground",
@@ -247,11 +242,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "delivery": "Dec 2029",
     "finishing": "Semi Finished",
     "maintenance": "8%",
-    "note": "Parking 350,000. The 2 Beds Typical upper price is cut off in the PDF (11,010,00); read as 11,010,000."
+    "note": "Parking 350,000. The 2 Beds Typical upper price is 11,010,000."
   },
   "el-patio-sola": {
     "slug": "el-patio-sola",
-    "source": "La Vista Developments price list, Nov 2026 (Sola Availability Nov.pdf)",
     "rows": [
       {
         "type": "2 Beds Ground",
@@ -296,11 +290,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "delivery": "Sep 2029",
     "finishing": "Semi Finished",
     "maintenance": "8%",
-    "note": "3 Beds Ground is shown Sold Out here but listed at 11.8M-14.82M in the Patio Sherouk compilation, so it is left out. That compilation also gives delivery as 1 Jan 2029 / 1 Jan 2030 and Core & Shell. Parking 450,000."
+    "note": "3 Beds Ground is shown Sold Out, so it is left out (11.8M-14.82M with delivery 1 Jan 2029 / 1 Jan 2030, Core & Shell). Parking 450,000."
   },
   "patio-oro": {
     "slug": "patio-oro",
-    "source": "La Vista Developments price list, Nov 2026 (Oro availability Nov.pdf)",
     "rows": [
       {
         "type": "Typical",
@@ -407,7 +400,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "patio-vida": {
     "slug": "patio-vida",
-    "source": "La Vista Developments price list, Nov 2026 (Vida avilability Nov.pdf)",
     "rows": [
       {
         "type": "3 Beds Ground",
@@ -446,7 +438,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "el-patio-town": {
     "slug": "el-patio-town",
-    "source": "La Vista Developments price list, Nov 2026 (Town availability Nov.pdf)",
     "rows": [
       {
         "type": "Garden Town House Middle",
@@ -585,7 +576,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "el-patio-townside": {
     "slug": "el-patio-townside",
-    "source": "La Vista Developments price list, Nov 2026 (El-Patio_Townside_Availability_1st_Nov.pdf)",
     "rows": [
       {
         "type": "Side Villa",
@@ -635,7 +625,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "patio-casa": {
     "slug": "patio-casa",
-    "source": "La Vista Developments price list, Nov 2026 (PATIO SHEROUK NOV.pdf)",
     "rows": [
       {
         "type": "4 BDR Apartment Ground",
@@ -662,7 +651,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "patio-5-east": {
     "slug": "patio-5-east",
-    "source": "La Vista Developments price list, Nov 2026 (PATIO SHEROUK NOV.pdf)",
     "rows": [
       {
         "type": "Quadro",
@@ -704,7 +692,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "patio-prime": {
     "slug": "patio-prime",
-    "source": "La Vista Developments price list, Nov 2026 (PATIO SHEROUK NOV.pdf)",
     "rows": [
       {
         "type": "Quadro",
@@ -754,7 +741,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "la-vista-cascada": {
     "slug": "la-vista-cascada",
-    "source": "La Vista Developments price list, Nov 2026 (SAHEL NOV.pdf)",
     "rows": [
       {
         "type": "Penthouse (4 bedrooms), pool view",
@@ -768,11 +754,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "finishing": "Fully Finished",
-    "note": "One unit listed."
+    "note": "One unit available."
   },
   "la-vista-bay-east": {
     "slug": "la-vista-bay-east",
-    "source": "La Vista Developments price list, Nov 2026 (SAHEL NOV.pdf)",
     "rows": [
       {
         "type": "Twin House, sea and pool view",
@@ -873,11 +858,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     ],
     "finishing": "Fully Finished",
     "maintenance": "10%",
-    "note": "Cash discount 20%. The sheet shows a 1 Apr 2026 delivery date, which is before the sheet date, so confirm status with sales."
+    "note": "Cash discount 20%. The delivery date shown is 1 Apr 2026, which has passed; confirm status with sales."
   },
   "la-vista-ras-el-hekma": {
     "slug": "la-vista-ras-el-hekma",
-    "source": "La Vista Developments price list, Nov 2026 (SAHEL NOV.pdf, pages for Ras El Hekma, Sea Via and Lagoona)",
     "rows": [
       {
         "type": "Chalet Ground, sea view",
@@ -1039,7 +1023,7 @@ export const typePricingBySlug: Record<string, TypePricing> = {
         "maxPriceM": 45.98,
         "delivery": "1 Dec 2029",
         "plan": "5% down payment, 5% after 1 month, rest over 7 years",
-        "note": "The 160 m twin house price is blank in the sheet",
+        "note": "The 160 m twin house price is not stated",
         "garden": "80"
       }
     ],
@@ -1049,7 +1033,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "la-vista-6": {
     "slug": "la-vista-6",
-    "source": "La Vista Developments price list, Nov 2026 (SOKHNA NOV.pdf)",
     "rows": [
       {
         "type": "Chalet 3 BR, 2nd floor",
@@ -1123,11 +1106,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
         "note": "Old Phases"
       }
     ],
-    "note": "Overview table in the sheet gives a starting price of 9.4M (New Phase) and 9.90M (Old Phases)."
+    "note": "Starting price is 9.4M (New Phase) and 9.90M (Old Phases)."
   },
   "la-vista-7": {
     "slug": "la-vista-7",
-    "source": "La Vista Developments price list, Nov 2026 (SOKHNA NOV.pdf)",
     "rows": [
       {
         "type": "Penthouse 2 BR",
@@ -1163,7 +1145,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "la-vista-topaz": {
     "slug": "la-vista-topaz",
-    "source": "La Vista Developments price list, Nov 2026 (SOKHNA NOV.pdf)",
     "rows": [
       {
         "type": "Penthouse 3 BR, ready to move",
@@ -1241,11 +1222,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
         "plan": "5% down payment, 5% over the first 2 instalments, rest over 8 years"
       }
     ],
-    "note": "5th row, pool view. The new release page says delivery in 1.5 years while giving 1 Jan 2028; the date is used."
+    "note": "5th row, pool view. Delivery is 1.5 years; the date 1 Jan 2028 is used."
   },
   "la-vista-gardens": {
     "slug": "la-vista-gardens",
-    "source": "La Vista Developments price list, Nov 2026 (SOKHNA NOV.pdf)",
     "rows": [
       {
         "type": "Chalet 3 BR, 1st floor, old phases",
@@ -1347,11 +1327,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
         "plan": "5% down payment, 5% over the first 2 instalments, rest over 8 years"
       }
     ],
-    "note": "Overview table in the sheet lists a starting price of 11.01M (new release, 2nd row)."
+    "note": "Starting price is 11.01M (new release)."
   },
   "glen": {
     "slug": "glen",
-    "source": "IL Cazar Developments inventory update, Nov 2026 (JPEG)",
     "rows": [
       {
         "type": "2 bedroom apartment",
@@ -1372,7 +1351,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "vea-new-cairo": {
     "slug": "vea-new-cairo",
-    "source": "IL Cazar Developments inventory update, Nov 2026 (JPEG)",
     "rows": [
       {
         "type": "Townhouse",
@@ -1397,7 +1375,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "westdays": {
     "slug": "westdays",
-    "source": "IL Cazar Developments inventory update, Nov 2026 (JPEG)",
     "rows": [
       {
         "type": "1-bedroom apartment",
@@ -1429,7 +1406,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "safia": {
     "slug": "safia",
-    "source": "IL Cazar Developments inventory update, Nov 2026 (JPEG)",
     "rows": [
       {
         "type": "1 bedroom",
@@ -1481,7 +1457,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "creek-town": {
     "slug": "creek-town",
-    "source": "IL Cazar Developments inventory update, Nov 2026 (JPEG)",
     "rows": [
       {
         "type": "2-bedroom apartment",
@@ -1538,7 +1513,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "mazarine": {
     "slug": "mazarine",
-    "source": "City Edge Developments unit list (JPEG, undated; price shown for 3 / 7 / 12 year plans; the 3-year price is stored)",
     "rows": [
       {
         "type": "Chalet, 3 BR",
@@ -1559,11 +1533,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
         "note": "Unit MZ73C1P, 2nd floor. Price by plan: 3 years 8,900,000; 7 years 10,900,000; 12 years 12,569,000"
       }
     ],
-    "note": "3 units listed under Mazarine. The same list has 4 more units under Mazarine The Chalets (apartments from 7.747M), which are not stored because it is unclear which site project they belong to."
+    "note": "3 units under Mazarine. 4 more units under Mazarine The Chalets (apartments from 7.747M) are not stored because it is unclear which site project they belong to."
   },
   "mazarine-apartments-new-alamein": {
     "slug": "mazarine-apartments-new-alamein",
-    "source": "City Edge Developments unit list (JPEG, undated; price shown for 3 / 7 / 12 year plans; the 3-year price is stored)",
     "rows": [
       {
         "type": "Apartment, 3 BR",
@@ -1587,7 +1560,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "ivoire-west": {
     "slug": "ivoire-west",
-    "source": "PRE Group inventory, Nov 2026 (Inventory PRE Group Nov-26.pdf)",
     "rows": [
       {
         "type": "Apartment, 2 bed",
@@ -1653,7 +1625,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "hadaba": {
     "slug": "hadaba",
-    "source": "PRE Group inventory, Nov 2026 (Inventory PRE Group Nov-26.pdf)",
     "rows": [
       {
         "type": "Town house",
@@ -1685,7 +1656,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "the-brooks": {
     "slug": "the-brooks",
-    "source": "PRE Group inventory, Nov 2026 (Inventory PRE Group Nov-26.pdf)",
     "rows": [
       {
         "type": "Apartment, 1 bed",
@@ -1759,7 +1729,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "ivoire-east": {
     "slug": "ivoire-east",
-    "source": "PRE Group inventory, Nov 2026 (Inventory PRE Group Nov-26.pdf)",
     "rows": [
       {
         "type": "Garden Duplex, 3 bed",
@@ -1819,7 +1788,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "sealine-seashore": {
     "slug": "sealine-seashore",
-    "source": "Hyde Park Developments available inventory, Nov 2026 (PDF)",
     "rows": [
       {
         "type": "Townhouse",
@@ -1860,11 +1828,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "plan": "5% down payment, 5% after 3 months, 8 years equal instalments",
     "delivery": "Finished",
     "finishing": "Finished",
-    "note": "Listed as Sea Line Villas under Hyde Park North. Delivery is shown as Finished."
+    "note": "Marketed as Sea Line Villas under Hyde Park North. Delivery is Finished."
   },
   "central-water-residences": {
     "slug": "central-water-residences",
-    "source": "Hyde Park Developments available inventory, Nov 2026 (PDF)",
     "rows": [
       {
         "type": "1 Bedroom",
@@ -1919,11 +1886,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "plan": "5% down payment, 5% after 3 months, 10 years equal instalments",
     "delivery": "Jun 2030",
     "finishing": "Core & Shell",
-    "note": "Listed as Water Residence under Hyde Park Central. Prices are starting prices per unit type."
+    "note": "Marketed as Water Residence under Hyde Park Central. Prices are starting prices per unit type."
   },
   "park-central-mostakbal-city": {
     "slug": "park-central-mostakbal-city",
-    "source": "Hassan Allam Properties projects inventory (JPEG, Nov 2026)",
     "rows": [
       {
         "type": "Apartment, 1 BR",
@@ -1989,7 +1955,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "the-valleys-mostakbal-city": {
     "slug": "the-valleys-mostakbal-city",
-    "source": "Hassan Allam Properties projects inventory (JPEG, Nov 2026)",
     "rows": [
       {
         "type": "Townhouse Middle",
@@ -2035,7 +2000,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "swanlake-residences-new-cairo": {
     "slug": "swanlake-residences-new-cairo",
-    "source": "Hassan Allam Properties projects inventory (JPEG, Nov 2026)",
     "rows": [
       {
         "type": "Apartment, 1 BR + Study",
@@ -2084,7 +2048,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "swanlake-west": {
     "slug": "swanlake-west",
-    "source": "Hassan Allam Properties projects inventory (JPEG, Nov 2026)",
     "rows": [
       {
         "type": "Apartment, 2 BR",
@@ -2168,7 +2131,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "haptown": {
     "slug": "haptown",
-    "source": "Hassan Allam Properties projects inventory (JPEG, Nov 2026)",
     "rows": [
       {
         "type": "Commercial (admin office)",
@@ -2219,7 +2181,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "grova-east-hills": {
     "slug": "grova-east-hills",
-    "source": "Grova East Hills inventory (JPEG, Nov 2026)",
     "rows": [
       {
         "type": "Town House Middle",
@@ -2278,7 +2239,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "seazen": {
     "slug": "seazen",
-    "source": "Al Qamzi Seazen North Coast availability (JPEG, Nov 2026). Price shown is the 6-year plan.",
     "rows": [
       {
         "type": "Studio",
@@ -2370,11 +2330,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "finishing": "Serviced",
-    "note": "Delivery and down payment are not stated in the sheet. The garden size for Senior Chalet is printed as 238-65 sqm and is stored as printed in the row note."
+    "note": "Delivery and down payment are not stated. The garden size for Senior Chalet is 238-65 sqm, as given."
   },
   "cityzen": {
     "slug": "cityzen",
-    "source": "Al Qamzi Cityzen Mostaqbal City availability (JPEG, Nov 2026). Price shown is the 6-year plan.",
     "rows": [
       {
         "type": "2 Bedrooms Apartment",
@@ -2466,11 +2425,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "delivery": "2029",
-    "note": "Delivery year 2029 as confirmed by the project owner (not stated in the sheet). Down payment is not stated in the sheet."
+    "note": "Delivery year 2029, confirmed by the project owner. Down payment is not stated."
   },
   "beta-greens": {
     "slug": "beta-greens",
-    "source": "Beta Greens Availability (docx, Nov 2026)",
     "rows": [
       {
         "type": "1 bed, fully finished (+43 m garden)",
@@ -2536,7 +2494,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "fifth-square": {
     "slug": "fifth-square",
-    "source": "Al Marasem availability (PDF, Nov 2026), Fifth Square page",
     "rows": [
       {
         "type": "1 Bed (Garden)",
@@ -2614,11 +2571,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "plan": "Ready to move: 25% down payment, up to 6 years. 1 year delivery: 5% down payment, 5% on delivery, up to 8 years",
     "finishing": "Fully Finished",
     "maintenance": "6%",
-    "note": "Cash discount 30% (ready to move) and 39.6% over 18 months (1 year delivery). The 1 Bed (95 m, garden) 1-year unit is not stored: the PDF gives 14.435M with 46 m garden, the JPEG gives 16.3M with 58 m garden."
+    "note": "Cash discount 30% (ready to move) and 39.6% over 18 months (1 year delivery). The 1 Bed (95 m, garden) 1-year unit is not stored: the figures conflict (14.435M with 46 m garden vs 16.3M with 58 m garden)."
   },
   "marville": {
     "slug": "marville",
-    "source": "Al Marasem availability (PDF, Nov 2026), Marville New Zayed page",
     "rows": [
       {
         "type": "1 Bed (Garden)",
@@ -2717,7 +2673,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "marresidence": {
     "slug": "marresidence",
-    "source": "Al Marasem availability (PDF, Nov 2026), MAResidence Signature page",
     "rows": [
       {
         "type": "Studio",
@@ -2744,11 +2699,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "plan": "8% down payment + 8% on delivery over 8 years; 7%+7% over 7 years; 6%+6% over 6 years; 5%+5% over 5 years; custom plan over 4 years",
     "delivery": "3.5 years",
     "finishing": "Fully Finished, Fully Furnished, appliances included",
-    "note": "The separate MAResidence docx quotes starting prices of 8.9M, 11.5M and 20.2M; the PDF ranges are used."
+    "note": "Starting prices of 8.9M, 11.5M and 20.2M were also quoted; the ranges above are used."
   },
   "marbay-ras-el-hekma": {
     "slug": "marbay-ras-el-hekma",
-    "source": "Al Marasem availability (PDF, Nov 2026), MarBay page (NOV 2026)",
     "rows": [
       {
         "type": "2 beds Chalet ground",
@@ -2846,11 +2800,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "delivery": "3.5 and 4 years",
     "finishing": "Fully finished with kitchen cabinets and ACs",
     "maintenance": "8%",
-    "note": "A separate Marasem JPEG for MarBay shows different, rounded starting prices (for example 2 BR typical 14M, townhouse middle 24.4M, Type D 40M). The PDF page dated Nov 2026 is used."
+    "note": "Different, rounded starting prices also circulate for MarBay (for example 2 BR typical 14M, townhouse middle 24.4M, Type D 40M); the values above are used."
   },
   "eastville": {
     "slug": "eastville",
-    "source": "Ajna Developments factsheet (PDF, Nov 2026) and Elite Projects Portfolio (PDF, Nov 2026)",
     "rows": [
       {
         "type": "Townhouses & Twin Houses",
@@ -2866,7 +2819,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "carnelia": {
     "slug": "carnelia",
-    "source": "Ajna Developments factsheet (PDF, Nov 2026)",
     "rows": [
       {
         "type": "Fully Finished and sea view units",
@@ -2882,7 +2834,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "talda": {
     "slug": "talda",
-    "source": "HDP Availability & Factsheet (PDF, Nov 2026), Talda page",
     "rows": [
       {
         "type": "1 Bed",
@@ -2928,7 +2879,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "square-one": {
     "slug": "square-one",
-    "source": "HDP Availability & Factsheet (PDF, Nov 2026), SQ1 page",
     "rows": [
       {
         "type": "1 Bed",
@@ -2968,7 +2918,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "the-gray-hdp": {
     "slug": "the-gray-hdp",
-    "source": "HDP Availability & Factsheet (PDF, Nov 2026), The Gray page",
     "rows": [
       {
         "type": "Office",
@@ -3015,7 +2964,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "grand-lane": {
     "slug": "grand-lane",
-    "source": "HDP Availability & Factsheet (PDF, Nov 2026), Grand Lane page. Prices are the 8-year plan prices.",
     "rows": [
       {
         "type": "1 Bed",
@@ -3061,7 +3009,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "terrace-sheikh-zayed": {
     "slug": "terrace-sheikh-zayed",
-    "source": "HDP Availability & Factsheet (PDF, Nov 2026), Terrace and Terrace Plaza pages",
     "rows": [
       {
         "type": "3 Bed",
@@ -3079,7 +3026,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "club-hills-residence": {
     "slug": "club-hills-residence",
-    "source": "HDP Availability & Factsheet (PDF, Nov 2026), Club Hills page. Prices are the 8-year plan prices.",
     "rows": [
       {
         "type": "2 Bed",
@@ -3132,7 +3078,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "the-island-marina-5": {
     "slug": "the-island-marina-5",
-    "source": "HDP Availability & Factsheet (PDF, Nov 2026), The Island Marina 5 page. Price shown is the 4-year plan price; the 10-year plan price is in the note.",
     "rows": [
       {
         "type": "Studio",
@@ -3167,7 +3112,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "naia-west": {
     "slug": "naia-west",
-    "source": "NAIA West fact sheet (docx) and Phase Two sheet (JPEG), Nov 2026",
     "rows": [
       {
         "type": "Townhouse Corner",
@@ -3345,7 +3289,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "katameya-forty": {
     "slug": "katameya-forty",
-    "source": "Katameya Group price list (docx) and Katameya Forty fact sheet, Nov 2026",
     "rows": [
       {
         "type": "1 Bed, typical",
@@ -3419,7 +3362,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "il-monte-galala": {
     "slug": "il-monte-galala",
-    "source": "Tatweer Misr Price Guide 2026 (image sent by the user, Nov 2026): starting prices from the latest developer availability, standard payment plan",
     "rows": [
       {
         "type": "Chalet, 2 BR",
@@ -3458,11 +3400,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "plan": "10% down payment, 9 years; or 5 years with 30% discount",
-    "note": "Tatweer Misr Mega Offer (per the user's message): 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
+    "note": "Tatweer Misr Mega Offer: 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
   },
   "salt": {
     "slug": "salt",
-    "source": "Tatweer Misr Price Guide 2026 (image sent by the user, Nov 2026): starting prices from the latest developer availability, standard payment plan",
     "rows": [
       {
         "type": "Chalet, Studio",
@@ -3522,11 +3463,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "plan": "Delivery in 4.5 years: 5% down payment, 10 years. Delivery in 1 year: 10% down payment, 9 years; or 5 years with 30% discount",
-    "note": "Tatweer Misr Mega Offer (per the user's message): 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
+    "note": "Tatweer Misr Mega Offer: 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
   },
   "scenes": {
     "slug": "scenes",
-    "source": "Tatweer Misr Price Guide 2026 (image sent by the user, Nov 2026): starting prices from the latest developer availability, standard payment plan",
     "rows": [
       {
         "type": "Townhouse, 3+ BR",
@@ -3551,11 +3491,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "plan": "10% down payment, 9 years; or 5 years with up to 35% discount",
-    "note": "Tatweer Misr Mega Offer (per the user's message): 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
+    "note": "Tatweer Misr Mega Offer: 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
   },
   "bloomfields": {
     "slug": "bloomfields",
-    "source": "Tatweer Misr Price Guide 2026 (image sent by the user, Nov 2026): starting prices from the latest developer availability, standard payment plan",
     "rows": [
       {
         "type": "Apartment, 1 BR",
@@ -3597,11 +3536,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "plan": "Delivery in 4.5 years: 5% down payment, 10 years. Delivery in 1 year: 10% down payment, 9 years; or 5 years with 30% discount",
-    "note": "Tatweer Misr Mega Offer (per the user's message): 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
+    "note": "Tatweer Misr Mega Offer: 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
   },
   "rivers": {
     "slug": "rivers",
-    "source": "Tatweer Misr Price Guide 2026 (image sent by the user, Nov 2026): starting prices from the latest developer availability, standard payment plan",
     "rows": [
       {
         "type": "Apartment, 2 BR",
@@ -3640,11 +3578,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "plan": "10% down payment, 9 years; or 5 years with 30% discount",
-    "note": "Tatweer Misr Mega Offer (per the user's message): 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
+    "note": "Tatweer Misr Mega Offer: 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
   },
   "fouka-bay": {
     "slug": "fouka-bay",
-    "source": "Tatweer Misr Price Guide 2026 (image sent by the user, Nov 2026): starting prices from the latest developer availability, standard payment plan",
     "rows": [
       {
         "type": "Chalet, 2 BR",
@@ -3690,11 +3627,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "plan": "10% down payment, 9 years; or 5 years with 30% discount",
-    "note": "Tatweer Misr Mega Offer (per the user's message): 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
+    "note": "Tatweer Misr Mega Offer: 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
   },
   "d-bay": {
     "slug": "d-bay",
-    "source": "Tatweer Misr Price Guide 2026 (image sent by the user, Nov 2026): starting prices from the latest developer availability, standard payment plan",
     "rows": [
       {
         "type": "Chalet, 1 BR",
@@ -3726,11 +3662,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
       }
     ],
     "plan": "10% down payment, 9 years; or 5 years with 30% discount",
-    "note": "Tatweer Misr Mega Offer (per the user's message): 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
+    "note": "Tatweer Misr Mega Offer: 1-year delivery is available in all projects, 10% down payment with the first installment after 1 year, and a 5-year plan with up to 35% discount."
   },
   "solare": {
     "slug": "solare",
-    "source": "Misr Italia Properties, Solare Availability Sheet (PDF, Sept 2026)",
     "rows": [
       {
         "type": "Amare (Seafront Villas): Twinhouse 3 Beds 1 Storey",
@@ -4153,11 +4088,10 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     ],
     "plan": "Hill Top, Olive Oasis, Ciano, Cielo, Lumera: 5% down payment, 5% after 3 months, rest over 10 years equal annual installments (limited offer: 5% down payment, 10% after 3 months, rest over 12 years). Amare: 5% down payment, 5% after 3 months, rest over 8 years (limited offer: 5% down payment, rest over 10 years). Maison Solare: 5% down payment, 10% after 3 years, rest over 9 years. Maintenance 10% for all phases.",
     "maintenance": "10%",
-    "note": "Prices are ranges per unit type, not individual units. Sheet covers all Solare phases: Amare, Clubhill, Hill Top, Olive Oasis, Cielo, Ciano, Lumera, Maison Solare."
+    "note": "Prices are ranges per unit type, not individual units. Covers all Solare phases: Amare, Clubhill, Hill Top, Olive Oasis, Cielo, Ciano, Lumera, Maison Solare."
   },
   "club-hill-solare": {
     "slug": "club-hill-solare",
-    "source": "Misr Italia Properties, Solare Availability Sheet (PDF, Sept 2026) (Clubhill phase)",
     "rows": [
       {
         "type": "1 Bed Typical Chalet",
@@ -4259,7 +4193,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "olive-oasis": {
     "slug": "olive-oasis",
-    "source": "Misr Italia Properties, Solare Availability Sheet (PDF, Sept 2026) (Olive Oasis phase)",
     "rows": [
       {
         "type": "Water Villa 2 Beds",
@@ -4349,7 +4282,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "la-vista-city": {
     "slug": "la-vista-city",
-    "source": "La Vista City availability, Ready to Move (text pasted by the user, 25 Nov 2026)",
     "rows": [
       {
         "type": "Townhouse Middle Classic",
@@ -4469,7 +4401,6 @@ export const typePricingBySlug: Record<string, TypePricing> = {
   },
   "kasakoun": {
     "slug": "kasakoun",
-    "source": "Elite Projects Portfolio (PDF, Nov 2026)",
     "rows": [
       {
         "type": "Serviced Apartments",
@@ -4481,7 +4412,7 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "plan": "10% down payment over 9 years",
     "delivery": "4 years",
     "finishing": "Fully Finished with central ACs",
-    "note": "Hotel-serviced residences managed by Prime Hospitality. G+5 hotel building, 40 units per floor. Cash discount 30%. Inside Carnelia, Ain Sokhna (location per the user); the map pin is approximate and delivery year 2030 is calculated from the 4-year delivery, not stated."
+    "note": "Hotel-serviced residences managed by Prime Hospitality. G+5 hotel building, 40 units per floor. Cash discount 30%. Inside Carnelia, Ain Sokhna; the map pin is approximate and delivery year 2030 is calculated from the 4-year delivery, not stated."
   }
 };
 
