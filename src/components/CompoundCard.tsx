@@ -43,6 +43,21 @@ export function CompoundCard({ c }: { c: Compound }) {
                   <Waves className="h-2.5 w-2.5" /> Beachfront
                 </span>
               )}
+              {c.status === "On-Hold" && (
+                <span className="inline-flex items-center rounded-full bg-amber-500/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-amber-300/30">
+                  On hold
+                </span>
+              )}
+              {c.updateSoon && (
+                <span className="inline-flex items-center rounded-full bg-sky-600/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-sky-300/30">
+                  Will be updated soon
+                </span>
+              )}
+              {c.soldOut && (
+                <span className="inline-flex items-center rounded-full bg-red-600/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-red-400/30">
+                  Sold out
+                </span>
+              )}
               <span
                 className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider shadow-2xs border ${
                   hasRtm && hasOffPlan
@@ -137,10 +152,10 @@ export function CompoundCard({ c }: { c: Compound }) {
           <div className="mt-6 flex items-end justify-between border-t border-border/40 pt-4 mt-auto">
             <div className="flex flex-col">
               <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60">
-                Starting From
+                {c.soldOut ? "Availability" : "Starting From"}
               </span>
               <span className="font-display text-lg font-bold text-primary tracking-tight">
-                {formatCurrency(c.priceFrom, currency)}
+                {c.soldOut ? "Sold out" : formatCurrency(c.priceFrom, currency)}
               </span>
             </div>
             <div className="flex items-center gap-2">

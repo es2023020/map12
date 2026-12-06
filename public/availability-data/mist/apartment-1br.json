@@ -1,19 +1,6 @@
 [
   {
-    "id": "mist-3",
-    "unitNo": "A1-1-G03",
-    "beds": 1,
-    "finishing": "Fully Finished",
-    "areaSqm": 80,
-    "view": "",
-    "priceEGP": 8786269.33,
-    "status": "Available",
-    "deliveryNote": "Nov 2030",
-    "gardenAreaSqm": 40,
-    "floor": "أرضي"
-  },
-  {
-    "id": "mist-4",
+    "id": "mist-1",
     "unitNo": "A1-1-G05",
     "beds": 1,
     "finishing": "Fully Finished",
@@ -21,12 +8,27 @@
     "view": "",
     "priceEGP": 6683840.6,
     "status": "Available",
-    "deliveryNote": "Nov 2030",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
     "gardenAreaSqm": 24,
-    "floor": "أرضي"
+    "floor": "Ground"
   },
   {
-    "id": "mist-16",
+    "id": "mist-2",
+    "unitNo": "A1-1-G03",
+    "beds": 1,
+    "finishing": "Fully Finished",
+    "areaSqm": 80,
+    "view": "",
+    "priceEGP": 8786269.33,
+    "status": "Available",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
+    "gardenAreaSqm": 40,
+    "floor": "Ground"
+  },
+  {
+    "id": "mist-3",
     "unitNo": "A1-2-G03",
     "beds": 1,
     "finishing": "Fully Finished",
@@ -34,12 +36,13 @@
     "view": "",
     "priceEGP": 9539378.13,
     "status": "Available",
-    "deliveryNote": "Nov 2030",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
     "gardenAreaSqm": 40,
-    "floor": "أرضي"
+    "floor": "Ground"
   },
   {
-    "id": "mist-54",
+    "id": "mist-4",
     "unitNo": "A3-2-G03",
     "beds": 1,
     "finishing": "Fully Finished",
@@ -47,12 +50,13 @@
     "view": "",
     "priceEGP": 9539378.13,
     "status": "Available",
-    "deliveryNote": "Nov 2030",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
     "gardenAreaSqm": 40,
-    "floor": "أرضي"
+    "floor": "Ground"
   },
   {
-    "id": "mist-77",
+    "id": "mist-5",
     "unitNo": "A4-2-G03",
     "beds": 1,
     "finishing": "Fully Finished",
@@ -60,8 +64,9 @@
     "view": "",
     "priceEGP": 9917387.14,
     "status": "Available",
-    "deliveryNote": "Nov 2030",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
     "gardenAreaSqm": 40,
-    "floor": "أرضي"
+    "floor": "Ground"
   }
 ]

@@ -1,6 +1,6 @@
 [
   {
-    "id": "mountain-view-1-1-86",
+    "id": "mountain-view-1-1-83",
     "unitNo": "M-TH-4-206-00-0C",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,13 +8,14 @@
     "view": "S",
     "priceEGP": 40295060.9,
     "status": "Available",
-    "cluster": "MV The Villas 2 Town House - 4",
+    "cluster": "MV The Villas 2",
     "deliveryNote": "READY TO MOVE - 3",
     "gardenAreaSqm": 59.95,
+    "roofAreaSqm": 0,
     "landAreaSqm": 191.95
   },
   {
-    "id": "mountain-view-1-1-87",
+    "id": "mountain-view-1-1-84",
     "unitNo": "M-TH-4-206-00-0B",
     "beds": 3,
     "finishing": "Not specified",
@@ -22,13 +23,14 @@
     "view": "S",
     "priceEGP": 40296138.94,
     "status": "Available",
-    "cluster": "MV The Villas 2 Town House - 4",
+    "cluster": "MV The Villas 2",
     "deliveryNote": "READY TO MOVE - 3",
     "gardenAreaSqm": 59.84,
+    "roofAreaSqm": 0,
     "landAreaSqm": 191.83
   },
   {
-    "id": "mountain-view-1-1-88",
+    "id": "mountain-view-1-1-85",
     "unitNo": "M-TH-6-208-00-0B",
     "beds": 3,
     "finishing": "Not specified",
@@ -36,13 +38,14 @@
     "view": "S",
     "priceEGP": 40531984.03,
     "status": "Available",
-    "cluster": "MV The Villas 2 Town House - 6",
+    "cluster": "MV The Villas 2",
     "deliveryNote": "READY TO MOVE - 3",
     "gardenAreaSqm": 54.7,
+    "roofAreaSqm": 0,
     "landAreaSqm": 198.03
   },
   {
-    "id": "mountain-view-1-1-89",
+    "id": "mountain-view-1-1-86",
     "unitNo": "M-TH-6-208-00-0C",
     "beds": 3,
     "finishing": "Not specified",
@@ -50,13 +53,14 @@
     "view": "S",
     "priceEGP": 40781484.95,
     "status": "Available",
-    "cluster": "MV The Villas 2 Town House - 6",
+    "cluster": "MV The Villas 2",
     "deliveryNote": "READY TO MOVE - 3",
     "gardenAreaSqm": 51.62,
+    "roofAreaSqm": 0,
     "landAreaSqm": 204.59
   },
   {
-    "id": "mountain-view-1-1-90",
+    "id": "mountain-view-1-1-87",
     "unitNo": "M-TH-6-208-00-0A",
     "beds": 3,
     "finishing": "Not specified",
@@ -64,13 +68,14 @@
     "view": "S",
     "priceEGP": 45168582.17,
     "status": "Available",
-    "cluster": "MV The Villas 2 Town House - 6",
+    "cluster": "MV The Villas 2",
     "deliveryNote": "READY TO MOVE - 3",
     "gardenAreaSqm": 123.42,
+    "roofAreaSqm": 0,
     "landAreaSqm": 290.77
   },
   {
-    "id": "mountain-view-1-1-91",
+    "id": "mountain-view-1-1-88",
     "unitNo": "M-TH-6-208-00-0F",
     "beds": 3,
     "finishing": "Not specified",
@@ -78,9 +83,10 @@
     "view": "S",
     "priceEGP": 45757262.71,
     "status": "Available",
-    "cluster": "MV The Villas 2 Town House - 6",
+    "cluster": "MV The Villas 2",
     "deliveryNote": "READY TO MOVE - 3",
     "gardenAreaSqm": 148.65,
+    "roofAreaSqm": 0,
     "landAreaSqm": 320.64
   }
 ]

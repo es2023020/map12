@@ -8,7 +8,11 @@
     "view": "",
     "priceEGP": 23094000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "3"
   }
 ]

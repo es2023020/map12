@@ -1,6 +1,6 @@
 [
   {
-    "id": "sodic-east-49",
+    "id": "sodic-east-52",
     "unitNo": "SE-11M-B105-51",
     "beds": 4,
     "finishing": "Semi Finished",
@@ -8,21 +8,27 @@
     "view": "",
     "priceEGP": 21939000,
     "status": "Available",
-    "cluster": "11M",
-    "deliveryNote": "30/12/2030",
-    "floor": "G"
+    "cluster": "SODIC EAST 2 MF",
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
+    "floor": "5+R"
   },
   {
-    "id": "sodic-east-84",
-    "unitNo": "SE-13M-B03-51",
+    "id": "sodic-east-178",
+    "unitNo": "SE-13M-B19-51",
     "beds": 4,
     "finishing": "Semi Finished",
     "areaSqm": 199,
     "view": "",
-    "priceEGP": 21639000,
+    "priceEGP": 23642000,
     "status": "Available",
-    "cluster": "13M",
-    "deliveryNote": "30/12/2030",
-    "floor": "G"
+    "cluster": "SODIC EAST 2 MF",
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
+    "floor": "5+R"
   }
 ]

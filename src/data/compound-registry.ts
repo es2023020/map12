@@ -3343,7 +3343,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   "swanlake-el-gouna": {
     lat: 27.392,
     lng: 33.68,
-    developer: "Orascom Development",
+    developer: "Hassan Allam Properties",
     city: "El Gouna, hurghada",
   },
   "swanlake-west": {},

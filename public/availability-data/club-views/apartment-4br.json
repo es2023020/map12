@@ -1,50 +1,6 @@
 [
   {
-    "id": "club-views-3",
-    "unitNo": "Club Views - 13 - 106 - 71",
-    "beds": 4,
-    "finishing": "Not specified",
-    "areaSqm": 208,
-    "view": "",
-    "priceEGP": 15816630,
-    "status": "Available",
-    "floor": "7"
-  },
-  {
-    "id": "club-views-4",
-    "unitNo": "Club Views - 13 - 107 - 71",
-    "beds": 4,
-    "finishing": "Not specified",
-    "areaSqm": 208,
-    "view": "",
-    "priceEGP": 15816630,
-    "status": "Available",
-    "floor": "7"
-  },
-  {
-    "id": "club-views-11",
-    "unitNo": "Club Views - 13 - 98 - 71",
-    "beds": 4,
-    "finishing": "Not specified",
-    "areaSqm": 208,
-    "view": "",
-    "priceEGP": 15816630,
-    "status": "Available",
-    "floor": "7"
-  },
-  {
-    "id": "club-views-12",
-    "unitNo": "Club Views - 13 - 101 - 71",
-    "beds": 4,
-    "finishing": "Not specified",
-    "areaSqm": 208,
-    "view": "",
-    "priceEGP": 15816630,
-    "status": "Available",
-    "floor": "7"
-  },
-  {
-    "id": "club-views-13",
+    "id": "club-views-1",
     "unitNo": "Club Views - 13 - 105 - 71",
     "beds": 4,
     "finishing": "Not specified",
@@ -52,6 +8,65 @@
     "view": "",
     "priceEGP": 15816630,
     "status": "Available",
+    "cluster": "105",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "7"
+  },
+  {
+    "id": "club-views-2",
+    "unitNo": "Club Views - 13 - 106 - 71",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 208,
+    "view": "",
+    "priceEGP": 15816630,
+    "status": "Available",
+    "cluster": "106",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "7"
+  },
+  {
+    "id": "club-views-3",
+    "unitNo": "Club Views - 13 - 107 - 71",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 208,
+    "view": "",
+    "priceEGP": 15816630,
+    "status": "Available",
+    "cluster": "107",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "7"
+  },
+  {
+    "id": "club-views-7",
+    "unitNo": "Club Views - 13 - 98 - 71",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 208,
+    "view": "",
+    "priceEGP": 15816630,
+    "status": "Available",
+    "cluster": "98",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "7"
+  },
+  {
+    "id": "club-views-8",
+    "unitNo": "Club Views - 13 - 101 - 71",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 208,
+    "view": "",
+    "priceEGP": 15816630,
+    "status": "Available",
+    "cluster": "101",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "7"
   }
 ]

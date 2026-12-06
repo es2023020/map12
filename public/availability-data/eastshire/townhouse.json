@@ -1,0 +1,74 @@
+[
+  {
+    "id": "eastshire-1",
+    "unitNo": "TB-05-04",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 261,
+    "view": "",
+    "priceEGP": 35084000,
+    "status": "Available",
+    "deliveryNote": "1 Year",
+    "landAreaSqm": 177
+  },
+  {
+    "id": "eastshire-2",
+    "unitNo": "TA-24-02",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 285,
+    "view": "",
+    "priceEGP": 41751000,
+    "status": "Available",
+    "deliveryNote": "1 Year",
+    "landAreaSqm": 230
+  },
+  {
+    "id": "eastshire-3",
+    "unitNo": "TA-24-03",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 285,
+    "view": "",
+    "priceEGP": 43781000,
+    "status": "Available",
+    "deliveryNote": "1 Year",
+    "landAreaSqm": 362
+  },
+  {
+    "id": "eastshire-4",
+    "unitNo": "TB-29-03",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 261,
+    "view": "",
+    "priceEGP": 34860000,
+    "status": "Available",
+    "deliveryNote": "1 Year",
+    "landAreaSqm": 176
+  },
+  {
+    "id": "eastshire-5",
+    "unitNo": "TC-32-07",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 166,
+    "view": "",
+    "priceEGP": 23062000,
+    "status": "Available",
+    "deliveryNote": "1 Year",
+    "landAreaSqm": 112
+  },
+  {
+    "id": "eastshire-6",
+    "unitNo": "TC-32-09",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 166,
+    "view": "",
+    "priceEGP": 25302000,
+    "status": "Available",
+    "deliveryNote": "1 Year",
+    "landAreaSqm": 181
+  }
+]

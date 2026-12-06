@@ -1,6 +1,21 @@
 [
   {
-    "id": "mountain-view-icity-october-43",
+    "id": "mountain-view-icity-october-26",
+    "unitNo": "MA-00-024-C0-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 225,
+    "view": "North",
+    "priceEGP": 18213883.85,
+    "status": "Available",
+    "cluster": "MV Park",
+    "deliveryNote": "READY TO MOVE - 6",
+    "gardenAreaSqm": 17.22,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-icity-october-27",
     "unitNo": "CF-AL-08-AG-03",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,12 +23,29 @@
     "view": "East",
     "priceEGP": 19066923.1,
     "status": "Available",
-    "cluster": "Club CF-AL",
+    "cluster": "Club",
     "deliveryNote": "PARTIAL DELIVERY",
-    "gardenAreaSqm": 72.21
+    "gardenAreaSqm": 72.21,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-icity-october-67",
+    "id": "mountain-view-icity-october-34",
+    "unitNo": "CA-04-22-B4-04",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 260,
+    "view": "East",
+    "priceEGP": 21470828.74,
+    "status": "Available",
+    "cluster": "Club",
+    "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 105,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-icity-october-39",
     "unitNo": "CV-01-01-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -21,8 +53,9 @@
     "view": "East",
     "priceEGP": 26504466.31,
     "status": "Available",
-    "cluster": "Club Villas",
+    "cluster": "Club",
     "deliveryNote": "READY TO MOVE - 3",
-    "gardenAreaSqm": 238
+    "gardenAreaSqm": 238,
+    "roofAreaSqm": 0
   }
 ]

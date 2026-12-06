@@ -1,0 +1,79 @@
+[
+  {
+    "id": "rock-green-115",
+    "unitNo": "GR-TH1-15",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 342.97,
+    "view": "",
+    "priceEGP": 24786361.55,
+    "status": "Available",
+    "cluster": "TH1"
+  },
+  {
+    "id": "rock-green-116",
+    "unitNo": "GR-TH1-16",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 318.1,
+    "view": "",
+    "priceEGP": 21322944.72,
+    "status": "Available",
+    "cluster": "TH1"
+  },
+  {
+    "id": "rock-green-117",
+    "unitNo": "GR-TH1-17",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 306.28,
+    "view": "",
+    "priceEGP": 19920296.62,
+    "status": "Available",
+    "cluster": "TH1"
+  },
+  {
+    "id": "rock-green-118",
+    "unitNo": "GR-TH1-18",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 295.5,
+    "view": "",
+    "priceEGP": 21173354.04,
+    "status": "Available",
+    "cluster": "TH1"
+  },
+  {
+    "id": "rock-green-119",
+    "unitNo": "GR-TH2-38",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 306.28,
+    "view": "",
+    "priceEGP": 19371925.47,
+    "status": "Available",
+    "cluster": "TH2"
+  },
+  {
+    "id": "rock-green-120",
+    "unitNo": "GR-TH2-39",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 264.06,
+    "view": "",
+    "priceEGP": 16993341.19,
+    "status": "Available",
+    "cluster": "TH2"
+  },
+  {
+    "id": "rock-green-121",
+    "unitNo": "GR-TH2-40",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 286.55,
+    "view": "",
+    "priceEGP": 19760885.46,
+    "status": "Available",
+    "cluster": "TH2"
+  }
+]

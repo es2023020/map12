@@ -1,0 +1,26 @@
+[
+  {
+    "id": "the-hillage-21",
+    "unitNo": "HI-C-19-19",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 248,
+    "view": "SV1",
+    "priceEGP": 50307000,
+    "status": "Available",
+    "cluster": "Village C",
+    "gardenAreaSqm": 494
+  },
+  {
+    "id": "the-hillage-53",
+    "unitNo": "HI-C-20-20",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 248,
+    "view": "SV1",
+    "priceEGP": 54431000,
+    "status": "Available",
+    "cluster": "Village C",
+    "gardenAreaSqm": 498
+  }
+]

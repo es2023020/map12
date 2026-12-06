@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mountain-view-icity-october-32",
+    "unitNo": "MA-00-093-00-4",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 185,
+    "view": "West",
+    "priceEGP": 20729989.54,
+    "status": "Available",
+    "cluster": "MV Park",
+    "deliveryNote": "READY TO DELIVER",
+    "gardenAreaSqm": 110,
+    "roofAreaSqm": 50,
+    "landAreaSqm": 180
+  },
+  {
+    "id": "mountain-view-icity-october-33",
+    "unitNo": "MA-00-093-00-5",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 185,
+    "view": "West",
+    "priceEGP": 20871009.88,
+    "status": "Available",
+    "cluster": "MV Park",
+    "deliveryNote": "READY TO DELIVER",
+    "gardenAreaSqm": 110,
+    "roofAreaSqm": 50,
+    "landAreaSqm": 185
+  },
+  {
+    "id": "mountain-view-icity-october-36",
+    "unitNo": "MA-00-094-00-4",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 185,
+    "view": "West",
+    "priceEGP": 23820066.75,
+    "status": "Available",
+    "cluster": "MV Park",
+    "deliveryNote": "READY TO DELIVER",
+    "gardenAreaSqm": 200,
+    "roofAreaSqm": 50,
+    "landAreaSqm": 275
+  },
+  {
+    "id": "mountain-view-icity-october-37",
+    "unitNo": "MA-00-042-00-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 185,
+    "view": "East",
+    "priceEGP": 24697114.28,
+    "status": "Available",
+    "cluster": "MV Park",
+    "deliveryNote": "READY TO DELIVER",
+    "gardenAreaSqm": 140,
+    "roofAreaSqm": 50,
+    "landAreaSqm": 270
+  }
+]

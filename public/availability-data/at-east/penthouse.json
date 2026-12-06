@@ -1,11 +1,11 @@
 [
   {
-    "id": "at-east-52",
+    "id": "at-east-51",
     "unitNo": "0 J-C03-J-C03-43",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 11975000,
     "status": "Available",
     "cluster": "J-C03",
@@ -13,12 +13,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-53",
+    "id": "at-east-52",
     "unitNo": "0 J-C03-J-C03-44",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10395000,
     "status": "Available",
     "cluster": "J-C03",
@@ -26,12 +26,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-58",
+    "id": "at-east-56",
     "unitNo": "0 J-C04-J-C04-41",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10640000,
     "status": "Available",
     "cluster": "J-C04",
@@ -39,12 +39,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-59",
+    "id": "at-east-57",
     "unitNo": "0 J-C04-J-C04-42",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10790000,
     "status": "Available",
     "cluster": "J-C04",
@@ -52,12 +52,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-69",
+    "id": "at-east-67",
     "unitNo": "0 J-C05-J-C05-43",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10445000,
     "status": "Available",
     "cluster": "J-C05",
@@ -65,12 +65,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-87",
+    "id": "at-east-85",
     "unitNo": "0 J-C07-J-C07-43",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10640000,
     "status": "Available",
     "cluster": "J-C07",
@@ -78,12 +78,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-122",
+    "id": "at-east-120",
     "unitNo": "0 J-C24-J-C24-41",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10695000,
     "status": "Available",
     "cluster": "J-C24",
@@ -91,12 +91,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-123",
+    "id": "at-east-121",
     "unitNo": "0 J-C24-J-C24-42",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 11110000,
     "status": "Available",
     "cluster": "J-C24",
@@ -104,12 +104,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-130",
+    "id": "at-east-128",
     "unitNo": "0 J-C25-J-C25-44",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10695000,
     "status": "Available",
     "cluster": "J-C25",
@@ -117,12 +117,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-149",
+    "id": "at-east-147",
     "unitNo": "0 J-C27-J-C27-42",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 11385000,
     "status": "Available",
     "cluster": "J-C27",
@@ -130,12 +130,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-187",
+    "id": "at-east-185",
     "unitNo": "0 J-C30-J-C30-41",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10345000,
     "status": "Available",
     "cluster": "J-C30",
@@ -143,12 +143,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-188",
+    "id": "at-east-186",
     "unitNo": "0 J-C30-J-C30-42",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 11065000,
     "status": "Available",
     "cluster": "J-C30",
@@ -156,12 +156,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-198",
+    "id": "at-east-196",
     "unitNo": "0 J-C31-J-C31-43",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 11065000,
     "status": "Available",
     "cluster": "J-C31",
@@ -169,12 +169,12 @@
     "floor": "4th+Roof"
   },
   {
-    "id": "at-east-199",
+    "id": "at-east-197",
     "unitNo": "0 J-C31-J-C31-44",
     "beds": 0,
     "finishing": "Core & Shell",
     "areaSqm": 130,
-    "view": "",
+    "view": "n/a",
     "priceEGP": 10345000,
     "status": "Available",
     "cluster": "J-C31",

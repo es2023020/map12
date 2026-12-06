@@ -1,20 +1,6 @@
 [
   {
-    "id": "mist-83",
-    "unitNo": "B1-01",
-    "beds": 4,
-    "finishing": "Semi Finished",
-    "areaSqm": 200,
-    "view": "",
-    "priceEGP": 32405573.76,
-    "status": "Available",
-    "deliveryNote": "Nov 2030",
-    "roofAreaSqm": 75,
-    "landAreaSqm": 295,
-    "floor": "أرضي وأول وغرف سطح"
-  },
-  {
-    "id": "mist-84",
+    "id": "mist-106",
     "unitNo": "B1-05",
     "beds": 4,
     "finishing": "Semi Finished",
@@ -22,13 +8,44 @@
     "view": "",
     "priceEGP": 28323178.8,
     "status": "Available",
-    "deliveryNote": "Nov 2030",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
     "roofAreaSqm": 75,
     "landAreaSqm": 188,
-    "floor": "أرضي وأول وغرف سطح"
+    "floor": "Ground + 1st + roof rooms"
   },
   {
-    "id": "mist-85",
+    "id": "mist-107",
+    "unitNo": "B1-06",
+    "beds": 4,
+    "finishing": "Semi Finished",
+    "areaSqm": 200,
+    "view": "",
+    "priceEGP": 28573826.4,
+    "status": "Available",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
+    "roofAreaSqm": 75,
+    "landAreaSqm": 188,
+    "floor": "Ground + 1st + roof rooms"
+  },
+  {
+    "id": "mist-108",
+    "unitNo": "B1-01",
+    "beds": 4,
+    "finishing": "Semi Finished",
+    "areaSqm": 200,
+    "view": "",
+    "priceEGP": 32405573.76,
+    "status": "Available",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
+    "roofAreaSqm": 75,
+    "landAreaSqm": 295,
+    "floor": "Ground + 1st + roof rooms"
+  },
+  {
+    "id": "mist-109",
     "unitNo": "B1-07",
     "beds": 4,
     "finishing": "Semi Finished",
@@ -36,9 +53,10 @@
     "view": "",
     "priceEGP": 33902870.4,
     "status": "Available",
-    "deliveryNote": "Nov 2030",
+    "cluster": "MIST",
+    "deliveryNote": "May 2030",
     "roofAreaSqm": 75,
     "landAreaSqm": 293,
-    "floor": "أرضي وأول وغرف سطح"
+    "floor": "Ground + 1st + roof rooms"
   }
 ]

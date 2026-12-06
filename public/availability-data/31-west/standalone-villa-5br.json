@@ -1,6 +1,6 @@
 [
   {
-    "id": "31-west-23",
+    "id": "31-west-55",
     "unitNo": "V02AM",
     "beds": 5,
     "finishing": "Semi Finished",
@@ -8,7 +8,8 @@
     "view": "",
     "priceEGP": 59269021.38,
     "status": "Available",
-    "deliveryNote": "Nov 2030",
+    "cluster": "31 West",
+    "deliveryNote": "May 2030",
     "roofAreaSqm": 120,
     "landAreaSqm": 503.6324,
     "floor": "أرضي و أول وغرف سطح"

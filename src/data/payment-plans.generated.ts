@@ -2477,6 +2477,16 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
     "verifiedAt": "2026-11-25",
     "plans": [
       {
+        "id": "grova-east-hills-hassan-allam-1",
+        "label": "0% down · 10 years · 40 quarterly installments (6% / 8% / 10% / 10% / 11% by year)",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 0,
+        "years": 10,
+        "installmentType": "Escalating quarterly",
+        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+      },
+      {
         "id": "grova-east-hills-1",
         "label": "5% down · 5% after 3 months · 8 years equal installments",
         "kind": "developer",
@@ -2552,7 +2562,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "nawyUnits": 1
       }
     ],
-    "text": "Per Nawy (Nov 2026): 12.5% down · 11 years equal installments"
+    "text": "Per Nawy (Nov 2026): 12.5% down · 11 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "hacienda-heneish": {
     "nawyId": 1200,
@@ -2824,6 +2834,16 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
     "verifiedAt": "2026-11-25",
     "plans": [
       {
+        "id": "haptown-hassan-allam-1",
+        "label": "0% down · 10 years · 40 quarterly installments (6% / 8% / 10% / 10% / 11% by year)",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 0,
+        "years": 10,
+        "installmentType": "Escalating quarterly",
+        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+      },
+      {
         "id": "haptown-1",
         "label": "25% down · 7 years equal installments",
         "kind": "developer",
@@ -2884,7 +2904,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "nawyUnits": 9
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments"
+    "text": "Per Nawy (Nov 2026): 25% down · 7 years equal installments | 30% down · 6 years equal installments | 35% down · 6 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "hyde-park-central": {
     "nawyId": 1495,
@@ -6091,6 +6111,16 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
     "verifiedAt": "2026-11-25",
     "plans": [
       {
+        "id": "park-central-mostakbal-city-hassan-allam-1",
+        "label": "0% down · 10 years · 40 quarterly installments (6% / 8% / 10% / 10% / 11% by year)",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 0,
+        "years": 10,
+        "installmentType": "Escalating quarterly",
+        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+      },
+      {
         "id": "park-central-mostakbal-city-1",
         "label": "30% down · 8 years equal installments",
         "kind": "developer",
@@ -6172,7 +6202,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "source": "Property Atlas (previous)"
       }
     ],
-    "text": "Per Nawy (Nov 2026): 30% down · 8 years equal installments | 30% down · 6 years equal installments | 35% down · 7 years equal installments"
+    "text": "Per Nawy (Nov 2026): 30% down · 8 years equal installments | 30% down · 6 years equal installments | 35% down · 7 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "patio-5-east": {
     "nawyId": 13,
@@ -7751,6 +7781,16 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
     "verifiedAt": "2026-11-25",
     "plans": [
       {
+        "id": "swanlake-residences-new-cairo-hassan-allam-1",
+        "label": "0% down · 10 years · 40 quarterly installments (6% / 8% / 10% / 10% / 11% by year)",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 0,
+        "years": 10,
+        "installmentType": "Escalating quarterly",
+        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+      },
+      {
         "id": "swanlake-residences-new-cairo-1",
         "label": "25% down · 4 years equal installments",
         "kind": "developer",
@@ -7808,7 +7848,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "source": "Property Atlas (previous)"
       }
     ],
-    "text": "Per Nawy (Nov 2026): 25% down · 4 years equal installments | 35% down · 6 years equal installments"
+    "text": "Per Nawy (Nov 2026): 25% down · 4 years equal installments | 35% down · 6 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "taj-city": {
     "nawyId": 186,
@@ -8576,6 +8616,16 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
     "verifiedAt": "2026-11-25",
     "plans": [
       {
+        "id": "the-valleys-mostakbal-city-hassan-allam-1",
+        "label": "0% down · 10 years · 40 quarterly installments (6% / 8% / 10% / 10% / 11% by year)",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 0,
+        "years": 10,
+        "installmentType": "Escalating quarterly",
+        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+      },
+      {
         "id": "the-valleys-mostakbal-city-1",
         "label": "35% down · 5 years equal installments",
         "kind": "developer",
@@ -8612,7 +8662,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "nawyUnits": 5
       }
     ],
-    "text": "Per Nawy (Nov 2026): 35% down · 5 years equal installments"
+    "text": "Per Nawy (Nov 2026): 35% down · 5 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "the-waterway-new-cairo": {
     "nawyId": 11,
@@ -10162,6 +10212,16 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
     "verifiedAt": "2026-11-25",
     "plans": [
       {
+        "id": "swanlake-west-hassan-allam-1",
+        "label": "0% down · 10 years · 40 quarterly installments (6% / 8% / 10% / 10% / 11% by year)",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 0,
+        "years": 10,
+        "installmentType": "Escalating quarterly",
+        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+      },
+      {
         "id": "swanlake-west-1",
         "label": "12.5% down · 9 years equal installments",
         "kind": "developer",
@@ -10198,7 +10258,7 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "nawyUnits": 4
       }
     ],
-    "text": "Per Nawy (Nov 2026): 12.5% down · 9 years equal installments"
+    "text": "Per Nawy (Nov 2026): 12.5% down · 9 years equal installments | Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   },
   "zed-towers": {
     "nawyId": 822,
@@ -10830,5 +10890,23 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
         "nawyUnits": 3
       }
     ]
+  },
+  "swan-lake": {
+    "nawyId": "hassan-allam-poster",
+    "nawyUrl": "",
+    "verifiedAt": "2026-12-06",
+    "plans": [
+      {
+        "id": "swan-lake-hassan-allam-1",
+        "label": "0% down · 10 years · 40 quarterly installments (6% / 8% / 10% / 10% / 11% by year)",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 0,
+        "years": 10,
+        "installmentType": "Escalating quarterly",
+        "source": "Hassan Allam Properties poster, 6 Dec 2026"
+      }
+    ],
+    "text": "Hassan Allam (6 Dec 2026): 0% down · 10 years · 40 quarterly installments, 6% year 1, 8% year 2, 10% years 3-4, 11% years 5-10. Applies to all Hassan Allam projects except Gouna, AM:PM, Xchange and early delivery units; early delivery units are not included."
   }
 };

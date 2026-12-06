@@ -1,0 +1,35 @@
+[
+  {
+    "id": "the-hillage-5",
+    "unitNo": "HI-D-04-304",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 144,
+    "view": "2B-E",
+    "priceEGP": 17065000,
+    "status": "Available",
+    "cluster": "Village D"
+  },
+  {
+    "id": "the-hillage-14",
+    "unitNo": "HI-D-04-205",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 144,
+    "view": "2B-E",
+    "priceEGP": 17254000,
+    "status": "Available",
+    "cluster": "Village D"
+  },
+  {
+    "id": "the-hillage-28",
+    "unitNo": "HI-D-04-105",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 144,
+    "view": "2B-E",
+    "priceEGP": 17173000,
+    "status": "Available",
+    "cluster": "Village D"
+  }
+]

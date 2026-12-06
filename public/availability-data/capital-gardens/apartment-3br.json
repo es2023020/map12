@@ -1,0 +1,47 @@
+[
+  {
+    "id": "capital-gardens-1",
+    "unitNo": "CG-3502-TJ",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 152,
+    "view": "",
+    "priceEGP": 16778000,
+    "status": "Available",
+    "cluster": "Capital Gardens Phase 2",
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 100,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "capital-gardens-2",
+    "unitNo": "CG-3542-TJ",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 152,
+    "view": "",
+    "priceEGP": 14125000,
+    "status": "Available",
+    "cluster": "Capital Gardens Phase 2",
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "capital-gardens-4",
+    "unitNo": "CG-3744-TJ",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 152,
+    "view": "",
+    "priceEGP": 14125000,
+    "status": "Available",
+    "cluster": "Capital Gardens Phase 2",
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  }
+]

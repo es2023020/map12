@@ -1,6 +1,6 @@
 [
   {
-    "id": "esse-residence-14",
+    "id": "esse-residence-1",
     "unitNo": "esse residence - 90 - 220 - 2B",
     "beds": 4,
     "finishing": "Not specified",
@@ -8,11 +8,13 @@
     "view": "",
     "priceEGP": 19246705.93,
     "status": "Available",
+    "cluster": "220",
     "gardenAreaSqm": 125.723,
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "esse-residence-15",
+    "id": "esse-residence-2",
     "unitNo": "esse residence - 90 - 220 - 42B",
     "beds": 4,
     "finishing": "Not specified",
@@ -20,11 +22,13 @@
     "view": "",
     "priceEGP": 19965169.9,
     "status": "Available",
+    "cluster": "220",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 127.73,
     "floor": "4"
   },
   {
-    "id": "esse-residence-16",
+    "id": "esse-residence-3",
     "unitNo": "esse residence - 90 - 220 - 43B",
     "beds": 4,
     "finishing": "Not specified",
@@ -32,6 +36,8 @@
     "view": "",
     "priceEGP": 19644398.67,
     "status": "Available",
+    "cluster": "220",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 74.45,
     "floor": "4"
   }

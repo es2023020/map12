@@ -1,0 +1,30 @@
+[
+  {
+    "id": "trio-11",
+    "unitNo": "D4-T18-4",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 241.7,
+    "view": "",
+    "priceEGP": 30044440,
+    "status": "Available",
+    "cluster": "TRIO",
+    "deliveryNote": "May 2028",
+    "roofAreaSqm": 85.5,
+    "landAreaSqm": 190
+  },
+  {
+    "id": "trio-12",
+    "unitNo": "D4-T18-5",
+    "beds": 0,
+    "finishing": "Core & Shell",
+    "areaSqm": 241.7,
+    "view": "",
+    "priceEGP": 30044440,
+    "status": "Available",
+    "cluster": "TRIO",
+    "deliveryNote": "May 2028",
+    "roofAreaSqm": 85.5,
+    "landAreaSqm": 190
+  }
+]

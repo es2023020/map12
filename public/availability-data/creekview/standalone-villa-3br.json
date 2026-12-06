@@ -1,6 +1,6 @@
 [
   {
-    "id": "creekview-37",
+    "id": "creekview-34",
     "unitNo": "CV-H-iV-38-B4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,12 +8,14 @@
     "view": "North",
     "priceEGP": 12815399.42,
     "status": "Available",
-    "cluster": "Heights iV",
+    "cluster": "Heights",
     "deliveryNote": "OFF PLAN - 2.5",
-    "roofAreaSqm": 25
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 25,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-38",
+    "id": "creekview-35",
     "unitNo": "CV-H-iV-37-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -21,12 +23,14 @@
     "view": "North",
     "priceEGP": 12815399.42,
     "status": "Available",
-    "cluster": "Heights iV",
+    "cluster": "Heights",
     "deliveryNote": "OFF PLAN - 2.5",
-    "roofAreaSqm": 25
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 25,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-39",
+    "id": "creekview-36",
     "unitNo": "CV-H-iV-35-B4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -34,12 +38,14 @@
     "view": "North",
     "priceEGP": 12831263.06,
     "status": "Available",
-    "cluster": "Heights iV",
+    "cluster": "Heights",
     "deliveryNote": "OFF PLAN - 2.5",
-    "roofAreaSqm": 30
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 30,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-40",
+    "id": "creekview-37",
     "unitNo": "CV-H-iV-31-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -47,12 +53,14 @@
     "view": "South",
     "priceEGP": 13126435.61,
     "status": "Available",
-    "cluster": "Heights iV",
+    "cluster": "Heights",
     "deliveryNote": "OFF PLAN - 2.5",
-    "roofAreaSqm": 25
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 25,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-42",
+    "id": "creekview-38",
     "unitNo": "CV-V-iV-49A-A4-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -60,12 +68,14 @@
     "view": "South",
     "priceEGP": 13369071.1,
     "status": "Available",
-    "cluster": "Valleys iV",
+    "cluster": "Valleys",
     "deliveryNote": "OFF PLAN - 4",
-    "roofAreaSqm": 25
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 25,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-43",
+    "id": "creekview-39",
     "unitNo": "CV-H-iV-39-B4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -73,12 +83,14 @@
     "view": "East",
     "priceEGP": 13437471.79,
     "status": "Available",
-    "cluster": "Heights iV",
+    "cluster": "Heights",
     "deliveryNote": "OFF PLAN - 2.5",
-    "roofAreaSqm": 25
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 25,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-52",
+    "id": "creekview-48",
     "unitNo": "CV-H-iV-40-A4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -86,12 +98,14 @@
     "view": "East",
     "priceEGP": 14370892.17,
     "status": "Available",
-    "cluster": "Heights iV",
+    "cluster": "Heights",
     "deliveryNote": "OFF PLAN - 2.5",
-    "roofAreaSqm": 30
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 30,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-53",
+    "id": "creekview-49",
     "unitNo": "CV-V-iV-49B-B4-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -99,12 +113,14 @@
     "view": "South",
     "priceEGP": 14500849.9,
     "status": "Available",
-    "cluster": "Valleys iV",
+    "cluster": "Valleys",
     "deliveryNote": "OFF PLAN - 4",
-    "roofAreaSqm": 30
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 30,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-54",
+    "id": "creekview-50",
     "unitNo": "CV-V-iV-48-A4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -112,25 +128,14 @@
     "view": "South",
     "priceEGP": 14500849.9,
     "status": "Available",
-    "cluster": "Valleys iV",
+    "cluster": "Valleys",
     "deliveryNote": "OFF PLAN - 4",
-    "roofAreaSqm": 30
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 30,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-55",
-    "unitNo": "CV-V-iV-72-B4-4",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 165,
-    "view": "East",
-    "priceEGP": 14720608.37,
-    "status": "Available",
-    "cluster": "Valleys iV",
-    "deliveryNote": "OFF PLAN - 4",
-    "roofAreaSqm": 30
-  },
-  {
-    "id": "creekview-56",
+    "id": "creekview-51",
     "unitNo": "CV-V-iV-48-B4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -138,12 +143,14 @@
     "view": "North",
     "priceEGP": 15079619.74,
     "status": "Available",
-    "cluster": "Valleys iV",
+    "cluster": "Valleys",
     "deliveryNote": "OFF PLAN - 4",
-    "roofAreaSqm": 30
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 30,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-57",
+    "id": "creekview-52",
     "unitNo": "CV-V-iV-75-A4-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -151,12 +158,14 @@
     "view": "West",
     "priceEGP": 15693130.37,
     "status": "Available",
-    "cluster": "Valleys iV",
+    "cluster": "Valleys",
     "deliveryNote": "OFF PLAN - 4",
-    "roofAreaSqm": 25
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 25,
+    "landAreaSqm": 0
   },
   {
-    "id": "creekview-58",
+    "id": "creekview-53",
     "unitNo": "CV-V-iV-49B-B4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -164,8 +173,10 @@
     "view": "North",
     "priceEGP": 15941247.03,
     "status": "Available",
-    "cluster": "Valleys iV",
+    "cluster": "Valleys",
     "deliveryNote": "OFF PLAN - 4",
-    "roofAreaSqm": 30
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 30,
+    "landAreaSqm": 0
   }
 ]

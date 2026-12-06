@@ -1,0 +1,34 @@
+[
+  {
+    "id": "il-bosco-city-19",
+    "unitNo": "TH458",
+    "beds": 3,
+    "finishing": "Core & Shell",
+    "areaSqm": 256,
+    "view": "",
+    "priceEGP": 28655773,
+    "status": "Available",
+    "deliveryNote": "Dec 2028",
+    "landAreaSqm": 241.9,
+    "floor": "0-1",
+    "price5y": 20059041,
+    "unitStyle": "Twin House",
+    "zone": "…ark"
+  },
+  {
+    "id": "il-bosco-city-20",
+    "unitNo": "TW305",
+    "beds": 3,
+    "finishing": "Core & Shell",
+    "areaSqm": 316.8,
+    "view": "",
+    "priceEGP": 34458678,
+    "status": "Available",
+    "deliveryNote": "Aug 2029",
+    "landAreaSqm": 306.1,
+    "floor": "0-1",
+    "price5y": 24121075,
+    "unitStyle": "Twin House",
+    "zone": "…Villas"
+  }
+]

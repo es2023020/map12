@@ -1,6 +1,6 @@
 [
   {
-    "id": "mountain-view-crystal-206",
+    "id": "mountain-view-crystal-204",
     "unitNo": "KR-OS4-37-0",
     "beds": 4,
     "finishing": "Not specified",
@@ -8,8 +8,9 @@
     "view": "East",
     "priceEGP": 121704351.16,
     "status": "Available",
-    "cluster": "KR OS4",
+    "cluster": "KR",
     "deliveryNote": "OFF PLAN - 2",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 180,
     "landAreaSqm": 628.98
   }

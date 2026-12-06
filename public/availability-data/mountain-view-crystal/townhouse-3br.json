@@ -1,6 +1,6 @@
 [
   {
-    "id": "mountain-view-crystal-201",
+    "id": "mountain-view-crystal-198",
     "unitNo": "GI3-12-TH4-00-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,13 +8,14 @@
     "view": "West",
     "priceEGP": 23816762.57,
     "status": "Available",
-    "cluster": "GI3 TH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 122.44
   },
   {
-    "id": "mountain-view-crystal-202",
+    "id": "mountain-view-crystal-199",
     "unitNo": "GI3-10-TH4-00-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -22,13 +23,14 @@
     "view": "West",
     "priceEGP": 24994430.62,
     "status": "Available",
-    "cluster": "GI3 TH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 201.12
   },
   {
-    "id": "mountain-view-crystal-203",
+    "id": "mountain-view-crystal-200",
     "unitNo": "GI3-13-TH4-00-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -36,13 +38,14 @@
     "view": "West",
     "priceEGP": 25233472.72,
     "status": "Available",
-    "cluster": "GI3 TH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 121.87
   },
   {
-    "id": "mountain-view-crystal-204",
+    "id": "mountain-view-crystal-201",
     "unitNo": "GI3-9-TH4-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -50,9 +53,25 @@
     "view": "North",
     "priceEGP": 25921160.12,
     "status": "Available",
-    "cluster": "GI3 TH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 205.04
+  },
+  {
+    "id": "mountain-view-crystal-202",
+    "unitNo": "BI1-50-TH4-C",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 185,
+    "view": "North",
+    "priceEGP": 27595866.27,
+    "status": "Available",
+    "cluster": "BI1",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 20,
+    "landAreaSqm": 137.03
   }
 ]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mountain-view-chillout-77",
+    "unitNo": "CP-J3-071-PLC-1",
+    "beds": 9,
+    "finishing": "Not specified",
+    "areaSqm": 630,
+    "view": "East",
+    "priceEGP": 87075337.12,
+    "status": "Available",
+    "cluster": "Lake Side",
+    "deliveryNote": "OFF PLAN - 2",
+    "gardenAreaSqm": 368,
+    "roofAreaSqm": 42.5,
+    "landAreaSqm": 737
+  },
+  {
+    "id": "mountain-view-chillout-78",
+    "unitNo": "CP-J3-070-PLC-1",
+    "beds": 9,
+    "finishing": "Not specified",
+    "areaSqm": 630,
+    "view": "East",
+    "priceEGP": 88152260.21,
+    "status": "Available",
+    "cluster": "Lake Side",
+    "deliveryNote": "OFF PLAN - 2",
+    "gardenAreaSqm": 392,
+    "roofAreaSqm": 42.5,
+    "landAreaSqm": 773
+  }
+]

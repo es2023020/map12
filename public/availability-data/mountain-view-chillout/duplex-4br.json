@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mountain-view-chillout-35",
+    "unitNo": "H1-49/A",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 284,
+    "view": "",
+    "priceEGP": 24785779.25,
+    "status": "Available",
+    "cluster": "3",
+    "deliveryNote": "READY TO MOVE - 6",
+    "gardenAreaSqm": 136.72,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 278.42
+  },
+  {
+    "id": "mountain-view-chillout-47",
+    "unitNo": "H3-01/A",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 283.71,
+    "view": "",
+    "priceEGP": 26542155.22,
+    "status": "Available",
+    "cluster": "2",
+    "deliveryNote": "READY TO MOVE - 6",
+    "gardenAreaSqm": 142.73,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 284.43
+  }
+]

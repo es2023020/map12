@@ -8,9 +8,11 @@
     "view": "",
     "priceEGP": 122933000,
     "status": "Available",
-    "cluster": "40",
-    "deliveryNote": "30/12/2027",
+    "cluster": "Forty West 1",
+    "deliveryNote": "Dec 2027",
     "gardenAreaSqm": 185.61,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -22,8 +24,11 @@
     "view": "",
     "priceEGP": 141871000,
     "status": "Available",
-    "cluster": "40",
-    "deliveryNote": "30/12/2027",
+    "cluster": "Forty West 1",
+    "deliveryNote": "Dec 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -35,8 +40,11 @@
     "view": "",
     "priceEGP": 143276000,
     "status": "Available",
-    "cluster": "40",
-    "deliveryNote": "30/12/2027",
+    "cluster": "Forty West 1",
+    "deliveryNote": "Dec 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   }
 ]

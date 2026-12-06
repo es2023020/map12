@@ -6,10 +6,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 134.06,
     "view": "",
-    "priceEGP": 16707000,
+    "priceEGP": 17001000,
     "status": "Available",
     "cluster": "Palm Hills Alexandria",
-    "deliveryNote": "Dec 2030"
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "palm-hills-alexandria-14",
@@ -18,10 +21,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 134.06,
     "view": "",
-    "priceEGP": 17726000,
+    "priceEGP": 18037000,
     "status": "Available",
     "cluster": "Palm Hills Alexandria",
-    "deliveryNote": "Dec 2030"
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "palm-hills-alexandria-23",
@@ -30,10 +36,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 134.06,
     "view": "",
-    "priceEGP": 17726000,
+    "priceEGP": 18037000,
     "status": "Available",
     "cluster": "Palm Hills Alexandria",
-    "deliveryNote": "Dec 2030"
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "palm-hills-alexandria-24",
@@ -42,9 +51,12 @@
     "finishing": "Core & Shell",
     "areaSqm": 119.41,
     "view": "",
-    "priceEGP": 16234000,
+    "priceEGP": 16519000,
     "status": "Available",
     "cluster": "Palm Hills Alexandria",
-    "deliveryNote": "Dec 2030"
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

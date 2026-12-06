@@ -1,6 +1,6 @@
 [
   {
-    "id": "lvls-16",
+    "id": "lvls-13",
     "unitNo": "LV-SM-SV-103",
     "beds": 5,
     "finishing": "Not specified",
@@ -8,8 +8,9 @@
     "view": "North",
     "priceEGP": 118168216.01,
     "status": "Available",
-    "cluster": "Sea Mount SV",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 70,
     "landAreaSqm": 389
   }

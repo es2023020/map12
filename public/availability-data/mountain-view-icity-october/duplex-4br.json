@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mountain-view-icity-october-22",
+    "unitNo": "CA-01-01-B4-03",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 260,
+    "view": "East",
+    "priceEGP": 16401926.97,
+    "status": "Available",
+    "cluster": "Club",
+    "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 40,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-icity-october-28",
+    "unitNo": "CA-02-10-B4-04",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 265,
+    "view": "South",
+    "priceEGP": 19172141.89,
+    "status": "Available",
+    "cluster": "Club",
+    "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 40,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-icity-october-30",
+    "unitNo": "CA-02-10-B4-03",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 260,
+    "view": "West",
+    "priceEGP": 19194303.61,
+    "status": "Available",
+    "cluster": "Club",
+    "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 40,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-icity-october-38",
+    "unitNo": "CA-05-25-B4-01",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 265,
+    "view": "North East",
+    "priceEGP": 25031108.96,
+    "status": "Available",
+    "cluster": "Club",
+    "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 40,
+    "landAreaSqm": 0
+  }
+]

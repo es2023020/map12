@@ -3,7 +3,7 @@
     "id": "youd-14",
     "unitNo": "B6-B6-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 16207000,
@@ -16,7 +16,7 @@
     "id": "youd-15",
     "unitNo": "B6-B6-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 15435000,
@@ -28,7 +28,7 @@
     "id": "youd-16",
     "unitNo": "C3-C3-306",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 13125000,
@@ -37,10 +37,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-38",
+    "id": "youd-37",
     "unitNo": "B20-B20-305",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 11621000,
@@ -49,10 +49,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-39",
+    "id": "youd-38",
     "unitNo": "B29-B29-306",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 11621000,
@@ -61,10 +61,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-40",
+    "id": "youd-39",
     "unitNo": "B66-B66-102",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 14034000,
@@ -74,10 +74,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-41",
+    "id": "youd-40",
     "unitNo": "B73-B73-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 14694000,
@@ -87,10 +87,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-42",
+    "id": "youd-41",
     "unitNo": "B73-B73-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12488000,
@@ -99,10 +99,23 @@
     "floor": "1st"
   },
   {
-    "id": "youd-43",
+    "id": "youd-42",
     "unitNo": "B76-B76-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
+    "areaSqm": 105,
+    "view": "",
+    "priceEGP": 14273000,
+    "status": "Available",
+    "cluster": "B76",
+    "gardenAreaSqm": 47,
+    "floor": "Ground"
+  },
+  {
+    "id": "youd-43",
+    "unitNo": "B76-B76-102",
+    "beds": 2,
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 14273000,
@@ -113,22 +126,9 @@
   },
   {
     "id": "youd-44",
-    "unitNo": "B76-B76-102",
-    "beds": 2,
-    "finishing": "Finished",
-    "areaSqm": 105,
-    "view": "",
-    "priceEGP": 14273000,
-    "status": "Available",
-    "cluster": "B76",
-    "gardenAreaSqm": 47,
-    "floor": "Ground"
-  },
-  {
-    "id": "youd-45",
     "unitNo": "B76-B76-305",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12679000,
@@ -137,10 +137,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-46",
+    "id": "youd-45",
     "unitNo": "B78-B78-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 13793000,
@@ -150,10 +150,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-47",
+    "id": "youd-46",
     "unitNo": "B78-B78-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 11585000,
@@ -162,10 +162,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-48",
+    "id": "youd-47",
     "unitNo": "C48-C48-102",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 11688000,
@@ -175,10 +175,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-49",
+    "id": "youd-48",
     "unitNo": "C66-C66-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 11169000,
@@ -188,10 +188,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-50",
+    "id": "youd-49",
     "unitNo": "C66-C66-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 10753000,
@@ -200,10 +200,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-51",
+    "id": "youd-50",
     "unitNo": "C67-C67-306",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 10923000,
@@ -212,10 +212,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-80",
+    "id": "youd-78",
     "unitNo": "B45-B45-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 13251000,
@@ -225,10 +225,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-81",
+    "id": "youd-79",
     "unitNo": "B52-B52-102",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 13973000,
@@ -238,10 +238,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-82",
+    "id": "youd-80",
     "unitNo": "B53-B53-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 14154000,
@@ -251,22 +251,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-83",
-    "unitNo": "B55-B55-203",
-    "beds": 2,
-    "finishing": "Finished",
-    "areaSqm": 105,
-    "view": "",
-    "priceEGP": 12488000,
-    "status": "Available",
-    "cluster": "B55",
-    "floor": "1st"
-  },
-  {
-    "id": "youd-84",
+    "id": "youd-81",
     "unitNo": "B60-B60-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12354000,
@@ -275,10 +263,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-85",
+    "id": "youd-82",
     "unitNo": "B63-B63-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12306000,
@@ -287,10 +275,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-86",
+    "id": "youd-83",
     "unitNo": "B63-B63-305",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12739000,
@@ -299,10 +287,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-87",
+    "id": "youd-84",
     "unitNo": "B65-B65-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12306000,
@@ -311,10 +299,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-88",
+    "id": "youd-85",
     "unitNo": "C69-C69-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 11211000,
@@ -324,10 +312,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-89",
+    "id": "youd-86",
     "unitNo": "C69-C69-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9853000,
@@ -336,10 +324,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-90",
+    "id": "youd-87",
     "unitNo": "C69-C69-306",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "Corner",
     "priceEGP": 10239000,
@@ -348,10 +336,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-91",
+    "id": "youd-88",
     "unitNo": "C70-C70-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "Corner",
     "priceEGP": 10239000,
@@ -360,10 +348,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-92",
+    "id": "youd-89",
     "unitNo": "C70-C70-408",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9965000,
@@ -372,10 +360,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-93",
+    "id": "youd-90",
     "unitNo": "C71-C71-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "Corner",
     "priceEGP": 10110000,
@@ -384,10 +372,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-94",
+    "id": "youd-91",
     "unitNo": "C71-C71-408",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "Corner",
     "priceEGP": 10093000,
@@ -396,10 +384,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-95",
+    "id": "youd-92",
     "unitNo": "C75-C75-305",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9768000,
@@ -408,10 +396,10 @@
     "floor": "2nd"
   },
   {
-    "id": "youd-96",
+    "id": "youd-93",
     "unitNo": "C75-C75-407",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9752000,
@@ -420,10 +408,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-97",
+    "id": "youd-94",
     "unitNo": "C75-C75-408",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 10007000,
@@ -432,10 +420,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-98",
+    "id": "youd-95",
     "unitNo": "C76-C76-407",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9819000,
@@ -444,10 +432,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-99",
+    "id": "youd-96",
     "unitNo": "C83-C83-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "Corner",
     "priceEGP": 10239000,
@@ -456,10 +444,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-100",
+    "id": "youd-97",
     "unitNo": "C86-C86-102",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "Corner",
     "priceEGP": 11909000,
@@ -469,10 +457,10 @@
     "floor": "ground"
   },
   {
-    "id": "youd-101",
+    "id": "youd-98",
     "unitNo": "C91-C91-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 10645000,
@@ -482,10 +470,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-102",
+    "id": "youd-99",
     "unitNo": "C91-C91-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9102000,
@@ -494,10 +482,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-103",
+    "id": "youd-100",
     "unitNo": "C91-C91-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9394000,
@@ -506,10 +494,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-106",
+    "id": "youd-103",
     "unitNo": "C93-C93-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 11426000,
@@ -519,10 +507,10 @@
     "floor": "ground"
   },
   {
-    "id": "youd-107",
+    "id": "youd-104",
     "unitNo": "C98-C98-407",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 10153000,
@@ -531,10 +519,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-109",
+    "id": "youd-106",
     "unitNo": "C101-C101-408",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 10153000,
@@ -543,10 +531,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-110",
+    "id": "youd-107",
     "unitNo": "C108-C108-407",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 85,
     "view": "",
     "priceEGP": 9981000,
@@ -555,10 +543,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-112",
+    "id": "youd-109",
     "unitNo": "B88-B88-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12717000,
@@ -567,10 +555,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-113",
+    "id": "youd-110",
     "unitNo": "B88-B88-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 11498000,
@@ -579,10 +567,10 @@
     "floor": "1ST"
   },
   {
-    "id": "youd-115",
+    "id": "youd-112",
     "unitNo": "B93-B93-203",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 11109000,
@@ -591,10 +579,10 @@
     "floor": "1st"
   },
   {
-    "id": "youd-122",
+    "id": "youd-119",
     "unitNo": "B95-B95-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 12884000,
@@ -604,10 +592,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-125",
+    "id": "youd-122",
     "unitNo": "B98-B98-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 13057000,
@@ -617,10 +605,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-126",
+    "id": "youd-123",
     "unitNo": "B100-B100-101",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 13689000,
@@ -630,10 +618,10 @@
     "floor": "Ground"
   },
   {
-    "id": "youd-128",
+    "id": "youd-125",
     "unitNo": "B100-B100-407",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 11557000,
@@ -642,10 +630,10 @@
     "floor": "3rd"
   },
   {
-    "id": "youd-129",
+    "id": "youd-126",
     "unitNo": "B101-B101-204",
     "beds": 2,
-    "finishing": "Finished",
+    "finishing": "Fully Finished",
     "areaSqm": 105,
     "view": "",
     "priceEGP": 11581000,

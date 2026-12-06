@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mountain-view-aliva-4",
+    "unitNo": "R-M-10-B1-1",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 130,
+    "view": "North",
+    "priceEGP": 13500262.59,
+    "status": "Available",
+    "cluster": "Rivers Park",
+    "deliveryNote": "OFF PLAN - 2",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-aliva-5",
+    "unitNo": "C-M-09-A0-1",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 115,
+    "view": "East",
+    "priceEGP": 13531717.95,
+    "status": "Available",
+    "cluster": "Club Park",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 105.32,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-aliva-6",
+    "unitNo": "R-M-15-A1-4",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 130,
+    "view": "North",
+    "priceEGP": 13690597.58,
+    "status": "Available",
+    "cluster": "Rivers Park",
+    "deliveryNote": "OFF PLAN - 2",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-aliva-8",
+    "unitNo": "L-M-06-B0-1",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 130,
+    "view": "North",
+    "priceEGP": 14146130.8,
+    "status": "Available",
+    "cluster": "Lagoon Park",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 61.76,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  }
+]

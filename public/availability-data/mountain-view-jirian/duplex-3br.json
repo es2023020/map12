@@ -8,9 +8,11 @@
     "view": "North",
     "priceEGP": 28552653.46,
     "status": "Available",
-    "cluster": "NF1 IV4",
+    "cluster": "NF1",
     "deliveryNote": "OFF PLAN - 4",
-    "gardenAreaSqm": 40
+    "gardenAreaSqm": 40,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-jirian-143",
@@ -21,9 +23,11 @@
     "view": "North",
     "priceEGP": 28552653.46,
     "status": "Available",
-    "cluster": "NF1 IV4",
+    "cluster": "NF1",
     "deliveryNote": "OFF PLAN - 4",
-    "gardenAreaSqm": 40
+    "gardenAreaSqm": 40,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-jirian-144",
@@ -34,9 +38,11 @@
     "view": "North",
     "priceEGP": 28552653.46,
     "status": "Available",
-    "cluster": "NF1 IV4",
+    "cluster": "NF1",
     "deliveryNote": "OFF PLAN - 4",
-    "gardenAreaSqm": 40
+    "gardenAreaSqm": 40,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-jirian-145",
@@ -47,8 +53,10 @@
     "view": "North",
     "priceEGP": 29220153.46,
     "status": "Available",
-    "cluster": "NF1 IV4",
+    "cluster": "NF1",
     "deliveryNote": "OFF PLAN - 4",
-    "gardenAreaSqm": 85
+    "gardenAreaSqm": 85,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]
