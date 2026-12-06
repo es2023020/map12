@@ -1410,7 +1410,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
     types: ["Apartment", "Duplex", "Townhouse", "Twin House", "Standalone Villa"],
     highlights: [
-      "Boutique low-density community",
+            "114 available units",
+"Boutique low-density community",
       "New Zayed prime location",
       "Close to Sphinx Airport & Belle Vie",
     ],
@@ -1438,7 +1439,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
     types: ["Apartment", "Duplex", "Penthouse"],
     highlights: [
-      "Luxury living in the New Capital R8",
+            "213 available units",
+"Luxury living in the New Capital R8",
       "Elegant contemporary architecture",
       "Smart community planning",
     ],
@@ -2511,7 +2513,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
     types: ["Chalet", "Townhouse", "Twin House", "Standalone Villa"],
     highlights: [
-      "Waterfront crystal lagoon living",
+            "204 available units",
+"Waterfront crystal lagoon living",
       "Sidi Abdel Rahman prime location",
       "Mountain View signature quality",
     ],
@@ -2538,7 +2541,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
     types: ["Twin House", "Standalone Villa", "Mansion"],
     highlights: [
-      "Villa-only exclusive community",
+            "14 available units",
+"Villa-only exclusive community",
       "Near Green River & Diplomatic District",
       "New Capital premium location",
     ],
@@ -2967,6 +2971,9 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     destination: "ras-el-hekma",
     km: 215,
     city: "Ras El Hekma, North Coast (km 215), Matrouh Governorate, Egypt",
+    highlights: [
+      "143 available units",
+    ],
   },
   "riv-amwaj": {
     lat: 30.992550,
@@ -3464,8 +3471,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     km: 100,
     city: "New Alamein, North Coast (km 100), Matrouh Governorate, Egypt",
     mapsUrl: "https://maps.google.com/?q=The+Islands+New+Alamein",
-    lat: 29.980849,
-    lng: 31.778089,
+    lat: 30.834177,
+    lng: 28.934700,
   },
   "the-lynks": {
     lat: 30.038647,

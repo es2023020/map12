@@ -1004,9 +1004,9 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "the-islands": {
     name: "The Islands",
-    destination: "new-administrative-capital",
-    location: "New Administrative Capital, Cairo",
-    mapsUrl: "https://www.google.com/maps/place/29.980849,31.778089/@29.980849,31.778089,17z",
+    destination: "new-alamein",
+    location: "New Alamein, North Coast (km 100), Matrouh Governorate, Egypt",
+    mapsUrl: "https://www.google.com/maps/place/30.834177,28.934700/@30.834177,28.934700,17z",
   },
   "the-med": {
     name: "The Med",

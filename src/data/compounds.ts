@@ -4440,7 +4440,7 @@ const newProjects: Compound[] = [
       "Part of The Crown masterplan",
       "Large 217–223 m² apartments",
       "Handover 2027",
-      "44 units available",
+      "52 units available",
     ],
   },
   {
@@ -4472,7 +4472,7 @@ const newProjects: Compound[] = [
       "Co-working",
     ],
     blurb:
-      "Palm Hills Jirian is an expansive mixed-use community in New Sheikh Zayed, West Cairo. With 461 available units across apartments, townhouses and villas, this is Palm Hills' largest current launch. The Jirian lagoon is the centrepiece of a resort-quality master plan.",
+      "Palm Hills Jirian is an expansive mixed-use community in New Sheikh Zayed, West Cairo. With 465 available units across apartments, townhouses and villas, this is Palm Hills' largest current launch. The Jirian lagoon is the centrepiece of a resort-quality master plan.",
     paymentPlan: "10% down · 10 years equal installments",
     areaSize: "280 feddan",
     unitSizes: "62–405 m²",
@@ -4481,7 +4481,7 @@ const newProjects: Compound[] = [
     highlights: [
       "280 feddan masterplan",
       "Crystal Lagoon centrepiece",
-      "461 available units",
+      "465 available units",
       "Entry from EGP 7.9M",
     ],
   },
@@ -4560,7 +4560,7 @@ const newProjects: Compound[] = [
     highlights: [
       "Sheikh Zayed location",
       "Apartments from EGP 14M",
-      "93 available units",
+      "296 available units",
       "Mix of apartments & townhouses",
     ],
   },
@@ -4598,7 +4598,7 @@ const newProjects: Compound[] = [
     type: "Residential",
     highlights: [
       "New Capital location",
-      "202 available units",
+      "209 available units",
       "Entry from EGP 13.6M",
       "Villas from EGP 29.2M",
     ],
@@ -4717,7 +4717,7 @@ const newProjects: Compound[] = [
     type: "Residential",
     highlights: [
       "Pure villa community",
-      "14 units available",
+      "62 units available",
       "All villas 250 m²",
       "Golf course adjacent",
     ],
@@ -4781,7 +4781,7 @@ const newProjects: Compound[] = [
     hero: beachImgs[0],
     gallery: [beachImgs[0]],
     blurb:
-      "Mountain View Crystal is a multi-category beachfront community on Ras El Hekma, offering everything from affordable cabanas to ultra-premium one-storey villas. With 204 available units spanning EGP 10M to EGP 122M, Crystal is the most versatile North Coast project on the market.",
+      "Mountain View Crystal is a multi-category beachfront community on Ras El Hekma, offering everything from affordable cabanas to ultra-premium one-storey villas. With 276 available units spanning EGP 10M to EGP 122M, Crystal is the most versatile North Coast project on the market.",
     paymentPlan: "10% down · 9 years equal installments",
     areaSize: "150 feddan",
     unitSizes: "50–285 m²",
@@ -4789,7 +4789,7 @@ const newProjects: Compound[] = [
     flagship: true,
     highlights: [
       "Ras El Hekma beachfront",
-      "204 available units",
+      "276 available units",
       "Entry from EGP 10M",
       "One Storey villas up to EGP 122M",
     ],
@@ -4861,14 +4861,14 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[5],
     gallery: [modernApartImgs[5]],
     blurb:
-      "Esse Residence is Madinet Masr's mid-range apartment and villa community within Sarai — offering one of the most affordable entry points in the entire east-Cairo corridor. With 213 available units from EGP 4M, it's ideal for first-time buyers and investors.",
+      "Esse Residence is Madinet Masr's mid-range apartment and villa community within Sarai — offering one of the most affordable entry points in the entire east-Cairo corridor. With 174 available units from EGP 4M, it's ideal for first-time buyers and investors.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "35 feddan",
     unitSizes: "50–239 m²",
     type: "Residential",
     highlights: [
       "Entry from EGP 4M",
-      "213 available units",
+      "174 available units",
       "Within Sarai masterplan",
       "Apartments & villas",
     ],
@@ -4904,7 +4904,7 @@ const newProjects: Compound[] = [
     areaSize: "25 feddan",
     unitSizes: "175–212 m²",
     type: "Residential",
-    highlights: ["Pure villa community", "14 units available", "Valley views", "EGP 17–28M range"],
+    highlights: ["Pure villa community", "37 units available", "Valley views", "EGP 17–28M range"],
   },
   {
     slug: "the-butterfly",
@@ -4932,13 +4932,13 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[6],
     gallery: [modernApartImgs[6]],
     blurb:
-      "The Butterfly is Madinet Masr's bold mixed-use community in New Cairo's Taj City destination. Its distinctive butterfly-shaped masterplan frames 570 available units — apartments from EGP 6M and villas up to EGP 35M — within a lush green corridor near AUC and Cairo's main highway.",
+      "The Butterfly is Madinet Masr's bold mixed-use community in New Cairo's Taj City destination. Its distinctive butterfly-shaped masterplan frames 367 available units — apartments from EGP 6M and villas up to EGP 35M — within a lush green corridor near AUC and Cairo's main highway.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "75 feddan",
     unitSizes: "74–259 m²",
     type: "Mixed-use",
     highlights: [
-      "570 available units",
+      "367 available units",
       "Entry from EGP 6M",
       "New Cairo Taj City location",
       "Near AUC",
@@ -4976,7 +4976,7 @@ const newProjects: Compound[] = [
       "/projects/club-views/6.jpg",
     ],
     blurb:
-      "Club Views sits at the heart of the Sarai masterplan, with direct frontage onto the community clubhouse and sports facilities. 177 available units — apartments from EGP 5M and villas up to EGP 25M — all with views of Sarai's central park.",
+      "Club Views sits at the heart of the Sarai masterplan, with direct frontage onto the community clubhouse and sports facilities. 212 available units — apartments from EGP 5M and villas up to EGP 25M — all with views of Sarai's central park.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "42 feddan",
     unitSizes: "63–239 m²",
@@ -5017,14 +5017,14 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[0],
     gallery: [modernApartImgs[0]],
     blurb:
-      "TALALA is Madinet Masr's largest master-planned community to date — over 842 available units across apartments and villas within Sarai's final mega-zone. With entry-level apartments from EGP 4M and villas reaching EGP 46M, TALALA suits every segment of the market.",
+      "TALALA is Madinet Masr's largest master-planned community to date — over 1,040 available units across apartments and villas within Sarai's final mega-zone. With entry-level apartments from EGP 4M and villas reaching EGP 46M, TALALA suits every segment of the market.",
     paymentPlan: "5% down · 10 years equal installments",
     areaSize: "300 feddan",
     unitSizes: "48–288 m²",
     type: "Mixed-use",
     flagship: true,
     highlights: [
-      "842 available units",
+      "1,040 available units",
       "Largest MM launch",
       "Entry from EGP 4M",
       "10-year payment plan",
@@ -5054,12 +5054,12 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[1],
     gallery: [modernApartImgs[1]],
     blurb:
-      "Sheya Residence is a boutique apartment building within Sarai — 9 available units from EGP 6M to EGP 20M, spanning 81 to 220 m². Perfect for buyers seeking a smaller, more intimate community inside Madinet Masr's thriving masterplan.",
+      "Sheya Residence is a boutique apartment building within Sarai — 26 available units from EGP 6M to EGP 20M, spanning 81 to 220 m². Perfect for buyers seeking a smaller, more intimate community inside Madinet Masr's thriving masterplan.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "12 feddan",
     unitSizes: "81–220 m²",
     type: "Residential",
-    highlights: ["Boutique community", "9 units available", "Intimate scale", "Within Sarai"],
+    highlights: ["Boutique community", "26 units available", "Intimate scale", "Within Sarai"],
   },
   {
     slug: "elm-tree-park",
@@ -5094,13 +5094,13 @@ const newProjects: Compound[] = [
       "/projects/elm-tree-park/6.jpg",
     ],
     blurb:
-      "ELM TREE PARK is named for its signature tree-lined boulevards — 114 available units (apartments and villas) within the Sarai masterplan. A green-first design philosophy puts parks and elm tree corridors at the heart of every neighbourhood block.",
+      "ELM TREE PARK is named for its signature tree-lined boulevards — 521 available units (apartments and villas) within the Sarai masterplan. A green-first design philosophy puts parks and elm tree corridors at the heart of every neighbourhood block.",
     paymentPlan: "5% down · 10 years equal installments",
     areaSize: "120 feddan",
     unitSizes: "50–239 m²",
     type: "Residential",
     highlights: [
-      "114 available units",
+      "521 available units",
       "Tree-lined boulevards",
       "Entry from EGP 4M",
       "Green-first design",
@@ -5206,14 +5206,14 @@ const newProjects: Compound[] = [
     hero: sodicImgs[0],
     gallery: [sodicImgs[0]],
     blurb:
-      "VYE SODIC is a vibrant mixed-use community in New Sheikh Zayed — the third phase of SODIC's western expansion. 68 available units across apartments, townhouses and twin-houses at EGP 16–47M, set around a crystal lagoon with the SODIC signature design language.",
+      "VYE SODIC is a vibrant mixed-use community in New Sheikh Zayed — the third phase of SODIC's western expansion. 76 available units across apartments, townhouses and twin-houses at EGP 16–47M, set around a crystal lagoon with the SODIC signature design language.",
     paymentPlan: "10% down · 9 years equal installments",
     areaSize: "45 feddan",
     unitSizes: "108–239 m²",
     type: "Residential",
     highlights: [
       "New Zayed location",
-      "68 available units",
+      "76 available units",
       "Crystal lagoon centrepiece",
       "SODIC signature design",
     ],
@@ -5368,7 +5368,7 @@ const newProjects: Compound[] = [
     unitSizes: "85–220 m²",
     type: "Resort",
     highlights: [
-      "132 units available",
+      "42 units available",
       "90% sea & lagoon views",
       "Fully finished",
       "Cash discount up to 50%",
@@ -5510,7 +5510,7 @@ const newProjects: Compound[] = [
     unitSizes: "120–500 m²",
     type: "Resort",
     highlights: [
-      "143 units available",
+      "62 units available",
       "R1 ready-to-move",
       "All fully finished with A/Cs",
       "8 clusters R1–R8",
@@ -5638,13 +5638,13 @@ const newProjects: Compound[] = [
       "/projects/the-mornings/5.jpg",
     ],
     blurb:
-      "The Mornings by Al Ahly Sabbour in New Cairo — 232 available units including 1–3 bedroom apartments (50–160 m², EGP 4.3M–13.4M), admin offices and medical clinics. Core & shell delivered with an optional fully-finished upgrade. 25% cash discount available. Mixed-use community designed for modern urban living.",
+      "The Mornings by Al Ahly Sabbour in New Cairo — 68 available units including 1–3 bedroom apartments (50–160 m², EGP 4.3M–13.4M), admin offices and medical clinics. Core & shell delivered with an optional fully-finished upgrade. 25% cash discount available. Mixed-use community designed for modern urban living.",
     paymentPlan: "5%+5% over 8 years · 25% cash discount available",
     areaSize: "40 feddan",
     unitSizes: "43–160 m²",
     type: "Mixed-use",
     highlights: [
-      "232 units available",
+      "68 units available",
       "1BR from EGP 4.3M",
       "Mixed residential + commercial",
       "25% cash discount",
@@ -6430,8 +6430,36 @@ const vieParent: Compound = {
 };
 
 import { compoundsGenerated } from "./compounds.generated";
+import { availability as availabilityGenerated } from "./availability.generated";
 
-function withPlans<T extends Compound>(base: T): T {
+// Availability is the single source of truth for unit counts. Project page copy
+// (highlights and blurb) hard-codes "N available units" in several data files;
+// normalise any such figure to the availability total so the page never
+// contradicts the availability data.
+function availableUnitsFor(slug: string): number | undefined {
+  const holder = availableUnitsFor as unknown as { index?: Record<string, number> };
+  if (!holder.index) {
+    holder.index = Object.fromEntries(
+      availabilityGenerated.map((a) => [a.slug, a.totalAvailable]),
+    );
+  }
+  return holder.index[slug];
+}
+
+function withAvailableUnitCount<T extends Compound>(c: T): T {
+  const total = availableUnitsFor(c.slug);
+  if (!total) return c;
+  const formatted = String(total).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const fix = (text: string | undefined): string | undefined =>
+    text?.replace(/(\d[\d,]*)(\s*(?:available units|units available))/gi, `${formatted}$2`);
+  const highlights = c.highlights?.map((h) => fix(h) ?? h);
+  const blurb = fix(c.blurb);
+  if (highlights === c.highlights && blurb === c.blurb) return c;
+  return { ...c, ...(highlights ? { highlights } : {}), ...(blurb !== undefined ? { blurb } : {}) };
+}
+
+function withPlans<T extends Compound>(baseIn: T): T {
+  const base = withAvailableUnitCount(baseIn);
   const startingPrice = startingPricesFromAvailability[base.slug] ?? typePricingStartingPrice(base.slug);
   const soldOutNote = soldOutProjects[base.slug];
   const c = {
