@@ -1,6 +1,6 @@
 [
   {
-    "id": "d2n-95",
+    "id": "d2n-113",
     "unitNo": "D2N - 24 - 01 - 001",
     "beds": 0,
     "finishing": "Not specified",
@@ -8,10 +8,12 @@
     "view": "",
     "priceEGP": 117649555,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-96",
+    "id": "d2n-114",
     "unitNo": "D2N - 24 - 01 - 006",
     "beds": 0,
     "finishing": "Not specified",
@@ -19,10 +21,12 @@
     "view": "",
     "priceEGP": 95232907,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-97",
+    "id": "d2n-115",
     "unitNo": "D2N - 24 - 01 - 007",
     "beds": 0,
     "finishing": "Not specified",
@@ -30,10 +34,12 @@
     "view": "",
     "priceEGP": 62225192,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-98",
+    "id": "d2n-116",
     "unitNo": "D2N - 24 - 01 - 008",
     "beds": 0,
     "finishing": "Not specified",
@@ -41,10 +47,12 @@
     "view": "",
     "priceEGP": 68602328,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-99",
+    "id": "d2n-117",
     "unitNo": "D2N - 24 - 01 - 009",
     "beds": 0,
     "finishing": "Not specified",
@@ -52,10 +60,12 @@
     "view": "",
     "priceEGP": 90048734,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-100",
+    "id": "d2n-118",
     "unitNo": "D2N - 24 - 01 - 010",
     "beds": 0,
     "finishing": "Not specified",
@@ -63,10 +73,12 @@
     "view": "",
     "priceEGP": 86937776,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-101",
+    "id": "d2n-119",
     "unitNo": "D2N - 24 - 01 - 011",
     "beds": 0,
     "finishing": "Not specified",
@@ -74,10 +86,12 @@
     "view": "",
     "priceEGP": 86937776,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-102",
+    "id": "d2n-120",
     "unitNo": "D2N - 24 - 01 - 012",
     "beds": 0,
     "finishing": "Not specified",
@@ -85,10 +99,12 @@
     "view": "",
     "priceEGP": 108721251,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-103",
+    "id": "d2n-121",
     "unitNo": "D2N - 24 - 01 - 013",
     "beds": 0,
     "finishing": "Not specified",
@@ -96,10 +112,12 @@
     "view": "",
     "priceEGP": 23949142,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-104",
+    "id": "d2n-122",
     "unitNo": "D2N - 24 - 01 - 014",
     "beds": 0,
     "finishing": "Not specified",
@@ -107,10 +125,12 @@
     "view": "",
     "priceEGP": 22352532,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-105",
+    "id": "d2n-123",
     "unitNo": "D2N - 24 - 01 - 015",
     "beds": 0,
     "finishing": "Not specified",
@@ -118,10 +138,12 @@
     "view": "",
     "priceEGP": 22352532,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-106",
+    "id": "d2n-124",
     "unitNo": "D2N - 24 - 01 - 016",
     "beds": 0,
     "finishing": "Not specified",
@@ -129,10 +151,12 @@
     "view": "",
     "priceEGP": 25386090,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-107",
+    "id": "d2n-125",
     "unitNo": "D2N - 24 - 01 - 018",
     "beds": 0,
     "finishing": "Not specified",
@@ -140,10 +164,12 @@
     "view": "",
     "priceEGP": 22352532,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-108",
+    "id": "d2n-126",
     "unitNo": "D2N - 24 - 01 - 019",
     "beds": 0,
     "finishing": "Not specified",
@@ -151,10 +177,12 @@
     "view": "",
     "priceEGP": 31399986,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-109",
+    "id": "d2n-127",
     "unitNo": "D2N - 24 - 01 - 020",
     "beds": 0,
     "finishing": "Not specified",
@@ -162,10 +190,12 @@
     "view": "",
     "priceEGP": 35200204,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-110",
+    "id": "d2n-128",
     "unitNo": "D2N - 24 - 01 - 021",
     "beds": 0,
     "finishing": "Not specified",
@@ -173,10 +203,12 @@
     "view": "",
     "priceEGP": 78888990,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-111",
+    "id": "d2n-129",
     "unitNo": "D2N - 24 - 01 - 022",
     "beds": 0,
     "finishing": "Not specified",
@@ -184,10 +216,12 @@
     "view": "",
     "priceEGP": 52264110,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-112",
+    "id": "d2n-130",
     "unitNo": "D2N - 24 - 01 - 023",
     "beds": 0,
     "finishing": "Not specified",
@@ -195,10 +229,12 @@
     "view": "",
     "priceEGP": 52264110,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-113",
+    "id": "d2n-131",
     "unitNo": "D2N - 24 - 01 - 024",
     "beds": 0,
     "finishing": "Not specified",
@@ -206,10 +242,12 @@
     "view": "",
     "priceEGP": 64545635,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-114",
+    "id": "d2n-132",
     "unitNo": "D2N - 24 - 01 - 025",
     "beds": 0,
     "finishing": "Not specified",
@@ -217,10 +255,12 @@
     "view": "",
     "priceEGP": 64849967,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-115",
+    "id": "d2n-133",
     "unitNo": "D2N - 24 - 01 - 026",
     "beds": 0,
     "finishing": "Not specified",
@@ -228,10 +268,12 @@
     "view": "",
     "priceEGP": 52264110,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-116",
+    "id": "d2n-134",
     "unitNo": "D2N - 24 - 01 - 027",
     "beds": 0,
     "finishing": "Not specified",
@@ -239,10 +281,12 @@
     "view": "",
     "priceEGP": 52264110,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-117",
+    "id": "d2n-135",
     "unitNo": "D2N - 24 - 01 - 028",
     "beds": 0,
     "finishing": "Not specified",
@@ -250,10 +294,12 @@
     "view": "",
     "priceEGP": 78888990,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-118",
+    "id": "d2n-136",
     "unitNo": "D2N - 24 - 01 - 029",
     "beds": 0,
     "finishing": "Not specified",
@@ -261,10 +307,12 @@
     "view": "",
     "priceEGP": 36457354,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-119",
+    "id": "d2n-137",
     "unitNo": "D2N - 24 - 01 - 030",
     "beds": 0,
     "finishing": "Not specified",
@@ -272,10 +320,12 @@
     "view": "",
     "priceEGP": 30599284,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-120",
+    "id": "d2n-138",
     "unitNo": "D2N - 24 - 01 - 031",
     "beds": 0,
     "finishing": "Not specified",
@@ -283,10 +333,12 @@
     "view": "",
     "priceEGP": 22352532,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-121",
+    "id": "d2n-139",
     "unitNo": "D2N - 24 - 01 - 034",
     "beds": 0,
     "finishing": "Not specified",
@@ -294,10 +346,12 @@
     "view": "",
     "priceEGP": 23023108,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-122",
+    "id": "d2n-140",
     "unitNo": "D2N - 24 - 01 - 035",
     "beds": 0,
     "finishing": "Not specified",
@@ -305,10 +359,12 @@
     "view": "",
     "priceEGP": 22352532,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-123",
+    "id": "d2n-141",
     "unitNo": "D2N - 24 - 01 - 036",
     "beds": 0,
     "finishing": "Not specified",
@@ -316,10 +372,12 @@
     "view": "",
     "priceEGP": 22352532,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-124",
+    "id": "d2n-142",
     "unitNo": "D2N - 24 - 01 - 039",
     "beds": 0,
     "finishing": "Not specified",
@@ -327,10 +385,12 @@
     "view": "",
     "priceEGP": 49782708,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-125",
+    "id": "d2n-143",
     "unitNo": "D2N - 24 - 01 - 040",
     "beds": 0,
     "finishing": "Not specified",
@@ -338,10 +398,12 @@
     "view": "",
     "priceEGP": 48065186,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-126",
+    "id": "d2n-144",
     "unitNo": "D2N - 24 - 01 - 043",
     "beds": 0,
     "finishing": "Not specified",
@@ -349,10 +411,12 @@
     "view": "",
     "priceEGP": 68600996,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-127",
+    "id": "d2n-145",
     "unitNo": "D2N - 24 - 01 - 044",
     "beds": 0,
     "finishing": "Not specified",
@@ -360,10 +424,12 @@
     "view": "",
     "priceEGP": 67969564,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-128",
+    "id": "d2n-146",
     "unitNo": "D2N - 24 - 01 - 045",
     "beds": 0,
     "finishing": "Not specified",
@@ -371,10 +437,12 @@
     "view": "",
     "priceEGP": 67387548,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-129",
+    "id": "d2n-147",
     "unitNo": "D2N - 24 - 01 - 046",
     "beds": 0,
     "finishing": "Not specified",
@@ -382,10 +450,12 @@
     "view": "",
     "priceEGP": 64828875,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-130",
+    "id": "d2n-148",
     "unitNo": "D2N - 24 - 01 - 047",
     "beds": 0,
     "finishing": "Not specified",
@@ -393,10 +463,12 @@
     "view": "",
     "priceEGP": 43489679,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
-    "id": "d2n-131",
+    "id": "d2n-149",
     "unitNo": "D2N - 24 - 01 - 048",
     "beds": 0,
     "finishing": "Not specified",
@@ -404,10 +476,12 @@
     "view": "",
     "priceEGP": 87525349,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "0-1"
   },
   {
-    "id": "d2n-132",
+    "id": "d2n-150",
     "unitNo": "D2N - 24 - 01 - 101",
     "beds": 0,
     "finishing": "Not specified",
@@ -415,43 +489,12 @@
     "view": "",
     "priceEGP": 36758598,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-133",
-    "unitNo": "D2N - 24 - 01 - 103",
-    "beds": 0,
-    "finishing": "Not specified",
-    "areaSqm": 77.3,
-    "view": "",
-    "priceEGP": 13986491,
-    "status": "Available",
-    "floor": "1"
-  },
-  {
-    "id": "d2n-134",
-    "unitNo": "D2N - 24 - 01 - 105",
-    "beds": 0,
-    "finishing": "Not specified",
-    "areaSqm": 80.2,
-    "view": "",
-    "priceEGP": 14520132,
-    "status": "Available",
-    "floor": "1"
-  },
-  {
-    "id": "d2n-135",
-    "unitNo": "D2N - 24 - 01 - 106",
-    "beds": 0,
-    "finishing": "Not specified",
-    "areaSqm": 80.2,
-    "view": "",
-    "priceEGP": 14520132,
-    "status": "Available",
-    "floor": "1"
-  },
-  {
-    "id": "d2n-136",
+    "id": "d2n-151",
     "unitNo": "D2N - 24 - 01 - 107",
     "beds": 0,
     "finishing": "Not specified",
@@ -459,21 +502,12 @@
     "view": "",
     "priceEGP": 23835797,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-137",
-    "unitNo": "D2N - 24 - 01 - 117",
-    "beds": 0,
-    "finishing": "Not specified",
-    "areaSqm": 100.6,
-    "view": "",
-    "priceEGP": 15456906,
-    "status": "Available",
-    "floor": "1"
-  },
-  {
-    "id": "d2n-138",
+    "id": "d2n-152",
     "unitNo": "D2N - 24 - 01 - 143",
     "beds": 0,
     "finishing": "Not specified",
@@ -481,10 +515,12 @@
     "view": "",
     "priceEGP": 25090493,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-139",
+    "id": "d2n-153",
     "unitNo": "D2N - 24 - 01 - 119",
     "beds": 0,
     "finishing": "Not specified",
@@ -492,10 +528,12 @@
     "view": "",
     "priceEGP": 13135435,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-140",
+    "id": "d2n-154",
     "unitNo": "D2N - 24 - 01 - 120",
     "beds": 0,
     "finishing": "Not specified",
@@ -503,10 +541,12 @@
     "view": "",
     "priceEGP": 12691090,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-141",
+    "id": "d2n-155",
     "unitNo": "D2N - 24 - 01 - 121",
     "beds": 0,
     "finishing": "Not specified",
@@ -514,10 +554,12 @@
     "view": "",
     "priceEGP": 12691090,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-142",
+    "id": "d2n-156",
     "unitNo": "D2N - 24 - 01 - 122",
     "beds": 0,
     "finishing": "Not specified",
@@ -525,10 +567,12 @@
     "view": "",
     "priceEGP": 12691090,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-143",
+    "id": "d2n-157",
     "unitNo": "D2N - 24 - 01 - 126",
     "beds": 0,
     "finishing": "Not specified",
@@ -536,10 +580,12 @@
     "view": "",
     "priceEGP": 12691090,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-144",
+    "id": "d2n-158",
     "unitNo": "D2N - 24 - 01 - 144",
     "beds": 0,
     "finishing": "Not specified",
@@ -547,10 +593,12 @@
     "view": "",
     "priceEGP": 18346881,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-145",
+    "id": "d2n-159",
     "unitNo": "D2N - 24 - 01 - 152",
     "beds": 0,
     "finishing": "Not specified",
@@ -558,10 +606,12 @@
     "view": "",
     "priceEGP": 13845641,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-146",
+    "id": "d2n-160",
     "unitNo": "D2N - 24 - 01 - 153",
     "beds": 0,
     "finishing": "Not specified",
@@ -569,10 +619,12 @@
     "view": "",
     "priceEGP": 13380280,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-147",
+    "id": "d2n-161",
     "unitNo": "D2N - 24 - 01 - 159",
     "beds": 0,
     "finishing": "Not specified",
@@ -580,10 +632,12 @@
     "view": "",
     "priceEGP": 13517534,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-148",
+    "id": "d2n-162",
     "unitNo": "D2N - 24 - 01 - 160",
     "beds": 0,
     "finishing": "Not specified",
@@ -591,10 +645,12 @@
     "view": "",
     "priceEGP": 13380280,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-149",
+    "id": "d2n-163",
     "unitNo": "D2N - 24 - 01 - 161",
     "beds": 0,
     "finishing": "Not specified",
@@ -602,10 +658,12 @@
     "view": "",
     "priceEGP": 13380280,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-150",
+    "id": "d2n-164",
     "unitNo": "D2N - 24 - 01 - 162",
     "beds": 0,
     "finishing": "Not specified",
@@ -613,10 +671,12 @@
     "view": "",
     "priceEGP": 13380280,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-151",
+    "id": "d2n-165",
     "unitNo": "D2N - 24 - 01 - 163",
     "beds": 0,
     "finishing": "Not specified",
@@ -624,10 +684,12 @@
     "view": "",
     "priceEGP": 13845641,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-152",
+    "id": "d2n-166",
     "unitNo": "D2N - 24 - 01 - 170",
     "beds": 0,
     "finishing": "Not specified",
@@ -635,10 +697,12 @@
     "view": "",
     "priceEGP": 14325764,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "d2n-153",
+    "id": "d2n-167",
     "unitNo": "D2N - 24 - 01 - 171",
     "beds": 0,
     "finishing": "Not specified",
@@ -646,6 +710,8 @@
     "view": "",
     "priceEGP": 18370838,
     "status": "Available",
+    "cluster": "01",
+    "roofAreaSqm": 0,
     "floor": "1"
   }
 ]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mountain-view-ras-el-hekma-1",
+    "unitNo": "IN-B4-8-A0-3",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 72,
+    "view": "North",
+    "priceEGP": 16798711.64,
+    "status": "Available",
+    "cluster": "Indigo",
+    "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 18,
+    "roofAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-ras-el-hekma-2",
+    "unitNo": "IN-B5-9-A0-2",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 72,
+    "view": "North",
+    "priceEGP": 16798711.64,
+    "status": "Available",
+    "cluster": "Indigo",
+    "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 18,
+    "roofAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-ras-el-hekma-3",
+    "unitNo": "IN-B5-9-A0-3",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 72,
+    "view": "North",
+    "priceEGP": 16798711.64,
+    "status": "Available",
+    "cluster": "Indigo",
+    "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 18,
+    "roofAreaSqm": 0
+  }
+]

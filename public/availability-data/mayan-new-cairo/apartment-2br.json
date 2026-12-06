@@ -1,0 +1,60 @@
+[
+  {
+    "id": "mayan-new-cairo-1",
+    "unitNo": "U-1",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 98,
+    "view": "",
+    "priceEGP": 10800000,
+    "status": "Available",
+    "gardenAreaSqm": 101,
+    "floor": "Ground"
+  },
+  {
+    "id": "mayan-new-cairo-2",
+    "unitNo": "U-2",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 104,
+    "view": "",
+    "priceEGP": 10100000,
+    "status": "Available",
+    "gardenAreaSqm": 63,
+    "floor": "Ground"
+  },
+  {
+    "id": "mayan-new-cairo-3",
+    "unitNo": "U-3",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 143,
+    "view": "",
+    "priceEGP": 14700000,
+    "status": "Available",
+    "gardenAreaSqm": 64,
+    "floor": "Ground"
+  },
+  {
+    "id": "mayan-new-cairo-4",
+    "unitNo": "U-4",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 98,
+    "view": "",
+    "priceEGP": 8600000,
+    "status": "Available",
+    "floor": "Typical"
+  },
+  {
+    "id": "mayan-new-cairo-5",
+    "unitNo": "U-5",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 104,
+    "view": "",
+    "priceEGP": 8800000,
+    "status": "Available",
+    "floor": "Typical"
+  }
+]

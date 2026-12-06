@@ -9,7 +9,10 @@
     "priceEGP": 54657000,
     "status": "Available",
     "cluster": "SKY CONDOS 2",
+    "deliveryNote": "None",
     "gardenAreaSqm": 78,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   }
 ]

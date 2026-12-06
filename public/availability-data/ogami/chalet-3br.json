@@ -8,8 +8,11 @@
     "view": "",
     "priceEGP": 29430000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -21,8 +24,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -34,8 +39,10 @@
     "view": "",
     "priceEGP": 28688000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -47,9 +54,11 @@
     "view": "",
     "priceEGP": 29307000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 129.6662,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -61,8 +70,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -74,8 +85,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -87,9 +100,11 @@
     "view": "",
     "priceEGP": 29307000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 129.6641,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -101,8 +116,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -114,9 +131,11 @@
     "view": "",
     "priceEGP": 30667000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 129.6662,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -128,8 +147,10 @@
     "view": "",
     "priceEGP": 28688000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -141,8 +162,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -154,9 +177,11 @@
     "view": "",
     "priceEGP": 29307000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 129.6662,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -168,8 +193,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -181,9 +208,11 @@
     "view": "",
     "priceEGP": 29307000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 128.4623,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -195,8 +224,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -208,8 +239,10 @@
     "view": "",
     "priceEGP": 29430000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -221,8 +254,10 @@
     "view": "",
     "priceEGP": 26339000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -234,8 +269,10 @@
     "view": "",
     "priceEGP": 26586000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -247,8 +284,10 @@
     "view": "",
     "priceEGP": 26339000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -260,8 +299,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -273,8 +314,10 @@
     "view": "",
     "priceEGP": 28070000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -286,8 +329,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -299,8 +344,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -312,8 +359,10 @@
     "view": "",
     "priceEGP": 27452000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -325,8 +374,10 @@
     "view": "",
     "priceEGP": 28688000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -338,8 +389,10 @@
     "view": "",
     "priceEGP": 29059000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -351,8 +404,10 @@
     "view": "",
     "priceEGP": 28070000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -364,8 +419,10 @@
     "view": "",
     "priceEGP": 28688000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -377,8 +434,10 @@
     "view": "",
     "priceEGP": 28688000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -390,8 +449,10 @@
     "view": "",
     "priceEGP": 26339000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -403,8 +464,10 @@
     "view": "",
     "priceEGP": 28070000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -416,8 +479,10 @@
     "view": "",
     "priceEGP": 28688000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -429,8 +494,10 @@
     "view": "",
     "priceEGP": 29430000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -442,9 +509,11 @@
     "view": "",
     "priceEGP": 31038000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 129.7192,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -456,8 +525,11 @@
     "view": "",
     "priceEGP": 30049000,
     "status": "Available",
-    "cluster": "OGM B1",
-    "deliveryNote": "30/09/2030",
+    "cluster": "OGM P1",
+    "deliveryNote": "Sep 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   }
 ]

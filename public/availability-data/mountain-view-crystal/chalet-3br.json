@@ -1,6 +1,6 @@
 [
   {
-    "id": "mountain-view-crystal-117",
+    "id": "mountain-view-crystal-114",
     "unitNo": "GI3-30-C3-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,11 +8,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-118",
+    "id": "mountain-view-crystal-115",
     "unitNo": "GI1-26-C3-A3-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -20,11 +23,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI1 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI1",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-119",
+    "id": "mountain-view-crystal-116",
     "unitNo": "GI1-24-C3-A3-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -32,23 +38,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI1 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI1",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-120",
-    "unitNo": "GI3-33-C3-A1-2",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 125,
-    "view": "East",
-    "priceEGP": 13789912.49,
-    "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
-  },
-  {
-    "id": "mountain-view-crystal-121",
+    "id": "mountain-view-crystal-117",
     "unitNo": "GI3-33-C3-A3-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -56,11 +53,14 @@
     "view": "East",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-122",
+    "id": "mountain-view-crystal-118",
     "unitNo": "GI3-33-C3-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -68,11 +68,14 @@
     "view": "East",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-123",
+    "id": "mountain-view-crystal-119",
     "unitNo": "GI3-39-C3-A3-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -80,11 +83,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-124",
+    "id": "mountain-view-crystal-120",
     "unitNo": "GI3-30-C3-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -92,11 +98,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-125",
+    "id": "mountain-view-crystal-121",
     "unitNo": "GI3-30-C3-A3-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -104,11 +113,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-126",
+    "id": "mountain-view-crystal-122",
     "unitNo": "GI3-39-C3-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -116,11 +128,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-127",
+    "id": "mountain-view-crystal-123",
     "unitNo": "GI3-39-C3-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -128,11 +143,14 @@
     "view": "West",
     "priceEGP": 13789912.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-129",
+    "id": "mountain-view-crystal-125",
     "unitNo": "GI3-37-C3-A3-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -140,11 +158,14 @@
     "view": "East",
     "priceEGP": 13996957.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-130",
+    "id": "mountain-view-crystal-126",
     "unitNo": "GI3-32-C3-A3-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -152,11 +173,14 @@
     "view": "West",
     "priceEGP": 13996957.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-131",
+    "id": "mountain-view-crystal-127",
     "unitNo": "GI3-37-C3-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -164,11 +188,14 @@
     "view": "East",
     "priceEGP": 13996957.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-132",
+    "id": "mountain-view-crystal-128",
     "unitNo": "GI3-32-C3-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -176,11 +203,14 @@
     "view": "West",
     "priceEGP": 13996957.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-133",
+    "id": "mountain-view-crystal-129",
     "unitNo": "GI3-32-C3-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -188,11 +218,14 @@
     "view": "West",
     "priceEGP": 13996957.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-134",
+    "id": "mountain-view-crystal-130",
     "unitNo": "GI3-37-C3-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -200,11 +233,14 @@
     "view": "East",
     "priceEGP": 13996957.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-136",
+    "id": "mountain-view-crystal-132",
     "unitNo": "GI3-33-C3-A3-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -212,11 +248,14 @@
     "view": "East",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-137",
+    "id": "mountain-view-crystal-133",
     "unitNo": "GI3-39-C3-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -224,11 +263,14 @@
     "view": "West",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-138",
+    "id": "mountain-view-crystal-134",
     "unitNo": "GI3-33-C3-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -236,11 +278,14 @@
     "view": "East",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-139",
+    "id": "mountain-view-crystal-135",
     "unitNo": "GI3-33-C3-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -248,11 +293,14 @@
     "view": "East",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-140",
+    "id": "mountain-view-crystal-136",
     "unitNo": "GI3-39-C3-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -260,11 +308,14 @@
     "view": "West",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-141",
+    "id": "mountain-view-crystal-137",
     "unitNo": "GI3-30-C3-A3-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -272,11 +323,14 @@
     "view": "West",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-142",
+    "id": "mountain-view-crystal-138",
     "unitNo": "GI3-39-C3-A3-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -284,11 +338,14 @@
     "view": "West",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-143",
+    "id": "mountain-view-crystal-139",
     "unitNo": "GI3-30-C3-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -296,11 +353,14 @@
     "view": "West",
     "priceEGP": 14134987.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-144",
+    "id": "mountain-view-crystal-140",
     "unitNo": "GI3-32-C3-A3-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -308,11 +368,14 @@
     "view": "West",
     "priceEGP": 14342032.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-145",
+    "id": "mountain-view-crystal-141",
     "unitNo": "GI3-32-C3-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -320,11 +383,14 @@
     "view": "West",
     "priceEGP": 14342032.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-146",
+    "id": "mountain-view-crystal-142",
     "unitNo": "GI3-37-C3-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -332,11 +398,14 @@
     "view": "East",
     "priceEGP": 14342032.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-147",
+    "id": "mountain-view-crystal-143",
     "unitNo": "GI3-32-C3-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -344,11 +413,14 @@
     "view": "West",
     "priceEGP": 14342032.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-148",
+    "id": "mountain-view-crystal-144",
     "unitNo": "GI3-37-C3-A3-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -356,11 +428,14 @@
     "view": "East",
     "priceEGP": 14342032.49,
     "status": "Available",
-    "cluster": "GI3 C3",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GI3",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-151",
+    "id": "mountain-view-crystal-147",
     "unitNo": "GC-84-C3A-B3-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -368,11 +443,14 @@
     "view": "South",
     "priceEGP": 15273734.99,
     "status": "Available",
-    "cluster": "GC C3A",
-    "deliveryNote": "OFF PLAN - 3"
+    "cluster": "GC",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-152",
+    "id": "mountain-view-crystal-148",
     "unitNo": "GI3-36-P2A-B2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -380,12 +458,14 @@
     "view": "East",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-153",
+    "id": "mountain-view-crystal-149",
     "unitNo": "GI3-31-P2A-B2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -393,12 +473,14 @@
     "view": "West",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-154",
+    "id": "mountain-view-crystal-150",
     "unitNo": "GI3-31-P2A-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -406,12 +488,14 @@
     "view": "West",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-155",
+    "id": "mountain-view-crystal-151",
     "unitNo": "GI3-41-P2A-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -419,12 +503,14 @@
     "view": "West",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-156",
+    "id": "mountain-view-crystal-152",
     "unitNo": "GI3-36-P2A-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -432,12 +518,14 @@
     "view": "East",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-157",
+    "id": "mountain-view-crystal-153",
     "unitNo": "GI3-41-P2A-B2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -445,12 +533,14 @@
     "view": "West",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-158",
+    "id": "mountain-view-crystal-154",
     "unitNo": "GI3-40-P2A-B2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -458,12 +548,14 @@
     "view": "West",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-159",
+    "id": "mountain-view-crystal-155",
     "unitNo": "GI3-34-P2A-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -471,12 +563,14 @@
     "view": "East",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-160",
+    "id": "mountain-view-crystal-156",
     "unitNo": "GI3-34-P2A-B2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -484,12 +578,14 @@
     "view": "East",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-161",
+    "id": "mountain-view-crystal-157",
     "unitNo": "GI3-35-P2A-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -497,12 +593,14 @@
     "view": "East",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-162",
+    "id": "mountain-view-crystal-158",
     "unitNo": "GI3-35-P2A-B2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -510,12 +608,14 @@
     "view": "East",
     "priceEGP": 15353459.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-163",
+    "id": "mountain-view-crystal-159",
     "unitNo": "GI3-40-P2A-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -523,12 +623,14 @@
     "view": "West",
     "priceEGP": 15597419.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-165",
+    "id": "mountain-view-crystal-161",
     "unitNo": "GI3-36-P2A-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -536,12 +638,14 @@
     "view": "East",
     "priceEGP": 15760059.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-166",
+    "id": "mountain-view-crystal-162",
     "unitNo": "GI3-34-P2A-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -549,12 +653,14 @@
     "view": "East",
     "priceEGP": 15760059.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-167",
+    "id": "mountain-view-crystal-163",
     "unitNo": "GI3-31-P2A-B2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -562,12 +668,14 @@
     "view": "West",
     "priceEGP": 15760059.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-168",
+    "id": "mountain-view-crystal-164",
     "unitNo": "GI3-31-P2A-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -575,12 +683,14 @@
     "view": "West",
     "priceEGP": 15760059.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-169",
+    "id": "mountain-view-crystal-165",
     "unitNo": "GI3-40-P2A-B2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -588,12 +698,14 @@
     "view": "West",
     "priceEGP": 15760059.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-170",
+    "id": "mountain-view-crystal-166",
     "unitNo": "GI3-41-P2A-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -601,12 +713,14 @@
     "view": "West",
     "priceEGP": 15760059.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-171",
+    "id": "mountain-view-crystal-167",
     "unitNo": "GI3-40-P2A-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -614,12 +728,14 @@
     "view": "West",
     "priceEGP": 16004019.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-172",
+    "id": "mountain-view-crystal-168",
     "unitNo": "GI3-41-P2A-B2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -627,12 +743,14 @@
     "view": "West",
     "priceEGP": 16166659.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-173",
+    "id": "mountain-view-crystal-169",
     "unitNo": "GI3-34-P2A-B2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -640,12 +758,14 @@
     "view": "East",
     "priceEGP": 16166659.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-174",
+    "id": "mountain-view-crystal-170",
     "unitNo": "GI3-35-P2A-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -653,12 +773,14 @@
     "view": "East",
     "priceEGP": 16166659.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-175",
+    "id": "mountain-view-crystal-171",
     "unitNo": "GI3-38-P2A-A2-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -666,12 +788,14 @@
     "view": "South",
     "priceEGP": 16207319.19,
     "status": "Available",
-    "cluster": "GI3 P2A",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 28
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 28,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-177",
+    "id": "mountain-view-crystal-173",
     "unitNo": "GI3-33-C3-A0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -679,12 +803,14 @@
     "view": "East",
     "priceEGP": 16564458.77,
     "status": "Available",
-    "cluster": "GI3 C3",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 87.12
+    "gardenAreaSqm": 87.12,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-181",
+    "id": "mountain-view-crystal-177",
     "unitNo": "GI2-15-BH4-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -692,12 +818,14 @@
     "view": "West",
     "priceEGP": 17666151.38,
     "status": "Available",
-    "cluster": "GI2 BH4",
+    "cluster": "GI2",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-182",
+    "id": "mountain-view-crystal-178",
     "unitNo": "GI3-37-C3-A0-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -705,12 +833,14 @@
     "view": "East",
     "priceEGP": 17672978.77,
     "status": "Available",
-    "cluster": "GI3 C3",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 119.74
+    "gardenAreaSqm": 119.74,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-183",
+    "id": "mountain-view-crystal-179",
     "unitNo": "GI3-30-C3-A0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -718,12 +848,14 @@
     "view": "West",
     "priceEGP": 17974183.77,
     "status": "Available",
-    "cluster": "GI3 C3",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 139.82
+    "gardenAreaSqm": 139.82,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-184",
+    "id": "mountain-view-crystal-180",
     "unitNo": "GI3-32-C3-A0-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -731,12 +863,14 @@
     "view": "West",
     "priceEGP": 18021290.52,
     "status": "Available",
-    "cluster": "GI3 C3",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 168.23
+    "gardenAreaSqm": 168.23,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-185",
+    "id": "mountain-view-crystal-181",
     "unitNo": "GI3-15-BH4-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -744,12 +878,14 @@
     "view": "West",
     "priceEGP": 18581001.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-186",
+    "id": "mountain-view-crystal-182",
     "unitNo": "GI3-18-BH4-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -757,12 +893,14 @@
     "view": "West",
     "priceEGP": 18581001.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-187",
+    "id": "mountain-view-crystal-183",
     "unitNo": "GI3-28-BH4-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -770,12 +908,14 @@
     "view": "East",
     "priceEGP": 18581001.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-188",
+    "id": "mountain-view-crystal-184",
     "unitNo": "GI3-3-BH4-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -783,12 +923,14 @@
     "view": "East",
     "priceEGP": 18581001.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-189",
+    "id": "mountain-view-crystal-185",
     "unitNo": "GI3-2-BH4-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -796,12 +938,14 @@
     "view": "East",
     "priceEGP": 18581001.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-190",
+    "id": "mountain-view-crystal-186",
     "unitNo": "GI3-20-BH4-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -809,12 +953,14 @@
     "view": "South",
     "priceEGP": 18992683.88,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-191",
+    "id": "mountain-view-crystal-187",
     "unitNo": "GI3-20-BH4-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -822,12 +968,14 @@
     "view": "South",
     "priceEGP": 18992683.88,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-192",
+    "id": "mountain-view-crystal-188",
     "unitNo": "GI3-27-BH4-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -835,12 +983,14 @@
     "view": "East",
     "priceEGP": 19038426.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-193",
+    "id": "mountain-view-crystal-189",
     "unitNo": "GI3-28-BH4-A1-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -848,12 +998,14 @@
     "view": "East",
     "priceEGP": 19038426.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-194",
+    "id": "mountain-view-crystal-190",
     "unitNo": "GI3-16-BH4-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -861,12 +1013,14 @@
     "view": "West",
     "priceEGP": 19038426.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-195",
+    "id": "mountain-view-crystal-191",
     "unitNo": "GI3-25-BH4-A1-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -874,12 +1028,14 @@
     "view": "East",
     "priceEGP": 19221396.38,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "roofAreaSqm": 77
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 77,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-196",
+    "id": "mountain-view-crystal-192",
     "unitNo": "GI3-18-BH4-A0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -887,12 +1043,14 @@
     "view": "West",
     "priceEGP": 20037301.58,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 108.91
+    "gardenAreaSqm": 108.91,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-197",
+    "id": "mountain-view-crystal-193",
     "unitNo": "GI3-28-BH4-A0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -900,12 +1058,14 @@
     "view": "East",
     "priceEGP": 20582734.08,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 111.1
+    "gardenAreaSqm": 111.1,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-198",
+    "id": "mountain-view-crystal-194",
     "unitNo": "GA-99-BH4-A0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -913,12 +1073,29 @@
     "view": "South",
     "priceEGP": 21133784.08,
     "status": "Available",
-    "cluster": "GA BH4",
+    "cluster": "GA",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 108.08
+    "gardenAreaSqm": 108.08,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-199",
+    "id": "mountain-view-crystal-195",
+    "unitNo": "GA-22-BH4-A0-2",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 150,
+    "view": "South",
+    "priceEGP": 21152509.08,
+    "status": "Available",
+    "cluster": "GA",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 108.78,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-crystal-196",
     "unitNo": "GI3-20-BH4-A0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -926,12 +1103,14 @@
     "view": "South",
     "priceEGP": 21287329.08,
     "status": "Available",
-    "cluster": "GI3 BH4",
+    "cluster": "GI3",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 139.26
+    "gardenAreaSqm": 139.26,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-crystal-200",
+    "id": "mountain-view-crystal-197",
     "unitNo": "GA-93-BH4-A0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -939,8 +1118,10 @@
     "view": "South",
     "priceEGP": 21513366.58,
     "status": "Available",
-    "cluster": "GA BH4",
+    "cluster": "GA",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 107.71
+    "gardenAreaSqm": 107.71,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

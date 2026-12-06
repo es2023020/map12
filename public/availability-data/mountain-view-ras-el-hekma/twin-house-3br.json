@@ -8,9 +8,10 @@
     "view": "North",
     "priceEGP": 39341655.81,
     "status": "Available",
-    "cluster": "Crete Twin House",
+    "cluster": "Crete",
     "deliveryNote": "READY TO MOVE - 3",
     "gardenAreaSqm": 141.585,
+    "roofAreaSqm": 0,
     "landAreaSqm": 224.93
   }
 ]

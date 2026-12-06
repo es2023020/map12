@@ -781,7 +781,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Standalone Villa"
+      "Standalone Villa",
+      "Twin House"
     ],
     "amenities": [
       "Clubhouse",
@@ -875,10 +876,10 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": true,
     "types": [
       "Apartment",
-      "Townhouse",
+      "Standalone Villa",
       "Twin House",
-      "Chalet",
-      "Standalone Villa"
+      "Townhouse",
+      "Chalet"
     ],
     "amenities": [
       "Private beach",
@@ -934,8 +935,8 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Townhouse",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Townhouse"
     ],
     "amenities": [
       "Sports club",
@@ -1041,8 +1042,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
-      "Chalet",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Chalet"
     ],
     "amenities": [
       "Crystal lagoons",
@@ -1370,6 +1371,7 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
+      "Townhouse",
       "Apartment",
       "Twin House",
       "Standalone Villa"
@@ -2036,48 +2038,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/vie-halo.svg"
   },
   {
-    "slug": "coral-coves",
-    "name": "Coral Coves",
-    "destination": "red-sea",
-    "lat": 26.85,
-    "lng": 33.98,
-    "developer": "Somabay Developments",
-    "developerSlug": "somabay-developments",
-    "priceFrom": 18.5,
-    "deliveryYear": 2029,
-    "status": "Off-Plan",
-    "beachfront": true,
-    "types": [
-      "Chalet",
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Clubhouse",
-      "Swimming Pools",
-      "18-Hole Golf"
-    ],
-    "hero": "/projects/coral-coves/1.jpg",
-    "gallery": [
-      "/projects/coral-coves/1.jpg"
-    ],
-    "blurb": "Coral Coves by Somabay Developments is an elevated cliffside coastal neighborhood on the Red Sea coast offering Mediterranean-inspired architecture, golf access, and sea views.",
-    "paymentPlan": "5% down payment, remaining balance spread over up to 8 years in equal installments",
-    "areaSize": "120 feddan",
-    "unitSizes": "110–380 m²",
-    "type": "Resort",
-    "highlights": [
-      "Inside Somabay Peninsula with direct Red Sea shoreline & coral reefs",
-      "20 mins from Hurghada International Airport & 45 mins from Hurghada city",
-      "1.5 hours from El Gouna & ~4-hour drive (or 1.5h flight) from Cairo",
-      "Stepped topography ensuring panoramic Red Sea & lagoon views",
-      "Near Cascades Golf Course (Gary Player), Thalasso Spa, & international marina"
-    ],
-    "masterPlanUrl": "/masterplans/coral-coves.svg"
-  },
-  {
     "slug": "menorca",
     "name": "Menorca",
     "destination": "new-administrative-capital",
@@ -2160,51 +2120,6 @@ export const compoundsGenerated: Compound[] = [
     ],
     "city": "The C, new-administrative-capital",
     "masterPlanUrl": "/masterplans/the-commons.svg"
-  },
-  {
-    "slug": "covaya",
-    "name": "Covaya",
-    "destination": "ain-sokhna",
-    "lat": 29.582,
-    "lng": 32.342,
-    "developer": "Roya Developments",
-    "developerSlug": "roya-developments",
-    "priceFrom": 5.5,
-    "deliveryYear": 2028,
-    "status": "Off-Plan",
-    "beachfront": true,
-    "types": [
-      "Chalet"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Clubhouse",
-      "Swimming Pools"
-    ],
-    "hero": "/projects/covaya/1.jpg",
-    "gallery": [
-      "/projects/covaya/1.jpg",
-      "/projects/covaya/2.jpg",
-      "/projects/covaya/3.jpg",
-      "/projects/covaya/4.jpg",
-      "/projects/covaya/5.jpg",
-      "/projects/covaya/6.jpg"
-    ],
-    "blurb": "Covaya is an upscale luxury hotel-serviced phase integrated inside Telal Ain Sokhna by Roya Developments with 4-star hospitality management and panoramic Red Sea views.",
-    "paymentPlan": "5% DP over 10 yrs",
-    "areaSize": "90 feddan",
-    "unitSizes": "105–300 m²",
-    "type": "Resort",
-    "highlights": [
-      "Positioned inside Telal Ain Sokhna along Ain Sokhna-Zafarana Road",
-      "10 mins from Galala City & Galala Marina; 45 mins from New Capital",
-      "75 mins from Greater Cairo via Ain Sokhna highway",
-      "Tiered G+4 residential blocks with panoramic sea & landscape views",
-      "Fully finished hotel-branded chalets with private beach access & spa"
-    ],
-    "masterPlanUrl": "/masterplans/covaya.svg"
   },
   {
     "slug": "club-hill-solare",
@@ -2402,7 +2317,7 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Penthouse",
+      "Duplex",
       "Townhouse"
     ],
     "amenities": [
@@ -3426,52 +3341,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/jebal-sokhna.svg"
   },
   {
-    "slug": "telal-east",
-    "name": "Telal East",
-    "destination": "6th-settlement",
-    "lat": 31.0136,
-    "lng": 28.6108,
-    "developer": "Roya Developments",
-    "developerSlug": "roya-developments",
-    "priceFrom": 8.71,
-    "deliveryYear": 2028,
-    "status": "Off-Plan",
-    "beachfront": false,
-    "types": [
-      "Apartment",
-      "Townhouse",
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Clubhouse",
-      "Swimming Pools",
-      "Gym & Spa",
-      "24/7 Security",
-      "Green Spaces",
-      "Commercial Strip"
-    ],
-    "hero": "/projects/telal-east/1.jpg",
-    "gallery": [
-      "/projects/telal-east/1.jpg",
-      "/projects/telal-east/2.jpg",
-      "/projects/telal-east/3.jpg",
-      "/projects/telal-east/4.jpg"
-    ],
-    "blurb": "Telal East by Roya Developments is a luxury residential compound in New Cairo. Spanning 184 acres, it features standalone villas, twinhouses, and townhouses overlooking a private lagoon.",
-    "paymentPlan": "5% DP over 10 yrs",
-    "areaSize": "184 feddan",
-    "unitSizes": "175–373 m²",
-    "type": "Residential",
-    "highlights": [
-      "Golden Square location",
-      "Massive private lagoon",
-      "Villas only community",
-      "Ready 2028"
-    ],
-    "city": "Telal, north-coast-sidi-abdel-rahman",
-    "masterPlanUrl": "/Masterplans/telal.jpg"
-  },
-  {
     "slug": "rivers",
     "name": "Rivers",
     "destination": "new-zayed",
@@ -3872,9 +3741,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
+      "Standalone Villa",
       "Apartment",
-      "Townhouse",
-      "Standalone Villa"
+      "Townhouse"
     ],
     "amenities": [
       "Clubhouse",
@@ -4023,9 +3892,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
+      "Standalone Villa",
       "Townhouse",
-      "Standalone Villa"
+      "Apartment"
     ],
     "amenities": [
       "Clubhouse",
@@ -4072,9 +3941,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Townhouse",
       "Twin House",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Townhouse"
     ],
     "amenities": [
       "Private Clubhouse",
@@ -4125,9 +3994,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
+      "Standalone Villa",
       "Townhouse",
-      "Standalone Villa"
+      "Apartment"
     ],
     "amenities": [
       "Clubhouse",
@@ -4172,8 +4041,8 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Townhouse",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Townhouse"
     ],
     "amenities": [
       "Clubhouse",
@@ -4218,10 +4087,10 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Duplex",
-      "Townhouse",
       "Twin House",
-      "Standalone Villa"
+      "Townhouse",
+      "Standalone Villa",
+      "Duplex"
     ],
     "amenities": [
       "Water promenade",
@@ -4381,6 +4250,10 @@ export const compoundsGenerated: Compound[] = [
     "status": "On-Hold",
     "beachfront": false,
     "types": [
+      "Standalone Villa",
+      "Townhouse",
+      "Duplex",
+      "Chalet",
       "Apartment"
     ],
     "amenities": [
@@ -4434,9 +4307,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
-      "Apartment",
+      "Chalet",
       "Townhouse",
-      "Chalet"
+      "Apartment"
     ],
     "amenities": [
       "Private beachfront",
@@ -4638,8 +4511,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Townhouse",
+      "Apartment"
     ],
     "amenities": [
       "Clubhouse",
@@ -4686,7 +4560,8 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Townhouse"
     ],
     "amenities": [
       "Clubhouse",
@@ -4734,8 +4609,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
+      "Standalone Villa",
       "Apartment",
-      "Standalone Villa"
+      "Townhouse"
     ],
     "amenities": [
       "Clubhouse",
@@ -4829,8 +4705,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Apartment"
     ],
     "amenities": [
       "Crystal lagoons",
@@ -4971,9 +4847,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
       "Townhouse",
-      "Twin House"
+      "Twin House",
+      "Apartment"
     ],
     "amenities": [
       "Clubhouse",
@@ -5140,9 +5016,9 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": true,
     "types": [
       "Apartment",
-      "Twin House",
       "Chalet",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Twin House"
     ],
     "amenities": [
       "Private Beach",
@@ -5238,10 +5114,10 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Duplex",
-      "Townhouse",
       "Twin House",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Townhouse",
+      "Duplex"
     ],
     "amenities": [
       "Central crystal lagoon",
@@ -5289,11 +5165,11 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
-      "Apartment",
-      "Townhouse",
       "Twin House",
+      "Standalone Villa",
+      "Apartment",
       "Chalet",
-      "Standalone Villa"
+      "Townhouse"
     ],
     "amenities": [
       "1.4 km Beachfront",
@@ -5397,10 +5273,10 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Penthouse",
+      "Standalone Villa",
       "Townhouse",
-      "Standalone Villa"
+      "Apartment",
+      "Penthouse"
     ],
     "amenities": [
       "Clubhouse",
@@ -5450,8 +5326,8 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Office",
-      "Clinic"
+      "Clinic",
+      "Office"
     ],
     "amenities": [
       "Green spaces",
@@ -5477,57 +5353,6 @@ export const compoundsGenerated: Compound[] = [
     ],
     "city": "The Mornings, sheikh-zayed",
     "masterPlanUrl": "/masterplans/the-mornings.svg"
-  },
-  {
-    "slug": "telal-soul",
-    "name": "Telal Soul",
-    "destination": "sidi-abdelrahman",
-    "km": 143,
-    "lat": 31.0139519,
-    "lng": 28.5977631,
-    "developer": "Roya Developments",
-    "developerSlug": "roya-developments",
-    "priceFrom": 12,
-    "deliveryYear": 2030,
-    "status": "Off-Plan",
-    "beachfront": true,
-    "types": [
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Clubhouse",
-      "Beach Bar",
-      "Gym & Spa",
-      "Kids Destination",
-      "24/7 Security",
-      "Cycling Track",
-      "Restaurants Strip"
-    ],
-    "hero": "/projects/telal-soul/1.jpg",
-    "gallery": [
-      "/projects/telal-soul/1.jpg",
-      "/projects/telal-soul/2.jpg",
-      "/projects/telal-soul/3.jpg",
-      "/projects/telal-soul/4.jpg",
-      "/projects/telal-soul/5.jpg"
-    ],
-    "blurb": "Telal Soul by Roya Developments at km 143 Sidi Abdelrahman — 1,300m of private beachfront with 38 available units across fully-finished chalets (3BR, 135 m², from EGP 12.4M), twin houses (4BR, 225–250 m², from EGP 41.25M) and standalone villas (5BR, 315 m², from EGP 52.1M). Reserve with 100K EGP fully refundable deposit.",
-    "paymentPlan": "5% DP over 8 or 10 years equal installments",
-    "areaSize": "55 feddan",
-    "unitSizes": "135–315 m²",
-    "type": "Resort",
-    "highlights": [
-      "38 units available",
-      "1,300m beach",
-      "Chalets from EGP 12.4M",
-      "Villas from EGP 52.1M"
-    ],
-    "city": "Sidi Abdel Rahman, North Coast (km 143), Matrouh Governorate, Egypt",
-    "masterPlanUrl": "/masterplans/telal-soul.svg"
   },
   {
     "slug": "cleo-water-residence",
@@ -5960,9 +5785,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
-      "Twin House",
       "Chalet",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Twin House"
     ],
     "amenities": [
       "4.8 km Beachfront",
@@ -6117,8 +5942,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
-      "Townhouse",
-      "Chalet"
+      "Chalet",
+      "Townhouse"
     ],
     "amenities": [
       "750 m Private Sandy Beach",
@@ -6374,8 +6199,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
-      "Twin House",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Twin House"
     ],
     "amenities": [
       "Private beach access",
@@ -6580,10 +6405,10 @@ export const compoundsGenerated: Compound[] = [
     "status": "RTM",
     "beachfront": true,
     "types": [
-      "Apartment",
+      "Chalet",
       "Penthouse",
       "Twin House",
-      "Chalet"
+      "Duplex"
     ],
     "amenities": [
       "Private beach",
@@ -6789,8 +6614,8 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": true,
     "types": [
       "Apartment",
-      "Twin House",
-      "Chalet"
+      "Chalet",
+      "Twin House"
     ],
     "amenities": [
       "Private beach",
@@ -7215,9 +7040,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
+      "Chalet",
       "Townhouse",
       "Twin House",
-      "Chalet",
       "Standalone Villa"
     ],
     "amenities": [
@@ -7364,11 +7189,11 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Duplex",
       "Townhouse",
+      "Duplex",
+      "Chalet",
       "Twin House",
-      "Chalet"
+      "Apartment"
     ],
     "amenities": [
       "Crystal Lagoon",
@@ -7893,55 +7718,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/hacienda-white.svg"
   },
   {
-    "slug": "blumar",
-    "name": "Blumar",
-    "destination": "sidi-abdelrahman",
-    "km": 137,
-    "lat": 30.9975,
-    "lng": 28.66,
-    "developer": "Wadi Degla Developments",
-    "developerSlug": "wadi-degla-developments",
-    "priceFrom": 6.8,
-    "deliveryYear": 2022,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private beach",
-      "Swimming pools",
-      "Clubhouse",
-      "Restaurants",
-      "Kids play areas",
-      "24/7 security"
-    ],
-    "hero": "/projects/blumar/1.jpg",
-    "gallery": [
-      "/projects/blumar/1.jpg",
-      "/projects/blumar/2.jpg",
-      "/projects/blumar/3.jpg",
-      "/projects/blumar/4.jpg",
-      "/projects/blumar/5.jpg"
-    ],
-    "blurb": "Blumar Sidi Abdel Rahman by Wadi Degla is an established beachfront resort across 65–70 feddans offering direct Mediterranean access, swimming pools, and beach facilities.",
-    "paymentPlan": "Resale: Cash / secondary market terms",
-    "areaSize": "65–70 feddan",
-    "unitSizes": "118–417 m²",
-    "city": "Sidi Abdel Rahman, North Coast (km 137), Matrouh Governorate, Egypt",
-    "type": "Resort",
-    "highlights": [
-      "Km 138 on International Coastal Road in Sidi Abdel Rahman bay",
-      "Located near elite coastal destinations like Amwaj & Hacienda White",
-      "Covers 270,000 sqm with boutique hotel & verdant promenades",
-      "Collection of beach chalets, duplexes, & penthouses near shore",
-      "Direct access to Mediterranean crystal waters & pools"
-    ],
-    "masterPlanUrl": "/masterplans/blumar.jpg"
-  },
-  {
     "slug": "amwaj",
     "name": "Amwaj",
     "destination": "sidi-abdelrahman",
@@ -8215,113 +7991,6 @@ export const compoundsGenerated: Compound[] = [
       "Cycling Track"
     ],
     "masterPlanUrl": "/Masterplans/masaya.jpg"
-  },
-  {
-    "slug": "stella-heights",
-    "name": "Stella Heights",
-    "destination": "sidi-abdelrahman",
-    "km": 133,
-    "lat": 30.989167,
-    "lng": 28.712222,
-    "developer": "Stella Di Mare",
-    "developerSlug": "stella-di-mare",
-    "priceFrom": 9,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Mosque",
-      "18-Hole Golf",
-      "24/7 Security",
-      "Gym & Spa"
-    ],
-    "hero": "/projects/stella-heights/1.jpg",
-    "gallery": [
-      "/projects/stella-heights/1.jpg",
-      "/projects/stella-heights/2.jpg",
-      "/projects/stella-heights/3.jpg",
-      "/projects/stella-heights/4.jpg",
-      "/projects/stella-heights/5.jpg",
-      "/projects/stella-heights/6.jpg"
-    ],
-    "blurb": "Stella Heights sits at km 133 on the North Coast in sidi abdelrahman, developed by Stella Di Mare. A beachfront community designed for premium summer living.",
-    "paymentPlan": "5% down payment over 7 years equal installments",
-    "areaSize": "311 feddan",
-    "unitSizes": "112–293 m²",
-    "city": "Sidi Abdel Rahman, North Coast (km 133), Matrouh Governorate, Egypt",
-    "type": "Coastal",
-    "highlights": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Mosque",
-      "18-Hole Golf",
-      "24/7 Security",
-      "Gym & Spa"
-    ],
-    "masterPlanUrl": "/Masterplans/stella heights.jpg"
-  },
-  {
-    "slug": "stella-sidi-abdel-rahman",
-    "name": "Stella Sidi Abdel Rahman",
-    "destination": "sidi-abdelrahman",
-    "km": 125,
-    "lat": 30.955,
-    "lng": 28.75,
-    "developer": "Stella Di Mare",
-    "developerSlug": "stella-di-mare",
-    "priceFrom": 7,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Apartment",
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Restaurants Strip",
-      "Clubhouse",
-      "Mosque",
-      "Kids Destination",
-      "Smart Home"
-    ],
-    "hero": "/projects/stella-sidi-abdel-rahman/1.jpg",
-    "gallery": [
-      "/projects/stella-sidi-abdel-rahman/1.jpg",
-      "/projects/stella-sidi-abdel-rahman/2.jpg",
-      "/projects/stella-sidi-abdel-rahman/3.jpg",
-      "/projects/stella-sidi-abdel-rahman/4.jpg"
-    ],
-    "blurb": "Stella Sidi Abdel Rahman sits at km 125 on the North Coast in sidi abdelrahman, developed by Stella Di Mare. A beachfront community designed for premium summer living.",
-    "paymentPlan": "5% down payment over 7 years equal installments",
-    "areaSize": "385 feddan",
-    "unitSizes": "130–335 m²",
-    "city": "Sidi Abdel Rahman, North Coast (km 125), Matrouh Governorate, Egypt",
-    "type": "Coastal",
-    "highlights": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Restaurants Strip",
-      "Clubhouse",
-      "Mosque",
-      "Kids Destination",
-      "Smart Home"
-    ],
-    "masterPlanUrl": "/masterplans/stella-sidi-abdel-rahman.svg"
   },
   {
     "slug": "diplo-3",
@@ -9197,10 +8866,7 @@ export const compoundsGenerated: Compound[] = [
     "status": "RTM",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Duplex",
-      "Townhouse",
-      "Standalone Villa"
+      "Apartment"
     ],
     "amenities": [
       "Crystal Lagoon",
@@ -9911,10 +9577,10 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
+      "Office",
       "Duplex",
       "Townhouse",
-      "Standalone Villa",
-      "Office"
+      "Standalone Villa"
     ],
     "amenities": [
       "Central park",
@@ -10009,8 +9675,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
+      "Twin House",
       "Townhouse",
+      "Apartment",
       "Standalone Villa"
     ],
     "amenities": [
@@ -10257,59 +9924,6 @@ export const compoundsGenerated: Compound[] = [
     "isNewLaunch": false
   },
   {
-    "slug": "hyde-park-west",
-    "name": "Hyde Park West",
-    "destination": "6th-of-october-city",
-    "lat": 30.0158,
-    "lng": 30.9728,
-    "developer": "Hyde Park Developments",
-    "developerSlug": "hyde-park-developments",
-    "priceFrom": 10.97,
-    "deliveryYear": 2028,
-    "status": "Off-Plan",
-    "beachfront": false,
-    "types": [
-      "Apartment",
-      "Duplex",
-      "Townhouse",
-      "Twin House"
-    ],
-    "amenities": [
-      "Clubhouse",
-      "Swimming pools",
-      "Landscaped lakes",
-      "Gym",
-      "Walking & cycling paths",
-      "Parks",
-      "Commercial area",
-      "Restaurants & cafés",
-      "Kids' play areas",
-      "Sports facilities",
-      "24/7 security"
-    ],
-    "hero": "/projects/hyde-park-west/1.jpg",
-    "gallery": [
-      "/projects/hyde-park-west/1.jpg",
-      "/projects/hyde-park-west/2.jpg",
-      "/projects/hyde-park-west/3.jpg",
-      "/projects/hyde-park-west/4.jpg",
-      "/projects/hyde-park-west/5.jpg",
-      "/projects/hyde-park-west/6.jpg"
-    ],
-    "blurb": "Hyde Park West is Hyde Park Developments' flagship West Cairo community in 6th of October City, offering contemporary residences within landscaped neighborhoods designed around lakes and open green spaces, close to Mall of Egypt.",
-    "paymentPlan": "5%+5% DP over 8 yrs",
-    "areaSize": "357 feddan",
-    "unitSizes": "157–293 m²",
-    "city": "6th of October City, Giza, Egypt",
-    "highlights": [
-      "Close to Mall of Egypt",
-      "Lakeside living in October City",
-      "Hyde Park modern design philosophy"
-    ],
-    "type": "Residential",
-    "masterPlanUrl": "/masterplans/hyde-park-west.svg"
-  },
-  {
     "slug": "zed-towers",
     "name": "ZED Towers",
     "destination": "sheikh-zayed",
@@ -10372,10 +9986,9 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Duplex",
+      "Penthouse",
       "Townhouse",
-      "Twin House",
-      "Standalone Villa"
+      "Duplex"
     ],
     "amenities": [
       "Crystal Lagoon",
@@ -10478,7 +10091,9 @@ export const compoundsGenerated: Compound[] = [
     "types": [
       "Apartment",
       "Duplex",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Townhouse",
+      "Chalet"
     ],
     "amenities": [
       "Crystal Lagoon",
@@ -10511,49 +10126,6 @@ export const compoundsGenerated: Compound[] = [
       "24/7 Security"
     ],
     "masterPlanUrl": "/masterplans/mountain-view-icity-october.svg"
-  },
-  {
-    "slug": "zayed-2000",
-    "name": "Zayed 2000",
-    "destination": "sheikh-zayed",
-    "lat": 30.0345,
-    "lng": 30.972900000000003,
-    "developer": "Wadi Degla",
-    "developerSlug": "wadi-degla",
-    "priceFrom": 7,
-    "deliveryYear": 2010,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Apartment",
-      "Penthouse",
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Crystal Lagoon",
-      "Clubhouse",
-      "Cycling Track",
-      "Kids Destination",
-      "Private Beach"
-    ],
-    "hero": "/projects/zayed-2000/1.jpg",
-    "gallery": [
-      "/projects/zayed-2000/1.jpg"
-    ],
-    "blurb": "Zayed 2000 by Wadi Degla — a Residential community offering refined living with full amenities and strong location advantages.",
-    "paymentPlan": "5% down payment over 7 years equal installments",
-    "areaSize": "118 feddan",
-    "unitSizes": "121–296 m²",
-    "type": "Residential",
-    "city": "Sheikh Zayed, Giza Governorate, Egypt",
-    "highlights": [
-      "Crystal Lagoon",
-      "Clubhouse",
-      "Cycling Track",
-      "Kids Destination",
-      "Private Beach"
-    ],
-    "masterPlanUrl": "/masterplans/zayed-2000.svg"
   },
   {
     "slug": "sun-capital",
@@ -10667,8 +10239,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Twin House",
-      "Standalone Villa"
+      "Apartment",
+      "Penthouse",
+      "Twin House"
     ],
     "amenities": [
       "Central park",
@@ -10910,53 +10483,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/Masterplans/city oval.jpg"
   },
   {
-    "slug": "iconic-tower-district",
-    "name": "Iconic Tower District",
-    "destination": "new-administrative-capital",
-    "lat": 30.0527971,
-    "lng": 31.6809331,
-    "developer": "ACUD",
-    "developerSlug": "acud",
-    "priceFrom": 14,
-    "deliveryYear": 2026,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Apartment",
-      "Penthouse",
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Crystal Lagoon",
-      "Clubhouse",
-      "Smart Home",
-      "Marina",
-      "Gym & Spa",
-      "Cycling Track",
-      "Pet Park"
-    ],
-    "hero": "/projects/iconic-tower-district/1.jpg",
-    "gallery": [
-      "/projects/iconic-tower-district/1.jpg",
-      "/projects/iconic-tower-district/2.jpg",
-      "/projects/iconic-tower-district/3.jpg"
-    ],
-    "blurb": "Iconic Tower District by ACUD — a Mixed-use community offering refined living with full amenities and strong location advantages.",
-    "paymentPlan": "10% down payment over 8 years equal installments",
-    "areaSize": "379 feddan",
-    "unitSizes": "98–263 m²",
-    "type": "Mixed-use",
-    "city": "New Administrative Capital, Cairo",
-    "highlights": [
-      "Heart of New Capital between North & South Bin Zayed Axes & Regional Ring Road",
-      "Home to Iconic Tower (tallest skyscraper in Africa) & Green River Park",
-      "Close to Government District, Ministries, & Presidential Palace",
-      "Integrated with Cairo Monorail system & major highway axes",
-      "Egypt's premier financial hub with high-rise corporate towers & 5-star hotels"
-    ],
-    "masterPlanUrl": "/masterplans/iconic-tower-district.svg"
-  },
-  {
     "slug": "bloomfields",
     "name": "Bloomfields",
     "destination": "mostakbal-city",
@@ -11018,10 +10544,11 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
       "Duplex",
-      "Townhouse",
-      "Chalet"
+      "Apartment",
+      "Chalet",
+      "Standalone Villa",
+      "Townhouse"
     ],
     "amenities": [
       "Crystal Lagoon",
@@ -11212,57 +10739,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/new-heliopolis.svg"
   },
   {
-    "slug": "telal-sokhna",
-    "name": "Telal Sokhna",
-    "destination": "ain-sokhna",
-    "lat": 29.592650000000003,
-    "lng": 32.3321,
-    "developer": "Roya Developments",
-    "developerSlug": "roya-developments",
-    "priceFrom": 7,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Apartment",
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Co-working",
-      "Gym & Spa",
-      "Kids Destination",
-      "Clubhouse"
-    ],
-    "hero": "/projects/telal-sokhna/1.jpg",
-    "gallery": [
-      "/projects/telal-sokhna/1.jpg",
-      "/projects/telal-sokhna/2.jpg",
-      "/projects/telal-sokhna/3.jpg",
-      "/projects/telal-sokhna/4.jpg"
-    ],
-    "blurb": "Telal Sokhna by Roya Developments — a Resort community offering refined living with full amenities and strong location advantages.",
-    "paymentPlan": "5% down payment over 7 years equal installments",
-    "areaSize": "289 feddan",
-    "unitSizes": "158–253 m²",
-    "type": "Resort",
-    "city": "Ain Sokhna, Red Sea Governorate, Egypt",
-    "highlights": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Co-working",
-      "Gym & Spa",
-      "Kids Destination",
-      "Clubhouse"
-    ],
-    "masterPlanUrl": "/masterplans/telal-sokhna.svg"
-  },
-  {
     "slug": "il-monte-galala",
     "name": "IL Monte Galala",
     "destination": "ain-sokhna",
@@ -11319,110 +10795,6 @@ export const compoundsGenerated: Compound[] = [
     ],
     "flagship": true,
     "masterPlanUrl": "/masterplans/il-monte-galala.svg"
-  },
-  {
-    "slug": "stella-di-mare",
-    "name": "Stella di Mare",
-    "destination": "ain-sokhna",
-    "lat": 29.6704773,
-    "lng": 32.346575,
-    "developer": "Stella Di Mare",
-    "developerSlug": "stella-di-mare",
-    "priceFrom": 8,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Apartment",
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Co-working",
-      "24/7 Security",
-      "Cycling Track",
-      "Restaurants Strip"
-    ],
-    "hero": "/projects/stella-di-mare/1.jpg",
-    "gallery": [
-      "/projects/stella-di-mare/1.jpg",
-      "/projects/stella-di-mare/2.jpg",
-      "/projects/stella-di-mare/3.jpg",
-      "/projects/stella-di-mare/4.jpg",
-      "/projects/stella-di-mare/5.jpg"
-    ],
-    "blurb": "Stella di Mare by Stella Di Mare — a Resort community offering refined living with full amenities and strong location advantages.",
-    "paymentPlan": "5% down payment over 7 years equal installments",
-    "areaSize": "347 feddan",
-    "unitSizes": "114–299 m²",
-    "type": "Resort",
-    "city": "Ain Sokhna, Red Sea Governorate, Egypt",
-    "highlights": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Co-working",
-      "24/7 Security",
-      "Cycling Track",
-      "Restaurants Strip"
-    ],
-    "masterPlanUrl": "/masterplans/stella-di-mare.svg"
-  },
-  {
-    "slug": "murano",
-    "name": "Murano",
-    "destination": "ain-sokhna",
-    "lat": 29.5832,
-    "lng": 32.29535,
-    "developer": "Wadi Degla",
-    "developerSlug": "wadi-degla",
-    "priceFrom": 6,
-    "deliveryYear": 2026,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Apartment",
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Pet Park",
-      "18-Hole Golf",
-      "Kids Destination"
-    ],
-    "hero": "/projects/murano/1.jpg",
-    "gallery": [
-      "/projects/murano/1.jpg",
-      "/projects/murano/2.jpg",
-      "/projects/murano/3.jpg",
-      "/projects/murano/4.jpg",
-      "/projects/murano/6.jpg",
-      "/projects/murano/7.jpg",
-      "/projects/murano/8.jpg"
-    ],
-    "blurb": "Murano by Wadi Degla — a Resort community offering refined living with full amenities and strong location advantages.",
-    "paymentPlan": "5% down payment over 7 years equal installments",
-    "areaSize": "376 feddan",
-    "unitSizes": "127–322 m²",
-    "type": "Resort",
-    "city": "Ain Sokhna, Red Sea Governorate, Egypt",
-    "highlights": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Pet Park",
-      "18-Hole Golf",
-      "Kids Destination"
-    ],
-    "masterPlanUrl": "/Masterplans/murano.jpg"
   },
   {
     "slug": "azzar-island",
@@ -11623,57 +10995,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/Masterplans/Azha.jpg"
   },
   {
-    "slug": "blumar-sokhna",
-    "name": "Blumar Sokhna",
-    "destination": "ain-sokhna",
-    "lat": 29.5995,
-    "lng": 32.3537,
-    "developer": "Wadi Degla Developments",
-    "developerSlug": "wadi-degla-developments",
-    "priceFrom": 3.5,
-    "deliveryYear": 2020,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private beach",
-      "Swimming pools",
-      "Clubhouse",
-      "Restaurants & cafés",
-      "Beach activities",
-      "Kids' area",
-      "Sports courts",
-      "Gym",
-      "Supermarket",
-      "24/7 security"
-    ],
-    "hero": "/projects/blumar-sokhna/1.jpg",
-    "gallery": [
-      "/projects/blumar-sokhna/1.jpg",
-      "/projects/blumar-sokhna/2.jpg",
-      "/projects/blumar-sokhna/3.jpg",
-      "/projects/blumar-sokhna/4.jpg"
-    ],
-    "blurb": "Blumar El Sokhna is a luxury beachfront resort by Wadi Degla Developments featuring terraced residences across 110–260 acres with panoramic Red Sea views.",
-    "paymentPlan": "Resale: Cash / secondary market terms",
-    "areaSize": "110–260 feddan",
-    "unitSizes": "135–460 m²",
-    "type": "Resort",
-    "city": "Ain Sokhna, Egypt",
-    "highlights": [
-      "Km 32 on Suez-Ain Sokhna Road in El Dome / Zaafarana area",
-      "60 mins from Cairo for quick weekend getaways",
-      "Spans 261 feddans with 350m private Red Sea beachfront",
-      "Extensive swimming pools, lush green landscapes, & sports courts",
-      "Mix of beach chalets & standalone villas"
-    ],
-    "masterPlanUrl": "/Masterplans/blumar.jpg"
-  },
-  {
     "slug": "el-gouna",
     "name": "El Gouna",
     "destination": "red-sea",
@@ -11785,60 +11106,6 @@ export const compoundsGenerated: Compound[] = [
       "Panoramic Red Sea hillside views"
     ],
     "masterPlanUrl": "/Masterplans/makadi.jpg"
-  },
-  {
-    "slug": "soma-bay",
-    "name": "Soma Bay",
-    "destination": "red-sea",
-    "lat": 27.29055,
-    "lng": 33.69615,
-    "developer": "Abu Soma Development",
-    "developerSlug": "abu-soma-development",
-    "priceFrom": 14,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": true,
-    "types": [
-      "Chalet",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Marina",
-      "Smart Home",
-      "24/7 Security",
-      "Kids Destination"
-    ],
-    "hero": "/projects/soma-bay/1.jpg",
-    "gallery": [
-      "/projects/soma-bay/1.jpg",
-      "/projects/soma-bay/2.jpg",
-      "/projects/soma-bay/3.jpg",
-      "/projects/soma-bay/4.jpg",
-      "/projects/soma-bay/5.jpg",
-      "/projects/soma-bay/6.jpg",
-      "/projects/soma-bay/7.jpg",
-      "/projects/soma-bay/8.jpg"
-    ],
-    "blurb": "Soma Bay by Abu Soma Development — a Resort community offering refined living with full amenities and strong location advantages.",
-    "paymentPlan": "10% down payment over 8 years equal installments",
-    "areaSize": "257 feddan",
-    "unitSizes": "104–289 m²",
-    "type": "Resort",
-    "city": "Soma Bay, Hurghada, Red Sea Governorate,",
-    "highlights": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Marina",
-      "Smart Home",
-      "24/7 Security",
-      "Kids Destination"
-    ],
-    "masterPlanUrl": "/masterplans/soma-bay.svg"
   },
   {
     "slug": "sahl-hasheesh",
@@ -12861,9 +12128,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": true,
     "types": [
+      "Standalone Villa",
       "Townhouse",
-      "Twin House",
-      "Standalone Villa"
+      "Twin House"
     ],
     "amenities": [
       "Sandy Beach",
@@ -13302,50 +12569,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/Masterplans/lavenir.jpg"
   },
   {
-    "slug": "neopolis",
-    "name": "Neopolis",
-    "destination": "mostakbal-city",
-    "lat": 30.064167,
-    "lng": 31.627778,
-    "developer": "Wadi Degla",
-    "developerSlug": "wadi-degla",
-    "priceFrom": 7.2,
-    "deliveryYear": 2029,
-    "status": "Off-Plan",
-    "beachfront": false,
-    "types": [
-      "Apartment"
-    ],
-    "amenities": [
-      "On-site Wadi Degla Sports Club with professional athletic facilities, courts, and training fields",
-      "Multiple outdoor swimming pools, including specialized ladies' covered pools",
-      "Expansive community parks, 'Neo Gardens,' and artificial water features",
-      "Dedicated commercial strips, retail hubs, and proximity to major shopping options like The District Mall",
-      "International schools and children’s nurseries located within the master plan",
-      "Fully-equipped fitness center, spa, and health club",
-      "Integrated medical clinics and pharmacy services",
-      "Gated perimeter with advanced 24/7 security and smart surveillance systems",
-      "Community mosque",
-      "Secure underground and surface parking structures"
-    ],
-    "hero": "/projects/neopolis/1.jpg",
-    "gallery": [
-      "/projects/neopolis/1.jpg",
-      "/projects/neopolis/2.jpg",
-      "/projects/neopolis/3.jpg"
-    ],
-    "blurb": "Spanning a massive 545 acres in the heart of Mostakbal City, Neopolis is designed as a fully integrated, smart 'city-within-a-city' concept by Wadi Degla Developments. The master plan dedicates nearly 78% to 80% of its land area to open green landscapes, parks, and crystal-clear artificial lakes, ensuring an eco-friendly environment. Blending modern architecture with expansive recreational infrastructure, Neopolis offers a self-sustaining suburban lifestyle just minutes away from New Cairo's primary hubs.",
-    "highlights": [
-      "Massive 545-Acre Smart City Concept: One of the largest master-planned communities in Mostakbal City, structured into distinct residential zones like New Park, New Lux, and Villa New.",
-      "Low-Density Planning: Only about 20% to 22% of the vast land area is allocated to residential and commercial buildings.",
-      "Prime Location Context: Positioned strategically between Madinaty and New Katameya, just 5 minutes from the Fifth Settlement and roughly 10-15 minutes from the New Administrative Capital.",
-      "Integrated Sports Anchor: Features a massive on-site Wadi Degla Club branch, providing high-tier athletic and social amenities directly inside the master plan.",
-      "Diverse Housing Range: Includes well-spaced apartments, duplexes, penthouses, townhouses, and independent luxury villas."
-    ],
-    "paymentPlan": "40% / 4 yrs",
-    "masterPlanUrl": "/masterplans/neopolis.svg"
-  },
-  {
     "slug": "beta-greens",
     "name": "Beta Greens",
     "destination": "mostakbal-city",
@@ -13639,41 +12862,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/amorada.svg"
   },
   {
-    "slug": "promenade",
-    "name": "Promenade",
-    "destination": "new-cairo",
-    "lat": 30.0527971,
-    "lng": 31.6809331,
-    "developer": "Wadi Degla",
-    "developerSlug": "wadi-degla",
-    "priceFrom": 10.7,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Apartment"
-    ],
-    "amenities": [
-      "Clubhouse",
-      "Swimming Pools",
-      "Green Areas",
-      "24/7 Security",
-      "Kids Play Area"
-    ],
-    "hero": "/projects/promenade/2.jpg",
-    "gallery": [
-      "/projects/promenade/2.jpg"
-    ],
-    "blurb": "Promenade is a premium completed development by Wadi Degla in New Cairo.",
-    "highlights": [
-      "Immediate handover options",
-      "Premium construction quality",
-      "Highly accessible location"
-    ],
-    "paymentPlan": "10% / 6 yrs",
-    "masterPlanUrl": "/masterplans/promenade.svg"
-  },
-  {
     "slug": "katameya-gardens",
     "name": "Katameya Gardens",
     "destination": "new-cairo",
@@ -13764,50 +12952,6 @@ export const compoundsGenerated: Compound[] = [
     ],
     "paymentPlan": "10%/7 yrs or 15%/8 yrs",
     "masterPlanUrl": "/masterplans/sephora-heights.svg"
-  },
-  {
-    "slug": "riviera",
-    "name": "Riviera",
-    "destination": "new-cairo",
-    "lat": 30.0527971,
-    "lng": 31.6809331,
-    "developer": "Novus Stanza",
-    "developerSlug": "novus-stanza",
-    "priceFrom": 48.665,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Gated perimeter with advanced 24/7 security personnel, guarded access points, and comprehensive CCTV surveillance",
-      "Lively community clubhouse featuring social spaces and family activity areas",
-      "Multiple outdoor swimming pools and water features distributed across the compound",
-      "Fully equipped state-of-the-art gym, luxury spa, and wellness facilities",
-      "Multi-purpose sports courts (including football, basketball, and tennis)",
-      "Dedicated tracks for walking, jogging, and cycling safely winding through the greenery",
-      "Integrated commercial and retail strip housing popular restaurants, cafes, and a supermarket",
-      "Secure outdoor children’s play zones and recreation areas",
-      "On-site medical clinic, pharmacy services, and a community mosque",
-      "Underground and surface resident parking facilities"
-    ],
-    "hero": "/projects/riviera/1.jpg",
-    "gallery": [
-      "/projects/riviera/1.jpg",
-      "/projects/riviera/2.jpg",
-      "/projects/riviera/3.jpg"
-    ],
-    "blurb": "Spanning 42 acres in the heart of New Cairo's Fifth Settlement, Riviera Heights is a low-density, European-inspired residential and lifestyle community. The master plan is thoughtfully structured so that only 20% of the land is dedicated to built structures, leaving the remaining 80% to sprawling green landscapes, pristine gardens, and artificial lakes. Blending classic and contemporary architectural designs, the compound offers an elite, tranquil living environment while remaining directly connected to New Cairo’s main urban arteries.",
-    "highlights": [
-      "80% Open & Green Ratio: Exceptional low-density master planning focusing on natural scenery, open gardens, and water elements.",
-      "Prime Fifth Settlement Location: Situated just minutes away from the American University in Cairo (AUC) and Point 90 Mall, with easy access via North and South Teseen Streets.",
-      "Strategic Proximity: Roughly 10 minutes from Cairo Festival City, 15 minutes from Cairo International Airport, and well-connected to the Ring Road.",
-      "Low-Rise & Private Layout: Comprises an exclusive collection of low-rise residential blocks and private standalone villas to preserve individual privacy and scenic views.",
-      "Diverse Real Estate Inventory: Features spacious typical apartments, grand multi-level duplexes, connected twin houses, and luxury standalone villas."
-    ],
-    "paymentPlan": "25% / 5 yrs",
-    "masterPlanUrl": "/masterplans/riviera.svg"
   },
   {
     "slug": "midtown-new-cairo",
@@ -13951,85 +13095,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/Masterplans/galleria-moon-valley.jpg",
     "brochureUrl": "/brochures/Galleria-Brochure_.pdf",
     "brochureFileName": "Galleria-Brochure_.pdf"
-  },
-  {
-    "slug": "golden-heights-1",
-    "name": "Golden Heights 1",
-    "destination": "new-cairo",
-    "lat": 30.0527971,
-    "lng": 31.6809331,
-    "developer": "Novus Stanza",
-    "developerSlug": "novus-stanza",
-    "priceFrom": 57.64,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Clubhouse",
-      "Swimming Pools",
-      "Green Areas",
-      "24/7 Security",
-      "Kids Play Area"
-    ],
-    "hero": "/projects/golden-heights-1/1.jpg",
-    "gallery": [
-      "/projects/golden-heights-1/1.jpg"
-    ],
-    "blurb": "Golden Heights 1 is a premium completed development by Novus Stanza in New Cairo.",
-    "highlights": [
-      "Immediate handover options",
-      "Premium construction quality",
-      "Highly accessible location"
-    ],
-    "paymentPlan": "25% / 4 yrs",
-    "masterPlanUrl": "/masterplans/golden-heights-1.svg"
-  },
-  {
-    "slug": "golden-heights-2",
-    "name": "Golden Heights 2",
-    "destination": "new-cairo",
-    "lat": 30.0527971,
-    "lng": 31.6809331,
-    "developer": "Novus Stanza",
-    "developerSlug": "novus-stanza",
-    "priceFrom": 60.73,
-    "deliveryYear": 2024,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Gated perimeter with 24/7 advanced security personnel, access control gates, and comprehensive CCTV surveillance",
-      "Exclusive resident health club and fitness center",
-      "Multiple outdoor swimming pools and family recreation spots",
-      "Dedicated tracks for walking, jogging, and cycling winding through the green areas",
-      "Multi-purpose sports courts (including tennis and football fields)",
-      "On-site commercial strip featuring retail stores, convenience markets, a pharmacy, and casual dining options",
-      "Safe children’s outdoor play zones and landscaped parks",
-      "Private internal parking bays and wide, vehicle-friendly avenues"
-    ],
-    "hero": "/projects/golden-heights-2/1.jpg",
-    "gallery": [
-      "/projects/golden-heights-2/1.jpg",
-      "/projects/golden-heights-2/2.jpg",
-      "/projects/golden-heights-2/3.jpg"
-    ],
-    "blurb": "Expanding on the success of its predecessor, Golden Heights 2 is an upscale, low-density gated community situated right in the heart of New Cairo's Northern Investors district (directly opposite Al Rehab Gate 9). Developed by Novus Stanza, the compound is tailored exclusively for luxury villa living. The master plan prioritizes open space and privacy, dedicating roughly 78% to 80% of its land area to sprawling green landscapes, manicured gardens, and water features, while keeping the built-up footprint minimal.",
-    "highlights": [
-      "Prime First Settlement Location: Situated directly opposite Gate 9 of Al Rehab City, ensuring immediate convenience to established commercial markets, banks, and retail centers.",
-      "Villas-Only Community: Exclusively dedicated to high-end standalone villas and spacious multi-floor family homes rather than high-density apartment blocks.",
-      "Low-Density Master Plan: Only about 20% to 22% of the land is used for construction, leaving the vast majority for lush parks, wide avenues, and natural separation between homes.",
-      "Strategic Proximity: Just 8 minutes from the American University in Cairo (AUC), 10 minutes from Cairo Festival City and the New Administrative Capital, and 15 minutes from Cairo International Airport.",
-      "Spansive Real Estate Inventory: Features generous architectural layouts (such as Types A through H variants) with grand land plots, private gardens, and multi-bedroom configurations ranging from 300 to over 750 square meters."
-    ],
-    "paymentPlan": "25% / 5 yrs",
-    "masterPlanUrl": "/Masterplans/golden-heights-2.jpg",
-    "brochureUrl": "/brochures/golden heights.pdf",
-    "brochureFileName": "golden heights.pdf"
   },
   {
     "slug": "waterway-1",
@@ -14183,8 +13248,8 @@ export const compoundsGenerated: Compound[] = [
     "beachfront": false,
     "types": [
       "Apartment",
-      "Penthouse",
-      "Office"
+      "Office",
+      "Penthouse"
     ],
     "amenities": [
       "Gated perimeter with smart electronic access control gates, 24/7 advanced security personnel, and comprehensive CCTV monitoring",
@@ -14924,45 +13989,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/montania-park.svg"
   },
   {
-    "slug": "zg2",
-    "name": "Zg2",
-    "destination": "northern-expansion",
-    "lat": 30.073666680419926,
-    "lng": 31.000859356404376,
-    "developer": "Zg",
-    "developerSlug": "zg",
-    "priceFrom": 22.25,
-    "deliveryYear": 2025,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Standalone Villa"
-    ],
-    "amenities": [
-      "Clubhouse",
-      "Swimming pools",
-      "Green spaces",
-      "24/7 security"
-    ],
-    "hero": "/projects/zg2/1.jpg",
-    "gallery": [
-      "/projects/zg2/1.jpg",
-      "/projects/zg2/2.jpg",
-      "/projects/zg2/3.jpg"
-    ],
-    "blurb": "Zg2 is a ready-to-move residential project by Zg in Green Belt, offering Standalone units from 362–378 m².",
-    "paymentPlan": "25% DP  / over 3 Years",
-    "unitSizes": "362–378 m²",
-    "type": "Residential",
-    "highlights": [
-      "Ready to Move",
-      "Green Belt location",
-      "Core & Shell"
-    ],
-    "city": "Green Belt, Egypt",
-    "masterPlanUrl": "/masterplans/zg2.svg"
-  },
-  {
     "slug": "joya",
     "name": "Joya",
     "destination": "6th-october",
@@ -15020,8 +14046,8 @@ export const compoundsGenerated: Compound[] = [
     "types": [
       "Apartment",
       "Townhouse",
-      "Twin House",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Twin House"
     ],
     "amenities": [
       "Clubhouse",
@@ -15339,47 +14365,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/ashgar-city.svg"
   },
   {
-    "slug": "green-town",
-    "name": "Green Town",
-    "destination": "6th-october",
-    "lat": 30.0660365,
-    "lng": 30.9989547,
-    "developer": "Tesla",
-    "developerSlug": "tesla",
-    "priceFrom": 5.7,
-    "deliveryYear": 2026,
-    "status": "RTM",
-    "beachfront": false,
-    "types": [
-      "Apartment"
-    ],
-    "amenities": [
-      "Clubhouse",
-      "Swimming pools",
-      "Green spaces",
-      "24/7 security"
-    ],
-    "hero": "/projects/green-town/1.jpg",
-    "gallery": [
-      "/projects/green-town/1.jpg",
-      "/projects/green-town/2.jpg",
-      "/projects/green-town/3.jpg"
-    ],
-    "blurb": "Green Town is a ready-to-move residential project by Tesla in October Gardens, offering Typical Apartment, Garden Apartment, Apartment units from 139–207 m².",
-    "paymentPlan": "15% DP - 10%  Delivery / over 6 Years",
-    "unitSizes": "139–207 m²",
-    "type": "Residential",
-    "highlights": [
-      "Ready to Move",
-      "October Gardens location",
-      "Core & Shell"
-    ],
-    "city": "October Gardens, Egypt",
-    "brochureUrl": "/brochures/creek-town-brochure.pdf",
-    "brochureFileName": "creek-town-brochure.pdf",
-    "masterPlanUrl": "/masterplans/green-town.svg"
-  },
-  {
     "slug": "rock-eden",
     "name": "Rock Eden",
     "destination": "6th-october",
@@ -15541,8 +14526,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "RTM",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Townhouse"
+      "Townhouse",
+      "Apartment"
     ],
     "amenities": [
       "The Green Spine Corridor",
@@ -15714,11 +14699,11 @@ export const compoundsGenerated: Compound[] = [
     "isNewLaunch": true,
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Duplex",
       "Townhouse",
       "Twin House",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Apartment",
+      "Duplex"
     ],
     "amenities": [
       "EOIs 100,000 EGP",
@@ -16266,86 +15251,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/ivoire-east.svg"
   },
   {
-    "slug": "telal-shores",
-    "name": "Telal Shores",
-    "destination": "ain-sokhna",
-    "lat": 29.62,
-    "lng": 32.33,
-    "developer": "Roya Developments",
-    "developerSlug": "roya-developments",
-    "priceFrom": 20.78,
-    "deliveryYear": 2027,
-    "status": "Off-Plan",
-    "beachfront": true,
-    "types": [
-      "Townhouse",
-      "Twin House"
-    ],
-    "amenities": [
-      "80 Acres Masterplan",
-      "500m Beachfront",
-      "16,800 sqm Swimmable Lagoon",
-      "10 min to Galala City",
-      "Clubhouse & Swimming Pools"
-    ],
-    "hero": "/projects/telal-shores/1.jpg",
-    "gallery": [
-      "/projects/telal-shores/1.jpg",
-      "/projects/telal-shores/2.jpg",
-      "/projects/telal-shores/3.jpg",
-      "/projects/telal-shores/4.jpg",
-      "/projects/telal-shores/5.jpg"
-    ],
-    "blurb": "Telal Shores El Sokhna by Roya Developments spans 80 acres featuring a 500m beachfront, 16,800m² swimmable lagoon, and luxury townhouses and twin houses.",
-    "highlights": [
-      "80 Acres Masterplan",
-      "16,800 sqm Swimmable Lagoon",
-      "500m Beachfront"
-    ],
-    "paymentPlan": "5% DP over 10 yrs",
-    "masterPlanUrl": "/masterplans/telal-shores.svg"
-  },
-  {
-    "slug": "oak-residences",
-    "name": "Oak Residences (Stone Park)",
-    "destination": "new-cairo",
-    "lat": 30.012,
-    "lng": 31.425,
-    "developer": "Roya Developments",
-    "developerSlug": "roya-developments",
-    "priceFrom": 10.6,
-    "deliveryYear": 2027,
-    "status": "Off-Plan",
-    "beachfront": false,
-    "types": [
-      "Apartment",
-      "Duplex"
-    ],
-    "amenities": [
-      "The Hills at Stone Park",
-      "33 Acres Masterplan (17% Footprint)",
-      "Only 15 Buildings (G+5)",
-      "Adjacent to West Golf & Katameya Heights",
-      "Clubhouse"
-    ],
-    "hero": "/projects/oak-residences/1.jpg",
-    "gallery": [
-      "/projects/oak-residences/1.jpg",
-      "/projects/oak-residences/2.jpg",
-      "/projects/oak-residences/3.jpg",
-      "/projects/oak-residences/4.jpg",
-      "/projects/oak-residences/5.jpg"
-    ],
-    "blurb": "Oak Residences (The Hills at Stone Park) by Roya Developments is an exclusive 11-acre boutique residential enclave in 5th Settlement featuring G+5 apartment buildings.",
-    "highlights": [
-      "Boutique 15 Buildings Enclave",
-      "Extension of Stone Park & West Golf",
-      "5% Down Payment over 10 Years"
-    ],
-    "paymentPlan": "5% DP over 10 yrs",
-    "masterPlanUrl": "/masterplans/oak-residences.svg"
-  },
-  {
     "slug": "swanlake-residences-new-cairo",
     "name": "SwanLake Residences (New Cairo)",
     "destination": "new-cairo",
@@ -16525,9 +15430,9 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
+      "Standalone Villa",
       "Townhouse",
-      "Standalone Villa"
+      "Apartment"
     ],
     "amenities": [
       "66 Feddans Masterplan",
@@ -16960,8 +15865,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Standalone Villa"
+      "Standalone Villa",
+      "Apartment"
     ],
     "amenities": [
       "24/7 Security",
@@ -16995,8 +15900,8 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Office",
-      "Clinic"
+      "Clinic",
+      "Office"
     ],
     "amenities": [
       "24/7 Security",
@@ -17035,10 +15940,10 @@ export const compoundsGenerated: Compound[] = [
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment",
-      "Townhouse",
+      "Standalone Villa",
       "Twin House",
-      "Standalone Villa"
+      "Townhouse",
+      "Apartment"
     ],
     "amenities": [
       "Central Park View",
@@ -17078,7 +15983,6 @@ export const compoundsGenerated: Compound[] = [
     "deliveryYear": 2026,
     "paymentPlan": "10% down + 5% over 8 yrs (Apartments/iVillas) · 20% down + 5% over 7 yrs (Villas)",
     "types": [
-      "Apartment",
       "Duplex",
       "Townhouse",
       "Standalone Villa"
@@ -17116,5 +16020,315 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/Masterplans/1.1.jpg",
     "lat": 30.055,
     "lng": 31.492
-  }
+  },
+  {
+    "slug": "talda",
+    "name": "Talda",
+    "developer": "Housing and Development Properties (HDP)",
+    "developerSlug": "housing-and-development-properties-hdp",
+    "destination": "mostakbal-city",
+    "city": "Mostakbal City, Cairo, Egypt",
+    "priceFrom": 5.5,
+    "unitSizes": "89–295 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2029,
+    "paymentPlan": "10% Down Payment · 9 Years Installments",
+    "types": [
+      "Apartment",
+      "Townhouse"
+    ],
+    "areaSize": "30 acres",
+    "blurb": "Talda by Housing and Development Properties (HDP) is a 30-acre residential compound in Mostakbal City with 250 units: semi-finished apartments and core & shell townhouses, a 1,900 m² clubhouse and 2 swimming pools. Delivery in 3 years.",
+    "amenities": [],
+    "hero": "/destinations/al-mostakbal-city.jpeg",
+    "gallery": [
+      "/destinations/al-mostakbal-city.jpeg"
+    ]
+  },
+  {
+    "slug": "square-one",
+    "name": "Square One",
+    "developer": "Housing and Development Properties (HDP)",
+    "developerSlug": "housing-and-development-properties-hdp",
+    "destination": "new-cairo",
+    "city": "New Cairo, Cairo, Egypt",
+    "priceFrom": 11.3,
+    "unitSizes": "78–240 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2028,
+    "paymentPlan": "10% Down Payment · 8 Years Installments",
+    "types": [
+      "Apartment",
+      "Duplex"
+    ],
+    "areaSize": "10 acres",
+    "blurb": "Square One (SQ1) by Housing and Development Properties (HDP) is a 10-acre fully finished compound of 305 apartments and duplexes in New Cairo, minutes from 5A and Cairo Festival City. Delivery in 2 years.",
+    "amenities": [],
+    "hero": "/destinations/new-cairo.jpg",
+    "gallery": [
+      "/destinations/new-cairo.jpg"
+    ]
+  },
+  {
+    "slug": "the-gray-hdp",
+    "name": "The Gray (HDP)",
+    "developer": "Housing and Development Properties (HDP)",
+    "developerSlug": "housing-and-development-properties-hdp",
+    "destination": "new-cairo",
+    "city": "New Cairo, Cairo, Egypt",
+    "priceFrom": 4.7,
+    "unitSizes": "21–592 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2028,
+    "paymentPlan": "20% Down Payment · 4 Years Installments",
+    "types": [
+      "Office",
+      "Clinic",
+      "Retail"
+    ],
+    "blurb": "The Gray by Housing and Development Properties (HDP) is a commercial building in New Cairo (G+4, 2 basements) with offices, clinics, poly clinics and a bank unit. Delivery in 1.5 years.",
+    "amenities": [],
+    "hero": "/destinations/new-cairo.jpg",
+    "gallery": [
+      "/destinations/new-cairo.jpg"
+    ]
+  },
+  {
+    "slug": "grand-lane",
+    "name": "Grand Lane",
+    "developer": "Housing and Development Properties (HDP)",
+    "developerSlug": "housing-and-development-properties-hdp",
+    "destination": "6th-settlement",
+    "city": "6th Settlement, Cairo, Egypt",
+    "priceFrom": 4.9,
+    "unitSizes": "68–251 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2030,
+    "paymentPlan": "5% + 5% Down Payment · 8 or 10 Years Installments",
+    "types": [
+      "Apartment",
+      "Townhouse",
+      "Standalone Villa"
+    ],
+    "areaSize": "98 acres",
+    "blurb": "Grand Lane by Housing and Development Properties (HDP) is a 98-acre compound in the 6th Settlement with semi-finished apartments and core & shell townhouses and standalone villas, a 1.7 km jogging lane and a beach swimming pool. Delivery in 4 years.",
+    "amenities": [],
+    "hero": "/destinations/new-cairo.jpg",
+    "gallery": [
+      "/destinations/new-cairo.jpg"
+    ]
+  },
+  {
+    "slug": "terrace-sheikh-zayed",
+    "name": "Terrace",
+    "developer": "Housing and Development Properties (HDP)",
+    "developerSlug": "housing-and-development-properties-hdp",
+    "destination": "sheikh-zayed",
+    "city": "Sheikh Zayed, Giza, Egypt",
+    "priceFrom": 10.3,
+    "unitSizes": "140–188 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2027,
+    "paymentPlan": "10% Down Payment · 5 Years Installments",
+    "types": [
+      "Apartment"
+    ],
+    "areaSize": "31 acres",
+    "blurb": "Terrace by Housing and Development Properties (HDP) is a 31-acre compound in Sheikh Zayed with semi-finished 3-bedroom apartments (140-188 m²), a 2,000 m² clubhouse and two commercial strips. Delivery in 6 months. A commercial phase, Terrace Plaza, is sold separately.",
+    "amenities": [],
+    "hero": "/destinations/zayed.jpg",
+    "gallery": [
+      "/destinations/zayed.jpg"
+    ]
+  },
+  {
+    "slug": "club-hills-residence",
+    "name": "Club Hills Residence",
+    "developer": "Housing and Development Properties (HDP)",
+    "developerSlug": "housing-and-development-properties-hdp",
+    "destination": "northern-expansion",
+    "city": "Northern Expansion, New Cairo, Egypt",
+    "priceFrom": 8.7,
+    "unitSizes": "109–245 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2028,
+    "paymentPlan": "10% Down Payment · 8 Years Installments",
+    "types": [
+      "Apartment",
+      "Townhouse",
+      "Duplex"
+    ],
+    "areaSize": "30 acres",
+    "blurb": "Club Hills Residence by Housing and Development Properties (HDP) is a 30-acre compound with semi-finished apartments and lofts and core & shell townhouses, with a river walk, water features and a sporting club protocol. Delivery in 2 years.",
+    "amenities": [],
+    "hero": "/destinations/new-zayed.jpg",
+    "gallery": [
+      "/destinations/new-zayed.jpg"
+    ]
+  },
+  {
+    "slug": "the-island-marina-5",
+    "name": "The Island Marina 5",
+    "developer": "Housing and Development Properties (HDP)",
+    "developerSlug": "housing-and-development-properties-hdp",
+    "destination": "new-alamein",
+    "city": "Marina 5, Al Alamein, North Coast, Egypt",
+    "priceFrom": 10.1,
+    "unitSizes": "35–94 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2028,
+    "paymentPlan": "15% Down Payment · 4 Years Installments",
+    "types": [
+      "Apartment",
+      "Chalet"
+    ],
+    "areaSize": "21 acres",
+    "beachfront": true,
+    "blurb": "The Island Marina 5 by Housing and Development Properties (HDP) is a 21-acre fully finished waterfront project at Marina 5, Al Alamein, with studios, 1 and 2 bedroom units, 150 m of beachfront, a private beach and a marina. Delivery in 2 years.",
+    "amenities": [],
+    "hero": "/destinations/new-alamein/hero-1.jpg",
+    "gallery": [
+      "/destinations/new-alamein/hero-1.jpg"
+    ]
+  },
+  {
+    "slug": "naia-west",
+    "name": "NAIA West",
+    "developer": "Naia Developments",
+    "developerSlug": "naia-developments",
+    "destination": "new-zayed",
+    "city": "New Zayed, Giza, Egypt",
+    "priceFrom": 7.3,
+    "unitSizes": "135–475 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2027,
+    "paymentPlan": "5% Down Payment · 5% after 3 Months · 10 Years Installments",
+    "types": [
+      "Apartment",
+      "Townhouse",
+      "Twin House",
+      "Standalone Villa"
+    ],
+    "blurb": "NAIA West by Naia Developments is a residential project in New Zayed, directly in front of Sphinx International Airport, with apartments, townhouses, twin houses and standalone villas. Villa delivery is within 6 months to 1 year or in 3 years, depending on the release; Phase Two (Crystal Lagoon view) delivers in 1 to 1.5 years.",
+    "amenities": [],
+    "hero": "/destinations/new-zayed.jpg",
+    "gallery": [
+      "/destinations/new-zayed.jpg"
+    ]
+  },
+  {
+    "slug": "katameya-forty",
+    "name": "Katameya Forty",
+    "developer": "Katameya Group",
+    "developerSlug": "katameya-group",
+    "destination": "new-cairo",
+    "city": "New Cairo, Cairo, Egypt",
+    "priceFrom": 12.7,
+    "unitSizes": "90–227 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2030,
+    "paymentPlan": "5% + 5% Down Payment · 8 Years Installments",
+    "types": [
+      "Apartment",
+      "Penthouse"
+    ],
+    "areaSize": "37 acres",
+    "blurb": "Katameya Forty by Katameya Group is a 37-acre fully finished compound in New Cairo (ACs and smart home included) with 1 to 4 bedroom apartments and penthouses. Delivery in 4 years.",
+    "amenities": [],
+    "hero": "/destinations/new-cairo.jpg",
+    "gallery": [
+      "/destinations/new-cairo.jpg"
+    ]
+  },
+  {
+    "slug": "capital-gardens",
+    "name": "Capital Gardens",
+    "developer": "Palm Hills Developments",
+    "developerSlug": "palm-hills-developments",
+    "destination": "new-cairo",
+    "city": "New Cairo, Cairo, Egypt",
+    "priceFrom": 11.88,
+    "unitSizes": "106–152 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2028,
+    "paymentPlan": "See availability",
+    "types": [
+      "Apartment"
+    ],
+    "blurb": "Capital Gardens by Palm Hills Developments, Phase 2, New Cairo. Four apartments are currently available (2 and 3 bedrooms, 106-152 m², core & shell, planned delivery Dec 2028).",
+    "amenities": [],
+    "hero": "/destinations/new-cairo.jpg",
+    "gallery": [
+      "/destinations/new-cairo.jpg"
+    ]
+  },
+  {
+    "slug": "eastshire",
+    "name": "Eastshire",
+    "developer": "Al Qamzi Developments",
+    "developerSlug": "al-qamzi-developments",
+    "destination": "new-cairo",
+    "city": "New Cairo, Cairo, Egypt",
+    "priceFrom": 23.06,
+    "unitSizes": "166–285 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2027,
+    "paymentPlan": "10% Down Payment · 7 Years Installments",
+    "types": [
+      "Townhouse"
+    ],
+    "blurb": "Eastshire by Al Qamzi Developments is a townhouse project in New Cairo. Six core & shell townhouses (166-285 m²) are available, delivery in 1 year, 10% down payment over 7 years, maintenance 8%.",
+    "amenities": [],
+    "hero": "/destinations/new-cairo.jpg",
+    "gallery": [
+      "/destinations/new-cairo.jpg"
+    ]
+  },
+  {
+    "slug": "cityzen",
+    "name": "Cityzen",
+    "developer": "Al Qamzi Developments",
+    "developerSlug": "al-qamzi-developments",
+    "destination": "mostakbal-city",
+    "city": "Mostakbal City, Cairo, Egypt",
+    "priceFrom": 6.1,
+    "unitSizes": "125–275 m²",
+    "status": "Off-Plan",
+    "deliveryYear": 2029,
+    "paymentPlan": "6, 8 or 12 Years Installments",
+    "types": [
+      "Apartment",
+      "Townhouse",
+      "Standalone Villa"
+    ],
+    "blurb": "Cityzen by Al Qamzi Developments is a residential project in Mostakbal City with 2 and 3 bedroom apartments, lofts and penthouses, townhouses and standalone villas (125-275 m²). Prices depend on the payment plan (6, 8 or 12 years).",
+    "amenities": [],
+    "hero": "/destinations/al-mostakbal-city.jpeg",
+    "gallery": [
+      "/destinations/al-mostakbal-city.jpeg"
+    ]
+  },
+  {
+    "slug": "kasakoun",
+    "name": "Kasakoun Hotel Residences",
+    "developer": "Ajna Developments",
+    "developerSlug": "ajna-developments",
+    "destination": "ain-sokhna",
+    "lat": 29.58,
+    "lng": 32.35,
+    "city": "Galala Marina, Ain Sokhna, Suez, Egypt",
+    "priceFrom": 4.2,
+    "status": "Off-Plan",
+    "deliveryYear": 2030,
+    "paymentPlan": "10% Down Payment · 9 Years Installments",
+    "types": [
+      "Apartment"
+    ],
+    "blurb": "Kasakoun Hotel Residences is a hotel-serviced residence inside Carnelia, Ain Sokhna (Galala Marina area) by Ajna Developments, managed by Prime Hospitality. Fully finished serviced apartments with central ACs in a G+5 hotel building with 40 units per floor. Delivery in 4 years.",
+    "amenities": [],
+    "hero": "/destinations/ain-sokhna/hero-1.jpg",
+    "gallery": [
+      "/destinations/ain-sokhna/hero-1.jpg"
+    ]
+  },
 ];

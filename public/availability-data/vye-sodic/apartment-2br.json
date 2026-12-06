@@ -8,8 +8,11 @@
     "view": "",
     "priceEGP": 17372000,
     "status": "Available",
-    "cluster": "VYE 02",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 49.92,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -21,8 +24,11 @@
     "view": "",
     "priceEGP": 20017000,
     "status": "Available",
-    "cluster": "VYE 02",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 59.09,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -34,8 +40,11 @@
     "view": "",
     "priceEGP": 19819000,
     "status": "Available",
-    "cluster": "VYE 02",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 60.24,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -47,8 +56,11 @@
     "view": "",
     "priceEGP": 22007000,
     "status": "Available",
-    "cluster": "VYE 03",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 63.39,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -60,8 +72,11 @@
     "view": "",
     "priceEGP": 17701000,
     "status": "Available",
-    "cluster": "VYE 03",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 49.92,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -73,8 +88,11 @@
     "view": "",
     "priceEGP": 17249000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 49.92,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -86,8 +104,11 @@
     "view": "",
     "priceEGP": 17251000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 49.92,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -99,8 +120,11 @@
     "view": "",
     "priceEGP": 20584000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 49.91536827,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -112,7 +136,11 @@
     "view": "",
     "priceEGP": 15889000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -124,7 +152,11 @@
     "view": "",
     "priceEGP": 16749000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -136,7 +168,11 @@
     "view": "",
     "priceEGP": 16893000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -148,8 +184,11 @@
     "view": "",
     "priceEGP": 21368000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 49.91536827,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -161,7 +200,11 @@
     "view": "",
     "priceEGP": 17040000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -173,8 +216,11 @@
     "view": "",
     "priceEGP": 17668000,
     "status": "Available",
-    "cluster": "VYE 04",
+    "cluster": "VYE",
+    "deliveryNote": "None",
     "gardenAreaSqm": 62.39,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   }
 ]

@@ -6,10 +6,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 154,
     "view": "",
-    "priceEGP": 25692000,
+    "priceEGP": 26157000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-2",
@@ -18,10 +21,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 176,
     "view": "",
-    "priceEGP": 31281000,
+    "priceEGP": 31849000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-3",
@@ -30,10 +36,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 122,
     "view": "",
-    "priceEGP": 21067000,
+    "priceEGP": 21446000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-4",
@@ -42,10 +51,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 129.5,
     "view": "",
-    "priceEGP": 23172000,
+    "priceEGP": 23590000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-5",
@@ -54,10 +66,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 183.5,
     "view": "",
-    "priceEGP": 32589000,
+    "priceEGP": 33181000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-6",
@@ -66,10 +81,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 158,
     "view": "",
-    "priceEGP": 25830000,
+    "priceEGP": 26298000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-7",
@@ -78,10 +96,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 117,
     "view": "",
-    "priceEGP": 19270000,
+    "priceEGP": 19617000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-8",
@@ -90,10 +111,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 117,
     "view": "",
-    "priceEGP": 19270000,
+    "priceEGP": 19617000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-9",
@@ -102,11 +126,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 95.5,
     "view": "",
-    "priceEGP": 19776000,
+    "priceEGP": 20132000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Jun 2027",
-    "gardenAreaSqm": 44.5
+    "gardenAreaSqm": 44.5,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-10",
@@ -115,10 +141,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 122,
     "view": "",
-    "priceEGP": 21266000,
+    "priceEGP": 21649000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-11",
@@ -127,10 +156,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 156,
     "view": "",
-    "priceEGP": 26019000,
+    "priceEGP": 26490000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-12",
@@ -139,10 +171,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 122,
     "view": "",
-    "priceEGP": 20867000,
+    "priceEGP": 21243000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-13",
@@ -151,10 +186,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 158,
     "view": "",
-    "priceEGP": 25830000,
+    "priceEGP": 26298000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-14",
@@ -163,10 +201,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 158,
     "view": "",
-    "priceEGP": 25830000,
+    "priceEGP": 26298000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-15",
@@ -175,10 +216,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 154,
     "view": "",
-    "priceEGP": 25692000,
+    "priceEGP": 26157000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-16",
@@ -187,10 +231,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 176,
     "view": "",
-    "priceEGP": 31281000,
+    "priceEGP": 31849000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-17",
@@ -199,10 +246,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 127,
     "view": "",
-    "priceEGP": 22735000,
+    "priceEGP": 23145000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-18",
@@ -211,10 +261,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 129.5,
     "view": "",
-    "priceEGP": 23172000,
+    "priceEGP": 23590000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-19",
@@ -223,10 +276,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 183.5,
     "view": "",
-    "priceEGP": 32589000,
+    "priceEGP": 33181000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-20",
@@ -235,10 +291,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 158,
     "view": "",
-    "priceEGP": 25830000,
+    "priceEGP": 26298000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-21",
@@ -247,10 +306,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 117,
     "view": "",
-    "priceEGP": 19270000,
+    "priceEGP": 19617000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Jun 2027"
+    "deliveryNote": "Jun 2027",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-22",
@@ -259,10 +321,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 163,
     "view": "",
-    "priceEGP": 27160000,
+    "priceEGP": 27652000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-23",
@@ -271,10 +336,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-24",
@@ -283,10 +351,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-25",
@@ -295,10 +366,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-26",
@@ -307,10 +381,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-27",
@@ -319,10 +396,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-28",
@@ -331,10 +411,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 163,
     "view": "",
-    "priceEGP": 27690000,
+    "priceEGP": 28192000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-29",
@@ -343,10 +426,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 124.5,
     "view": "",
-    "priceEGP": 20470000,
+    "priceEGP": 20839000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-30",
@@ -355,10 +441,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 124.5,
     "view": "",
-    "priceEGP": 20470000,
+    "priceEGP": 20839000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-31",
@@ -367,10 +456,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 169,
     "view": "",
-    "priceEGP": 27590000,
+    "priceEGP": 28091000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-32",
@@ -379,10 +471,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 207.5,
     "view": "",
-    "priceEGP": 36774000,
+    "priceEGP": 37443000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-33",
@@ -391,10 +486,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 139,
     "view": "",
-    "priceEGP": 24828000,
+    "priceEGP": 25276000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-34",
@@ -403,10 +501,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 122,
     "view": "",
-    "priceEGP": 21066000,
+    "priceEGP": 21445000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-35",
@@ -415,10 +516,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 139.5,
     "view": "",
-    "priceEGP": 24915000,
+    "priceEGP": 25365000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-36",
@@ -427,10 +531,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 193,
     "view": "",
-    "priceEGP": 34246000,
+    "priceEGP": 34869000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-37",
@@ -439,10 +546,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 184,
     "view": "",
-    "priceEGP": 29990000,
+    "priceEGP": 30535000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-38",
@@ -451,10 +561,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 125,
     "view": "",
-    "priceEGP": 20550000,
+    "priceEGP": 20920000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-39",
@@ -463,10 +576,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 163,
     "view": "",
-    "priceEGP": 27160000,
+    "priceEGP": 27652000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-40",
@@ -475,10 +591,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-41",
@@ -487,10 +606,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-42",
@@ -499,10 +621,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-43",
@@ -511,10 +636,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-44",
@@ -523,10 +651,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 94,
     "view": "",
-    "priceEGP": 15745000,
+    "priceEGP": 16026000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-45",
@@ -535,10 +666,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 163,
     "view": "",
-    "priceEGP": 27690000,
+    "priceEGP": 28192000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-46",
@@ -547,10 +681,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 124.5,
     "view": "",
-    "priceEGP": 20470000,
+    "priceEGP": 20839000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-47",
@@ -559,10 +696,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 124.5,
     "view": "",
-    "priceEGP": 20470000,
+    "priceEGP": 20839000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-48",
@@ -571,10 +711,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 169,
     "view": "",
-    "priceEGP": 27590000,
+    "priceEGP": 28091000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-49",
@@ -583,10 +726,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 139,
     "view": "",
-    "priceEGP": 24828000,
+    "priceEGP": 25276000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-50",
@@ -595,10 +741,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 84.5,
     "view": "",
-    "priceEGP": 14070000,
+    "priceEGP": 14321000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-51",
@@ -607,10 +756,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 122,
     "view": "",
-    "priceEGP": 21066000,
+    "priceEGP": 21445000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-52",
@@ -619,10 +771,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 139.5,
     "view": "",
-    "priceEGP": 24915000,
+    "priceEGP": 25365000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-53",
@@ -631,10 +786,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 193,
     "view": "",
-    "priceEGP": 34246000,
+    "priceEGP": 34869000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-54",
@@ -643,10 +801,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 184,
     "view": "",
-    "priceEGP": 29990000,
+    "priceEGP": 30535000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-55",
@@ -655,10 +816,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 125,
     "view": "",
-    "priceEGP": 20550000,
+    "priceEGP": 20920000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-56",
@@ -667,10 +831,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 102,
     "view": "",
-    "priceEGP": 16870000,
+    "priceEGP": 17172000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-57",
@@ -679,11 +846,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 101.5,
     "view": "",
-    "priceEGP": 20958000,
+    "priceEGP": 21335000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 47
+    "gardenAreaSqm": 47,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-58",
@@ -692,11 +861,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 68,
     "view": "",
-    "priceEGP": 13030000,
+    "priceEGP": 13261000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 20
+    "gardenAreaSqm": 20,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-59",
@@ -705,11 +876,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 101.5,
     "view": "",
-    "priceEGP": 20958000,
+    "priceEGP": 21335000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 47
+    "gardenAreaSqm": 47,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-60",
@@ -718,11 +891,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 98,
     "view": "",
-    "priceEGP": 17830000,
+    "priceEGP": 18150000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 20
+    "gardenAreaSqm": 20,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-61",
@@ -731,11 +906,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 98,
     "view": "",
-    "priceEGP": 17830000,
+    "priceEGP": 18150000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 20
+    "gardenAreaSqm": 20,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-62",
@@ -744,11 +921,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 130,
     "view": "",
-    "priceEGP": 23750000,
+    "priceEGP": 24180000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 30
+    "gardenAreaSqm": 30,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-63",
@@ -757,11 +936,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 133,
     "view": "",
-    "priceEGP": 27529000,
+    "priceEGP": 28028000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 56.5
+    "gardenAreaSqm": 56.5,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-64",
@@ -770,11 +951,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 107,
     "view": "",
-    "priceEGP": 20854000,
+    "priceEGP": 21229000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 24
+    "gardenAreaSqm": 24,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-65",
@@ -783,10 +966,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 83.5,
     "view": "",
-    "priceEGP": 14667000,
+    "priceEGP": 14928000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-66",
@@ -795,10 +981,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 84.5,
     "view": "",
-    "priceEGP": 14070000,
+    "priceEGP": 14321000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-67",
@@ -807,10 +996,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 122,
     "view": "",
-    "priceEGP": 21266000,
+    "priceEGP": 21649000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-68",
@@ -819,10 +1011,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 84.5,
     "view": "",
-    "priceEGP": 14070000,
+    "priceEGP": 14321000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
-    "deliveryNote": "Dec 2028"
+    "deliveryNote": "Dec 2028",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-69",
@@ -831,11 +1026,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 123,
     "view": "",
-    "priceEGP": 25565000,
+    "priceEGP": 26027000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 53
+    "gardenAreaSqm": 53,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-70",
@@ -844,11 +1041,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 140,
     "view": "",
-    "priceEGP": 25590000,
+    "priceEGP": 26054000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 33
+    "gardenAreaSqm": 33,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-71",
@@ -857,11 +1056,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 99,
     "view": "",
-    "priceEGP": 17990000,
+    "priceEGP": 18313000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 20
+    "gardenAreaSqm": 20,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "phnc-commercial-72",
@@ -870,10 +1071,12 @@
     "finishing": "Core & Shell",
     "areaSqm": 76,
     "view": "",
-    "priceEGP": 14310000,
+    "priceEGP": 14565000,
     "status": "Available",
     "cluster": "Palmet New Cairo",
     "deliveryNote": "Dec 2028",
-    "gardenAreaSqm": 20
+    "gardenAreaSqm": 20,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

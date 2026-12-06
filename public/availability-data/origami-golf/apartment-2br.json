@@ -1,0 +1,30 @@
+[
+  {
+    "id": "origami-golf-1",
+    "unitNo": "Origami Golf - 92 - 04 - 52A",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 114.66,
+    "view": "",
+    "priceEGP": 13635411.92,
+    "status": "Available",
+    "cluster": "04",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "5"
+  },
+  {
+    "id": "origami-golf-2",
+    "unitNo": "Origami Golf - 92 - 06 - 22A",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 114.66,
+    "view": "",
+    "priceEGP": 13766521.65,
+    "status": "Available",
+    "cluster": "06",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "2"
+  }
+]

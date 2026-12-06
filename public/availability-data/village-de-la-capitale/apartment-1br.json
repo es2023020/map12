@@ -6,11 +6,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 61.5,
     "view": "",
-    "priceEGP": 7791000,
+    "priceEGP": 7928000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
     "deliveryNote": "Jun 2031",
-    "gardenAreaSqm": 17.5
+    "gardenAreaSqm": 17.5,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "village-de-la-capitale-4",
@@ -19,11 +21,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 62.5,
     "view": "",
-    "priceEGP": 7999000,
+    "priceEGP": 8140000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
     "deliveryNote": "Jun 2031",
-    "gardenAreaSqm": 16
+    "gardenAreaSqm": 16,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "village-de-la-capitale-6",
@@ -32,10 +36,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 61.5,
     "view": "",
-    "priceEGP": 7145000,
+    "priceEGP": 7271000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
-    "deliveryNote": "Jun 2031"
+    "deliveryNote": "Jun 2031",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "village-de-la-capitale-10",
@@ -44,10 +51,13 @@
     "finishing": "Core & Shell",
     "areaSqm": 61.5,
     "view": "",
-    "priceEGP": 7145000,
+    "priceEGP": 7271000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
-    "deliveryNote": "Jun 2031"
+    "deliveryNote": "Jun 2031",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "village-de-la-capitale-14",
@@ -56,45 +66,57 @@
     "finishing": "Core & Shell",
     "areaSqm": 61.5,
     "view": "",
-    "priceEGP": 7145000,
+    "priceEGP": 7271000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
-    "deliveryNote": "Jun 2031"
+    "deliveryNote": "Jun 2031",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "village-de-la-capitale-17",
+    "id": "village-de-la-capitale-16",
     "unitNo": "VDLC-BLC-3853",
     "beds": 1,
     "finishing": "Core & Shell",
     "areaSqm": 61.5,
     "view": "",
-    "priceEGP": 7145000,
+    "priceEGP": 7271000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
-    "deliveryNote": "Jun 2031"
+    "deliveryNote": "Jun 2031",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "village-de-la-capitale-21",
+    "id": "village-de-la-capitale-20",
     "unitNo": "VDLC-BLC-3863",
     "beds": 1,
     "finishing": "Core & Shell",
     "areaSqm": 61.5,
     "view": "",
-    "priceEGP": 7145000,
+    "priceEGP": 7271000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
-    "deliveryNote": "Jun 2031"
+    "deliveryNote": "Jun 2031",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "village-de-la-capitale-25",
+    "id": "village-de-la-capitale-24",
     "unitNo": "VDLC-BLC-3873",
     "beds": 1,
     "finishing": "Core & Shell",
     "areaSqm": 61.5,
     "view": "",
-    "priceEGP": 7127000,
+    "priceEGP": 7253000,
     "status": "Available",
     "cluster": "VDLC_Phase 2",
-    "deliveryNote": "Jun 2031"
+    "deliveryNote": "Jun 2031",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

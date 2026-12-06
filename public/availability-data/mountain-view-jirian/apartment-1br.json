@@ -8,8 +8,11 @@
     "view": "West",
     "priceEGP": 8681153.46,
     "status": "Available",
-    "cluster": "NV1 CA",
-    "deliveryNote": "OFF PLAN - 4"
+    "cluster": "NV1",
+    "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-jirian-2",
@@ -20,7 +23,10 @@
     "view": "West",
     "priceEGP": 8681153.46,
     "status": "Available",
-    "cluster": "NV1 CA",
-    "deliveryNote": "OFF PLAN - 4"
+    "cluster": "NV1",
+    "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

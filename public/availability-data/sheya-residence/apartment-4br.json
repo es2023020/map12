@@ -8,6 +8,8 @@
     "view": "",
     "priceEGP": 19976023.1,
     "status": "Available",
+    "cluster": "216",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 74.45,
     "floor": "4"
   },
@@ -20,6 +22,8 @@
     "view": "",
     "priceEGP": 19208931.23,
     "status": "Available",
+    "cluster": "216",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 74.45,
     "floor": "4"
   },
@@ -32,6 +36,9 @@
     "view": "",
     "priceEGP": 18406249.09,
     "status": "Available",
+    "cluster": "213",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -43,6 +50,8 @@
     "view": "",
     "priceEGP": 19976023.1,
     "status": "Available",
+    "cluster": "213",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 74.45,
     "floor": "4"
   },
@@ -55,23 +64,13 @@
     "view": "",
     "priceEGP": 19208931.23,
     "status": "Available",
+    "cluster": "213",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 74.45,
     "floor": "4"
   },
   {
     "id": "sheya-residence-6",
-    "unitNo": "Sheya Residence - 86 - 214 - 42A",
-    "beds": 4,
-    "finishing": "Not specified",
-    "areaSqm": 218.68,
-    "view": "",
-    "priceEGP": 20878187.57,
-    "status": "Available",
-    "roofAreaSqm": 127.73,
-    "floor": "4"
-  },
-  {
-    "id": "sheya-residence-7",
     "unitNo": "Sheya Residence - 86 - 214 - 43A",
     "beds": 4,
     "finishing": "Not specified",
@@ -79,23 +78,13 @@
     "view": "",
     "priceEGP": 19976023.1,
     "status": "Available",
+    "cluster": "214",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 74.45,
     "floor": "4"
   },
   {
-    "id": "sheya-residence-8",
-    "unitNo": "Sheya Residence - 86 - 214 - 43B",
-    "beds": 4,
-    "finishing": "Not specified",
-    "areaSqm": 217.8,
-    "view": "",
-    "priceEGP": 19208931.23,
-    "status": "Available",
-    "roofAreaSqm": 74.45,
-    "floor": "4"
-  },
-  {
-    "id": "sheya-residence-9",
+    "id": "sheya-residence-7",
     "unitNo": "Sheya Residence - 86 - 215 - 23B",
     "beds": 4,
     "finishing": "Not specified",
@@ -103,10 +92,13 @@
     "view": "",
     "priceEGP": 18406249.09,
     "status": "Available",
+    "cluster": "215",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
-    "id": "sheya-residence-10",
+    "id": "sheya-residence-8",
     "unitNo": "Sheya Residence - 86 - 215 - 43A",
     "beds": 4,
     "finishing": "Not specified",
@@ -114,19 +106,9 @@
     "view": "",
     "priceEGP": 19976023.1,
     "status": "Available",
+    "cluster": "215",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 74.45,
     "floor": "4"
-  },
-  {
-    "id": "sheya-residence-11",
-    "unitNo": "Sheya Residence - 86 - 216 - 2A",
-    "beds": 4,
-    "finishing": "Not specified",
-    "areaSqm": 206.38,
-    "view": "",
-    "priceEGP": 19799190.89,
-    "status": "Available",
-    "gardenAreaSqm": 119.292,
-    "floor": "Ground"
   }
 ]

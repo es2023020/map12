@@ -973,6 +973,12 @@ function CalculatorPage() {
                       ))}
                     </div>
                   )}
+                  {selectedProject?.soldOut && (
+                    <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-700">
+                      This project is shown as sold out in the developer's Nov 2026 availability files.
+                      Prices here are indicative only.
+                    </div>
+                  )}
                   {selectedProject && (
                     <div className="rounded-xl border border-border/60 bg-secondary/40 px-4 py-3 text-sm space-y-1">
                       {activeUnitItem && (

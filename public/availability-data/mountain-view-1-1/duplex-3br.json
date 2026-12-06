@@ -1,6 +1,126 @@
 [
   {
-    "id": "mountain-view-1-1-11",
+    "id": "mountain-view-1-1-1",
+    "unitNo": "M-iV-A-219-A2-4",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "W",
+    "priceEGP": 17415570.32,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-2",
+    "unitNo": "M-iV-A-219-B2-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "W",
+    "priceEGP": 17415570.32,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-3",
+    "unitNo": "M-iV-A-219-B3-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "W",
+    "priceEGP": 17415570.32,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-4",
+    "unitNo": "M-iV-A-219-C2-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "W",
+    "priceEGP": 17415570.32,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-5",
+    "unitNo": "M-iV-A-219-C3-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "W",
+    "priceEGP": 17415570.32,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-6",
+    "unitNo": "M-iV-A-237-C3-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "N/NE",
+    "priceEGP": 18264282.33,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-7",
+    "unitNo": "M-iV-B-234-B2-4",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "NE",
+    "priceEGP": 18603767.13,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-8",
+    "unitNo": "M-iV-B-234-A3-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 140,
+    "view": "NE",
+    "priceEGP": 20335139.62,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-9",
     "unitNo": "M-iV-B-253-B4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,11 +128,14 @@
     "view": "E",
     "priceEGP": 21727584.64,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-12",
+    "id": "mountain-view-1-1-10",
     "unitNo": "M-iV-A-254-C2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -20,11 +143,14 @@
     "view": "E",
     "priceEGP": 22098237.73,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-13",
+    "id": "mountain-view-1-1-11",
     "unitNo": "M-iV-B-253-A2-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -32,11 +158,14 @@
     "view": "E",
     "priceEGP": 22098237.73,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-14",
+    "id": "mountain-view-1-1-12",
     "unitNo": "M-iV-B-253-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -44,11 +173,14 @@
     "view": "E",
     "priceEGP": 22099219.35,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-15",
+    "id": "mountain-view-1-1-13",
     "unitNo": "M-iV-B-255-A4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -56,11 +188,14 @@
     "view": "S",
     "priceEGP": 23472959.91,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-16",
+    "id": "mountain-view-1-1-14",
     "unitNo": "M-iV-A-254-B2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -68,11 +203,14 @@
     "view": "E",
     "priceEGP": 23479377.59,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-17",
+    "id": "mountain-view-1-1-15",
     "unitNo": "M-iV-B-256-A4-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -80,11 +218,14 @@
     "view": "N",
     "priceEGP": 23883646.86,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-18",
+    "id": "mountain-view-1-1-16",
     "unitNo": "M-iV-B-213-B4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -92,11 +233,14 @@
     "view": "SW",
     "priceEGP": 24053904.4,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-19",
+    "id": "mountain-view-1-1-17",
     "unitNo": "M-iV-B-255-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -104,11 +248,14 @@
     "view": "S",
     "priceEGP": 24053904.4,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-20",
+    "id": "mountain-view-1-1-18",
     "unitNo": "M-iV-A-232-A4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -116,11 +263,14 @@
     "view": "SE",
     "priceEGP": 24978790.16,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-21",
+    "id": "mountain-view-1-1-19",
     "unitNo": "M-iV-A-212-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -128,11 +278,14 @@
     "view": "SW",
     "priceEGP": 25286174.09,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-22",
+    "id": "mountain-view-1-1-20",
     "unitNo": "M-iV-A-212-C4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -140,11 +293,14 @@
     "view": "SW",
     "priceEGP": 25286174.09,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-23",
+    "id": "mountain-view-1-1-21",
     "unitNo": "M-iV-A-214-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -152,11 +308,14 @@
     "view": "SW",
     "priceEGP": 25286174.09,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-24",
+    "id": "mountain-view-1-1-22",
     "unitNo": "M-iV-A-219-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -164,11 +323,14 @@
     "view": "W",
     "priceEGP": 25286174.09,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-25",
+    "id": "mountain-view-1-1-23",
     "unitNo": "M-iV-A-219-C4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -176,11 +338,14 @@
     "view": "W",
     "priceEGP": 25286174.09,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-26",
+    "id": "mountain-view-1-1-24",
     "unitNo": "M-iV-A-231-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -188,11 +353,14 @@
     "view": "S/SE",
     "priceEGP": 25286174.09,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-27",
+    "id": "mountain-view-1-1-25",
     "unitNo": "M-iV-A-236-A4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -200,11 +368,14 @@
     "view": "SE",
     "priceEGP": 25661270.77,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-28",
+    "id": "mountain-view-1-1-26",
     "unitNo": "M-iV-B-255-B4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -212,11 +383,14 @@
     "view": "S",
     "priceEGP": 25729791.18,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-29",
+    "id": "mountain-view-1-1-27",
     "unitNo": "M-iV-B-256-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -224,11 +398,14 @@
     "view": "S",
     "priceEGP": 25729791.18,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-30",
+    "id": "mountain-view-1-1-28",
     "unitNo": "M-iV-A-232-C4-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -236,11 +413,14 @@
     "view": "SE",
     "priceEGP": 26002511.07,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-31",
+    "id": "mountain-view-1-1-29",
     "unitNo": "M-iV-A-231-C4-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -248,11 +428,14 @@
     "view": "N/NW",
     "priceEGP": 26116257.84,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-32",
+    "id": "mountain-view-1-1-30",
     "unitNo": "M-iV-B-253-A4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -260,11 +443,14 @@
     "view": "W",
     "priceEGP": 26222699.06,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-33",
+    "id": "mountain-view-1-1-31",
     "unitNo": "M-iV-B-253-B4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -272,11 +458,14 @@
     "view": "W",
     "priceEGP": 26222699.06,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-34",
+    "id": "mountain-view-1-1-32",
     "unitNo": "M-iV-B-256-B4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -284,11 +473,14 @@
     "view": "S",
     "priceEGP": 26222699.06,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-35",
+    "id": "mountain-view-1-1-33",
     "unitNo": "M-iV-A-219-A4-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -296,11 +488,14 @@
     "view": "E",
     "priceEGP": 26258044.5,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-36",
+    "id": "mountain-view-1-1-34",
     "unitNo": "M-iV-A-219-C4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -308,11 +503,14 @@
     "view": "E",
     "priceEGP": 26258044.5,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-37",
+    "id": "mountain-view-1-1-35",
     "unitNo": "M-iV-A-212-A4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -320,11 +518,14 @@
     "view": "SW",
     "priceEGP": 26305185.68,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-38",
+    "id": "mountain-view-1-1-36",
     "unitNo": "M-iV-A-214-A4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -332,11 +533,14 @@
     "view": "SW",
     "priceEGP": 26305185.68,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-39",
+    "id": "mountain-view-1-1-37",
     "unitNo": "M-iV-A-219-A4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -344,11 +548,14 @@
     "view": "W",
     "priceEGP": 26305185.68,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-40",
+    "id": "mountain-view-1-1-38",
     "unitNo": "M-iV-A-219-C4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -356,8 +563,41 @@
     "view": "W",
     "priceEGP": 26305185.68,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-39",
+    "unitNo": "M-iV-A-231-C4-4",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 250,
+    "view": "S/SE",
+    "priceEGP": 26305185.68,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-40",
+    "unitNo": "M-iV-A-235-C4-4",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 250,
+    "view": "SE",
+    "priceEGP": 26305185.68,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-41",
@@ -368,8 +608,11 @@
     "view": "SW",
     "priceEGP": 26318262.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-42",
@@ -380,8 +623,11 @@
     "view": "W",
     "priceEGP": 26318262.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-43",
@@ -392,8 +638,11 @@
     "view": "S/SE",
     "priceEGP": 26318262.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-44",
@@ -404,8 +653,11 @@
     "view": "SE",
     "priceEGP": 26318262.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-45",
@@ -416,11 +668,29 @@
     "view": "SW",
     "priceEGP": 26343751.37,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-46",
+    "unitNo": "M-iV-B-211-A4-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 250,
+    "view": "S",
+    "priceEGP": 26531520.93,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-47",
     "unitNo": "M-iV-A-231-C2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -428,20 +698,11 @@
     "view": "N/NW",
     "priceEGP": 26574426.61,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
-  },
-  {
-    "id": "mountain-view-1-1-47",
-    "unitNo": "M-iV-A-238-C2-2",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 240,
-    "view": "W",
-    "priceEGP": 26574426.61,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-48",
@@ -452,8 +713,11 @@
     "view": "SW",
     "priceEGP": 26682411.1,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-49",
@@ -464,8 +728,11 @@
     "view": "SE",
     "priceEGP": 26682411.1,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-50",
@@ -476,8 +743,11 @@
     "view": "SW",
     "priceEGP": 26712835.08,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-51",
@@ -488,8 +758,11 @@
     "view": "NW",
     "priceEGP": 26798738.44,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-52",
@@ -500,8 +773,11 @@
     "view": "E",
     "priceEGP": 26808152.9,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-53",
@@ -512,8 +788,11 @@
     "view": "W",
     "priceEGP": 26828175.47,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-54",
@@ -524,8 +803,11 @@
     "view": "NE",
     "priceEGP": 27026231.98,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-55",
@@ -536,8 +818,11 @@
     "view": "NE",
     "priceEGP": 27026231.98,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-56",
@@ -548,8 +833,11 @@
     "view": "NW",
     "priceEGP": 27139978.74,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-57",
@@ -560,8 +848,11 @@
     "view": "NW",
     "priceEGP": 27174196.65,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-58",
@@ -572,8 +863,11 @@
     "view": "NE",
     "priceEGP": 27189180.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-59",
@@ -584,8 +878,11 @@
     "view": "NE",
     "priceEGP": 27189180.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-60",
@@ -596,11 +893,29 @@
     "view": "NE",
     "priceEGP": 27189180.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-61",
+    "unitNo": "M-iV-A-254-A4-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 250,
+    "view": "W",
+    "priceEGP": 27260823.4,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-62",
     "unitNo": "M-iV-B-253-A4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -608,11 +923,14 @@
     "view": "W",
     "priceEGP": 27260823.4,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-62",
+    "id": "mountain-view-1-1-63",
     "unitNo": "M-iV-A-239-C2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -620,20 +938,11 @@
     "view": "NW",
     "priceEGP": 27281193.27,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
-  },
-  {
-    "id": "mountain-view-1-1-63",
-    "unitNo": "M-iV-B-211-A4-2",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 215,
-    "view": "N",
-    "priceEGP": 27367472.28,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-64",
@@ -644,8 +953,11 @@
     "view": "NW",
     "priceEGP": 27520217.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-65",
@@ -656,11 +968,44 @@
     "view": "NW",
     "priceEGP": 27520217.83,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-66",
+    "unitNo": "M-iV-A-232-A4-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 250,
+    "view": "NW",
+    "priceEGP": 27562603.73,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-67",
+    "unitNo": "M-iV-B-233-A4-1",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 250,
+    "view": "NE",
+    "priceEGP": 27562603.73,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-68",
     "unitNo": "M-iV-B-234-B4-4",
     "beds": 3,
     "finishing": "Not specified",
@@ -668,11 +1013,29 @@
     "view": "NE",
     "priceEGP": 27562603.73,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-67",
+    "id": "mountain-view-1-1-69",
+    "unitNo": "M-iV-B-252-A2-3",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 240,
+    "view": "South",
+    "priceEGP": 27600000,
+    "status": "Available",
+    "cluster": "MV The Park",
+    "deliveryNote": "EARLY DELIVERY - 12",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-70",
     "unitNo": "M-iV-A-232-B4-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -680,11 +1043,14 @@
     "view": "NW",
     "priceEGP": 27600829.24,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-68",
+    "id": "mountain-view-1-1-71",
     "unitNo": "M-iV-A-237-B2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -692,11 +1058,14 @@
     "view": "S/SW",
     "priceEGP": 27734701.88,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-69",
+    "id": "mountain-view-1-1-72",
     "unitNo": "M-iV-A-239-A2-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -704,11 +1073,14 @@
     "view": "NW",
     "priceEGP": 27752371.05,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-70",
+    "id": "mountain-view-1-1-73",
     "unitNo": "M-iV-A-219-B4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -716,11 +1088,14 @@
     "view": "E",
     "priceEGP": 27800004.26,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-71",
+    "id": "mountain-view-1-1-74",
     "unitNo": "M-iV-B-256-B4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -728,11 +1103,29 @@
     "view": "N",
     "priceEGP": 27887533.08,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-72",
+    "id": "mountain-view-1-1-75",
+    "unitNo": "M-iV-A-232-C4-4",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 250,
+    "view": "NW",
+    "priceEGP": 27939829.15,
+    "status": "Available",
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-1-1-76",
     "unitNo": "M-iV-A-239-A2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -740,23 +1133,14 @@
     "view": "NW",
     "priceEGP": 27981579.4,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-73",
-    "unitNo": "M-iV-A-237-A4-1",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 250,
-    "view": "N/NE",
-    "priceEGP": 28065570.96,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
-  },
-  {
-    "id": "mountain-view-1-1-74",
+    "id": "mountain-view-1-1-77",
     "unitNo": "M-iV-A-238-B2-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -764,11 +1148,14 @@
     "view": "W",
     "priceEGP": 28235328.27,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-75",
+    "id": "mountain-view-1-1-78",
     "unitNo": "M-iV-A-231-B4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -776,11 +1163,14 @@
     "view": "N/NW",
     "priceEGP": 28539366.08,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-76",
+    "id": "mountain-view-1-1-79",
     "unitNo": "M-iV-A-235-B4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -788,11 +1178,14 @@
     "view": "NW",
     "priceEGP": 28539366.08,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
+    "cluster": "MV The Park 2",
+    "deliveryNote": "READY TO MOVE - 9",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-77",
+    "id": "mountain-view-1-1-80",
     "unitNo": "M-iV-A-214-B4-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -800,37 +1193,14 @@
     "view": "NE",
     "priceEGP": 28785820.02,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9"
-  },
-  {
-    "id": "mountain-view-1-1-78",
-    "unitNo": "M-iV-A-231-A0-4",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 240,
-    "view": "S/SE",
-    "priceEGP": 30269634.56,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
+    "cluster": "MV The Park 2",
     "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 81.16
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-1-1-79",
-    "unitNo": "M-iV-B-213-B0-4",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 235,
-    "view": "SW",
-    "priceEGP": 30379201.09,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 91.76
-  },
-  {
-    "id": "mountain-view-1-1-80",
+    "id": "mountain-view-1-1-81",
     "unitNo": "M-iV-A-212-C0-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -838,22 +1208,11 @@
     "view": "SW",
     "priceEGP": 30468324.06,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
+    "cluster": "MV The Park 2",
     "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 94.3
-  },
-  {
-    "id": "mountain-view-1-1-81",
-    "unitNo": "M-iV-A-239-C0-4",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 235,
-    "view": "SE",
-    "priceEGP": 30672094.21,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 111.13
+    "gardenAreaSqm": 94.3,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "mountain-view-1-1-82",
@@ -864,47 +1223,10 @@
     "view": "SW",
     "priceEGP": 30737779.69,
     "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
+    "cluster": "MV The Park 2",
     "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 112.12
-  },
-  {
-    "id": "mountain-view-1-1-83",
-    "unitNo": "M-iV-A-237-C0-1",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 240,
-    "view": "N/NE",
-    "priceEGP": 31283041.74,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 54.58
-  },
-  {
-    "id": "mountain-view-1-1-84",
-    "unitNo": "M-iV-B-234-B0-4",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 235,
-    "view": "NE",
-    "priceEGP": 31593717.11,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 80.43
-  },
-  {
-    "id": "mountain-view-1-1-85",
-    "unitNo": "M-iV-A-237-A0-1",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 235,
-    "view": "N/NE",
-    "priceEGP": 32351126.32,
-    "status": "Available",
-    "cluster": "MV The Park 2 iVilla Park",
-    "deliveryNote": "READY TO MOVE - 9",
-    "gardenAreaSqm": 93.86
+    "gardenAreaSqm": 112.12,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

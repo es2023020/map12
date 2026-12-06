@@ -1,0 +1,18 @@
+[
+  {
+    "id": "sodic-east-1",
+    "unitNo": "03S-012-A",
+    "beds": 3,
+    "finishing": "Core & Shell",
+    "areaSqm": 245,
+    "view": "",
+    "priceEGP": 38834000,
+    "status": "Available",
+    "cluster": "SODIC EAST 1",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 319,
+    "floor": "G+1"
+  }
+]

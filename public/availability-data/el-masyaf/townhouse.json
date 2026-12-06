@@ -1,19 +1,21 @@
 [
   {
-    "id": "el-masyaf-1",
-    "unitNo": "ATOH5A01",
+    "id": "el-masyaf-26",
+    "unitNo": "LTOH0501",
     "beds": 0,
     "finishing": "Fully Finished",
-    "areaSqm": 232,
+    "areaSqm": 165,
     "view": "",
-    "priceEGP": 51692253.32,
+    "priceEGP": 36677847.38,
     "status": "Available",
-    "deliveryNote": "Nov 2028",
-    "landAreaSqm": 373.1,
-    "floor": "ارضي و أول"
+    "cluster": "MASYAF",
+    "deliveryNote": "May 2029",
+    "roofAreaSqm": 35,
+    "landAreaSqm": 208.6,
+    "floor": "أرضي و أول وغرف سطح"
   },
   {
-    "id": "el-masyaf-2",
+    "id": "el-masyaf-27",
     "unitNo": "ATOH5A02",
     "beds": 0,
     "finishing": "Fully Finished",
@@ -21,25 +23,27 @@
     "view": "",
     "priceEGP": 42457614.98,
     "status": "Available",
-    "deliveryNote": "Nov 2028",
+    "cluster": "MASYAF",
+    "deliveryNote": "May 2028",
     "landAreaSqm": 255.2,
-    "floor": "ارضي و أول"
+    "floor": "Ground + 1st"
   },
   {
-    "id": "el-masyaf-3",
-    "unitNo": "ATOH5A04",
+    "id": "el-masyaf-28",
+    "unitNo": "ATOH5A01",
     "beds": 0,
     "finishing": "Fully Finished",
     "areaSqm": 232,
     "view": "",
-    "priceEGP": 55596359.84,
+    "priceEGP": 51692253.32,
     "status": "Available",
-    "deliveryNote": "Nov 2028",
-    "landAreaSqm": 445.9,
-    "floor": "ارضي و أول"
+    "cluster": "MASYAF",
+    "deliveryNote": "May 2028",
+    "landAreaSqm": 373.1,
+    "floor": "Ground + 1st"
   },
   {
-    "id": "el-masyaf-4",
+    "id": "el-masyaf-29",
     "unitNo": "ATOH5B08",
     "beds": 0,
     "finishing": "Fully Finished",
@@ -47,8 +51,23 @@
     "view": "",
     "priceEGP": 52332578.21,
     "status": "Available",
-    "deliveryNote": "Nov 2028",
+    "cluster": "MASYAF",
+    "deliveryNote": "May 2028",
     "landAreaSqm": 389.7,
-    "floor": "ارضي و أول"
+    "floor": "Ground + 1st"
+  },
+  {
+    "id": "el-masyaf-30",
+    "unitNo": "ATOH5A04",
+    "beds": 0,
+    "finishing": "Fully Finished",
+    "areaSqm": 232,
+    "view": "",
+    "priceEGP": 55596359.84,
+    "status": "Available",
+    "cluster": "MASYAF",
+    "deliveryNote": "May 2028",
+    "landAreaSqm": 445.9,
+    "floor": "Ground + 1st"
   }
 ]

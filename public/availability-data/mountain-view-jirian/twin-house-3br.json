@@ -8,8 +8,9 @@
     "view": "West",
     "priceEGP": 23755780.78,
     "status": "Available",
-    "cluster": "BIV TW",
+    "cluster": "BIV",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 341.49
   },
@@ -22,8 +23,9 @@
     "view": "North",
     "priceEGP": 23916836.91,
     "status": "Available",
-    "cluster": "IV1 TW",
+    "cluster": "IV1",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 342.5
   }

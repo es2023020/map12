@@ -8,8 +8,10 @@
     "view": "South",
     "priceEGP": 27345304.21,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 279.86
   },
   {
@@ -21,8 +23,10 @@
     "view": "East",
     "priceEGP": 27345304.23,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 283.5
   },
   {
@@ -34,8 +38,10 @@
     "view": "East",
     "priceEGP": 27345304.24,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 285.72
   },
   {
@@ -47,8 +53,10 @@
     "view": "East",
     "priceEGP": 27345304.26,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 289.35
   },
   {
@@ -60,8 +68,10 @@
     "view": "East",
     "priceEGP": 27345304.27,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 289.41
   },
   {
@@ -73,8 +83,10 @@
     "view": "South",
     "priceEGP": 27345304.27,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 289.87
   },
   {
@@ -86,8 +98,10 @@
     "view": "West",
     "priceEGP": 29532928.62,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 291.55
   },
   {
@@ -99,8 +113,10 @@
     "view": "West",
     "priceEGP": 29532928.63,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 293.69
   },
   {
@@ -112,8 +128,10 @@
     "view": "North",
     "priceEGP": 29532928.64,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 294.61
   },
   {
@@ -125,8 +143,10 @@
     "view": "North",
     "priceEGP": 29532928.65,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 297.26
   },
   {
@@ -138,8 +158,10 @@
     "view": "North",
     "priceEGP": 29532928.69,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 302.7
   },
   {
@@ -151,8 +173,10 @@
     "view": "North",
     "priceEGP": 29532928.7,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 304.54
   },
   {
@@ -164,8 +188,10 @@
     "view": "East",
     "priceEGP": 31543386.12,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 279.6
   },
   {
@@ -177,8 +203,10 @@
     "view": "East",
     "priceEGP": 31543386.17,
     "status": "Available",
-    "cluster": "IV3 RV-E",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 287.06
   },
   {
@@ -190,8 +218,9 @@
     "view": "East",
     "priceEGP": 33142508.42,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 288.66
   },
@@ -204,8 +233,9 @@
     "view": "East",
     "priceEGP": 33142508.45,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 294.79
   },
@@ -218,8 +248,9 @@
     "view": "East",
     "priceEGP": 33142508.46,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 295.44
   },
@@ -232,8 +263,9 @@
     "view": "East",
     "priceEGP": 33142508.48,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 298.77
   },
@@ -246,8 +278,9 @@
     "view": "East",
     "priceEGP": 33142508.55,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 310.36
   },
@@ -260,8 +293,9 @@
     "view": "South",
     "priceEGP": 35155880.63,
     "status": "Available",
-    "cluster": "IL RV-D",
+    "cluster": "IL",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 376.4
   },
@@ -274,8 +308,9 @@
     "view": "West",
     "priceEGP": 35793909.12,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 292.8
   },
@@ -288,8 +323,9 @@
     "view": "West",
     "priceEGP": 35793909.13,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 294.65
   },
@@ -302,8 +338,9 @@
     "view": "North",
     "priceEGP": 35793909.18,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 302.58
   },
@@ -316,8 +353,9 @@
     "view": "West",
     "priceEGP": 35793909.19,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 303.05
   },
@@ -330,8 +368,9 @@
     "view": "West",
     "priceEGP": 35793909.2,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 305.38
   },
@@ -344,8 +383,9 @@
     "view": "West",
     "priceEGP": 35793909.21,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 305.84
   },
@@ -358,8 +398,9 @@
     "view": "West",
     "priceEGP": 35793909.26,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 313.57
   },
@@ -372,8 +413,9 @@
     "view": "North",
     "priceEGP": 35793909.62,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 372.63
   },
@@ -386,8 +428,9 @@
     "view": "East",
     "priceEGP": 38230583.62,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 283.97
   },
@@ -400,8 +443,9 @@
     "view": "East",
     "priceEGP": 38230583.63,
     "status": "Available",
-    "cluster": "IV3 RV-D",
+    "cluster": "IV3",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 285.79
   },
@@ -414,8 +458,9 @@
     "view": "South",
     "priceEGP": 40715572.31,
     "status": "Available",
-    "cluster": "IF2 RV-D",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 389.83
   },
@@ -428,13 +473,14 @@
     "view": "East",
     "priceEGP": 42751350.67,
     "status": "Available",
-    "cluster": "IF2 RV-D",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 40,
     "landAreaSqm": 353.09
   },
   {
-    "id": "mountain-view-jirian-173",
+    "id": "mountain-view-jirian-172",
     "unitNo": "IF2-RV-C-9-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -442,13 +488,14 @@
     "view": "East",
     "priceEGP": 49440337.09,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 370.98
   },
   {
-    "id": "mountain-view-jirian-174",
+    "id": "mountain-view-jirian-173",
     "unitNo": "IF2-RV-C-11-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -456,13 +503,14 @@
     "view": "East",
     "priceEGP": 49440337.09,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 370.98
   },
   {
-    "id": "mountain-view-jirian-175",
+    "id": "mountain-view-jirian-174",
     "unitNo": "IF2-RV-C-12-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -470,13 +518,14 @@
     "view": "East",
     "priceEGP": 49440337.09,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 370.98
   },
   {
-    "id": "mountain-view-jirian-176",
+    "id": "mountain-view-jirian-175",
     "unitNo": "IF2-RV-C-7-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -484,13 +533,14 @@
     "view": "East",
     "priceEGP": 49440337.38,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 410.26
   },
   {
-    "id": "mountain-view-jirian-177",
+    "id": "mountain-view-jirian-176",
     "unitNo": "IF2-RV-C-6-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -498,13 +548,14 @@
     "view": "East",
     "priceEGP": 49440337.39,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 411.83
   },
   {
-    "id": "mountain-view-jirian-179",
+    "id": "mountain-view-jirian-178",
     "unitNo": "IF2-RV-C-19-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -512,13 +563,14 @@
     "view": "East",
     "priceEGP": 51912353.93,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 369
   },
   {
-    "id": "mountain-view-jirian-180",
+    "id": "mountain-view-jirian-179",
     "unitNo": "IF2-RV-C-21-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -526,13 +578,14 @@
     "view": "East",
     "priceEGP": 51912353.93,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 369
   },
   {
-    "id": "mountain-view-jirian-181",
+    "id": "mountain-view-jirian-180",
     "unitNo": "IF2-RV-C-22-00-1",
     "beds": 3,
     "finishing": "Not specified",
@@ -540,8 +593,9 @@
     "view": "East",
     "priceEGP": 51912353.93,
     "status": "Available",
-    "cluster": "IF2 RV-C",
+    "cluster": "IF2",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 55,
     "landAreaSqm": 369
   }

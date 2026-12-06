@@ -10,6 +10,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -24,6 +25,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -38,6 +40,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -52,6 +55,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -66,6 +70,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -80,6 +85,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -94,6 +100,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -108,6 +115,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -122,6 +130,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -136,6 +145,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -150,6 +160,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -164,6 +175,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -178,6 +190,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -192,6 +205,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -206,6 +220,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -220,6 +235,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -234,6 +250,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -248,6 +265,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -262,6 +280,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -276,6 +295,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -290,6 +310,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
@@ -304,6 +325,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -317,6 +340,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -330,6 +355,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -343,6 +370,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -356,6 +385,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -369,6 +400,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -382,6 +415,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -395,6 +430,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -408,6 +445,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -421,6 +460,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -434,6 +475,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -447,6 +490,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -460,6 +505,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -473,6 +520,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -486,6 +535,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
@@ -499,10 +550,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 430
   },
   {
-    "id": "palm-hills-one-89",
+    "id": "palm-hills-one-86",
     "unitNo": "PH One-TIN2-495D-A",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -512,11 +565,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
   {
-    "id": "palm-hills-one-90",
+    "id": "palm-hills-one-87",
     "unitNo": "PH One-TIN2-495D-B",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -526,11 +580,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
   {
-    "id": "palm-hills-one-91",
+    "id": "palm-hills-one-88",
     "unitNo": "PH One-TIN2-496-A",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -540,11 +595,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   },
   {
-    "id": "palm-hills-one-92",
+    "id": "palm-hills-one-89",
     "unitNo": "PH One-TIN2-496-B",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -554,6 +610,7 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 114,
     "landAreaSqm": 370
   }

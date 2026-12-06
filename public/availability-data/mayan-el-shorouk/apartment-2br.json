@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mayan-el-shorouk-1",
+    "unitNo": "U-1",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 93,
+    "view": "",
+    "priceEGP": 7200000,
+    "status": "Available",
+    "gardenAreaSqm": 147,
+    "floor": "Ground"
+  },
+  {
+    "id": "mayan-el-shorouk-2",
+    "unitNo": "U-2",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 110,
+    "view": "",
+    "priceEGP": 7200000,
+    "status": "Available",
+    "gardenAreaSqm": 70,
+    "floor": "Ground"
+  },
+  {
+    "id": "mayan-el-shorouk-3",
+    "unitNo": "U-3",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 138,
+    "view": "",
+    "priceEGP": 8000000,
+    "status": "Available",
+    "gardenAreaSqm": 28,
+    "floor": "Ground"
+  },
+  {
+    "id": "mayan-el-shorouk-4",
+    "unitNo": "U-4",
+    "beds": 2,
+    "finishing": "Not specified",
+    "areaSqm": 160,
+    "view": "",
+    "priceEGP": 10300000,
+    "status": "Available",
+    "gardenAreaSqm": 68,
+    "floor": "Ground"
+  }
+]

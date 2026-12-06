@@ -1,6 +1,6 @@
 [
   {
-    "id": "mountain-view-jirian-178",
+    "id": "mountain-view-jirian-177",
     "unitNo": "IV1-RV-B-22-00-1",
     "beds": 5,
     "finishing": "Not specified",
@@ -8,8 +8,9 @@
     "view": "North",
     "priceEGP": 49623356.12,
     "status": "Available",
-    "cluster": "IV1 RV-B",
+    "cluster": "IV1",
     "deliveryNote": "OFF PLAN - 4",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 45,
     "landAreaSqm": 508.84
   }

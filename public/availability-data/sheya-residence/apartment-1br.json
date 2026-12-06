@@ -1,6 +1,6 @@
 [
   {
-    "id": "sheya-residence-12",
+    "id": "sheya-residence-9",
     "unitNo": "Sheya Residence - 86 - 217 - 4A",
     "beds": 1,
     "finishing": "Not specified",
@@ -8,7 +8,9 @@
     "view": "",
     "priceEGP": 7685657.47,
     "status": "Available",
+    "cluster": "217",
     "gardenAreaSqm": 114.617,
+    "roofAreaSqm": 0,
     "floor": "Ground"
   }
 ]

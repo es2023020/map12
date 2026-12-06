@@ -1,6 +1,6 @@
 [
   {
-    "id": "mountain-view-aliva-82",
+    "id": "mountain-view-aliva-59",
     "unitNo": "L-iV-54-A0-3",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,12 +8,14 @@
     "view": "East",
     "priceEGP": 22066307.37,
     "status": "Available",
-    "cluster": "Lagoon Park iV",
+    "cluster": "Lagoon Park",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 38
+    "gardenAreaSqm": 38,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-aliva-94",
+    "id": "mountain-view-aliva-68",
     "unitNo": "L-iV-34-B0-2",
     "beds": 3,
     "finishing": "Not specified",
@@ -21,34 +23,25 @@
     "view": "North",
     "priceEGP": 22421705.34,
     "status": "Available",
-    "cluster": "Lagoon Park iV",
+    "cluster": "Lagoon Park",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 56.05
+    "gardenAreaSqm": 56.05,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
-    "id": "mountain-view-aliva-135",
-    "unitNo": "L-iVGR2-42-A0-3",
+    "id": "mountain-view-aliva-102",
+    "unitNo": "L-iVGR2P-78-A0-3",
     "beds": 3,
     "finishing": "Not specified",
     "areaSqm": 230,
-    "view": "West",
-    "priceEGP": 26270876.38,
+    "view": "South",
+    "priceEGP": 30193738.13,
     "status": "Available",
-    "cluster": "Lagoon Park iVGR2",
+    "cluster": "Lagoon Park",
     "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 71.7
-  },
-  {
-    "id": "mountain-view-aliva-137",
-    "unitNo": "L-iVGR2-39-A0-3",
-    "beds": 3,
-    "finishing": "Not specified",
-    "areaSqm": 230,
-    "view": "North",
-    "priceEGP": 27339834.57,
-    "status": "Available",
-    "cluster": "Lagoon Park iVGR2",
-    "deliveryNote": "OFF PLAN - 3",
-    "gardenAreaSqm": 71.7
+    "gardenAreaSqm": 113.66,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

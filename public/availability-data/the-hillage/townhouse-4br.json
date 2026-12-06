@@ -1,0 +1,136 @@
+[
+  {
+    "id": "the-hillage-2",
+    "unitNo": "HI-A-04-04",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 205,
+    "view": "TH-C2",
+    "priceEGP": 28178700,
+    "status": "Available",
+    "cluster": "Village A",
+    "gardenAreaSqm": 223.05
+  },
+  {
+    "id": "the-hillage-9",
+    "unitNo": "HI-C-57-101",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-11",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-22",
+    "unitNo": "HI-C-56-102",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-12",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-24",
+    "unitNo": "HI-C-58-101",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-11",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-36",
+    "unitNo": "HI-C-55-101",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-11",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-37",
+    "unitNo": "HI-C-55-102",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-12",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-40",
+    "unitNo": "HI-C-59-101",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-11",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-41",
+    "unitNo": "HI-C-59-102",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-12",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-44",
+    "unitNo": "HI-C-60-101",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-11",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-45",
+    "unitNo": "HI-A-03-01",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 205,
+    "view": "TH-C1",
+    "priceEGP": 27828900,
+    "status": "Available",
+    "cluster": "Village A",
+    "gardenAreaSqm": 202.03
+  },
+  {
+    "id": "the-hillage-54",
+    "unitNo": "HI-C-56-101",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-11",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  },
+  {
+    "id": "the-hillage-56",
+    "unitNo": "HI-C-58-102",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 238,
+    "view": "FH-12",
+    "priceEGP": 27356000,
+    "status": "Available",
+    "cluster": "Village C"
+  }
+]

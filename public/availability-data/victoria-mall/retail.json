@@ -8,6 +8,9 @@
     "view": "",
     "priceEGP": 10321358,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "Ground"
   },
   {
@@ -19,10 +22,27 @@
     "view": "",
     "priceEGP": 4321132,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
     "id": "victoria-mall-3",
+    "unitNo": "Victoria Mall - 16 - 01 - 102",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 61.7,
+    "view": "",
+    "priceEGP": 4184014,
+    "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "1"
+  },
+  {
+    "id": "victoria-mall-4",
     "unitNo": "Victoria Mall - 16 - 01 - 103",
     "beds": 0,
     "finishing": "Not specified",
@@ -30,10 +50,13 @@
     "view": "",
     "priceEGP": 4499408,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-4",
+    "id": "victoria-mall-5",
     "unitNo": "Victoria Mall - 16 - 01 - 104",
     "beds": 0,
     "finishing": "Not specified",
@@ -41,10 +64,13 @@
     "view": "",
     "priceEGP": 4973509,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-5",
+    "id": "victoria-mall-6",
     "unitNo": "Victoria Mall - 16 - 01 - 105",
     "beds": 0,
     "finishing": "Not specified",
@@ -52,10 +78,13 @@
     "view": "",
     "priceEGP": 5060646,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-6",
+    "id": "victoria-mall-7",
     "unitNo": "Victoria Mall - 16 - 01 - 114",
     "beds": 0,
     "finishing": "Not specified",
@@ -63,10 +92,13 @@
     "view": "",
     "priceEGP": 4713288,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-7",
+    "id": "victoria-mall-8",
     "unitNo": "Victoria Mall - 16 - 01 - 115",
     "beds": 0,
     "finishing": "Not specified",
@@ -74,10 +106,13 @@
     "view": "",
     "priceEGP": 8127650,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-8",
+    "id": "victoria-mall-9",
     "unitNo": "Victoria Mall - 16 - 01 - 116",
     "beds": 0,
     "finishing": "Not specified",
@@ -85,10 +120,13 @@
     "view": "",
     "priceEGP": 8451116,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-9",
+    "id": "victoria-mall-10",
     "unitNo": "Victoria Mall - 16 - 01 - 123",
     "beds": 0,
     "finishing": "Not specified",
@@ -96,10 +134,13 @@
     "view": "",
     "priceEGP": 4112243,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-10",
+    "id": "victoria-mall-11",
     "unitNo": "Victoria Mall - 16 - 01 - 124",
     "beds": 0,
     "finishing": "Not specified",
@@ -107,10 +148,13 @@
     "view": "",
     "priceEGP": 4108277,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-11",
+    "id": "victoria-mall-12",
     "unitNo": "Victoria Mall - 16 - 01 - 129",
     "beds": 0,
     "finishing": "Not specified",
@@ -118,10 +162,13 @@
     "view": "",
     "priceEGP": 12594953,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "1"
   },
   {
-    "id": "victoria-mall-12",
+    "id": "victoria-mall-13",
     "unitNo": "Victoria Mall - 16 - 01 - 201",
     "beds": 0,
     "finishing": "Not specified",
@@ -129,17 +176,9 @@
     "view": "",
     "priceEGP": 3260898,
     "status": "Available",
-    "floor": "2"
-  },
-  {
-    "id": "victoria-mall-13",
-    "unitNo": "Victoria Mall - 16 - 01 - 202",
-    "beds": 0,
-    "finishing": "Not specified",
-    "areaSqm": 48.4,
-    "view": "",
-    "priceEGP": 3162875,
-    "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -151,6 +190,9 @@
     "view": "",
     "priceEGP": 3926249,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -162,6 +204,9 @@
     "view": "",
     "priceEGP": 3926249,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -173,6 +218,9 @@
     "view": "",
     "priceEGP": 4015326,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -184,6 +232,9 @@
     "view": "",
     "priceEGP": 3071387,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -195,6 +246,9 @@
     "view": "",
     "priceEGP": 3208619,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -206,6 +260,9 @@
     "view": "",
     "priceEGP": 3162875,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -217,6 +274,9 @@
     "view": "",
     "priceEGP": 3162875,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -228,6 +288,9 @@
     "view": "",
     "priceEGP": 4070142,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -239,6 +302,9 @@
     "view": "",
     "priceEGP": 6379297,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -250,6 +316,9 @@
     "view": "",
     "priceEGP": 6633966,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -261,6 +330,9 @@
     "view": "",
     "priceEGP": 3796757,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -272,6 +344,9 @@
     "view": "",
     "priceEGP": 3169410,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -283,6 +358,9 @@
     "view": "",
     "priceEGP": 3169410,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -294,6 +372,9 @@
     "view": "",
     "priceEGP": 3169410,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -305,6 +386,9 @@
     "view": "",
     "priceEGP": 3326246,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -316,6 +400,9 @@
     "view": "",
     "priceEGP": 3326246,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -327,6 +414,9 @@
     "view": "",
     "priceEGP": 3162875,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -338,6 +428,9 @@
     "view": "",
     "priceEGP": 3156340,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -349,6 +442,9 @@
     "view": "",
     "priceEGP": 10887592,
     "status": "Available",
+    "cluster": "01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "2"
   }
 ]

@@ -9,6 +9,10 @@
     "priceEGP": 34246000,
     "status": "Available",
     "cluster": "SKY CONDOS 3",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -21,6 +25,10 @@
     "priceEGP": 33536000,
     "status": "Available",
     "cluster": "SKY CONDOS 3",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -33,6 +41,10 @@
     "priceEGP": 31976000,
     "status": "Available",
     "cluster": "SKY CONDOS 2",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -45,6 +57,10 @@
     "priceEGP": 34000000,
     "status": "Available",
     "cluster": "SKY CONDOS 2",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   }
 ]

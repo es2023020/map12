@@ -1,15 +1,17 @@
 [
   {
-    "id": "hacienda-heneish-5",
-    "unitNo": "HH-SCH-940AG",
+    "id": "hacienda-heneish-3",
+    "unitNo": "HH-SCH-1023BF",
     "beds": 0,
-    "finishing": "Core & Shell",
+    "finishing": "Fully Finished",
     "areaSqm": 155.5,
     "view": "",
-    "priceEGP": 35604000,
+    "priceEGP": 30379000,
     "status": "Available",
     "cluster": "HH-Phase 2",
-    "deliveryNote": "Dec 2030",
-    "gardenAreaSqm": 216.5
+    "deliveryNote": "Jun 2029",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 104.5,
+    "landAreaSqm": 0
   }
 ]

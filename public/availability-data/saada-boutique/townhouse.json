@@ -1,0 +1,85 @@
+[
+  {
+    "id": "saada-boutique-24",
+    "unitNo": "P5-01-A-TH-B-4",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 263,
+    "view": "",
+    "priceEGP": 33892000,
+    "status": "Available",
+    "cluster": "P5",
+    "gardenAreaSqm": "173.00"
+  },
+  {
+    "id": "saada-boutique-25",
+    "unitNo": "P3-25-A-TH-B-4",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 263,
+    "view": "",
+    "priceEGP": 32725000,
+    "status": "Available",
+    "cluster": "P3",
+    "gardenAreaSqm": "168.00"
+  },
+  {
+    "id": "saada-boutique-26",
+    "unitNo": "P3-25-D-TH-B-4",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 263,
+    "view": "",
+    "priceEGP": 32721000,
+    "status": "Available",
+    "cluster": "P3",
+    "gardenAreaSqm": "168.00"
+  },
+  {
+    "id": "saada-boutique-27",
+    "unitNo": "P1-14-A-TH-6",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 185,
+    "view": "",
+    "priceEGP": 30926000,
+    "status": "Available",
+    "cluster": "P1"
+  },
+  {
+    "id": "saada-boutique-28",
+    "unitNo": "P5-01-B-TH-B-4",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 263,
+    "view": "",
+    "priceEGP": 29698000,
+    "status": "Available",
+    "cluster": "P5",
+    "gardenAreaSqm": "82.00"
+  },
+  {
+    "id": "saada-boutique-29",
+    "unitNo": "P5-01-C-TH-B-4",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 263,
+    "view": "",
+    "priceEGP": 29698000,
+    "status": "Available",
+    "cluster": "P5",
+    "gardenAreaSqm": "82.00"
+  },
+  {
+    "id": "saada-boutique-30",
+    "unitNo": "P5-02-A-TH-A-4",
+    "beds": 0,
+    "finishing": "Not specified",
+    "areaSqm": 195,
+    "view": "",
+    "priceEGP": 25899000,
+    "status": "Available",
+    "cluster": "P5",
+    "gardenAreaSqm": "137.00"
+  }
+]

@@ -1,6 +1,6 @@
 [
   {
-    "id": "esse-residence-153",
+    "id": "esse-residence-213",
     "unitNo": "esse residence - 90 - 386 - 01",
     "beds": 0,
     "finishing": "Not specified",
@@ -8,6 +8,7 @@
     "view": "",
     "priceEGP": 27616608.03,
     "status": "Available",
+    "cluster": "386",
     "gardenAreaSqm": 162,
     "roofAreaSqm": 54,
     "floor": "V"

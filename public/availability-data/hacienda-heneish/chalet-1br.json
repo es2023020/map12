@@ -3,24 +3,30 @@
     "id": "hacienda-heneish-1",
     "unitNo": "HH-CAB-110-M",
     "beds": 1,
-    "finishing": "Core & Shell",
+    "finishing": "Fully Finished",
     "areaSqm": 42,
     "view": "",
-    "priceEGP": 28091000,
+    "priceEGP": 28583000,
     "status": "Available",
     "cluster": "HH-Phase 1",
-    "deliveryNote": "Jun 2026"
+    "deliveryNote": "Jun 2026",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "hacienda-heneish-2",
     "unitNo": "HH-CAB-111",
     "beds": 1,
-    "finishing": "Core & Shell",
+    "finishing": "Fully Finished",
     "areaSqm": 42,
     "view": "",
-    "priceEGP": 28091000,
+    "priceEGP": 28583000,
     "status": "Available",
     "cluster": "HH-Phase 1",
-    "deliveryNote": "Jun 2026"
+    "deliveryNote": "Jun 2026",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

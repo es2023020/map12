@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rai-valleys-13",
+    "unitNo": "RAI - 72 - TH17 - 06 - D",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 160,
+    "view": "",
+    "priceEGP": 19589030.74,
+    "status": "Available",
+    "cluster": "RAI - 72 - TH17 - 06",
+    "gardenAreaSqm": 74.96,
+    "roofAreaSqm": 22,
+    "floor": "V"
+  },
+  {
+    "id": "rai-valleys-14",
+    "unitNo": "RAI - 72 - TH17 - 06 - B",
+    "beds": 3,
+    "finishing": "Not specified",
+    "areaSqm": 160,
+    "view": "",
+    "priceEGP": 19623129.54,
+    "status": "Available",
+    "cluster": "RAI - 72 - TH17 - 06",
+    "gardenAreaSqm": 75.19,
+    "roofAreaSqm": 23.5,
+    "floor": "V"
+  }
+]

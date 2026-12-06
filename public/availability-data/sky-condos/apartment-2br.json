@@ -9,6 +9,10 @@
     "priceEGP": 29235000,
     "status": "Available",
     "cluster": "SKY CONDOS 1",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -21,6 +25,10 @@
     "priceEGP": 30237000,
     "status": "Available",
     "cluster": "SKY CONDOS 1",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "3"
   }
 ]

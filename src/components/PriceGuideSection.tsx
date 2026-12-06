@@ -1,0 +1,86 @@
+import { formatCurrency } from "@/lib/currency";
+import { useStore } from "@/lib/store";
+import { getTypePricing } from "@/data/type-pricing.generated";
+
+function sqm(min?: number, max?: number) {
+  if (min == null) return "";
+  return max != null && max !== min ? `${min}–${max} m²` : `${min} m²`;
+}
+
+function price(min?: number, max?: number, currency: any = "EGP") {
+  if (min == null) return "";
+  return max != null && max !== min
+    ? `${formatCurrency(min, currency)} – ${formatCurrency(max, currency)}`
+    : formatCurrency(min, currency);
+}
+
+/**
+ * Price guide by unit type, from the developer's price list.
+ * These are unit types, not individual units: no availability counts are shown.
+ */
+export function PriceGuideSection({ slug }: { slug: string }) {
+  const currency = useStore((s) => s.currency);
+  const data = getTypePricing(slug);
+  if (!data) return null;
+  const facts = [
+    data.delivery && ["Delivery", data.delivery],
+    data.finishing && ["Finishing", data.finishing],
+    data.plan && ["Payment plan", data.plan],
+    data.maintenance && ["Maintenance", data.maintenance],
+  ].filter(Boolean) as [string, string][];
+
+  return (
+    <div className="rounded-2xl border border-border bg-card p-4 md:p-5">
+      {facts.length > 0 && (
+        <dl className="mb-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          {facts.map(([k, v]) => (
+            <div key={k} className="flex gap-2">
+              <dt className="shrink-0 font-semibold text-primary">{k}:</dt>
+              <dd className="text-foreground/80">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr className="border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
+              <th className="py-2 pr-3 font-semibold">Unit type</th>
+              <th className="py-2 pr-3 font-semibold">Area</th>
+              <th className="py-2 pr-3 font-semibold">Starting price</th>
+              <th className="py-2 font-semibold">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.rows.map((r, i) => {
+              const details = [
+                r.delivery && `Delivery: ${r.delivery}`,
+                r.land && `Land: ${r.land} m²`,
+                r.garden && `Garden: ${r.garden} m²`,
+                r.finishing,
+                r.plan,
+                r.note,
+              ].filter(Boolean);
+              return (
+                <tr key={`${r.type}-${i}`} className="border-b border-border/50 align-top last:border-0">
+                  <td className="py-2.5 pr-3 font-medium text-primary">{r.type}</td>
+                  <td className="py-2.5 pr-3 whitespace-nowrap text-foreground/80">{sqm(r.minSqm, r.maxSqm)}</td>
+                  <td className="py-2.5 pr-3 whitespace-nowrap font-semibold text-primary">
+                    {r.soldOut ? (
+                      <span className="rounded-full bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">Sold out</span>
+                    ) : (
+                      price(r.minPriceM, r.maxPriceM, currency)
+                    )}
+                  </td>
+                  <td className="py-2.5 text-xs text-muted-foreground">{details.join(" · ")}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {data.note && <p className="mt-3 text-xs text-muted-foreground">{data.note}</p>}
+      <p className="mt-2 text-[11px] text-muted-foreground/80">Source: {data.source}. Prices are per unit type, not a list of available units.</p>
+    </div>
+  );
+}

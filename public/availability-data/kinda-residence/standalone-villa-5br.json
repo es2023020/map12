@@ -8,17 +8,9 @@
     "view": "",
     "priceEGP": 77861337,
     "status": "Available",
-    "floor": "V"
-  },
-  {
-    "id": "kinda-residence-2",
-    "unitNo": "Kinda - 75 - MT05 - 01",
-    "beds": 5,
-    "finishing": "Not specified",
-    "areaSqm": 392.3,
-    "view": "",
-    "priceEGP": 53028424,
-    "status": "Available",
+    "cluster": "Kinda - 75 - MH13",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "floor": "V"
   }
 ]

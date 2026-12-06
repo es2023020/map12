@@ -1,0 +1,47 @@
+[
+  {
+    "id": "il-bosco-city-1",
+    "unitNo": "64A3",
+    "beds": 1,
+    "finishing": "Core & Shell",
+    "areaSqm": 99,
+    "view": "",
+    "priceEGP": 7170846,
+    "status": "Available",
+    "deliveryNote": "Nov 2027",
+    "floor": "Ground",
+    "price5y": 5019592,
+    "unitStyle": "Apartment",
+    "zone": "…dows"
+  },
+  {
+    "id": "il-bosco-city-2",
+    "unitNo": "63A3",
+    "beds": 1,
+    "finishing": "Core & Shell",
+    "areaSqm": 99,
+    "view": "",
+    "priceEGP": 7376800,
+    "status": "Available",
+    "deliveryNote": "Nov 2027",
+    "floor": "Ground",
+    "price5y": 5163760,
+    "unitStyle": "Apartment",
+    "zone": "…dows"
+  },
+  {
+    "id": "il-bosco-city-3",
+    "unitNo": "77C3",
+    "beds": 1,
+    "finishing": "Core & Shell",
+    "areaSqm": 106,
+    "view": "",
+    "priceEGP": 7677428,
+    "status": "Available",
+    "deliveryNote": "Jul 2027",
+    "floor": "Ground",
+    "price5y": 5374200,
+    "unitStyle": "Apartment",
+    "zone": "…ark"
+  }
+]

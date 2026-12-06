@@ -1,6 +1,6 @@
 [
   {
-    "id": "lvls-5",
+    "id": "lvls-3",
     "unitNo": "LV-SM-TH-312-B",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,13 +8,14 @@
     "view": "West",
     "priceEGP": 27133253.3,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 122
   },
   {
-    "id": "lvls-6",
+    "id": "lvls-4",
     "unitNo": "LV-SM-TH-317-C",
     "beds": 3,
     "finishing": "Not specified",
@@ -22,13 +23,14 @@
     "view": "East",
     "priceEGP": 27133253.3,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 122
   },
   {
-    "id": "lvls-7",
+    "id": "lvls-5",
     "unitNo": "LV-SM-TH-312-A",
     "beds": 3,
     "finishing": "Not specified",
@@ -36,13 +38,14 @@
     "view": "West",
     "priceEGP": 28892892.25,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 195
   },
   {
-    "id": "lvls-8",
+    "id": "lvls-6",
     "unitNo": "LV-SM-TH-183-B",
     "beds": 3,
     "finishing": "Not specified",
@@ -50,13 +53,14 @@
     "view": "East",
     "priceEGP": 30527689.34,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 120
   },
   {
-    "id": "lvls-9",
+    "id": "lvls-7",
     "unitNo": "LV-SM-TH-259-A",
     "beds": 3,
     "finishing": "Not specified",
@@ -64,13 +68,14 @@
     "view": "West",
     "priceEGP": 31153754.95,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 196
   },
   {
-    "id": "lvls-12",
+    "id": "lvls-9",
     "unitNo": "LV-SM-TH-245-C",
     "beds": 3,
     "finishing": "Not specified",
@@ -78,13 +83,14 @@
     "view": "North",
     "priceEGP": 35987262.27,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 122
   },
   {
-    "id": "lvls-13",
+    "id": "lvls-10",
     "unitNo": "LV-SM-TH-181-B",
     "beds": 3,
     "finishing": "Not specified",
@@ -92,13 +98,14 @@
     "view": "North",
     "priceEGP": 37700941.43,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 122
   },
   {
-    "id": "lvls-15",
+    "id": "lvls-12",
     "unitNo": "LV-SM-TH-249-E",
     "beds": 3,
     "finishing": "Not specified",
@@ -106,8 +113,9 @@
     "view": "North",
     "priceEGP": 41150810.29,
     "status": "Available",
-    "cluster": "Sea Mount TH",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 124
   }

@@ -10,6 +10,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 900
   },
   {
@@ -23,6 +25,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 900
   },
   {
@@ -36,6 +40,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 1500
   },
   {
@@ -49,6 +55,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 1500
   },
   {
@@ -62,6 +70,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 500
   },
   {
@@ -75,36 +85,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 500
   },
   {
     "id": "palm-hills-one-47",
-    "unitNo": "PH One-VL2-171",
-    "beds": 0,
-    "finishing": "Core & Shell",
-    "areaSqm": 518,
-    "view": "",
-    "priceEGP": 144563000,
-    "status": "Available",
-    "cluster": "PH One-Phase 1",
-    "deliveryNote": "Dec 2030",
-    "landAreaSqm": 700
-  },
-  {
-    "id": "palm-hills-one-48",
-    "unitNo": "PH One-VL2-172",
-    "beds": 0,
-    "finishing": "Core & Shell",
-    "areaSqm": 518,
-    "view": "",
-    "priceEGP": 144563000,
-    "status": "Available",
-    "cluster": "PH One-Phase 1",
-    "deliveryNote": "Dec 2030",
-    "landAreaSqm": 700
-  },
-  {
-    "id": "palm-hills-one-49",
     "unitNo": "PH One-VL3-458",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -114,10 +100,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 500
   },
   {
-    "id": "palm-hills-one-50",
+    "id": "palm-hills-one-48",
     "unitNo": "PH One-VL3-459",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -127,10 +115,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 500
   },
   {
-    "id": "palm-hills-one-51",
+    "id": "palm-hills-one-49",
     "unitNo": "PH One-VL2-462",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -140,10 +130,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 700
   },
   {
-    "id": "palm-hills-one-52",
+    "id": "palm-hills-one-50",
     "unitNo": "PH One-VL2-463",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -153,10 +145,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 700
   },
   {
-    "id": "palm-hills-one-53",
+    "id": "palm-hills-one-51",
     "unitNo": "PH One-VL2-464",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -166,23 +160,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 700
   },
   {
-    "id": "palm-hills-one-54",
-    "unitNo": "PH One-VL3-465",
-    "beds": 0,
-    "finishing": "Core & Shell",
-    "areaSqm": 385,
-    "view": "",
-    "priceEGP": 93915000,
-    "status": "Available",
-    "cluster": "PH One-Phase 1",
-    "deliveryNote": "Dec 2030",
-    "landAreaSqm": 500
-  },
-  {
-    "id": "palm-hills-one-55",
+    "id": "palm-hills-one-52",
     "unitNo": "PH One-VL3-466",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -192,10 +175,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 500
   },
   {
-    "id": "palm-hills-one-66",
+    "id": "palm-hills-one-63",
     "unitNo": "PH One-VLD-037",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -205,10 +190,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-67",
+    "id": "palm-hills-one-64",
     "unitNo": "PH One-VLC-037D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -218,10 +205,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 703
   },
   {
-    "id": "palm-hills-one-68",
+    "id": "palm-hills-one-65",
     "unitNo": "PH One-VLC-038",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -231,10 +220,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 703
   },
   {
-    "id": "palm-hills-one-69",
+    "id": "palm-hills-one-66",
     "unitNo": "PH One-VLD-042D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -244,10 +235,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-70",
+    "id": "palm-hills-one-67",
     "unitNo": "PH One-VLD-044",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -257,10 +250,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-71",
+    "id": "palm-hills-one-68",
     "unitNo": "PH One-VLD-044D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -270,10 +265,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-72",
+    "id": "palm-hills-one-69",
     "unitNo": "PH One-VLD-045",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -283,10 +280,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-73",
+    "id": "palm-hills-one-70",
     "unitNo": "PH One-VLD-045D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -296,10 +295,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-74",
+    "id": "palm-hills-one-71",
     "unitNo": "PH One-VLD-046",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -309,10 +310,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-75",
+    "id": "palm-hills-one-72",
     "unitNo": "PH One-VLD-047",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -322,10 +325,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-76",
+    "id": "palm-hills-one-73",
     "unitNo": "PH One-VLD-047D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -335,10 +340,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-77",
+    "id": "palm-hills-one-74",
     "unitNo": "PH One-VLD-053",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -348,10 +355,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-78",
+    "id": "palm-hills-one-75",
     "unitNo": "PH One-VLD-053D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -361,10 +370,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-79",
+    "id": "palm-hills-one-76",
     "unitNo": "PH One-VLD-054",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -374,10 +385,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-80",
+    "id": "palm-hills-one-77",
     "unitNo": "PH One-VLC-054D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -387,10 +400,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 703
   },
   {
-    "id": "palm-hills-one-81",
+    "id": "palm-hills-one-78",
     "unitNo": "PH One-VLC-060D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -400,10 +415,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 703
   },
   {
-    "id": "palm-hills-one-82",
+    "id": "palm-hills-one-79",
     "unitNo": "PH One-VLC-061",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -413,10 +430,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 703
   },
   {
-    "id": "palm-hills-one-83",
+    "id": "palm-hills-one-80",
     "unitNo": "PH One-VLD-061D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -426,10 +445,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-84",
+    "id": "palm-hills-one-81",
     "unitNo": "PH One-VLD-062D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -439,10 +460,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-85",
+    "id": "palm-hills-one-82",
     "unitNo": "PH One-VLC-066",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -452,10 +475,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 703
   },
   {
-    "id": "palm-hills-one-86",
+    "id": "palm-hills-one-83",
     "unitNo": "PH One-VLC-066D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -465,10 +490,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 703
   },
   {
-    "id": "palm-hills-one-87",
+    "id": "palm-hills-one-84",
     "unitNo": "PH One-VLD-067",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -478,10 +505,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   },
   {
-    "id": "palm-hills-one-88",
+    "id": "palm-hills-one-85",
     "unitNo": "PH One-VLB-079",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -491,10 +520,12 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 900
   },
   {
-    "id": "palm-hills-one-93",
+    "id": "palm-hills-one-90",
     "unitNo": "PH One-VLD-046D",
     "beds": 0,
     "finishing": "Core & Shell",
@@ -504,6 +535,8 @@
     "status": "Available",
     "cluster": "PH One-Phase 1",
     "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
     "landAreaSqm": 451
   }
 ]

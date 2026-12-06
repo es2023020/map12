@@ -8,8 +8,9 @@
     "view": "North",
     "priceEGP": 50716868.07,
     "status": "Available",
-    "cluster": "Indigo Penthouse Chalet",
+    "cluster": "Indigo",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 88
   },
   {
@@ -21,8 +22,9 @@
     "view": "North",
     "priceEGP": 78633748.89,
     "status": "Available",
-    "cluster": "Indigo First Row Penthouse Chalet",
+    "cluster": "Indigo",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 230
   }
 ]

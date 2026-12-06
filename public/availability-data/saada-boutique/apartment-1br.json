@@ -1,0 +1,113 @@
+[
+  {
+    "id": "saada-boutique-119",
+    "unitNo": "P6-02-A-1-G02",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 83,
+    "view": "",
+    "priceEGP": 10467000,
+    "status": "Available",
+    "cluster": "P6",
+    "gardenAreaSqm": "68.43",
+    "floor": "G"
+  },
+  {
+    "id": "saada-boutique-126",
+    "unitNo": "P6-02-A-1-G06",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 86,
+    "view": "",
+    "priceEGP": 9756000,
+    "status": "Available",
+    "cluster": "P6",
+    "gardenAreaSqm": "39.24",
+    "floor": "G"
+  },
+  {
+    "id": "saada-boutique-129",
+    "unitNo": "P6-02-A-1-405",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 83,
+    "view": "",
+    "priceEGP": 8231000,
+    "status": "Available",
+    "cluster": "P6",
+    "floor": "4"
+  },
+  {
+    "id": "saada-boutique-130",
+    "unitNo": "P6-02-A-1-305",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 84,
+    "view": "",
+    "priceEGP": 8230000,
+    "status": "Available",
+    "cluster": "P6",
+    "floor": "3"
+  },
+  {
+    "id": "saada-boutique-131",
+    "unitNo": "P6-02-A-1-205",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 85,
+    "view": "",
+    "priceEGP": 8228000,
+    "status": "Available",
+    "cluster": "P6",
+    "floor": "2"
+  },
+  {
+    "id": "saada-boutique-132",
+    "unitNo": "P6-02-A-1-G01",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 74,
+    "view": "",
+    "priceEGP": 8173000,
+    "status": "Available",
+    "cluster": "P6",
+    "gardenAreaSqm": "29.63",
+    "floor": "G"
+  },
+  {
+    "id": "saada-boutique-133",
+    "unitNo": "P6-02-A-1-105",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 85,
+    "view": "",
+    "priceEGP": 8150000,
+    "status": "Available",
+    "cluster": "P6",
+    "floor": "1"
+  },
+  {
+    "id": "saada-boutique-134",
+    "unitNo": "P6-02-A-1-301",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 83,
+    "view": "",
+    "priceEGP": 7980000,
+    "status": "Available",
+    "cluster": "P6",
+    "floor": "3"
+  },
+  {
+    "id": "saada-boutique-135",
+    "unitNo": "P6-02-A-1-101",
+    "beds": 1,
+    "finishing": "Not specified",
+    "areaSqm": 83,
+    "view": "",
+    "priceEGP": 7830000,
+    "status": "Available",
+    "cluster": "P6",
+    "floor": "1"
+  }
+]

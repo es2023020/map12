@@ -9,6 +9,8 @@ import { developerBySlug } from "@/data/developers";
 import { CompoundCard } from "@/components/CompoundCard";
 import { availabilityBySlug } from "@/data/availability";
 import { AvailabilitySection } from "@/components/AvailabilitySection";
+import { PriceGuideSection } from "@/components/PriceGuideSection";
+import { getTypePricing } from "@/data/type-pricing.generated";
 import { BrochureButton } from "@/components/BrochureButton";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
@@ -606,12 +608,21 @@ function CompoundPage() {
 
           {/* Key stats + Brochure */}
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
-            <StatCard icon={Wallet} label="Starting from" value={`EGP ${c.priceFrom}M`} accent />
+            {c.soldOut ? (
+              <StatCard icon={Wallet} label="Availability" value="Sold out" accent />
+            ) : (
+              <StatCard icon={Wallet} label="Starting from" value={`EGP ${c.priceFrom}M`} accent />
+            )}
             <StatCard icon={Calendar} label="Delivery" value={String(c.deliveryYear)} />
             <StatCard icon={Ruler} label="Unit sizes" value={c.unitSizes ?? "—"} />
             <StatCard icon={Building2} label="Project size" value={c.areaSize ?? "—"} />
             {c.km && <StatCard icon={MapPin} label="Highway Location" value={`Km ${c.km}`} accent />}
           </div>
+          {c.updateSoon && (
+            <p className="mt-4 rounded-xl border border-sky-300/40 bg-sky-50 px-4 py-2.5 text-sm font-medium text-sky-900">
+              This project will be updated soon.
+            </p>
+          )}
           <div className="mt-4 flex flex-wrap gap-3">
             <BrochureButton projectSlug={c.slug} projectName={c.name} />
             <button
@@ -1090,6 +1101,12 @@ function CompoundPage() {
                 />
               </Section>
             )
+          )}
+
+          {getTypePricing(c.slug) && (
+            <Section title="Price guide by unit type">
+              <PriceGuideSection slug={c.slug} />
+            </Section>
           )}
 
           {/* Unit types */}

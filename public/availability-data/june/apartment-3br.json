@@ -8,9 +8,11 @@
     "view": "",
     "priceEGP": 35154000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 53.128,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -22,9 +24,11 @@
     "view": "",
     "priceEGP": 34126000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 53.124,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -36,9 +40,11 @@
     "view": "",
     "priceEGP": 36525000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 53.124,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -50,9 +56,11 @@
     "view": "",
     "priceEGP": 34835000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 53.801,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -64,13 +72,15 @@
     "view": "",
     "priceEGP": 34835000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 53.801,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
-    "id": "june-71",
+    "id": "june-70",
     "unitNo": "P7-L-57",
     "beds": 3,
     "finishing": "Core & Shell",
@@ -78,9 +88,11 @@
     "view": "",
     "priceEGP": 30608000,
     "status": "Available",
-    "cluster": "Block 7",
-    "deliveryNote": "30/03/2027",
+    "cluster": "JUNE I",
+    "deliveryNote": "Mar 2027",
     "gardenAreaSqm": 51.86,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   }
 ]

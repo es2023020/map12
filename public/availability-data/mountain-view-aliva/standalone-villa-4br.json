@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mountain-view-aliva-99",
+    "unitNo": "L-iVGR2-60-B2-3",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 255,
+    "view": "East",
+    "priceEGP": 27363211.24,
+    "status": "Available",
+    "cluster": "Lagoon Park",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 55,
+    "landAreaSqm": 0
+  },
+  {
+    "id": "mountain-view-aliva-101",
+    "unitNo": "L-iVGR2P-33-B3-3",
+    "beds": 4,
+    "finishing": "Not specified",
+    "areaSqm": 255,
+    "view": "North",
+    "priceEGP": 29620924.65,
+    "status": "Available",
+    "cluster": "Lagoon Park",
+    "deliveryNote": "OFF PLAN - 3",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 55,
+    "landAreaSqm": 0
+  }
+]

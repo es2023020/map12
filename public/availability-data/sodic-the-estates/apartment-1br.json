@@ -1,6 +1,6 @@
 [
   {
-    "id": "sodic-the-estates-4",
+    "id": "sodic-the-estates-3",
     "unitNo": "30-21",
     "beds": 1,
     "finishing": "Finished",
@@ -8,12 +8,15 @@
     "view": "",
     "priceEGP": 11220000,
     "status": "Available",
-    "cluster": "MF 4",
-    "deliveryNote": "30/12/2030",
+    "cluster": "THE ESTATES Residences IV (MF)",
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
-    "id": "sodic-the-estates-5",
+    "id": "sodic-the-estates-4",
     "unitNo": "30-22",
     "beds": 1,
     "finishing": "Finished",
@@ -21,12 +24,15 @@
     "view": "",
     "priceEGP": 11220000,
     "status": "Available",
-    "cluster": "MF 4",
-    "deliveryNote": "30/12/2030",
+    "cluster": "THE ESTATES Residences IV (MF)",
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
-    "id": "sodic-the-estates-11",
+    "id": "sodic-the-estates-10",
     "unitNo": "31-21",
     "beds": 1,
     "finishing": "Finished",
@@ -34,12 +40,15 @@
     "view": "",
     "priceEGP": 11020000,
     "status": "Available",
-    "cluster": "MF 4",
-    "deliveryNote": "30/12/2030",
+    "cluster": "THE ESTATES Residences IV (MF)",
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
-    "id": "sodic-the-estates-19",
+    "id": "sodic-the-estates-17",
     "unitNo": "32-22",
     "beds": 1,
     "finishing": "Finished",
@@ -47,8 +56,11 @@
     "view": "",
     "priceEGP": 9880000,
     "status": "Available",
-    "cluster": "MF 4",
-    "deliveryNote": "30/12/2030",
+    "cluster": "THE ESTATES Residences IV (MF)",
+    "deliveryNote": "Dec 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   }
 ]

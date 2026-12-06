@@ -8,9 +8,11 @@
     "view": "",
     "priceEGP": 57697000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 65.88,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -22,8 +24,11 @@
     "view": "",
     "priceEGP": 58589000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -35,9 +40,11 @@
     "view": "",
     "priceEGP": 52348000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 69.93,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -49,9 +56,11 @@
     "view": "",
     "priceEGP": 52348000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 69.93,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -63,8 +72,11 @@
     "view": "",
     "priceEGP": 57570000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -76,9 +88,11 @@
     "view": "",
     "priceEGP": 55022000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 69.93,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -90,9 +104,11 @@
     "view": "",
     "priceEGP": 55022000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 69.93,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -104,9 +120,11 @@
     "view": "",
     "priceEGP": 55532000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 69.93,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   },
   {
@@ -118,9 +136,11 @@
     "view": "",
     "priceEGP": 55532000,
     "status": "Available",
-    "cluster": "Nobu",
-    "deliveryNote": "30/09/2030",
+    "cluster": "Nobu Parcel",
+    "deliveryNote": "Sep 2030",
     "gardenAreaSqm": 69.93,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G"
   }
 ]

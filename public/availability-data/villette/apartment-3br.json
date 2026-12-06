@@ -8,7 +8,11 @@
     "view": "",
     "priceEGP": 58247000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -20,7 +24,11 @@
     "view": "",
     "priceEGP": 51474000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -32,8 +40,11 @@
     "view": "",
     "priceEGP": 49882000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 47,
+    "landAreaSqm": 0,
     "floor": "4"
   },
   {
@@ -45,7 +56,11 @@
     "view": "",
     "priceEGP": 47786000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -57,7 +72,11 @@
     "view": "",
     "priceEGP": 49915000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "1"
   },
   {
@@ -69,7 +88,11 @@
     "view": "",
     "priceEGP": 47766000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -81,7 +104,11 @@
     "view": "",
     "priceEGP": 51405000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "2"
   },
   {
@@ -93,7 +120,11 @@
     "view": "",
     "priceEGP": 47755000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -105,7 +136,11 @@
     "view": "",
     "priceEGP": 51892000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "3"
   },
   {
@@ -117,8 +152,11 @@
     "view": "",
     "priceEGP": 59280000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 47,
+    "landAreaSqm": 0,
     "floor": "4"
   },
   {
@@ -130,8 +168,11 @@
     "view": "",
     "priceEGP": 62840000,
     "status": "Available",
-    "cluster": "1 - V Residence",
+    "cluster": "V Residence",
+    "deliveryNote": "None",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 46,
+    "landAreaSqm": 0,
     "floor": "4"
   }
 ]

@@ -8,9 +8,11 @@
     "view": "",
     "priceEGP": 25204000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 19.565,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -22,9 +24,11 @@
     "view": "",
     "priceEGP": 27312000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 20.046,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -36,9 +40,11 @@
     "view": "",
     "priceEGP": 27833000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 20.046,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -50,9 +56,11 @@
     "view": "",
     "priceEGP": 29896000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 19.566,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -64,9 +72,11 @@
     "view": "",
     "priceEGP": 27268000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 19.565,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -78,9 +88,11 @@
     "view": "",
     "priceEGP": 26513000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 19.566,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   },
   {
@@ -92,9 +104,11 @@
     "view": "",
     "priceEGP": 26516000,
     "status": "Available",
-    "cluster": "Parcel 6",
-    "deliveryNote": "30/09/2029",
+    "cluster": "JUNE I",
+    "deliveryNote": "Sep 2029",
     "gardenAreaSqm": 20.311,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0,
     "floor": "G+1"
   }
 ]

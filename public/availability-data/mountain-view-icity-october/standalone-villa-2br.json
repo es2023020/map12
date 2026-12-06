@@ -1,15 +1,17 @@
 [
   {
-    "id": "mountain-view-icity-october-42",
+    "id": "mountain-view-icity-october-31",
     "unitNo": "CA-05-25-B0-01",
     "beds": 2,
     "finishing": "Not specified",
     "areaSqm": 175,
     "view": "North East",
-    "priceEGP": 18381352.89,
+    "priceEGP": 20229927.79,
     "status": "Available",
-    "cluster": "Club AR",
+    "cluster": "Club",
     "deliveryNote": "OFF PLAN - 2.5",
-    "gardenAreaSqm": 101.51
+    "gardenAreaSqm": 101.51,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

@@ -3,49 +3,60 @@
     "id": "palm-parks-2",
     "unitNo": "16404-0F",
     "beds": 3,
-    "finishing": "Core & Shell",
+    "finishing": "Fully Finished",
     "areaSqm": 169.67,
     "view": "",
-    "priceEGP": 22499000,
+    "priceEGP": 22897000,
     "status": "Available",
     "cluster": "Palm Parks Zone C",
     "deliveryNote": "Jun 2029",
-    "gardenAreaSqm": 120.73
+    "gardenAreaSqm": 120.73,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "palm-parks-3",
     "unitNo": "16411-1F",
     "beds": 3,
-    "finishing": "Core & Shell",
+    "finishing": "Fully Finished",
     "areaSqm": 169.71,
     "view": "",
-    "priceEGP": 18573000,
+    "priceEGP": 18901000,
     "status": "Available",
     "cluster": "Palm Parks Zone C",
-    "deliveryNote": "Jun 2029"
+    "deliveryNote": "Jun 2029",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "palm-parks-4",
     "unitNo": "16424-2F",
     "beds": 3,
-    "finishing": "Core & Shell",
+    "finishing": "Fully Finished",
     "areaSqm": 168.52,
     "view": "",
-    "priceEGP": 18446000,
+    "priceEGP": 18772000,
     "status": "Available",
     "cluster": "Palm Parks Zone C",
-    "deliveryNote": "Jun 2029"
+    "deliveryNote": "Jun 2029",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   },
   {
     "id": "palm-parks-6",
     "unitNo": "16531-3G",
     "beds": 3,
-    "finishing": "Core & Shell",
+    "finishing": "Fully Finished",
     "areaSqm": 169.26,
     "view": "",
-    "priceEGP": 18523000,
+    "priceEGP": 18850000,
     "status": "Available",
     "cluster": "Palm Parks Zone C",
-    "deliveryNote": "Jun 2029"
+    "deliveryNote": "Jun 2029",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "landAreaSqm": 0
   }
 ]

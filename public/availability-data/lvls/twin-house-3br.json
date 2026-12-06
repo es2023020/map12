@@ -1,6 +1,6 @@
 [
   {
-    "id": "lvls-14",
+    "id": "lvls-11",
     "unitNo": "LV-SM-TW-232-A",
     "beds": 3,
     "finishing": "Not specified",
@@ -8,8 +8,9 @@
     "view": "North",
     "priceEGP": 39697392.31,
     "status": "Available",
-    "cluster": "Sea Mount TW",
+    "cluster": "Sea Mount",
     "deliveryNote": "OFF PLAN - 2.5",
+    "gardenAreaSqm": 0,
     "roofAreaSqm": 15,
     "landAreaSqm": 192
   }

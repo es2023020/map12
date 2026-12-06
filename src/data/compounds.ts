@@ -6,6 +6,11 @@ import { sahelDetails } from "./sahel-details";
 import { destinations } from "./destinations";
 import { availability } from "./availability";
 import { startingPricesFromAvailability } from "./starting-prices.generated";
+import { typePricingStartingPrice } from "./type-pricing.generated";
+import { soldOutProjects } from "./sold-out.generated";
+import { onHoldProjects } from "./on-hold.generated";
+import { updateSoonProjects } from "./update-soon.generated";
+import { removedProjectSlugs } from "./removed.generated";
 import { paymentPlansBySlug, type PaymentPlan } from "./payment-plans";
 
 export type Compound = {
@@ -43,6 +48,11 @@ export type Compound = {
   brochureDeleted?: boolean;
   masterPlanUrl?: string;
   mapsUrl?: string;
+  /** True when the developer's Nov 2026 availability files show nothing left to sell. */
+  soldOut?: boolean;
+  soldOutNote?: string;
+  /** True when the project data is waiting for an update from the developer. */
+  updateSoon?: boolean;
 };
 
 const beachImgs = [
@@ -1058,6 +1068,7 @@ export const parentChildMap: Record<string, string> = {
   "caesar-extension-2": "caesar-sodic",
   "cala-residences-katameya-coast": "katameya-coast",
   "selina-carnelia": "carnelia",
+  kasakoun: "carnelia",
   "elea-azha-north": "azha-north-coast",
   "kynd-residence-gaia": "gaia",
   "sealine-seashore": "hyde-park-north-seashore",
@@ -6421,9 +6432,15 @@ const vieParent: Compound = {
 import { compoundsGenerated } from "./compounds.generated";
 
 function withPlans<T extends Compound>(base: T): T {
-  const c: T = startingPricesFromAvailability[base.slug]
-    ? { ...base, priceFrom: startingPricesFromAvailability[base.slug] }
-    : base;
+  const startingPrice = startingPricesFromAvailability[base.slug] ?? typePricingStartingPrice(base.slug);
+  const soldOutNote = soldOutProjects[base.slug];
+  const c = {
+    ...base,
+    ...(startingPrice ? { priceFrom: startingPrice } : {}),
+    ...(soldOutNote ? { soldOut: true, soldOutNote } : {}),
+    ...(onHoldProjects[base.slug] ? { status: "On-Hold" as const } : {}),
+    ...(updateSoonProjects[base.slug] ? { updateSoon: true } : {}),
+  } as T;
   const g = paymentPlansBySlug[c.slug];
   if (!g || !g.plans.length) return c;
   return {
@@ -6452,7 +6469,9 @@ const enrichedGenerated: Compound[] = compoundsGenerated.map((c) => {
 });
 const extraFromBase = baseStaticCompounds.filter((c) => !generatedSlugs.has(c.slug)).map(withPlans);
 
-export const staticCompounds: Compound[] = [...enrichedGenerated, ...extraFromBase];
+export const staticCompounds: Compound[] = [...enrichedGenerated, ...extraFromBase].filter(
+  (c) => !removedProjectSlugs.has(c.slug),
+);
 
 let cachedCompounds: Compound[] | null = null;
 let lastCompoundsRead = 0;
@@ -6518,7 +6537,7 @@ function getActiveCompounds(): Compound[] {
       // fallback
     }
   }
-  const result = [...activeList];
+  const result = activeList.filter((c) => !removedProjectSlugs.has(c.slug));
   for (const sc of staticCompounds) {
     if (!result.some((c) => c.slug === sc.slug)) {
       result.push(sc);

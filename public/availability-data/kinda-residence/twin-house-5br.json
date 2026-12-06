@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kinda-residence-2",
+    "unitNo": "Kinda - 75 - MT01 - 01",
+    "beds": 5,
+    "finishing": "Not specified",
+    "areaSqm": 392.3,
+    "view": "",
+    "priceEGP": 53028424,
+    "status": "Available",
+    "cluster": "Kinda - 75 - MT01",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "V"
+  },
+  {
+    "id": "kinda-residence-3",
+    "unitNo": "Kinda - 75 - MT02 - 01",
+    "beds": 5,
+    "finishing": "Not specified",
+    "areaSqm": 392.3,
+    "view": "",
+    "priceEGP": 53028424,
+    "status": "Available",
+    "cluster": "Kinda - 75 - MT02",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "V"
+  },
+  {
+    "id": "kinda-residence-4",
+    "unitNo": "Kinda - 75 - MT05 - 01",
+    "beds": 5,
+    "finishing": "Not specified",
+    "areaSqm": 392.3,
+    "view": "",
+    "priceEGP": 53028424,
+    "status": "Available",
+    "cluster": "Kinda - 75 - MT05",
+    "gardenAreaSqm": 0,
+    "roofAreaSqm": 0,
+    "floor": "V"
+  }
+]
