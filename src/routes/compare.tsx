@@ -1,5 +1,6 @@
 import { toast } from "sonner";
 import { formatExactPrice } from "@/lib/currency";
+import { downloadComparePdf } from "@/lib/compare-pdf";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { Shell } from "@/components/layout/Shell";
@@ -436,9 +437,32 @@ export function ComparePage() {
     setTimeout(() => setCopiedLink(false), 2500);
   };
 
-  const handlePrint = () => {
-    if (typeof window !== "undefined") {
-      window.print();
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  const handleDownloadPdf = async () => {
+    if (typeof window === "undefined" || validSlots.length === 0 || pdfBusy) return;
+    setPdfBusy(true);
+    try {
+      const projects = validSlots.map((s) => ({
+        name: s.comp?.name ?? "Project",
+        developer: s.comp?.developer ?? "",
+        destination: (s.comp?.destination ?? "").replace(/-/g, " "),
+        priceEgpM: s.specs.priceEgpM,
+        delivery: s.specs.delivery,
+      }));
+      const rows = tableRows.map((r) => ({
+        category: r.category,
+        label: r.label,
+        isDifferent: r.isDifferent,
+        values: r.values.map((v) => ({ text: v.text, badge: v.badge, isHighlight: v.isHighlight })),
+      }));
+      const fileName = await downloadComparePdf({ projects, rows, currency });
+      toast.success(`Comparison PDF saved as ${fileName}`);
+    } catch (err) {
+      console.error(err);
+      toast.error("Could not build the comparison PDF");
+    } finally {
+      setPdfBusy(false);
     }
   };
 
@@ -486,11 +510,12 @@ export function ComparePage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handlePrint}
+                onClick={handleDownloadPdf}
+                disabled={pdfBusy}
                 className="rounded-full border-white/20 bg-white/5 text-white hover:bg-white/15 hover:text-white backdrop-blur-md text-xs font-semibold h-9.5 px-4 cursor-pointer transition-all"
               >
                 <Printer className="h-3.5 w-3.5 mr-1.5 text-accent" />
-                Print / Save PDF
+                {pdfBusy ? "Building PDF…" : "Download PDF"}
               </Button>
             </div>
           </div>

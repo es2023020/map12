@@ -1,0 +1,101 @@
+// Type-level availability.
+//
+// Some projects only publish prices by unit type (a price guide) and have no
+// real inventory sheet. For those projects we synthesise one unit record per
+// unit type so the calculator, the budget finder and the project page can treat
+// them like any other availability row. Each synthesised record is flagged
+// `typeLevel: true` and never counts towards real unit totals.
+
+import { availability as generatedAvailability } from "./availability.generated";
+import { typePricingBySlug, type TypePricing } from "./type-pricing.generated";
+import { compoundsGenerated } from "./compounds.generated";
+import type { ProjectAvailability, UnitBreakdown, UnitListing } from "./availability";
+
+const compoundBySlug = new Map(compoundsGenerated.map((c) => [c.slug, c]));
+
+function typeSlug(type: string): string {
+  return type
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function typeLevelBreakdown(slug: string, tp: TypePricing): UnitBreakdown[] {
+  const rows: UnitBreakdown[] = [];
+  for (const row of tp.rows) {
+    if (row.soldOut) continue;
+    const minPriceM = typeof row.minPriceM === "number" ? row.minPriceM : undefined;
+    if (!minPriceM || minPriceM <= 0) continue;
+    const maxPriceM = typeof row.maxPriceM === "number" && row.maxPriceM > 0 ? row.maxPriceM : minPriceM;
+    const minSqm = typeof row.minSqm === "number" ? row.minSqm : 0;
+    const maxSqm = typeof row.maxSqm === "number" && row.maxSqm > 0 ? row.maxSqm : minSqm;
+    const finishing = row.finishing ?? tp.finishing;
+    const deliveryNote = row.delivery ?? tp.delivery;
+    const paymentPlan = row.plan ?? tp.plan;
+
+    const unit: UnitListing = {
+      id: `${slug}--type-${typeSlug(row.type)}`,
+      beds: 0,
+      finishing: finishing ?? "",
+      areaSqm: minSqm,
+      priceEGP: Math.round(minPriceM * 1_000_000),
+      status: "Type-level",
+      typeLevel: true,
+      ...(deliveryNote ? { deliveryNote } : {}),
+      ...(paymentPlan ? { paymentPlan } : {}),
+      ...(row.land ? { landNote: row.land } : {}),
+    } as UnitListing;
+
+    rows.push({
+      type: row.type,
+      available: 0,
+      minSqm,
+      maxSqm,
+      minPriceM,
+      maxPriceM,
+      typeLevel: true,
+      ...(finishing ? { finishing } : {}),
+      ...(deliveryNote ? { deliveryNote } : {}),
+      ...(paymentPlan ? { paymentPlan } : {}),
+      units: [unit],
+    });
+  }
+  return rows;
+}
+
+/** A type-level availability entry for one project, or undefined when it has no usable type prices. */
+export function typeLevelAvailabilityFor(slug: string): ProjectAvailability | undefined {
+  const tp = typePricingBySlug[slug];
+  if (!tp) return undefined;
+  const breakdown = typeLevelBreakdown(slug, tp);
+  if (!breakdown.length) return undefined;
+  const compound = compoundBySlug.get(slug);
+  return {
+    slug,
+    developer: compound?.developer ?? "",
+    totalAvailable: 0,
+    typeLevelTotal: breakdown.length,
+    breakdown,
+    lastUpdated: "Type-level price guide",
+    note: tp.note,
+  };
+}
+
+/**
+ * Append type-level entries for every type-priced project that has no real
+ * availability of its own. Projects with a real inventory sheet are untouched.
+ */
+export function withTypeLevelAvailability(list: ProjectAvailability[]): ProjectAvailability[] {
+  const bySlug = new Map(list.map((a) => [a.slug, a]));
+  const extra: ProjectAvailability[] = [];
+  for (const slug of Object.keys(typePricingBySlug)) {
+    const existing = bySlug.get(slug);
+    if (existing && Array.isArray(existing.breakdown) && existing.breakdown.length > 0) continue;
+    const entry = typeLevelAvailabilityFor(slug);
+    if (entry) extra.push(entry);
+  }
+  return extra.length ? [...list, ...extra] : list;
+}
+
+export const availabilityFull: ProjectAvailability[] = withTypeLevelAvailability(generatedAvailability);

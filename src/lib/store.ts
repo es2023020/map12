@@ -3,7 +3,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { compounds, staticCompounds, normalizeDeveloperName, getLowestPriceFromAvailability } from "@/data/compounds";
 import { availability } from "@/data/availability";
-import { availability as generatedAvailability } from "@/data/availability.generated";
+import { availabilityFull as generatedAvailability } from "@/data/availability-full";
 import { destinations, staticDestinations } from "@/data/destinations";
 import { brochureMap } from "@/data/brochure-map";
 import type { AnalyticsEvent } from "@/lib/analytics";

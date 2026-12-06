@@ -8,7 +8,9 @@ import { projectLocations } from "@/data/project-locations";
 import { developerBySlug } from "@/data/developers";
 import { CompoundCard } from "@/components/CompoundCard";
 import { availabilityBySlug } from "@/data/availability";
+import { availabilityFull } from "@/data/availability-full";
 import { AvailabilitySection } from "@/components/AvailabilitySection";
+import { whatsappLink, projectWhatsappLink } from "@/lib/contact";
 import { PriceGuideSection } from "@/components/PriceGuideSection";
 import { getTypePricing } from "@/data/type-pricing.generated";
 import { BrochureButton } from "@/components/BrochureButton";
@@ -42,6 +44,7 @@ import {
   ZoomIn,
   ChevronDown,
   Sparkles,
+  MessageCircle,
 } from "lucide-react";
 function LogoBadge({
   src,
@@ -394,7 +397,12 @@ function CompoundPage() {
     .slice(0, 4);
   const allImages = c.gallery && c.gallery.length > 0 ? c.gallery : [c.hero];
 
-  const avail = availabilityBySlug(c.slug);
+  const storeAvailability = useStore((s) => s.availabilityList) || [];
+  const availabilityEntry =
+    storeAvailability.find((a: any) => a.slug === c.slug) ??
+    availabilityFull.find((a: any) => a.slug === c.slug) ??
+    availabilityBySlug(c.slug);
+  const avail = availabilityEntry;
   const livePaymentPlans = avail
     ? Array.from(new Set(avail.breakdown.map((b) => b.paymentPlan).filter(Boolean)))
     : [];
@@ -699,7 +707,7 @@ function CompoundPage() {
                       developer. Request it directly from our team.
                     </p>
                     <a
-                      href={`https://wa.me/201029324783?text=Hi!%20I%20am%20requesting%20the%20master%20plan%20for%20${encodeURIComponent(c.name)}`}
+                      href={whatsappLink(`Hi! I am requesting the master plan for ${c.name}`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-green-500 text-white font-bold text-sm hover:bg-green-600 transition-colors py-3 px-6 shadow-md"
@@ -1089,10 +1097,10 @@ function CompoundPage() {
               </div>
             </Section>
           ) : (
-            availabilityBySlug(c.slug) && (
+            availabilityEntry && (
               <Section title="Live Availability">
                 <AvailabilitySection
-                  data={availabilityBySlug(c.slug)!}
+                  data={availabilityEntry!}
                   projectSlug={c.slug}
                   onRegisterInterest={(type) => {
                     setLeadUnit(type);
@@ -1103,7 +1111,7 @@ function CompoundPage() {
             )
           )}
 
-          {getTypePricing(c.slug) && (
+          {getTypePricing(c.slug) && !availabilityEntry?.typeLevelTotal && (
             <Section title="Price guide by unit type">
               <PriceGuideSection slug={c.slug} />
             </Section>
@@ -1156,6 +1164,14 @@ function CompoundPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   <Phone className="h-4 w-4" /> Speak to an advisor
+                </a>
+                <a
+                  href={projectWhatsappLink(c.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-accent bg-accent/10 px-5 py-2.5 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" /> WhatsApp
                 </a>
                 <Link
                   to="/calculator"
@@ -1883,7 +1899,7 @@ ${url}`;
                 The high-resolution masterplan layout for <strong className="text-white">{c.name}</strong> is currently being formatted by {c.developer}.
               </p>
               <a
-                href={`https://wa.me/201029324783?text=Hi!%20I%20am%20requesting%20the%20official%20master%20plan%20for%20${encodeURIComponent(c.name)}`}
+                href={whatsappLink(`Hi! I am requesting the master plan for ${c.name}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 transition-all py-3 px-6 shadow-lg"

@@ -74,6 +74,11 @@ export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: P
               <div className="font-display text-lg font-bold text-primary leading-tight mt-0.5">
                 {data.breakdown.length} Unit{data.breakdown.length !== 1 ? " Types" : " Type"}
               </div>
+              {data.typeLevelTotal ? (
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-0.5">
+                  {data.typeLevelTotal} type-level · not specific units
+                </div>
+              ) : null}
             </div>
           </div>
           <div className="text-right">
@@ -123,6 +128,11 @@ export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: P
                   {row.cluster && (
                     <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">
                       Phase: {row.cluster}
+                    </p>
+                  )}
+                  {row.typeLevel && (
+                    <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">
+                      Type-level, from EGP {row.minPriceM.toFixed(1)}M, not a specific unit
                     </p>
                   )}
 

@@ -201,7 +201,9 @@ function CalculatorPage() {
       if (c.parentSlug) return false;
       const avail = availabilityList.find((a) => a.slug === c.slug);
       if (!avail) return false;
-      if (typeof avail.totalAvailable !== "number" || avail.totalAvailable <= 0) return false;
+      const hasRealUnits = typeof avail.totalAvailable === "number" && avail.totalAvailable > 0;
+      const hasTypeLevel = typeof avail.typeLevelTotal === "number" && avail.typeLevelTotal > 0;
+      if (!hasRealUnits && !hasTypeLevel) return false;
       if (!Array.isArray(avail.breakdown) || avail.breakdown.length === 0) return false;
       const hasPricing = avail.breakdown.some(
         (b: any) =>
@@ -449,7 +451,9 @@ function CalculatorPage() {
     availabilityList.forEach((p) => {
       const comp = compoundsList.find((c) => c.slug === p.slug);
       if (!comp) return;
-      if (!p.totalAvailable || p.totalAvailable === 0 || !Array.isArray(p.breakdown) || p.breakdown.length === 0) return;
+      const hasRealUnits = typeof p.totalAvailable === "number" && p.totalAvailable > 0;
+      const hasTypeLevel = typeof p.typeLevelTotal === "number" && p.typeLevelTotal > 0;
+      if ((!hasRealUnits && !hasTypeLevel) || !Array.isArray(p.breakdown) || p.breakdown.length === 0) return;
 
       // Filter by destination
       if (!matchDestination(comp.destination, budgetDestFilters)) return;

@@ -15,6 +15,8 @@ export interface UnitListing {
   deliveryNote?: string; // "Ready to Move" | "1 Year" | "2.5 Years" | "4 Years"
   paymentPlan?: string;
   status: "Available" | "Last Unit" | string;
+  /** True when this record stands for a unit type priced from a price guide, not a real unit. */
+  typeLevel?: boolean;
   [key: string]: any;
 }
 
@@ -30,6 +32,8 @@ export interface UnitBreakdown {
   cluster?: string;
   deliveryNote?: string;
   paymentPlan?: string;
+  /** True when this row comes from type-level pricing rather than a real inventory sheet. */
+  typeLevel?: boolean;
   units?: UnitListing[];
 }
 
@@ -37,6 +41,8 @@ export interface ProjectAvailability {
   slug: string;
   developer: string;
   totalAvailable: number;
+  /** Number of type-level rows; these are not real units and never add to totalAvailable. */
+  typeLevelTotal?: number;
   breakdown: UnitBreakdown[];
   lastUpdated: string;
   note?: string;
@@ -100,8 +106,8 @@ export function loadAvailabilityAsync(): Promise<ProjectAvailability[]> {
   if (loadedAvailability) return Promise.resolve(loadedAvailability);
   if (loadingPromise) return loadingPromise;
 
-  loadingPromise = import("./availability.generated").then((mod) => {
-    loadedAvailability = mod.availability;
+  loadingPromise = import("./availability-full").then((mod) => {
+    loadedAvailability = mod.availabilityFull;
     cachedAvailability = null; // Invalidate cache
     return mod.availability;
   });

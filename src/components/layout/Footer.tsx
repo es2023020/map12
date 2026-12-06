@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { whatsappLink } from "@/lib/contact";
+import { MessageCircle } from "lucide-react";
 import { useStore } from "@/lib/store";
 export function Footer() {
   const user = useStore((s) => s.user);
@@ -15,6 +17,15 @@ export function Footer() {
           <p className="mt-3 max-w-xs text-sm text-primary-foreground/70">
             Real-estate intelligence for Egyptian brokers. Every compound, on one map.
           </p>
+          <a
+            href={whatsappLink("Hello, I found Property Atlas and would like to talk.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Talk to us on WhatsApp
+          </a>
         </div>
         <FooterCol
           title="Explore"
