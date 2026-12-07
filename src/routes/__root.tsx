@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  ScrollRestoration,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
@@ -160,6 +161,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <ScrollRestoration />
         <Analytics />
         <SpeedInsights />
         <Scripts />

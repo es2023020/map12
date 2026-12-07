@@ -13,6 +13,18 @@ export interface TypePriceRow {
   finishing?: string;
   plan?: string;
   note?: string;
+  /** Starting price for this unit type under each payment plan listed in TypePricing.pricePlans. */
+  planPrices?: TypePlanPrice[];
+}
+export interface TypePlanPrice {
+  planId: string;
+  priceM: number;
+}
+/** A payment plan the project prices differently from the others (e.g. a shorter term with a discount). */
+export interface TypePricePlan {
+  id: string;
+  label: string;
+  discountPct?: number;
 }
 export interface TypePricing {
   slug: string;
@@ -21,10 +33,73 @@ export interface TypePricing {
   finishing?: string;
   maintenance?: string;
   note?: string;
+  /** Set when the price of a unit type depends on the payment plan; rows then carry planPrices. */
+  pricePlans?: TypePricePlan[];
   rows: TypePriceRow[];
 }
 
 export const typePricingBySlug: Record<string, TypePricing> = {
+  // Park Sight (IL Cazar, New Capital) — Sayed's own figures, given 7 Dec 2026.
+  // Row minPriceM is the lowest plan price for that unit type (used as the project's "starting from");
+  // every plan's price is kept in planPrices.
+  "park-sight": {
+    "slug": "park-sight",
+    "pricePlans": [
+      { "id": "park-sight-10y", "label": "10-Year Payment Plan" },
+      { "id": "park-sight-8y", "label": "8-Year Payment Plan", "discountPct": 8.25 },
+      { "id": "park-sight-6y", "label": "6-Year Payment Plan", "discountPct": 16 }
+    ],
+    "plan": "10-year, 8-year (8.25% discount) or 6-year (16% discount) payment plans",
+    "delivery": "4 Years",
+    "finishing": "Core & Shell",
+    "maintenance": "Apartments EGP 50,000 · Villas EGP 100,000",
+    "note": "Starting price per unit type and payment plan. First-row villas are 220 sqm BUA.",
+    "rows": [
+      {
+        "type": "2 Bedrooms",
+        "minPriceM": 4.4,
+        "maxPriceM": 4.4,
+        "planPrices": [
+          { "planId": "park-sight-10y", "priceM": 5.3 },
+          { "planId": "park-sight-8y", "priceM": 4.8 },
+          { "planId": "park-sight-6y", "priceM": 4.4 }
+        ]
+      },
+      {
+        "type": "3 Bedrooms",
+        "minPriceM": 5.8,
+        "maxPriceM": 5.8,
+        "planPrices": [
+          { "planId": "park-sight-10y", "priceM": 6.9 },
+          { "planId": "park-sight-8y", "priceM": 6.3 },
+          { "planId": "park-sight-6y", "priceM": 5.8 }
+        ]
+      },
+      {
+        "type": "Townhouse",
+        "minPriceM": 14.7,
+        "maxPriceM": 14.7,
+        "planPrices": [
+          { "planId": "park-sight-10y", "priceM": 17.5 },
+          { "planId": "park-sight-8y", "priceM": 16.9 },
+          { "planId": "park-sight-6y", "priceM": 14.7 }
+        ]
+      },
+      {
+        "type": "First-Row Villas",
+        "minSqm": 220,
+        "maxSqm": 220,
+        "minPriceM": 19.9,
+        "maxPriceM": 19.9,
+        "planPrices": [
+          { "planId": "park-sight-10y", "priceM": 24.2 },
+          { "planId": "park-sight-8y", "priceM": 23.5 },
+          { "planId": "park-sight-6y", "priceM": 19.9 }
+        ],
+        "note": "220 sqm BUA"
+      }
+    ]
+  },
   "patio-hills": {
     "slug": "patio-hills",
     "rows": [

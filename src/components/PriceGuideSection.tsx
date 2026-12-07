@@ -22,6 +22,7 @@ export function PriceGuideSection({ slug }: { slug: string }) {
   const currency = useStore((s) => s.currency);
   const data = getTypePricing(slug);
   if (!data) return null;
+  const plans = data.pricePlans ?? [];
   const facts = [
     data.delivery && ["Delivery", data.delivery],
     data.finishing && ["Finishing", data.finishing],
@@ -47,7 +48,20 @@ export function PriceGuideSection({ slug }: { slug: string }) {
             <tr className="border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
               <th className="py-2 pr-3 font-semibold">Unit type</th>
               <th className="py-2 pr-3 font-semibold">Area</th>
-              <th className="py-2 pr-3 font-semibold">Starting price</th>
+              {plans.length > 0 ? (
+                plans.map((p) => (
+                  <th key={p.id} className="py-2 pr-3 font-semibold">
+                    {p.label}
+                    {p.discountPct != null && (
+                      <span className="block text-[10px] font-medium normal-case tracking-normal text-accent">
+                        {p.discountPct}% discount
+                      </span>
+                    )}
+                  </th>
+                ))
+              ) : (
+                <th className="py-2 pr-3 font-semibold">Starting price</th>
+              )}
               <th className="py-2 font-semibold">Details</th>
             </tr>
           </thead>
@@ -65,13 +79,32 @@ export function PriceGuideSection({ slug }: { slug: string }) {
                 <tr key={`${r.type}-${i}`} className="border-b border-border/50 align-top last:border-0">
                   <td className="py-2.5 pr-3 font-medium text-primary">{r.type}</td>
                   <td className="py-2.5 pr-3 whitespace-nowrap text-foreground/80">{sqm(r.minSqm, r.maxSqm)}</td>
-                  <td className="py-2.5 pr-3 whitespace-nowrap font-semibold text-primary">
-                    {r.soldOut ? (
-                      <span className="rounded-full bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">Sold out</span>
-                    ) : (
-                      price(r.minPriceM, r.maxPriceM, currency)
-                    )}
-                  </td>
+                  {plans.length > 0 ? (
+                    plans.map((p) => {
+                      const planPrice = r.planPrices?.find((x) => x.planId === p.id);
+                      return (
+                        <td key={p.id} className="py-2.5 pr-3 whitespace-nowrap font-semibold text-primary">
+                          {r.soldOut ? (
+                            <span className="rounded-full bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">
+                              Sold out
+                            </span>
+                          ) : planPrice ? (
+                            price(planPrice.priceM, undefined, currency)
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                      );
+                    })
+                  ) : (
+                    <td className="py-2.5 pr-3 whitespace-nowrap font-semibold text-primary">
+                      {r.soldOut ? (
+                        <span className="rounded-full bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">Sold out</span>
+                      ) : (
+                        price(r.minPriceM, r.maxPriceM, currency)
+                      )}
+                    </td>
+                  )}
                   <td className="py-2.5 text-xs text-muted-foreground">{details.join(" · ")}</td>
                 </tr>
               );

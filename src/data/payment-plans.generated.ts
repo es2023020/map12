@@ -3,6 +3,41 @@
 import type { ProjectPaymentPlans } from "./payment-plans";
 
 export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
+  // Park Sight (IL Cazar) — plans as given by Sayed on 7 Dec 2026. The down payment is not
+  // part of those figures, so it is left out rather than invented; per-plan prices live in
+  // type-pricing.generated.ts under the same plan ids.
+  "park-sight": {
+    "verifiedAt": "2026-12-07",
+    "plans": [
+      {
+        "id": "park-sight-10y",
+        "label": "10-Year Payment Plan",
+        "kind": "developer",
+        "type": "installment",
+        "years": 10,
+        "installmentType": "Equal"
+      },
+      {
+        "id": "park-sight-8y",
+        "label": "8-Year Payment Plan · 8.25% discount",
+        "kind": "developer",
+        "type": "installment",
+        "years": 8,
+        "installmentType": "Equal",
+        "discountPct": 8.25
+      },
+      {
+        "id": "park-sight-6y",
+        "label": "6-Year Payment Plan · 16% discount",
+        "kind": "developer",
+        "type": "installment",
+        "years": 6,
+        "installmentType": "Equal",
+        "discountPct": 16
+      }
+    ],
+    "text": "10-year, 8-year (8.25% discount) or 6-year (16% discount) payment plans"
+  },
   "31-west": {
     "verifiedAt": "2026-11-25",
     "plans": [

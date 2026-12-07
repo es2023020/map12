@@ -2,7 +2,6 @@
 export const onHoldProjects: Record<string, string> = {
   "new-garden-city-r5": "City Edge: on hold",
   "jade-park-al-maqsad": "City Edge: on hold",
-  "park-sight": "IL Cazar: on hold",
   "c-north-coast": "IL Cazar: on hold",
   "the-c": "IL Cazar: on hold",
   "the-crest": "IL Cazar: on hold",
