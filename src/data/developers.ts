@@ -218,6 +218,7 @@ const logoMap: Record<string, string> = {
   "madaar-developments": "/logos/madaar-developments.svg",
   "qatari-diar": "/logos/qatari-diar.svg",
   "modon-holding": "/logos/modon-holding.png",
+  "modon-holding-abu-dhabi": "/logos/modon-holding.png",
   "naia-developments": "/logos/naia-developments.png",
   "mabany-edris": "/logos/mabany-edris.png",
   "arabella-group": "/logos/arabella-group.png",
