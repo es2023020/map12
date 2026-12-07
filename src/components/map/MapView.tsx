@@ -14,7 +14,9 @@ import {
   Polygon,
 } from "react-leaflet";
 import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 import { useLeafletContext } from "@react-leaflet/core";
+import { buildProjectPopupHtml } from "@/lib/map-popup";
 
 function MapClickEvents({ onMapClick }: { onMapClick?: (lat: number, lng: number) => void }) {
   useMapEvents({
@@ -388,51 +390,23 @@ export function MapView({
                 if (typeof c.lat !== "number" || typeof c.lng !== "number" || !Number.isFinite(c.lat) || !Number.isFinite(c.lng)) return null;
                 const sharedCount = stackCountOf(c);
                 const othersHere = (coordGroups.get(coordKeyOf(c)) ?? []).filter((x) => x.slug !== c.slug);
-                const sharedStr =
-                  othersHere.length > 0
-                    ? `<div class="pt-popup-shared">${sharedCount} projects share this point: ${othersHere
-                        .slice(0, 3)
-                        .map((x) => x.name)
-                        .join(", ")}${othersHere.length > 3 ? ` and ${othersHere.length - 3} more` : ""}</div>`
-                    : "";
                 const areaColor_ = destinationColor(c.destination);
                 const avail = getAvailableCount(c.slug);
-                const availStr =
-                  avail > 0
-                    ? `<div class="pt-popup-avail">✓ ${avail} units available</div>`
-                    : `<div class="pt-popup-avail-none">⏳ Not updated yet</div>`;
-                const typesHtml = (c.types ?? [])
-                  .slice(0, 4)
-                  .map((t: string) => `<span class="pt-popup-type">${t}</span>`)
-                  .join("");
-                const kmBadge = c.km
-                  ? `<span style="display:inline-block; font-size:10px; background:#f0f9ff; color:#0369a1; border:1px solid #bae6fd; padding:1px 5px; border-radius:4px; font-weight:600; margin-left:6px; vertical-align:middle;">km ${c.km}</span>`
-                  : "";
-                const popupHtml = `
-                  <img class="pt-popup-img" src="${c.hero}" alt="${c.name}" loading="lazy" />
-                  <div class="pt-popup-body">
-                    <p class="pt-popup-name">${c.name}${kmBadge}</p>
-                    <p class="pt-popup-dev">${c.developer}</p>
-                    <div class="pt-popup-stats">
-                      <div class="pt-popup-stat">
-                        <div class="pt-popup-stat-label">From</div>
-                        <div class="pt-popup-stat-value">${c.priceFrom > 0 ? `EGP ${c.priceFrom}M` : "Price on Request"}</div>
-                      </div>
-                      <div class="pt-popup-stat">
-                        <div class="pt-popup-stat-label">Delivery</div>
-                        <div class="pt-popup-stat-value">${c.deliveryYear}</div>
-                      </div>
-                      <div class="pt-popup-stat">
-                        <div class="pt-popup-stat-label">Status</div>
-                        <div class="pt-popup-stat-value" style="color:${c.status === "RTM" ? "#16a34a" : "#2563eb"};font-size:10px;">${c.status}</div>
-                      </div>
-                    </div>
-                    ${availStr}
-                    ${sharedStr}
-                    <div class="pt-popup-types">${typesHtml}</div>
-                    <a class="pt-popup-btn" href="/projects/${c.slug}">View full project →</a>
-                  </div>
-                `;
+                const popupHtml = buildProjectPopupHtml({
+                  name: c.name,
+                  slug: c.slug,
+                  developer: c.developer,
+                  hero: c.hero,
+                  priceFrom: c.priceFrom,
+                  deliveryYear: c.deliveryYear,
+                  status: c.status,
+                  km: c.km,
+                  availableCount: avail,
+                  types: c.types ?? [],
+                  sharedCount,
+                  sharedNames: othersHere.map((x) => x.name),
+                  sharedTotal: othersHere.length,
+                });
 
                 return (
                   <Marker

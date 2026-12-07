@@ -365,15 +365,18 @@ function CompoundPage() {
         stage: "new" as const,
         notes: `Preferred Unit: ${leadUnit}\nInterest Type: ${leadInterestType}\nBest Time to Call: ${leadTime}`,
       };
-      addLead(payload);
-
-      // Persist to server backend API
-      fetch("/api/save-lead", {
+      // Persist to the server first. The visitor is told it worked only if it did.
+      const res = await fetch("/api/save-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-      }).catch((err) => console.error("Lead API sync notice:", err));
+      });
+      if (!res.ok) {
+        toast.error("We could not save your request. Please try again, or message us on WhatsApp.");
+        return;
+      }
 
+      addLead(payload);
       toast.success("Interest registered successfully! Our agent will call you shortly.");
       setInterestModalOpen(false);
     } catch (err) {

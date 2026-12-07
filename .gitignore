@@ -60,3 +60,8 @@ data/availability/staged/
 
 # Supabase CLI temp files
 supabase/.temp/
+
+# Lead data is personal information: it belongs in the database, never in the repo
+# and never under public/ (anything there is served to the open web).
+public/captured-leads.json
+src/data/leads.generated.ts

@@ -158,15 +158,18 @@ function ArabicCompoundPage() {
         stage: "new" as const,
         notes: `الوحدة المفضلة: ${leadUnit}\nنوع الاهتمام: ${leadInterestType}\nأفضل وقت للاتصال: ${leadTime}`,
       };
-      addLead(payload);
-
-      // Persist to server backend API
-      fetch("/api/save-lead", {
+      // نحفظ الطلب على السيرفر أولاً، ولا نخبر الزائر بالنجاح إلا إذا نجح فعلاً.
+      const res = await fetch("/api/save-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-      }).catch((err) => console.error("Lead API sync notice:", err));
+      });
+      if (!res.ok) {
+        toast.error("لم نتمكن من حفظ طلبك. يرجى المحاولة مرة أخرى أو التواصل معنا على واتساب.");
+        return;
+      }
 
+      addLead(payload);
       toast.success("تم تسجيل اهتمامك بنجاح! سيتصل بك أحد وكلائنا قريباً.");
       setInterestModalOpen(false);
     } catch (err) {
