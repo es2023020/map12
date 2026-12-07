@@ -14,7 +14,6 @@ import {
   Polygon,
 } from "react-leaflet";
 import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 import { useLeafletContext } from "@react-leaflet/core";
 import { buildProjectPopupHtml } from "@/lib/map-popup";
 
