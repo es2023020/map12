@@ -1125,7 +1125,8 @@ function CompoundPage() {
             )
           )}
 
-          {getTypePricing(c.slug) && !availabilityEntry?.typeLevelTotal && (
+          {getTypePricing(c.slug) &&
+            (!availabilityEntry?.typeLevelTotal || !!getTypePricing(c.slug)?.pricePlans?.length) && (
             <Section title="Price guide by unit type">
               <PriceGuideSection slug={c.slug} />
             </Section>
@@ -1165,7 +1166,7 @@ function CompoundPage() {
               {projectPlans.map((p) => {
                 const isRecommended = p.id === recommendedPlan.id;
                 const monthly =
-                  planPriceM > 0 && p.years > 0
+                  planPriceM > 0 && p.years > 0 && typeof p.downPaymentPct === "number"
                     ? (planPriceM * 1_000_000 * (1 - p.downPaymentPct / 100)) / (p.years * 12)
                     : 0;
                 return (
@@ -1191,7 +1192,7 @@ function CompoundPage() {
                       <div className="mt-3 flex items-baseline gap-3">
                         <div>
                           <div className="font-display text-2xl font-semibold leading-none text-primary">
-                            {formatPct(p.downPaymentPct)}
+                            {typeof p.downPaymentPct === "number" ? formatPct(p.downPaymentPct) : "—"}
                           </div>
                           <div className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">Down</div>
                         </div>
@@ -1838,6 +1839,7 @@ function planExtras(p: PaymentPlan): string[] {
   if (p.month3Pct) out.push(`${formatPct(p.month3Pct)} after 3 months`);
   if (p.month6Pct) out.push(`${formatPct(p.month6Pct)} after 6 months`);
   if (p.deliveryPct) out.push(`${formatPct(p.deliveryPct)} on delivery`);
+  if (p.discountPct) out.push(`${formatPct(p.discountPct)} discount`);
   if (p.cashDiscountPct) out.push(`${formatPct(p.cashDiscountPct)} cash discount`);
   if (p.maintenancePct) out.push(`${formatPct(p.maintenancePct)} maintenance`);
   return out;

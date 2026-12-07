@@ -365,7 +365,7 @@ function CalculatorPage() {
     if (projectPlans.length) {
       const d = defaultPlan(projectPlans);
       setSelectedPlanId(d.id);
-      setDpPct(d.kind === "cash" ? 100 : d.downPaymentPct);
+      setDpPct(d.kind === "cash" ? 100 : (d.downPaymentPct ?? 10));
       setDuration(d.kind === "cash" ? 1 : Math.min(Math.max(d.years, 1), Math.max(...DURATIONS)));
     } else {
       setSelectedPlanId(null);
@@ -386,7 +386,7 @@ function CalculatorPage() {
 
   const pickPlan = (p: PaymentPlan) => {
     setSelectedPlanId(p.id);
-    setDpPct(p.kind === "cash" ? 100 : p.downPaymentPct);
+    setDpPct(p.kind === "cash" ? 100 : (p.downPaymentPct ?? dpPct));
     setDuration(p.kind === "cash" ? 1 : Math.min(Math.max(p.years, 1), Math.max(...DURATIONS)));
   };
 
@@ -1145,7 +1145,7 @@ function CalculatorPage() {
                         <div className="text-sm font-semibold text-primary">
                           {p.kind === "cash"
                             ? "Cash"
-                            : `${p.approximate ? "~" : ""}${p.downPaymentPct}% down · ${p.years} yrs`}
+                            : `${p.approximate ? "~" : ""}${typeof p.downPaymentPct === "number" ? `${p.downPaymentPct}% down · ` : ""}${p.years} yrs`}
                         </div>
                         <div className="mt-0.5 text-[11px] text-muted-foreground">
                           {p.kind === "developer" && "Developer plan"}

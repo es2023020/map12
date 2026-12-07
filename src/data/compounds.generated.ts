@@ -1734,12 +1734,14 @@ export const compoundsGenerated: Compound[] = [
     "lng": 31.74,
     "developer": "IL Cazar Developments",
     "developerSlug": "il-cazar-developments",
-    "priceFrom": 4.9,
-    "deliveryYear": 2028,
-    "status": "On-Hold",
+    "priceFrom": 4.4,
+    "deliveryYear": 2030,
+    "status": "Off-Plan",
     "beachfront": false,
     "types": [
-      "Apartment"
+      "Apartment",
+      "Townhouse",
+      "Villa"
     ],
     "amenities": [
       "40-Acre Connected Green Park",
@@ -1763,7 +1765,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/park-sight/9.jpg"
     ],
     "blurb": "Park Sight is a large-scale, 140-acre residential and lifestyle community in the New Administrative Capital. Designed by Mimar Architecture, the development integrates modern residential neighborhoods with a signature 40-acre connected green park, cycling tracks, and an expansive commercial district.",
-    "paymentPlan": "10% down payment · 7 years equal installments",
+    "paymentPlan": "10-year, 8-year (8.25% discount) or 6-year (16% discount) payment plans",
     "areaSize": "140 feddan",
     "unitSizes": "112–350 m²",
     "type": "Residential",

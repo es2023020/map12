@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { CompoundCard } from "@/components/CompoundCard";
 import { compounds } from "@/data/compounds";
@@ -13,12 +13,36 @@ import { useDebounce } from "@/lib/useDebounce";
 import { SmartSearchBar } from "@/components/ui/SmartSearchBar";
 import { hasRTMUnits, hasOffPlanUnits } from "@/lib/delivery";
 
+const PAGE_SIZE = 12;
+const SORT_KEYS = ["name", "price-asc", "price-desc", "delivery"] as const;
+type SortKey = (typeof SORT_KEYS)[number];
+
+/**
+ * The whole list state (search, filters, sort, how many cards are shown) lives in the URL.
+ * That is what lets a project page open, the browser go back, and the list come back exactly
+ * as it was — same filters, same sort, same number of cards — including after a reload.
+ */
 export const Route = createFileRoute("/projects/")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    destination: typeof search.destination === "string" ? search.destination : "",
-    dev: typeof search.dev === "string" ? search.dev : "",
-    q: typeof search.q === "string" ? search.q : "",
-  }),
+  validateSearch: (search: Record<string, unknown>) => {
+    const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
+    const num = (v: unknown) => {
+      const n =
+        typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+      return Number.isFinite(n) ? n : undefined;
+    };
+    const sort = str(search.sort);
+    return {
+      destination: typeof search.destination === "string" ? search.destination : "",
+      dev: typeof search.dev === "string" ? search.dev : "",
+      q: typeof search.q === "string" ? search.q : "",
+      status: str(search.status),
+      type: str(search.type),
+      kilo: str(search.kilo),
+      sort: sort && (SORT_KEYS as readonly string[]).includes(sort) ? (sort as SortKey) : undefined,
+      maxPrice: num(search.maxPrice),
+      limit: num(search.limit),
+    };
+  },
   head: () => ({
     meta: [
       { title: "All Projects — Property Atlas" },
@@ -34,19 +58,46 @@ export const Route = createFileRoute("/projects/")({
 
 function ProjectsPage() {
   const navigate = useNavigate();
-  const { destination: destinationParam, dev: devParam, q: qParam } = Route.useSearch();
-  const [q, setQ] = useState(qParam || "");
-  const debouncedQ = useDebounce(q, 250);
-  const initialDestinations = useMemo(() => {
-    if (!destinationParam) return [];
-    return destinationParam.split(",").map((s) => s.trim()).filter(Boolean);
-  }, [destinationParam]);
+  const search = Route.useSearch();
 
-  const [destinationsSelected, setDestinationsSelected] = useState<string[]>(initialDestinations);
-  const [dev, setDev] = useState(devParam || "");
-  const [status, setStatus] = useState("");
-  const [type, setType] = useState("");
-  const [kiloFilter, setKiloFilter] = useState("");
+  // Every filter is read from the URL, so a back navigation (or a reload) rebuilds the exact list.
+  const updateSearch = useCallback(
+    (patch: Record<string, string | number | undefined>) => {
+      navigate({
+        to: "/projects",
+        search: (prev: Record<string, unknown>) => ({ ...prev, ...patch }),
+        replace: true,
+      });
+    },
+    [navigate],
+  );
+
+  const qParam = search.q ?? "";
+  const devParam = search.dev ?? "";
+  const destinationParam = search.destination ?? "";
+  const status = search.status ?? "";
+  const type = search.type ?? "";
+  const kiloFilter = search.kilo ?? "";
+  const sort: SortKey = search.sort ?? "name";
+  const visibleLimit = search.limit ?? PAGE_SIZE;
+  const destinationsSelected = useMemo(
+    () =>
+      destinationParam
+        ? destinationParam
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [],
+    [destinationParam],
+  );
+  const dev = devParam;
+
+  // The search box stays local while typing and syncs to the URL once typing settles.
+  const [q, setQ] = useState(qParam);
+  const debouncedQ = useDebounce(q, 250);
+  useEffect(() => {
+    if (debouncedQ !== qParam) updateSearch({ q: debouncedQ });
+  }, [debouncedQ, qParam, updateSearch]);
 
   const mainCompounds = useMemo(() => compounds.filter((c) => !c.parentSlug), [compounds]);
   const availMaxPrices = useMemo(
@@ -71,11 +122,21 @@ function ProjectsPage() {
     [mainCompounds],
   );
 
-  const [maxPrice, setMaxPrice] = useState<number | null>(null);
+  const maxPrice = search.maxPrice ?? null;
   const currentMaxPrice = maxPrice ?? PRICE_MAX;
-  const [sort, setSort] = useState<"name" | "price-asc" | "price-desc" | "delivery">("name");
-  const [visibleLimit, setVisibleLimit] = useState(12);
-  const [filtersOpen, setFiltersOpen] = useState(!!(destinationParam || devParam || qParam));
+  // Slider drags stay local and land in the URL once they settle.
+  const [priceDraft, setPriceDraft] = useState<number | null>(maxPrice);
+  const debouncedPriceDraft = useDebounce(priceDraft, 250);
+  useEffect(() => {
+    const next = debouncedPriceDraft ?? undefined;
+    if (next !== (search.maxPrice ?? undefined)) updateSearch({ maxPrice: next });
+  }, [debouncedPriceDraft, search.maxPrice, updateSearch]);
+  useEffect(() => {
+    setPriceDraft(search.maxPrice ?? null);
+  }, [search.maxPrice]);
+  const [filtersOpen, setFiltersOpen] = useState(
+    !!(destinationParam || devParam || qParam || status || type || kiloFilter),
+  );
   const trackEvent = useStore((s) => s.trackEvent);
 
   const hasFilters = !!(
@@ -90,20 +151,42 @@ function ProjectsPage() {
 
   function clearAll() {
     setQ("");
-    setDestinationsSelected([]);
-    setDev("");
-    setStatus("");
-    setType("");
-    setKiloFilter("");
-    setMaxPrice(null);
+    setPriceDraft(null);
+    updateSearch({
+      q: "",
+      destination: "",
+      dev: "",
+      status: undefined,
+      type: undefined,
+      kilo: undefined,
+      maxPrice: undefined,
+    });
   }
 
   const handleSelectPreset = (presetType: "destination" | "dev" | "q", val: string) => {
     if (presetType === "destination") {
-      setDestinationsSelected((prev) => (prev.includes(val) ? prev : [...prev, val]));
-    } else if (presetType === "dev") setDev(val);
-    else setQ(val);
+      updateSearch({
+        destination: (destinationsSelected.includes(val)
+          ? destinationsSelected
+          : [...destinationsSelected, val]
+        ).join(","),
+      });
+    } else if (presetType === "dev") updateSearch({ dev: val });
+    else {
+      setQ(val);
+      updateSearch({ q: val });
+    }
   };
+
+  // Filter widgets write straight to the URL (replace, so back goes to the project page).
+  const setDestinationsSelected = (slugs: string[]) => updateSearch({ destination: slugs.join(",") });
+  const setDev = (v: string) => updateSearch({ dev: v });
+  const setStatus = (v: string) => updateSearch({ status: v || undefined });
+  const setType = (v: string) => updateSearch({ type: v || undefined });
+  const setKiloFilter = (v: string) => updateSearch({ kilo: v || undefined });
+  const setSort = (v: SortKey) => updateSearch({ sort: v === "name" ? undefined : v });
+  const setMaxPrice = (v: number | null) => setPriceDraft(v);
+  const setVisibleLimit = (fn: (prev: number) => number) => updateSearch({ limit: fn(visibleLimit) });
 
   const availabilityMap = useMemo(() => {
     return new Map(availability.map((a) => [a.slug, a]));
@@ -414,13 +497,13 @@ function ProjectsPage() {
       <div className="pt-2">
         <div className="mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
           <span>Max price</span>
-          <span className="font-semibold text-primary">EGP {currentMaxPrice}M</span>
+          <span className="font-semibold text-primary">EGP {priceDraft ?? currentMaxPrice}M</span>
         </div>
         <input
           type="range"
           min={PRICE_MIN}
           max={PRICE_MAX}
-          value={currentMaxPrice}
+          value={priceDraft ?? currentMaxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           className="w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-accent"
         />

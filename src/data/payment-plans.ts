@@ -7,8 +7,9 @@ export type PaymentPlan = {
   label: string;
   kind: PaymentPlanKind;
   type?: string; // equal_installments, cash, ...
-  downPaymentPct: number;
+  downPaymentPct?: number; // omitted when the developer states only the term (no down payment given)
   years: number;
+  discountPct?: number; // discount off the longest-term plan's price for choosing this plan
   month3Pct?: number; // lump sum due 3 months after contract, % of price
   month6Pct?: number;
   deliveryPct?: number; // lump sum due on delivery, % of price
@@ -68,4 +69,9 @@ export function defaultPlan(plans: PaymentPlan[]): PaymentPlan {
 
 export function isVerified(p: PaymentPlan): boolean {
   return p.kind !== "legacy";
+}
+
+/** True when the plan states a down payment percentage we can show and calculate with. */
+export function hasDownPayment(p: PaymentPlan): p is PaymentPlan & { downPaymentPct: number } {
+  return typeof p.downPaymentPct === "number" && Number.isFinite(p.downPaymentPct);
 }
