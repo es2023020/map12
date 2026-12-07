@@ -53,7 +53,7 @@ export const typePricingBySlug: Record<string, TypePricing> = {
     "delivery": "4 Years",
     "finishing": "Core & Shell",
     "maintenance": "Apartments EGP 50,000 · Villas EGP 100,000",
-    "note": "Starting price per unit type and payment plan. First-row villas are 220 sqm BUA.",
+    "note": "Type-level unit sheet: starting prices per unit type and payment plan only, with no unit codes, unit counts or per-unit prices. Supplied 7 Dec 2026.",
     "rows": [
       {
         "type": "2 Bedrooms",

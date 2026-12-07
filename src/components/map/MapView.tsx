@@ -75,7 +75,7 @@ function getAvailableCount(slug: string): number {
   return availability.find((a) => a.slug === slug)?.totalAvailable ?? 0;
 }
 
-function projectIcon(c: Compound, active: boolean) {
+function projectIcon(c: Compound, active: boolean, stackCount = 0) {
   const color = destinationColor(c.destination);
   const avail = getAvailableCount(c.slug);
   const availBadge =
@@ -83,11 +83,13 @@ function projectIcon(c: Compound, active: boolean) {
   const star = c.flagship ? `<span class="pt-dot-star">★</span>` : "";
   const sizeClass = active ? "pt-dot-lg" : "pt-dot-sm";
   const pulse = active ? `<div class="pt-dot-pulse"></div>` : "";
+  const stack = stackCount > 1 ? `<span class="pt-dot-stack">${stackCount}</span>` : "";
   const html = `<div class="pt-dot-wrap">
     ${pulse}
     <div class="pt-dot ${sizeClass} ${active ? "active" : ""}" style="background:${color}"></div>
     ${star}
     ${availBadge}
+    ${stack}
   </div>`;
   return L.divIcon({
     html,
@@ -102,6 +104,13 @@ function FocusedProjectPolygon({ focused }: { focused: any }) {
   const wmLoc = resolveWikimapiaLocation(focused.slug) || resolveWikimapiaLocation(focused.name);
   const polygon = wmLoc?.polygon || focused.polygon;
   if (!polygon || polygon.length <= 2) return null;
+  // Only draw an outline that actually surrounds the project's pin: the Wikimapia name match
+  // is loose enough to return a plot in another part of the country.
+  if (typeof focused.lat === "number" && typeof focused.lng === "number") {
+    const cy = polygon.reduce((s: number, p: any) => s + p.y, 0) / polygon.length;
+    const cx = polygon.reduce((s: number, p: any) => s + p.x, 0) / polygon.length;
+    if (Math.abs(cy - focused.lat) > 0.02 || Math.abs(cx - focused.lng) > 0.02) return null;
+  }
 
   const positions = polygon.map((p: any) => [p.y, p.x] as [number, number]);
 
@@ -132,7 +141,11 @@ function landmarkIcon(l: Landmark) {
 function FlyTo({ center, zoom }: { center?: [number, number]; zoom?: number }) {
   const map = useMap();
   useEffect(() => {
-    if (center) map.flyTo(center, zoom ?? map.getZoom(), { duration: 1.0 });
+    if (!center) return;
+    // Surrounding panels resize the map container after Leaflet measured it, which leaves the
+    // pin off-centre. Re-measure before flying so the searched project lands in view.
+    map.invalidateSize();
+    map.flyTo(center, zoom ?? map.getZoom(), { duration: 1.0 });
   }, [center?.[0], center?.[1], zoom]); // eslint-disable-line
   return null;
 }
@@ -165,36 +178,66 @@ export function MapView({
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const activeId = activeSlug ?? focus?.slug ?? null;
-  const baseIcons = useMemo(
-    () => new Map(compounds.map((c) => [c.slug, projectIcon(c, false)])),
-    [compounds],
-  );
-  const activeIcon = useMemo(() => {
-    if (!activeId) return null;
-    const activeComp = compounds.find((c) => c.slug === activeId);
-    return activeComp ? projectIcon(activeComp, true) : null;
-  }, [activeId, compounds]);
-  const lmList = lmProp ?? allLandmarks;
-  const lmIcons = useMemo(() => new Map(lmList.map((l) => [l.id, landmarkIcon(l)])), [lmList]);
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  // ⚠️ This useMemo MUST be above the early return — hooks must always run in the same order
+  // The map flies to the project's own pin, the same coordinate its marker is drawn at.
+  // This used to prefer a Wikimapia lookup, whose loose name matching sent 113 projects to a
+  // point more than 500 m from their own pin (Marassi Red Sea landed in Alexandria, 686 km
+  // away). Wikimapia is still used for outlines, never for where the map goes.
   const rawFocused = focus ?? (activeId ? (compounds.find((c) => c.slug === activeId) ?? null) : null);
   const focused = useMemo(() => {
     if (!rawFocused) return null;
-    const wmLoc = resolveWikimapiaLocation(rawFocused.slug) || resolveWikimapiaLocation(rawFocused.name);
-    if (wmLoc && typeof wmLoc.lat === "number" && typeof wmLoc.lng === "number" && Number.isFinite(wmLoc.lat) && Number.isFinite(wmLoc.lng)) {
-      return {
-        ...rawFocused,
-        lat: wmLoc.lat,
-        lng: wmLoc.lng,
-      };
-    }
-    if (typeof rawFocused.lat !== "number" || typeof rawFocused.lng !== "number" || !Number.isFinite(rawFocused.lat) || !Number.isFinite(rawFocused.lng)) {
+    if (
+      typeof rawFocused.lat !== "number" ||
+      typeof rawFocused.lng !== "number" ||
+      !Number.isFinite(rawFocused.lat) ||
+      !Number.isFinite(rawFocused.lng)
+    ) {
       return null;
     }
     return rawFocused;
   }, [rawFocused]);
+
+  // A project picked from search must be on the map even when the active filters leave it
+  // out of the list, otherwise the map flies to a point with no pin on it.
+  const markerList = useMemo(() => {
+    if (!focused) return compounds;
+    return compounds.some((c) => c.slug === focused.slug) ? compounds : [...compounds, focused];
+  }, [compounds, focused]);
+
+  // Projects that share one coordinate are shown with a count, so landing on a shared point
+  // reads as "several projects here" rather than as the wrong project.
+  const coordKeyOf = (c: Compound) => `${Number(c.lat).toFixed(4)},${Number(c.lng).toFixed(4)}`;
+  const coordGroups = useMemo(() => {
+    const groups = new Map<string, Compound[]>();
+    for (const c of markerList) {
+      if (
+        typeof c.lat !== "number" ||
+        typeof c.lng !== "number" ||
+        !Number.isFinite(c.lat) ||
+        !Number.isFinite(c.lng)
+      )
+        continue;
+      const key = coordKeyOf(c);
+      const list = groups.get(key);
+      if (list) list.push(c);
+      else groups.set(key, [c]);
+    }
+    return groups;
+  }, [markerList]);
+  const stackCountOf = (c: Compound) => (coordGroups.get(coordKeyOf(c)) ?? []).length;
+
+  const baseIcons = useMemo(
+    () => new Map(markerList.map((c) => [c.slug, projectIcon(c, false, stackCountOf(c))])),
+    [markerList, coordGroups],
+  );
+  const activeIcon = useMemo(() => {
+    if (!activeId) return null;
+    const activeComp = markerList.find((c) => c.slug === activeId);
+    return activeComp ? projectIcon(activeComp, true, stackCountOf(activeComp)) : null;
+  }, [activeId, markerList, coordGroups]);
+  const lmList = lmProp ?? allLandmarks;
+  const lmIcons = useMemo(() => new Map(lmList.map((l) => [l.id, landmarkIcon(l)])), [lmList]);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   if (!ready) {
     return (
@@ -244,6 +287,21 @@ export function MapView({
         .pt-popup-type { font-size: 10px; background: #f1f5f9; color: #475569; border-radius: 99px; padding: 2px 7px; font-weight: 500; }
         .pt-popup-btn { display: block; width: 100%; text-align: center; background: #1a2b3c; color: #fff; border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 600; text-decoration: none; margin-top: 4px; }
         .pt-popup-btn:hover { background: #2a3f55; }
+        .pt-popup-shared { font-size: 10px; color: #7c2d12; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 4px 8px; margin-bottom: 8px; line-height: 1.35; }
+        .pt-dot-stack {
+          position: absolute;
+          bottom: -7px;
+          left: -8px;
+          background: #1a2b3c;
+          color: #fff;
+          font-size: 8px;
+          font-weight: 700;
+          border-radius: 99px;
+          padding: 0 3px;
+          line-height: 1.4;
+          border: 1px solid #fff;
+          z-index: 2;
+        }
         .leaflet-popup-content-wrapper { border-radius: 10px !important; padding: 0 !important; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.15) !important; border: 1px solid #e2e8f0 !important; }
         .leaflet-popup-content { margin: 0 !important; width: 220px !important; }
         .leaflet-popup-tip-container { margin-top: -1px; }
@@ -324,10 +382,19 @@ export function MapView({
           <LayersControl.Overlay name="Wikimapia Outlines &amp; Polygons">
             <WikimapiaPlacesOverlay />
           </LayersControl.Overlay>
-          <LayersControl.Overlay name="Project Markers &amp; Pins">
+          <LayersControl.Overlay name="Project Markers &amp; Pins" checked>
             <LayerGroup>
-              {compounds.map((c) => {
+              {markerList.map((c) => {
                 if (typeof c.lat !== "number" || typeof c.lng !== "number" || !Number.isFinite(c.lat) || !Number.isFinite(c.lng)) return null;
+                const sharedCount = stackCountOf(c);
+                const othersHere = (coordGroups.get(coordKeyOf(c)) ?? []).filter((x) => x.slug !== c.slug);
+                const sharedStr =
+                  othersHere.length > 0
+                    ? `<div class="pt-popup-shared">${sharedCount} projects share this point: ${othersHere
+                        .slice(0, 3)
+                        .map((x) => x.name)
+                        .join(", ")}${othersHere.length > 3 ? ` and ${othersHere.length - 3} more` : ""}</div>`
+                    : "";
                 const areaColor_ = destinationColor(c.destination);
                 const avail = getAvailableCount(c.slug);
                 const availStr =
@@ -361,6 +428,7 @@ export function MapView({
                       </div>
                     </div>
                     ${availStr}
+                    ${sharedStr}
                     <div class="pt-popup-types">${typesHtml}</div>
                     <a class="pt-popup-btn" href="/projects/${c.slug}">View full project →</a>
                   </div>

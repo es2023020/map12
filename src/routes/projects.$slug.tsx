@@ -645,6 +645,11 @@ function CompoundPage() {
               This project will be updated soon.
             </p>
           )}
+          {!(Number.isFinite(c.lat) && Number.isFinite(c.lng)) && (
+            <p className="mt-4 rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-2.5 text-sm font-medium text-amber-900">
+              No exact location on file for this project yet, so it has no pin on the map.
+            </p>
+          )}
           <div className="mt-4 flex flex-wrap gap-3">
             <BrochureButton projectSlug={c.slug} projectName={c.name} />
             <button
@@ -1112,7 +1117,9 @@ function CompoundPage() {
             </Section>
           ) : (
             availabilityEntry && (
-              <Section title="Live Availability">
+              <Section
+                title={availabilityEntry.typeLevelTotal ? "Unit sheet · type-level" : "Live Availability"}
+              >
                 <AvailabilitySection
                   data={availabilityEntry!}
                   projectSlug={c.slug}

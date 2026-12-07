@@ -141,9 +141,11 @@ export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: P
                   <div className="mt-3 flex items-center gap-1 text-[11px] text-muted-foreground">
                     <Ruler className="h-3 w-3 shrink-0" />
                     <span>
-                      {row.minSqm === row.maxSqm
-                        ? `${row.minSqm} m²`
-                        : `${row.minSqm}–${row.maxSqm} m²`}
+                      {!row.minSqm
+                        ? "Size not on sheet"
+                        : row.minSqm === row.maxSqm
+                          ? `${row.minSqm} m²`
+                          : `${row.minSqm}–${row.maxSqm} m²`}
                     </span>
                   </div>
                 </div>
@@ -160,8 +162,9 @@ export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: P
                     Range: {row.minPriceM.toFixed(1)}M – {row.maxPriceM.toFixed(1)}M
                   </div>
 
-                  {/* Light Hover Popups */}
-                  {(() => {
+                  {/* Light Hover Popups. A type-level "from" price carries no plan terms,
+                      so a 10%/8-year estimate here would be invented. */}
+                  {!row.typeLevel && (() => {
                     const samplePrice = row.minPriceM * 1000000;
                     const sampleDp = samplePrice * 0.10; // 10% DP
                     const sampleMonthly = (samplePrice - sampleDp) / (8 * 12); // 8 Yrs

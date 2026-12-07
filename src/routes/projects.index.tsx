@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { CompoundCard } from "@/components/CompoundCard";
 import { compounds } from "@/data/compounds";
@@ -17,13 +17,26 @@ const PAGE_SIZE = 12;
 const SORT_KEYS = ["name", "price-asc", "price-desc", "delivery"] as const;
 type SortKey = (typeof SORT_KEYS)[number];
 
+/** URL search shape for the projects list; the optional keys are only written when set. */
+export type ProjectsSearch = {
+  destination: string;
+  dev: string;
+  q: string;
+  status?: string;
+  type?: string;
+  kilo?: string;
+  sort?: SortKey;
+  maxPrice?: number;
+  limit?: number;
+};
+
 /**
  * The whole list state (search, filters, sort, how many cards are shown) lives in the URL.
  * That is what lets a project page open, the browser go back, and the list come back exactly
  * as it was — same filters, same sort, same number of cards — including after a reload.
  */
 export const Route = createFileRoute("/projects/")({
-  validateSearch: (search: Record<string, unknown>) => {
+  validateSearch: (search: Record<string, unknown>): ProjectsSearch => {
     const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
     const num = (v: unknown) => {
       const n =
@@ -59,13 +72,15 @@ export const Route = createFileRoute("/projects/")({
 function ProjectsPage() {
   const navigate = useNavigate();
   const search = Route.useSearch();
+  const searchRef = useRef<ProjectsSearch>(search);
+  searchRef.current = search;
 
   // Every filter is read from the URL, so a back navigation (or a reload) rebuilds the exact list.
   const updateSearch = useCallback(
-    (patch: Record<string, string | number | undefined>) => {
+    (patch: Partial<ProjectsSearch>) => {
       navigate({
         to: "/projects",
-        search: (prev: Record<string, unknown>) => ({ ...prev, ...patch }),
+        search: { ...searchRef.current, ...patch },
         replace: true,
       });
     },

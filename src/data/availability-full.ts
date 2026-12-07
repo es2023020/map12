@@ -77,7 +77,7 @@ export function typeLevelAvailabilityFor(slug: string): ProjectAvailability | un
     totalAvailable: 0,
     typeLevelTotal: breakdown.length,
     breakdown,
-    lastUpdated: "Type-level price guide",
+    lastUpdated: "Type-level unit sheet",
     note: tp.note,
   };
 }

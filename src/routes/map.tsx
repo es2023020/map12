@@ -255,6 +255,23 @@ function MapPage() {
   );
 
   const active = activeSlug ? (compounds.find((c) => c.slug === activeSlug) ?? null) : null;
+  // Projects with no coordinates have no pin; the map says so instead of doing nothing.
+  const activeHasCoords = !!active && Number.isFinite(active.lat) && Number.isFinite(active.lng);
+  const activePointKey = activeHasCoords
+    ? `${Number(active!.lat).toFixed(4)},${Number(active!.lng).toFixed(4)}`
+    : null;
+  const projectsAtActivePoint = useMemo(
+    () =>
+      activePointKey
+        ? compounds.filter(
+            (c) =>
+              Number.isFinite(c.lat) &&
+              Number.isFinite(c.lng) &&
+              `${Number(c.lat).toFixed(4)},${Number(c.lng).toFixed(4)}` === activePointKey,
+          )
+        : [],
+    [activePointKey, compounds],
+  );
   const activeDestination = active ? destinations.find((a) => a.slug === active.destination) : null;
   const activeDev = active ? developers.find((d) => d.slug === active.developerSlug) : null;
   const selectedDestination = destinationSlug
@@ -562,8 +579,27 @@ function MapPage() {
         <div
           className={`relative flex-1 ${mobileView === "map" ? "flex" : "hidden md:flex"} flex-col min-w-0`}
         >
+          {active && !activeHasCoords && (
+            <div className="pointer-events-none absolute left-3 top-3 z-20 max-w-xs rounded-xl border border-amber-300/70 bg-amber-50/95 px-3 py-2 text-xs font-semibold text-amber-900 shadow">
+              No exact location on file for {active.name}, so there is no pin to fly to.
+            </div>
+          )}
+          {active && activeHasCoords && projectsAtActivePoint.length > 1 && (
+            <div className="pointer-events-none absolute left-3 top-3 z-20 max-w-xs rounded-xl border border-orange-300/70 bg-orange-50/95 px-3 py-2 text-xs font-semibold text-orange-900 shadow">
+              {projectsAtActivePoint.length} projects share this point:{" "}
+              {projectsAtActivePoint
+                .filter((c) => c.slug !== active.slug)
+                .slice(0, 3)
+                .map((c) => c.name)
+                .join(", ")}
+              {projectsAtActivePoint.length > 4
+                ? ` and ${projectsAtActivePoint.length - 4} more`
+                : ""}
+            </div>
+          )}
           <MapClient
             compounds={filtered}
+            focus={active}
             landmarks={visibleLandmarks}
             showLandmarks={showLandmarks}
             activeSlug={activeSlug}
