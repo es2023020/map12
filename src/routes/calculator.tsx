@@ -21,6 +21,7 @@ import { destinations } from "@/data/destinations";
 import { compounds as staticCompounds, compoundBySlug } from "@/data/compounds";
 import { formatDeliveryStatus, isReadyToMove, hasRTMUnits, hasOffPlanUnits } from "@/lib/delivery";
 import { getPaymentPlans, defaultPlan, parseLegacyPlan, isVerified, type PaymentPlan } from "@/data/payment-plans";
+import { telLink } from "@/lib/contact";
 
 export const Route = createFileRoute("/calculator")({
   validateSearch: (search: Record<string, unknown>): { project?: string; unitId?: string; unitType?: string; price?: string } => ({
@@ -1220,7 +1221,7 @@ function CalculatorPage() {
 
 
             <a
-              href="tel:201029324783"
+              href={telLink()}
               className="flex items-center justify-center gap-2 w-full rounded-2xl bg-primary py-4 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
             >
               <Phone className="h-4 w-4" /> Call Advisor

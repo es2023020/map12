@@ -28,6 +28,7 @@ import {
   Image as ImageIcon,
   UserCheck,
 } from "lucide-react";
+import { whatsappLink } from "@/lib/contact";
 
 export const Route = createFileRoute("/developer-announcements")({
   head: () => ({
@@ -464,7 +465,7 @@ function DeveloperAnnouncementsPage() {
 
                     {/* Contact Developer Button */}
                     <a
-                      href="https://wa.me/201029324783?text=Hello%20Developer%20Partner,%20I%20saw%20your%20announcement%20on%20Property%20Atlas"
+                      href={whatsappLink("Hello Developer Partner, I saw your announcement on Property Atlas")}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs"

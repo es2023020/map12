@@ -15,3 +15,11 @@ export function projectWhatsappLink(projectName?: string): string {
       : "Hello, I found Property Atlas and would like to talk.",
   );
 }
+
+/** Click-to-call link for the same number, so no file hard-codes a phone number. */
+export function telLink(): string {
+  return `tel:${WHATSAPP_NUMBER}`;
+}
+
+/** Human-readable local form of the same number, for display. */
+export const PHONE_DISPLAY = "01299930937";

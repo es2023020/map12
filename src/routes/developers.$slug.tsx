@@ -29,7 +29,6 @@ function LogoBadge({
   name: string;
   className?: string;
 }) {
-  const [loaded, setLoaded] = useState(false);
   const initials = name
     .split(" ")
     .slice(0, 2)
@@ -41,13 +40,16 @@ function LogoBadge({
       <div className="absolute inset-0 flex items-center justify-center bg-primary">
         <span className="text-primary-foreground font-bold text-sm select-none">{initials}</span>
       </div>
-      <img
-        src={src}
-        alt={name}
-        className={`absolute inset-0 h-full w-full object-contain bg-white transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
-        onLoad={() => setLoaded(true)}
-        onError={() => {}}
-      />
+      {src ? (
+        <img
+          src={src}
+          alt={name}
+          className="absolute inset-0 h-full w-full object-contain bg-white"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = "none";
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -55,6 +57,7 @@ function LogoBadge({
 import { buildDeveloperSchema, buildBreadcrumbSchema, getCanonicalUrl } from "@/lib/seo";
 
 import { getDeveloperSEO } from "@/lib/seo-templates";
+import { telLink } from "@/lib/contact";
 
 export const Route = createFileRoute("/developers/$slug")({
   loader: ({ params }) => {
@@ -167,7 +170,7 @@ function DevPage() {
             </div>
             <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
               <a
-                href="tel:201029324783"
+                href={telLink()}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-white/20 transition-colors"
               >
                 <Phone className="h-4 w-4" /> Contact advisor

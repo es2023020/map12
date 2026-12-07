@@ -45,6 +45,7 @@ import {
   Trees,
 } from "lucide-react";
 import { formatDeliveryStatus, isReadyToMove } from "@/lib/delivery";
+import { telLink } from "@/lib/contact";
 
 interface Props {
   data: ProjectAvailability;
@@ -240,7 +241,7 @@ export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: P
         {/* CTA */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <a
-            href="tel:201029324783"
+            href={telLink()}
             className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow hover:bg-primary/95 transition-all"
           >
             <Phone className="h-3.5 w-3.5" />
@@ -455,7 +456,7 @@ export function UnitDetailModal({
             )}
 
             <a
-              href="tel:201029324783"
+              href={telLink()}
               className="w-full rounded-2xl border border-border bg-card py-2.5 text-xs font-bold text-primary text-center hover:bg-secondary transition-all flex items-center justify-center gap-2"
             >
               <Phone className="h-4 w-4 text-accent" />

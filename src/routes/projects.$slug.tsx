@@ -10,9 +10,10 @@ import { CompoundCard } from "@/components/CompoundCard";
 import { availabilityBySlug } from "@/data/availability";
 import { availabilityFull } from "@/data/availability-full";
 import { AvailabilitySection } from "@/components/AvailabilitySection";
-import { whatsappLink, projectWhatsappLink } from "@/lib/contact";
+import { projectWhatsappLink, telLink, whatsappLink } from "@/lib/contact";
 import { PriceGuideSection } from "@/components/PriceGuideSection";
 import { getTypePricing } from "@/data/type-pricing.generated";
+import { getPaymentPlans, defaultPlan, type PaymentPlan } from "@/data/payment-plans";
 import { BrochureButton } from "@/components/BrochureButton";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
@@ -55,7 +56,6 @@ function LogoBadge({
   name: string;
   className?: string;
 }) {
-  const [logoLoaded, setLogoLoaded] = useState(false);
   const initials = name
     .split(" ")
     .slice(0, 2)
@@ -67,13 +67,16 @@ function LogoBadge({
       <div className="absolute inset-0 flex items-center justify-center bg-primary">
         <span className="text-primary-foreground font-bold text-sm select-none">{initials}</span>
       </div>
-      <img
-        src={src}
-        alt={name}
-        className={`absolute inset-0 h-full w-full object-contain bg-white transition-opacity duration-300 ${logoLoaded ? "opacity-100" : "opacity-0"}`}
-        onLoad={() => setLogoLoaded(true)}
-        onError={() => {}}
-      />
+      {src ? (
+        <img
+          src={src}
+          alt={name}
+          className="absolute inset-0 h-full w-full object-contain bg-white"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = "none";
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -406,6 +409,17 @@ function CompoundPage() {
   const livePaymentPlans = avail
     ? Array.from(new Set(avail.breakdown.map((b) => b.paymentPlan).filter(Boolean)))
     : [];
+  // Every plan the project carries, with the recommended one marked. Falls back to a
+  // single indicative plan parsed from the project's payment text when no plan data exists.
+  const projectPlans = getPaymentPlans(c);
+  const recommendedPlan = defaultPlan(projectPlans);
+  // Price basis for the monthly figure: the cheapest unit we actually list, else the project's from-price.
+  const planPriceM =
+    avail && avail.breakdown.length
+      ? Math.min(...avail.breakdown.map((b: { minPriceM: number }) => b.minPriceM))
+      : typeof c.priceFrom === "number"
+        ? c.priceFrom
+        : 0;
 
   // Master plan popup state
   const [masterPlanOpen, setMasterPlanOpen] = useState(false);
@@ -1145,42 +1159,109 @@ function CompoundPage() {
             </ul>
           </Section>
 
-          {/* Payment plan */}
-          <Section title="Payment plan">
-            <div className="rounded-2xl border border-border bg-gradient-to-br from-primary/5 to-accent/5 p-5">
-              <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                {livePaymentPlans.length > 1 ? "Available plans" : "Recommended plan"}
-              </div>
-              <div className="mt-1 font-display text-2xl font-semibold text-primary">
-                {livePaymentPlans.length > 0 ? livePaymentPlans.join(" / ") : c.paymentPlan}
-              </div>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Bespoke plans available — contact your Property Atlas advisor for current launch offers
-                and exclusive discounts.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href="tel:201029324783"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-                >
-                  <Phone className="h-4 w-4" /> Speak to an advisor
-                </a>
-                <a
-                  href={projectWhatsappLink(c.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-accent bg-accent/10 px-5 py-2.5 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4" /> WhatsApp
-                </a>
-                <Link
-                  to="/calculator"
-                  search={{ project: c.slug }}
-                  className="inline-flex items-center gap-2 rounded-full border border-accent bg-card px-5 py-2.5 text-sm font-semibold text-accent hover:bg-accent/5 transition-colors"
-                >
-                  <Calculator className="h-4 w-4" /> Calculate installments
-                </Link>
-              </div>
+          {/* Payment plans */}
+          <Section title="Payment plans">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {projectPlans.map((p) => {
+                const isRecommended = p.id === recommendedPlan.id;
+                const monthly =
+                  planPriceM > 0 && p.years > 0
+                    ? (planPriceM * 1_000_000 * (1 - p.downPaymentPct / 100)) / (p.years * 12)
+                    : 0;
+                return (
+                  <div
+                    key={p.id}
+                    className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+                      isRecommended
+                        ? "border-accent bg-gradient-to-br from-accent/10 via-card to-primary/5 shadow-sm"
+                        : "border-border bg-card hover:border-accent"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                          {planKindLabel(p)}
+                        </span>
+                        {isRecommended && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-foreground shadow-2xs">
+                            <Star className="h-2.5 w-2.5" /> Recommended
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-3 flex items-baseline gap-3">
+                        <div>
+                          <div className="font-display text-2xl font-semibold leading-none text-primary">
+                            {formatPct(p.downPaymentPct)}
+                          </div>
+                          <div className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">Down</div>
+                        </div>
+                        <div className="h-8 w-px bg-border" />
+                        <div>
+                          <div className="font-display text-2xl font-semibold leading-none text-primary">
+                            {p.years}
+                          </div>
+                          <div className="mt-1 text-[10px] uppercase tracking-wider text-muted-foreground">
+                            {p.years === 1 ? "Year" : "Years"}
+                          </div>
+                        </div>
+                      </div>
+                      {monthly > 0 && (
+                        <div className="mt-3 flex items-baseline gap-1.5">
+                          <span className="font-display text-lg font-semibold text-accent">
+                            EGP {Math.round(monthly).toLocaleString("en-US")}
+                          </span>
+                          <span className="text-xs text-muted-foreground">/month</span>
+                        </div>
+                      )}
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{p.label}</p>
+                    </div>
+                    {planExtras(p).length > 0 && (
+                      <div className="mt-3 hidden grid-cols-2 gap-1.5 group-hover:grid animate-in fade-in-50">
+                        {planExtras(p).map((x) => (
+                          <span
+                            key={x}
+                            className="rounded-lg bg-secondary px-2 py-1 text-[10px] font-semibold text-foreground/70"
+                          >
+                            {x}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {monthly > 0 && (
+                      <div className="mt-3 text-[10px] text-muted-foreground">
+                        Indicative monthly on EGP {planPriceM.toFixed(2)}M, before fees
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Bespoke plans available — contact your Property Atlas advisor for current launch offers
+              and exclusive discounts.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a
+                href={telLink()}
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                <Phone className="h-4 w-4" /> Speak to an advisor
+              </a>
+              <a
+                href={projectWhatsappLink(c.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-accent bg-accent/10 px-5 py-2.5 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" /> WhatsApp
+              </a>
+              <Link
+                to="/calculator"
+                search={{ project: c.slug }}
+                className="inline-flex items-center gap-2 rounded-full border border-accent bg-card px-5 py-2.5 text-sm font-semibold text-accent hover:bg-accent/5 transition-colors"
+              >
+                <Calculator className="h-4 w-4" /> Calculate installments
+              </Link>
             </div>
           </Section>
 
@@ -1734,6 +1815,32 @@ function StatCard({
       </div>
     </div>
   );
+}
+
+const PLAN_KIND_LABEL: Record<string, string> = {
+  developer: "Developer plan",
+  launch: "Launch offer",
+  resale: "Resale plan",
+  cash: "Cash",
+  legacy: "Indicative plan",
+};
+
+function planKindLabel(p: PaymentPlan): string {
+  return PLAN_KIND_LABEL[p.kind] ?? "Plan";
+}
+
+function formatPct(n: number): string {
+  return `${Number.isInteger(n) ? n : n.toFixed(1)}%`;
+}
+
+function planExtras(p: PaymentPlan): string[] {
+  const out: string[] = [];
+  if (p.month3Pct) out.push(`${formatPct(p.month3Pct)} after 3 months`);
+  if (p.month6Pct) out.push(`${formatPct(p.month6Pct)} after 6 months`);
+  if (p.deliveryPct) out.push(`${formatPct(p.deliveryPct)} on delivery`);
+  if (p.cashDiscountPct) out.push(`${formatPct(p.cashDiscountPct)} cash discount`);
+  if (p.maintenancePct) out.push(`${formatPct(p.maintenancePct)} maintenance`);
+  return out;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

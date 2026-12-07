@@ -15,7 +15,6 @@ function LogoBadge({
   name: string;
   className?: string;
 }) {
-  const [loaded, setLoaded] = useState(false);
   const initials = name
     .split(" ")
     .slice(0, 2)
@@ -27,13 +26,16 @@ function LogoBadge({
       <div className="absolute inset-0 flex items-center justify-center bg-primary">
         <span className="text-primary-foreground font-bold text-sm select-none">{initials}</span>
       </div>
-      <img
-        src={src}
-        alt={name}
-        className={`absolute inset-0 h-full w-full object-contain bg-white transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
-        onLoad={() => setLoaded(true)}
-        onError={() => {}}
-      />
+      {src ? (
+        <img
+          src={src}
+          alt={name}
+          className="absolute inset-0 h-full w-full object-contain bg-white"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = "none";
+          }}
+        />
+      ) : null}
     </div>
   );
 }

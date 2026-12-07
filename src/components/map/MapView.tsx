@@ -14,6 +14,7 @@ import {
   Polygon,
 } from "react-leaflet";
 import L from "leaflet";
+import { useLeafletContext } from "@react-leaflet/core";
 
 function MapClickEvents({ onMapClick }: { onMapClick?: (lat: number, lng: number) => void }) {
   useMapEvents({
@@ -50,18 +51,22 @@ const WikimapiaTileLayerClass = L.TileLayer.extend({
 });
 
 function CustomWikimapiaTileLayer({ opacity = 1.0 }: { opacity?: number }) {
-  const map = useMap();
+  // Attach to the surrounding layer container (the LayersControl base layer group),
+  // never straight to the map: adding it to the map made this layer render on top of
+  // every base layer, so the satellite imagery was hidden behind Wikimapia tiles.
+  const context = useLeafletContext();
   useEffect(() => {
+    const container = (context.layerContainer ?? context.map) as L.Map | L.LayerGroup;
     const layer = new (WikimapiaTileLayerClass as any)("", {
       maxZoom: 19,
       opacity,
       attribution: '&copy; <a href="http://wikimapia.org" target="_blank" rel="noopener noreferrer">Wikimapia.org</a>',
     });
-    layer.addTo(map);
+    container.addLayer(layer);
     return () => {
-      map.removeLayer(layer);
+      container.removeLayer(layer);
     };
-  }, [map, opacity]);
+  }, [context, opacity]);
   return null;
 }
 

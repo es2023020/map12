@@ -30,6 +30,7 @@ import {
   ChevronDown,
   Sparkles,
 } from "lucide-react";
+import { telLink } from "@/lib/contact";
 
 export const Route = createFileRoute("/ar/projects/$slug")({
   loader: ({ params }) => {
@@ -298,7 +299,7 @@ function ArabicCompoundPage() {
               </div>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="tel:201029324783"
+                  href={telLink()}
                   className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-xs font-bold hover:bg-primary/90"
                 >
                   <Phone className="inline h-3.5 w-3.5 ml-1" /> تواصل مع مستشار العقارات

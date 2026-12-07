@@ -438,14 +438,16 @@ export default function DeveloperPortalPage() {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-center gap-5">
               <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-border/80 bg-secondary/50 shadow-sm flex items-center justify-center p-2">
-                <img
-                  src={activeDev.logo}
-                  alt={activeDev.name}
-                  className="h-full w-full object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = "none";
-                  }}
-                />
+                {activeDev.logo ? (
+                  <img
+                    src={activeDev.logo}
+                    alt={activeDev.name}
+                    className="h-full w-full object-contain"
+                    onError={(e) => {
+                      (e.target as HTMLElement).style.display = "none";
+                    }}
+                  />
+                ) : null}
                 <Building2 className="h-8 w-8 text-muted-foreground absolute" style={{ zIndex: -1 }} />
               </div>
 

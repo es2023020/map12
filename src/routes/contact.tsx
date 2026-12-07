@@ -4,6 +4,7 @@ import { Mail, MessageSquare, Phone, Clock, Send, CheckCircle2 } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import { telLink, whatsappLink } from "@/lib/contact";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -25,7 +26,7 @@ const contactMethods = [
     title: "WhatsApp Support",
     desc: "Chat directly with our team for fast answers.",
     action: "Open WhatsApp",
-    href: "https://wa.me/2201029324783",
+    href: whatsappLink("Hi, I would like to talk to the Property Atlas team."),
     color: "text-green-500",
     bg: "bg-green-500/10",
   },
@@ -43,7 +44,7 @@ const contactMethods = [
     title: "Call Sales",
     desc: "Speak to our enterprise sales team directly.",
     action: "Call Advisor",
-    href: "tel:201029324783",
+    href: telLink(),
     color: "text-accent",
     bg: "bg-accent/10",
   },

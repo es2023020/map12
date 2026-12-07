@@ -157,39 +157,25 @@ const blurbs: Record<string, string> = {
 };
 
 const logoMap: Record<string, string> = {
-  "new-plan-developments":
-    "https://ui-avatars.com/api/?background=2d3e50&color=fff&bold=true&size=128&name=New+Plan",
-  "upwyde-developments":
-    "https://ui-avatars.com/api/?background=ff9f1c&color=fff&bold=true&size=128&name=Upwyde",
-  "living-yards-developments":
-    "https://ui-avatars.com/api/?background=2ec4b6&color=fff&bold=true&size=128&name=Living+Yards",
-  "il-cazar-developments":
-    "https://ui-avatars.com/api/?background=011627&color=fff&bold=true&size=128&name=IL+Cazar",
-  "jadeer-developments":
-    "https://ui-avatars.com/api/?background=e71d36&color=fff&bold=true&size=128&name=Jadeer",
-  "vie-communities":
-    "https://ui-avatars.com/api/?background=343a40&color=fff&bold=true&size=128&name=Vie",
-  "somabay-developments":
-    "https://ui-avatars.com/api/?background=1d3557&color=fff&bold=true&size=128&name=Somabay",
-  "al-qamzi-developments":
-    "https://ui-avatars.com/api/?background=457b9d&color=fff&bold=true&size=128&name=Al+Qamzi",
-  "mardev-developments":
-    "https://ui-avatars.com/api/?background=e63946&color=fff&bold=true&size=128&name=Mardev",
-  "melee-development":
-    "https://ui-avatars.com/api/?background=2a9d8f&color=fff&bold=true&size=128&name=Melee",
+  "new-plan-developments": "/logos/new-plan-developments.svg",
+  "upwyde-developments": "/logos/upwyde-developments.png",
+  "living-yards-developments": "https://ui-avatars.com/api/?background=2ec4b6&color=fff&bold=true&size=128&name=Living+Yards",
+  "il-cazar-developments": "https://ui-avatars.com/api/?background=011627&color=fff&bold=true&size=128&name=IL+Cazar",
+  "jadeer-developments": "https://ui-avatars.com/api/?background=e71d36&color=fff&bold=true&size=128&name=Jadeer",
+  "vie-communities": "/logos/vie-communities.png",
+  "somabay-developments": "https://ui-avatars.com/api/?background=1d3557&color=fff&bold=true&size=128&name=Somabay",
+  "al-qamzi-developments": "/logos/al-qamzi-developments.png",
+  "mardev-developments": "https://ui-avatars.com/api/?background=e63946&color=fff&bold=true&size=128&name=Mardev",
+  "melee-development": "https://ui-avatars.com/api/?background=2a9d8f&color=fff&bold=true&size=128&name=Melee",
   "new-giza-developments": "https://unavatar.io/newgiza.com",
-  "el-batal-developments":
-    "https://ui-avatars.com/api/?background=c5a880&color=fff&bold=true&size=128&name=El+Batal",
+  "el-batal-developments": "https://ui-avatars.com/api/?background=c5a880&color=fff&bold=true&size=128&name=El+Batal",
   "lmd": "/logos/lmd.png",
   "the-waterway-developments": "/logos/the-waterway-developments.png",
-
   "emaar-misr": "https://unavatar.io/emaarmisr.com",
   "palm-hills-developments": "/logos/palm-hills-developments.png",
-  sodic: "https://unavatar.io/sodic.com.eg",
   "mountain-view": "/logos/mountain-view.png",
   "madinet-masr": "/logos/madinet-masr.png",
   "tatweer-misr": "/logos/tatweer-misr.png",
-  inertia: "https://unavatar.io/inertia-eg.com",
   "hyde-park": "https://unavatar.io/hydeparke.com",
   "talaat-moustafa-group": "/logos/talaat-moustafa-group.png",
   "city-edge": "https://unavatar.io/cityedge.com.eg",
@@ -204,20 +190,12 @@ const logoMap: Record<string, string> = {
   "memaar-el-morshedy": "https://unavatar.io/morshedy.com",
   "la-vista-developments": "/logos/la-vista-developments.png",
   "eagle-hills": "https://unavatar.io/eaglehills.ae",
-  modon: "https://unavatar.io/modon.sa",
-  travco: "https://unavatar.io/travco.com",
   "orascom-development": "https://unavatar.io/orascomdevelopment.com",
   "orascom-hotels-development": "https://unavatar.io/orascomdevelopment.com",
-  marakez: "https://unavatar.io/marakez.net",
   "marakez-properties": "https://unavatar.io/marakez.net",
   "maven-developments": "https://unavatar.io/maven-developments.com",
-  maven: "https://unavatar.io/maven-developments.com",
-  "al-futtaim": "https://unavatar.io/alfuttaim.com",
-  madaar: "https://unavatar.io/madaar.com",
-  acud: "https://unavatar.io/acud.gov.eg",
+  "al-futtaim": "/logos/al-futtaim.svg",
   "safwa-urban-development": "https://unavatar.io/safwadevelopments.com",
-  ngd: "https://unavatar.io/ngdevelopments.com",
-  mercon: "https://unavatar.io/mercondevelopments.com",
   "m-squared": "https://unavatar.io/msquaredegypt.com",
   "roya-developments": "https://unavatar.io/royadevelopments.com",
   "stella-di-mare": "https://unavatar.io/stelladimare.com",
@@ -225,24 +203,33 @@ const logoMap: Record<string, string> = {
   "al-marasem-developments": "/logos/al-marasem-developments.png",
   "horizon-egypt-developments": "https://unavatar.io/horizonegypt.com",
   "al-attal-holding": "https://unavatar.io/alattaldevelopment.com",
-  "dunes-development":
-    "https://ui-avatars.com/api/?background=4a5d6e&color=fff&bold=true&size=128&name=Dunes",
-  "arkan-palm":
-    "https://ui-avatars.com/api/?background=123456&color=fff&bold=true&size=128&name=Arkan+Palm",
-  "rmc-developments":
-    "https://ui-avatars.com/api/?background=789abc&color=fff&bold=true&size=128&name=RMC",
-  "g-developments":
-    "https://ui-avatars.com/api/?background=def012&color=fff&bold=true&size=128&name=G+Dev",
+  "dunes-development": "https://ui-avatars.com/api/?background=4a5d6e&color=fff&bold=true&size=128&name=Dunes",
+  "arkan-palm": "https://ui-avatars.com/api/?background=123456&color=fff&bold=true&size=128&name=Arkan+Palm",
+  "rmc-developments": "https://ui-avatars.com/api/?background=789abc&color=fff&bold=true&size=128&name=RMC",
+  "g-developments": "https://ui-avatars.com/api/?background=def012&color=fff&bold=true&size=128&name=G+Dev",
   "arabella-developments": "https://logo.clearbit.com/arabellagroup.com",
-  "kleek-developments":
-    "https://ui-avatars.com/api/?background=0b5ed7&color=fff&bold=true&size=128&name=Kleek",
+  "kleek-developments": "https://ui-avatars.com/api/?background=0b5ed7&color=fff&bold=true&size=128&name=Kleek",
   "cred-developments": "/logos/cred-developments.png",
-  cred:
-    "https://ui-avatars.com/api/?background=198754&color=fff&bold=true&size=128&name=Cred",
-  "sky-ad-developments":
-    "https://ui-avatars.com/api/?background=003366&color=fff&bold=true&size=128&name=Sky+AD",
-  "sky-ad":
-    "https://ui-avatars.com/api/?background=003366&color=fff&bold=true&size=128&name=Sky+AD",
+  "sky-ad-developments": "https://ui-avatars.com/api/?background=003366&color=fff&bold=true&size=128&name=Sky+AD",
+  "sky-ad": "https://ui-avatars.com/api/?background=003366&color=fff&bold=true&size=128&name=Sky+AD",
+  "imkan-misr": "/logos/imkan-misr.svg",
+  "city-edge-developments": "/logos/city-edge-developments.svg",
+  "concrete-developments": "/logos/concrete-developments.png",
+  "madaar-developments": "/logos/madaar-developments.svg",
+  "qatari-diar": "/logos/qatari-diar.svg",
+  "modon-holding": "/logos/modon-holding.png",
+  "naia-developments": "/logos/naia-developments.png",
+  "mabany-edris": "/logos/mabany-edris.png",
+  "arabella-group": "/logos/arabella-group.png",
+  "people-and-places": "/logos/people-and-places.png",
+  "starlight-developments": "/logos/starlight-developments.png",
+  "morshedy-group": "/logos/morshedy-group.svg",
+  "mercon": "/logos/mercon.svg",
+  "stm-developments": "/logos/stm-developments.png",
+  "sodic": "/logos/sodic.png",
+  "pickalbatros": "/logos/pickalbatros.png",
+  "taj-misr-developments": "/logos/taj-misr-developments.png",
+  "beta-egypt-developments": "/logos/beta-egypt-developments.png",
 };
 
 const websiteMap: Record<string, string> = {
@@ -356,8 +343,12 @@ const structures: Record<string, string> = {
   "sky-ad-developments": "Subsidiary of Diamond Group UAE - Eng. Abdelrahman Ajamia, CEO",
 };
 
-function fallbackLogo(name: string) {
-  return `https://ui-avatars.com/api/?background=1f3a5f&color=fff&bold=true&size=128&name=${encodeURIComponent(name)}`;
+// Only logos we have verified by eye and shipped under /logos/ are used as images.
+// Anything else (placeholder services, favicon lookups, unverified third-party URLs)
+// falls back to the initials tile so a card never renders a blank white square.
+function verifiedLogo(slug: string): string {
+  const url = logoMap[slug];
+  return url && url.startsWith("/logos/") ? url : "";
 }
 
 const map = new Map<string, { name: string; count: number }>();
@@ -372,7 +363,7 @@ export const developers: Developer[] = Array.from(map.entries())
     slug,
     name: v.name,
     count: v.count,
-    logo: logoMap[slug] ?? fallbackLogo(v.name),
+    logo: verifiedLogo(slug),
     blurb:
       blurbs[v.name] ??
       `${v.name} — active developer with ${v.count} ${v.count === 1 ? "project" : "projects"} on Property Atlas.`,

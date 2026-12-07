@@ -28,6 +28,7 @@ import { createServerFn } from "@tanstack/react-start";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import process from "node:process";
+import { telLink } from "@/lib/contact";
 
 export const getUnitsList = createServerFn({ method: "GET" })
   .validator((d: { projectSlug: string; typeSlug: string }) => d)
@@ -609,7 +610,7 @@ function UnitTypePage() {
                     Call your PropTrack advisor for a complete unit-by-unit breakdown with exact
                     floor plates, views and current offers.
                   </p>
-                  <a href="tel:+201029324783" className="mt-3 inline-block">
+                  <a href={telLink()} className="mt-3 inline-block">
                     <Button size="sm" className="rounded-full gap-1.5 font-bold">
                       <Phone className="h-4 w-4" /> Call Advisor
                     </Button>
@@ -698,7 +699,7 @@ function UnitTypePage() {
               from EGP {bd.minPriceM.toFixed(1)}M
             </div>
           </div>
-          <a href="tel:201029324783">
+          <a href={telLink()}>
             <Button size="sm" className="rounded-full shrink-0 gap-1.5">
               <Phone className="h-4 w-4" /> Call
             </Button>
@@ -870,7 +871,7 @@ function UnitCard({ unit, index }: { unit: UnitListing; index: number }) {
           {unit.paymentPlan}
         </div>
       )}
-      <a href="tel:201029324783" className="mt-3 block">
+      <a href={telLink()} className="mt-3 block">
         <Button size="sm" className="w-full rounded-full gap-1.5">
           <Phone className="h-3.5 w-3.5" /> Enquire
         </Button>
