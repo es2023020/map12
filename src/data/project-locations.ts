@@ -243,7 +243,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
     name: "Scenes",
     destination: "mostakbal-city",
     location: "Mostakbal City, East Cairo, Egypt",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Scene+Cinemas&query_place_id=ChIJldKHW4clWBQR8-Wt-PZNiNw",
+    mapsUrl: "https://www.google.com/maps/place/30.0568057,31.6514638/@30.0568057,31.6514638,17z",
   },
   blumar: {
     name: "Blumar",
@@ -980,8 +980,8 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "the-butterfly": {
     name: "The Butterfly",
-    destination: "new-cairo",
-    location: "New Cairo, Cairo Governorate, Egypt",
+    destination: "mostakbal-city",
+    location: "Mostakbal City, East Cairo, Egypt",
     mapsUrl: "https://www.google.com/maps/place/30.075437,31.681046/@30.075437,31.681046,17z",
   },
   "the-c": {
@@ -1447,8 +1447,8 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "hyde-park-central": {
     name: "Hyde Park Central",
-    destination: "new-cairo",
-    location: "Hyde Park Central, New Cairo, Egypt",
+    destination: "6th-settlement",
+    location: "6th Settlement, New Cairo, Egypt",
     mapsUrl: "https://www.google.com/maps/place/29.975022,31.564112/@29.975022,31.564112,17z",
   },
   "saada-boutique": {

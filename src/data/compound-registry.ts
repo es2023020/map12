@@ -679,8 +679,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   },
   scenes: {
     destination: "mostakbal-city",
-    lat: 29.953481,
-    lng: 31.451213,
+    lat: 30.0568057,
+    lng: 31.6514638,
     developer: "Tatweer Misr",
     city: "Mostakbal City, East Cairo, Egypt",
     priceFrom: 14.6,
@@ -3429,10 +3429,11 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     lat: 29.977980,
     lng: 31.373054,},
   "the-butterfly": {
+    destination: "mostakbal-city",
     lat: 30.075437,
     lng: 31.681046,
     developer: "Madinet Masr",
-    city: "The Butterfly, new-cairo",
+    city: "Mostakbal City, East Cairo, Egypt",
   },
   "the-c": {
     destination: "ras-el-hekma",
@@ -4975,7 +4976,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   },
   "hyde-park-central": {
     name: "Hyde Park Central",
-    destination: "new-cairo",
+    destination: "6th-settlement",
     lat: 29.975022,
     lng: 31.564112,
   },
