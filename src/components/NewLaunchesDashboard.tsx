@@ -10,7 +10,9 @@ export function NewLaunchesDashboard() {
   const [selectedDests, setSelectedDests] = useState<string[]>([]);
 
   const compoundsList = useStore((s) => s.compoundsList) || [];
-  const dashboardCompounds = compoundsList.filter((c) => c.isNewLaunch && !c.parentSlug);
+  // Membership of the launch list is the only test: a phase that is on the list shows here
+  // as its own card, and a phase that is not on the list never does.
+  const dashboardCompounds = compoundsList.filter((c) => c.isNewLaunch);
 
   const toggleDest = (dest: string) => {
     if (dest === "All") {
@@ -132,7 +134,11 @@ export function NewLaunchesDashboard() {
                           {c.name}
                         </h3>
                         <span className="text-[10px] uppercase font-bold text-accent bg-accent/10 px-2 py-0.5 rounded-full shrink-0">
-                          {c.priceFrom > 0 ? `${c.priceFrom}M` : "Request"}
+                          {c.priceFromPerSqm
+                            ? `${Math.round(c.priceFromPerSqm / 1000)}k/m²`
+                            : c.priceFrom > 0
+                              ? `${c.priceFrom}M`
+                              : "Request"}
                         </span>
                       </div>
                       <div className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
@@ -144,7 +150,7 @@ export function NewLaunchesDashboard() {
                         {c.developer}
                       </div>
                       <div className="text-[10px] text-muted-foreground shrink-0">
-                        {c.deliveryYear}
+                        {c.deliveryYear || "TBC"}
                       </div>
                     </div>
                   </div>

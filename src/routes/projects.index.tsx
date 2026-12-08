@@ -24,6 +24,7 @@ export type ProjectsSearch = {
   q: string;
   status?: string;
   type?: string;
+  ptype?: string;
   kilo?: string;
   sort?: SortKey;
   maxPrice?: number;
@@ -50,6 +51,7 @@ export const Route = createFileRoute("/projects/")({
       q: typeof search.q === "string" ? search.q : "",
       status: str(search.status),
       type: str(search.type),
+      ptype: str(search.ptype),
       kilo: str(search.kilo),
       sort: sort && (SORT_KEYS as readonly string[]).includes(sort) ? (sort as SortKey) : undefined,
       maxPrice: num(search.maxPrice),
@@ -92,6 +94,7 @@ function ProjectsPage() {
   const destinationParam = search.destination ?? "";
   const status = search.status ?? "";
   const type = search.type ?? "";
+  const ptype = search.ptype ?? "";
   const kiloFilter = search.kilo ?? "";
   const sort: SortKey = search.sort ?? "name";
   const visibleLimit = search.limit ?? PAGE_SIZE;
@@ -136,6 +139,13 @@ function ProjectsPage() {
     () => Array.from(new Set(mainCompounds.flatMap((c) => c.types))).sort(),
     [mainCompounds],
   );
+  // Project-level type (Residential, Mixed-use, Resort, Coastal, Commercial), built from the
+  // data so a type only appears once a project carries it. Empty means the filter is hidden.
+  const ALL_PROJECT_TYPES = useMemo(
+    () =>
+      Array.from(new Set(mainCompounds.map((c) => c.type).filter(Boolean) as string[])).sort(),
+    [mainCompounds],
+  );
 
   const maxPrice = search.maxPrice ?? null;
   const currentMaxPrice = maxPrice ?? PRICE_MAX;
@@ -150,7 +160,7 @@ function ProjectsPage() {
     setPriceDraft(search.maxPrice ?? null);
   }, [search.maxPrice]);
   const [filtersOpen, setFiltersOpen] = useState(
-    !!(destinationParam || devParam || qParam || status || type || kiloFilter),
+    !!(destinationParam || devParam || qParam || status || type || ptype || kiloFilter),
   );
   const trackEvent = useStore((s) => s.trackEvent);
 
@@ -160,6 +170,7 @@ function ProjectsPage() {
     dev ||
     status ||
     type ||
+    ptype ||
     kiloFilter ||
     currentMaxPrice < PRICE_MAX
   );
@@ -173,6 +184,7 @@ function ProjectsPage() {
       dev: "",
       status: undefined,
       type: undefined,
+      ptype: undefined,
       kilo: undefined,
       maxPrice: undefined,
     });
@@ -198,6 +210,7 @@ function ProjectsPage() {
   const setDev = (v: string) => updateSearch({ dev: v });
   const setStatus = (v: string) => updateSearch({ status: v || undefined });
   const setType = (v: string) => updateSearch({ type: v || undefined });
+  const setPtype = (v: string) => updateSearch({ ptype: v || undefined });
   const setKiloFilter = (v: string) => updateSearch({ kilo: v || undefined });
   const setSort = (v: SortKey) => updateSearch({ sort: v === "name" ? undefined : v });
   const setMaxPrice = (v: number | null) => setPriceDraft(v);
@@ -351,6 +364,10 @@ function ProjectsPage() {
         return false;
       }
     }
+    if (typeVal) {
+      const wantedType = typeVal.toLowerCase();
+      if (!(c.types ?? []).some((t: string) => t.toLowerCase() === wantedType)) return false;
+    }
     if (c.priceFrom > maxPriceVal) return false;
     if (kiloFilterVal) {
       if (c.km === undefined || c.km === null) return false;
@@ -367,6 +384,7 @@ function ProjectsPage() {
     let list = mainCompounds.filter((c) =>
       matchCompound(c, debouncedQ, destinationsSelected, dev, status, type, currentMaxPrice, kiloFilter),
     );
+    if (ptype) list = list.filter((c) => c.type === ptype);
     return [...list].sort((a, b) => {
       if (sort === "name") return a.name.localeCompare(b.name);
       if (sort === "price-asc") return a.priceFrom - b.priceFrom;
@@ -381,6 +399,7 @@ function ProjectsPage() {
     type,
     currentMaxPrice,
     kiloFilter,
+    ptype,
     sort,
     searchableTextMap,
     mainCompounds,
@@ -491,6 +510,17 @@ function ProjectsPage() {
           ...activeFilters.types.map((t) => ({ value: t, label: t })),
         ]}
       />
+      {ALL_PROJECT_TYPES.length > 0 && (
+        <FilterSelect
+          label="Project Type"
+          value={ptype}
+          onChange={setPtype}
+          options={[
+            { value: "", label: "Any project type" },
+            ...ALL_PROJECT_TYPES.map((t) => ({ value: t, label: t })),
+          ]}
+        />
+      )}
       {(!destinationsSelected.length ||
         destinationsSelected.some(
           (slug) => destinations.find((d) => d.slug === slug)?.region === "north-coast",

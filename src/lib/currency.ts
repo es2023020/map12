@@ -54,3 +54,17 @@ export function formatExactPrice(
   }
   return `${config.symbol}${Math.round(converted).toLocaleString()}`;
 }
+
+/**
+ * Price per square metre, in EGP. For projects sold by area, where a per-unit
+ * starting price would mislead. Always carries the /m² suffix so it cannot
+ * be read as a unit price.
+ */
+export function formatPricePerSqm(
+  priceEgpPerSqm: number,
+  currencyCode: CurrencyCode = "EGP"
+): string {
+  if (!priceEgpPerSqm || priceEgpPerSqm <= 0) return "";
+  const config = CURRENCY_CONFIG[currencyCode] || CURRENCY_CONFIG.EGP;
+  return `${config.symbol}${Math.round(priceEgpPerSqm * config.rateFromEgp).toLocaleString("en-US")}/m²`;
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { formatCurrency } from "@/lib/currency";
+import { formatCurrency, formatPricePerSqm } from "@/lib/currency";
+import { showsProjectTypeBadge } from "@/data/compounds";
 import { Link } from "@tanstack/react-router";
 import { Heart, MapPin, Waves, Calendar, GitCompareArrows } from "lucide-react";
 import { useStore } from "@/lib/store";
@@ -56,6 +57,11 @@ export function CompoundCard({ c }: { c: Compound }) {
               {c.soldOut && (
                 <span className="inline-flex items-center rounded-full bg-red-600/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-red-400/30">
                   Sold out
+                </span>
+              )}
+              {showsProjectTypeBadge(c.type) && (
+                <span className="inline-flex items-center rounded-full bg-primary/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-primary-foreground/15">
+                  {c.type}
                 </span>
               )}
               <span
@@ -152,10 +158,14 @@ export function CompoundCard({ c }: { c: Compound }) {
           <div className="mt-6 flex items-end justify-between border-t border-border/40 pt-4 mt-auto">
             <div className="flex flex-col">
               <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60">
-                {c.soldOut ? "Availability" : "Starting From"}
+                {c.soldOut ? "Availability" : c.priceFromPerSqm ? "Price per m²" : "Starting From"}
               </span>
               <span className="font-display text-lg font-bold text-primary tracking-tight">
-                {c.soldOut ? "Sold out" : formatCurrency(c.priceFrom, currency)}
+                {c.soldOut
+                  ? "Sold out"
+                  : c.priceFromPerSqm
+                    ? formatPricePerSqm(c.priceFromPerSqm, currency)
+                    : formatCurrency(c.priceFrom, currency)}
               </span>
             </div>
             <div className="flex items-center gap-2">

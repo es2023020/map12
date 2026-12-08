@@ -1005,7 +1005,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     lng: 30.979455,
     developer: "Upwyde Developments / Bird Nest",
     city: "Sheikh Zayed, Giza Governorate, Egypt",
-    priceFrom: 5.5,
+    priceFrom: 6.8, // start price corrected 8 Dec 2026 (was 5.5)
     deliveryYear: 2028,
     blurb:
       "Commonhaus by Upwyde Developments in partnership with Bird Nest Hotels is a branded serviced-apartment hub inside Sky Ramp compound in Sheikh Zayed.",

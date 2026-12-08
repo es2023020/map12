@@ -2,6 +2,7 @@ import { type CurrencyCode } from "@/lib/currency";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { compounds, staticCompounds, normalizeDeveloperName, getLowestPriceFromAvailability } from "@/data/compounds";
+import { newLaunchSlugs } from "@/data/new-launches";
 import { availability } from "@/data/availability";
 import { availabilityFull as generatedAvailability } from "@/data/availability-full";
 import { destinations, staticDestinations } from "@/data/destinations";
@@ -22,52 +23,8 @@ const clearSession = () => {
   if (typeof sessionStorage !== "undefined") sessionStorage.removeItem(SESSION_KEY);
 };
 
-export const launchSlugs = new Set([
-  "creekview",
-  "elea-azha-north",
-  "june",
-  "sadaf",
-  "commonhaus",
-  "the-lynks",
-  "park-sight",
-  "silversands",
-  "marresidence",
-  "chapters-residence",
-  "vea-new-cairo",
-  "vie",
-  "menorca",
-  "the-commons",
-  "solare",
-  "sealine-seashore",
-  "hacienda-ras-el-hekma",
-  "direction-white",
-  "hap-town",
-  "seazen",
-  "salt",
-  "salt-marina",
-  "perla",
-  "ogami",
-  "bloom-island-ogami",
-  "saada-sahel",
-  "saada-north-coast",
-  "citystars-park-street",
-  "the-med",
-  "the-gray-laguna-the-boulevard",
-  "surf-and-sand-seazen",
-  "central-water-residences",
-  "safa-medi-plex-phase-2",
-  "caesar-sodic",
-  "caesar-extension-2",
-  "katameya-coast",
-  "cala-residences-katameya-coast",
-  "carnelia",
-  "selina-carnelia",
-  "azha-north-coast",
-  "silvertown-lagoon-cabanas",
-  "one-hyde-park-new-cairo",
-  "club-hill-solare",
-  "olive-oasis-solare",
-]);
+// Single source of truth: the launch list in src/data/new-launches.ts.
+export const launchSlugs = new Set(newLaunchSlugs);
 
 export type LeadStage = "new" | "contacted" | "viewing" | "negotiating" | "closed";
 export type ActivityType = "note" | "whatsapp" | "stage" | "meeting" | "system";

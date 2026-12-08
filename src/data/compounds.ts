@@ -1,4 +1,5 @@
 import { kmToLatLng } from "./coast";
+import { newLaunchProjects, newLaunchSlugs } from "./new-launches";
 import { compoundRegistry } from "./compound-registry";
 import { projectImages } from "./project-images";
 import { projectLocations } from "./project-locations";
@@ -23,6 +24,8 @@ export type Compound = {
   developer: string;
   developerSlug: string;
   priceFrom: number; // EGP millions
+  /** Price per square metre in EGP, for projects sold by area rather than by unit. */
+  priceFromPerSqm?: number;
   deliveryYear: number;
   status: "RTM" | "Off-Plan" | "On-Hold";
   beachfront?: boolean;
@@ -37,7 +40,7 @@ export type Compound = {
   areaSize?: string; // total feddan
   unitSizes?: string;
   city?: string;
-  type?: "Residential" | "Mixed-use" | "Resort" | "Coastal";
+  type?: "Residential" | "Mixed-use" | "Resort" | "Coastal" | "Commercial";
   flagship?: boolean;
   highlights?: string[];
   parentSlug?: string;
@@ -54,6 +57,15 @@ export type Compound = {
   /** True when the project data is waiting for an update from the developer. */
   updateSoon?: boolean;
 };
+
+/**
+ * Project types that get a visible badge on cards and project pages. Add a value here
+ * (for example "Mixed-use") and it appears everywhere the badge is rendered.
+ */
+export const badgedProjectTypes: readonly string[] = ["Commercial"];
+
+export const showsProjectTypeBadge = (type?: string): boolean =>
+  !!type && badgedProjectTypes.includes(type);
 
 const beachImgs = [
   "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80",
@@ -1052,6 +1064,11 @@ function gallery(seed: number, beach: boolean) {
 }
 
 export const parentChildMap: Record<string, string> = {
+  // Phases added with the current launch list: child -> parent.
+  "the-village-views": "zed-west",
+  "levora-tower": "zed-east",
+  "collage-seasons": "the-brooks",
+  "one-hyde-park-new-cairo": "hyde-park-new-cairo",
   "club-hill-solare": "solare",
   "olive-oasis": "solare",
   "aqua-lagoons-june": "june",
@@ -1060,10 +1077,9 @@ export const parentChildMap: Record<string, string> = {
   "vie-halo": "vie",
   "salt-marina": "salt",
   "bloom-island-ogami": "ogami",
-  "saada-north-coast": "saada-sahel",
   "the-gray-laguna-the-boulevard": "the-med",
   "surf-and-sand-seazen": "seazen",
-  "central-water-residences": "hyde-park-new-cairo",
+  "central-water-residences": "hyde-park-central",
   "safa-medi-plex-phase-2": "hyde-park-new-cairo",
   "caesar-extension-2": "caesar-sodic",
   "cala-residences-katameya-coast": "katameya-coast",
@@ -6253,6 +6269,7 @@ const additionalLaunches: Compound[] = [
 ];
 
 const _allOrdered: Compound[] = [
+  ...newLaunchProjects,
   ...newProjects,
   ...sahelCompounds,
   ...cairoCompounds,
@@ -6497,9 +6514,28 @@ const enrichedGenerated: Compound[] = compoundsGenerated.map((c) => {
 });
 const extraFromBase = baseStaticCompounds.filter((c) => !generatedSlugs.has(c.slug)).map(withPlans);
 
-export const staticCompounds: Compound[] = [...enrichedGenerated, ...extraFromBase].filter(
+const newLaunchSet = new Set(newLaunchSlugs);
+
+// The launch flag comes from one list (src/data/new-launches.ts), the same list the
+// store's launchSlugs reads, so the launches page, the home slider and the project
+// badges cannot disagree. A row that is not on the list loses any stale flag.
+//
+// A phase also inherits its parent's master plan and brochure when it has none of its own,
+// so a phase never needs those files sent separately.
+const launchBase: Compound[] = [...enrichedGenerated, ...extraFromBase].filter(
   (c) => !removedProjectSlugs.has(c.slug),
 );
+const launchBaseBySlug = new Map(launchBase.map((c) => [c.slug, c]));
+
+export const staticCompounds: Compound[] = launchBase.map((c) => {
+  const parent = c.parentSlug ? launchBaseBySlug.get(c.parentSlug) : undefined;
+  return {
+    ...c,
+    isNewLaunch: newLaunchSet.has(c.slug) || undefined,
+    masterPlanUrl: c.masterPlanUrl ?? parent?.masterPlanUrl,
+    brochureUrl: c.brochureUrl ?? parent?.brochureUrl,
+  };
+});
 
 let cachedCompounds: Compound[] | null = null;
 let lastCompoundsRead = 0;

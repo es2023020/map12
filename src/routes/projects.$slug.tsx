@@ -1,8 +1,9 @@
 ﻿import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { formatPricePerSqm } from "@/lib/currency";
 import { Shell } from "@/components/layout/Shell";
 import { MapClient } from "@/components/map/MapClient";
-import { compoundBySlug, compoundsByDestination } from "@/data/compounds";
+import { compoundBySlug, compoundsByDestination, showsProjectTypeBadge } from "@/data/compounds";
 import { destinationBySlug, destinationLocationString } from "@/data/destinations";
 import { projectLocations } from "@/data/project-locations";
 import { developerBySlug } from "@/data/developers";
@@ -502,6 +503,11 @@ function CompoundPage() {
             >
               {c.status}
             </span>
+            {showsProjectTypeBadge(c.type) && (
+              <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+                {c.type}
+              </span>
+            )}
             {c.flagship && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-amber-200">
                 <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> Flagship
@@ -635,10 +641,17 @@ function CompoundPage() {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
             {c.soldOut ? (
               <StatCard icon={Wallet} label="Availability" value="Sold out" accent />
+            ) : c.priceFromPerSqm ? (
+              <StatCard
+                icon={Wallet}
+                label="Price per m²"
+                value={formatPricePerSqm(c.priceFromPerSqm)}
+                accent
+              />
             ) : (
               <StatCard icon={Wallet} label="Starting from" value={`EGP ${c.priceFrom}M`} accent />
             )}
-            <StatCard icon={Calendar} label="Delivery" value={String(c.deliveryYear)} />
+            <StatCard icon={Calendar} label="Delivery" value={c.deliveryYear ? String(c.deliveryYear) : "TBC"} />
             <StatCard icon={Ruler} label="Unit sizes" value={c.unitSizes ?? "—"} />
             <StatCard icon={Building2} label="Project size" value={c.areaSize ?? "—"} />
             {c.km && <StatCard icon={MapPin} label="Highway Location" value={`Km ${c.km}`} accent />}
@@ -1444,10 +1457,10 @@ function CompoundPage() {
         <aside className="hidden lg:block lg:sticky lg:top-20 lg:self-start">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">
-              Starting from
+              {c.priceFromPerSqm ? "Price per m²" : "Starting from"}
             </div>
             <div className="mt-1 font-display text-3xl font-semibold text-primary">
-              EGP {c.priceFrom}M
+              {c.priceFromPerSqm ? formatPricePerSqm(c.priceFromPerSqm) : `EGP ${c.priceFrom}M`}
             </div>
             <div className="mt-4 space-y-2.5">
               <Button
@@ -1540,9 +1553,11 @@ function CompoundPage() {
       <div className="fixed bottom-0 inset-x-0 z-30 border-t border-border bg-card px-4 py-3 lg:hidden">
         <div className="flex items-center gap-3">
           <div className="flex-1">
-            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">From</div>
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              {c.priceFromPerSqm ? "Per m²" : "From"}
+            </div>
             <div className="font-display text-lg font-semibold text-primary">
-              EGP {c.priceFrom}M
+              {c.priceFromPerSqm ? formatPricePerSqm(c.priceFromPerSqm) : `EGP ${c.priceFrom}M`}
             </div>
           </div>
           <Link to="/calculator" search={{ project: c.slug }} className="shrink-0">
@@ -1599,10 +1614,10 @@ function CompoundPage() {
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-card/95 backdrop-blur-md p-3 lg:hidden shadow-2xl flex items-center gap-2">
         <div className="flex-1 min-w-0">
           <div className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider truncate">
-            Starting from
+            {c.priceFromPerSqm ? "Price per m²" : "Starting from"}
           </div>
           <div className="font-display text-base font-extrabold text-primary leading-tight truncate">
-            EGP {c.priceFrom}M
+            {c.priceFromPerSqm ? formatPricePerSqm(c.priceFromPerSqm) : `EGP ${c.priceFrom}M`}
           </div>
         </div>
 

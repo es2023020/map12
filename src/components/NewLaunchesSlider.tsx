@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { formatPricePerSqm } from "@/lib/currency";
 import useEmblaCarousel from "embla-carousel-react";
 import { useStore } from "@/lib/store";
 import { Link } from "@tanstack/react-router";
@@ -122,7 +123,11 @@ export function NewLaunchesSlider() {
             {sliderCompounds.map((c, idx) => {
               const isActive = idx === selectedIndex;
               const hasImgError = failedImages[c.slug];
-              const priceText = c.priceFrom > 0 ? `From EGP ${c.priceFrom}M` : "Price On Call";
+              const priceText = c.priceFromPerSqm
+                ? formatPricePerSqm(c.priceFromPerSqm)
+                : c.priceFrom > 0
+                  ? `From EGP ${c.priceFrom}M`
+                  : "Price On Call";
 
               return (
                 <div
