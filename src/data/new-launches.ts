@@ -87,6 +87,7 @@ export const newLaunchProjects: Compound[] = [
     amenities: [],
     hero: "/projects/ranches/1.jpg",
     gallery: ["/projects/ranches/1.jpg", "/projects/ranches/2.jpg", "/projects/ranches/3.jpg"],
+    masterPlanUrl: "/projects/ranches/master-plan.jpg",
     blurb:
       "Ranches by Dorra Group is a residential development in New Zayed, launching with Phase I and now collecting expressions of interest. Townhouses start from EGP 24M, twin houses from EGP 32M and standalones from EGP 44M, with a 5% down payment over 9 years.",
     highlights: [
