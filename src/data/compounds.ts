@@ -6392,9 +6392,24 @@ function applyOfficialData(c: Compound): Compound {
   return next;
 }
 
+/** Names that carry no information: a buyer should not read them. */
+const JUNK_DEVELOPER_NAMES = new Set(["", "unknown", "pre", "n/a", "na", "none", "-"]);
+
+/** One spelling per developer, so the same company is never listed twice. */
+const DEVELOPER_NAME_FIXES: Record<string, string> = {
+  "city edge": "City Edge Developments",
+  "city edge developments": "City Edge Developments",
+  tcc: "TCC",
+  igi: "IGI",
+  badreldin: "Badreldin",
+  eastern: "Eastern",
+};
+
 export function normalizeDeveloperName(name: string): string {
-  const trimmed = name.trim();
+  const trimmed = (name || "").trim();
   const lower = trimmed.toLowerCase();
+  if (JUNK_DEVELOPER_NAMES.has(lower)) return "Developer not listed";
+  if (DEVELOPER_NAME_FIXES[lower]) return DEVELOPER_NAME_FIXES[lower];
   if (lower === "mountain view developments" || lower === "mountain view") {
     return "Mountain View";
   }

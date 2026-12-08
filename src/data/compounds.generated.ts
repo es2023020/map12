@@ -318,9 +318,9 @@ export const compoundsGenerated: Compound[] = [
       "Water Features",
       "High-Speed Elevators"
     ],
-    "hero": "/projects/w55/1.jpg",
+    "hero": "/projects/W55/1.jpg",
     "gallery": [
-      "/projects/w55/1.jpg"
+      "/projects/W55/1.jpg"
     ],
     "lat": 30.0419111,
     "lng": 31.508651,

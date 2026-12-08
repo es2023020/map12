@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { deliveryYearLabel } from "@/lib/delivery";
 import { useCurrency } from "@/lib/use-currency";
+import { placeName } from "@/lib/place-name";
 
 export const Route = createFileRoute("/new-launches")({
   head: () => ({
@@ -174,7 +175,7 @@ function NewLaunchesPage() {
                       {c.name}
                     </div>
                     <div className="text-white/80 text-[10px] font-medium truncate flex items-center gap-1.5 mt-0.5">
-                      <MapPin className="h-3 w-3" /> {c.destination.replace(/-/g, " ")}
+                      <MapPin className="h-3 w-3" /> {placeName(c.destination)}
                     </div>
                   </div>
                 </div>

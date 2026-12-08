@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, MapPin, Search } from "lucide-react";
 import { deliveryYearLabel } from "@/lib/delivery";
 import { useCurrency } from "@/lib/use-currency";
+import { placeName } from "@/lib/place-name";
 
 export function NewLaunchesDashboard() {
   const { moneyM, exact, rangeM, perSqm } = useCurrency();
@@ -145,7 +146,7 @@ export function NewLaunchesDashboard() {
                         </span>
                       </div>
                       <div className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
-                        <MapPin className="h-3 w-3" /> {c.destination.replace(/-/g, " ")}
+                        <MapPin className="h-3 w-3" /> {placeName(c.destination)}
                       </div>
                     </div>
                     <div className="flex items-center justify-between mt-2 pt-2 border-t border-border/40">

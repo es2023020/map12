@@ -171,11 +171,21 @@ export function ComparePage() {
 
       const delivery = formatDeliveryStatus(bd?.deliveryNote, comp?.deliveryYear, comp?.status).label;
 
-      const areaDisplay = isAll
-        ? comp?.areaSize || "— (Feddan Masterplan)"
-        : bd
+      // Built-up area is the size of a home. The project's land size is a different
+      // fact and used to be shown in this row ("128 Feddans" is not a BUA), so it now
+      // has its own row.
+      const areaDisplay = bd
         ? `${bd.minSqm} m²${bd.maxSqm > bd.minSqm ? `–${bd.maxSqm} m²` : ""} BUA (+ Terrace/Garden)`
-        : "—";
+        : isAll && avail && avail.breakdown.length
+          ? (() => {
+              const mins = avail.breakdown.map((b) => b.minSqm).filter((n) => n > 0);
+              const maxs = avail.breakdown.map((b) => b.maxSqm).filter((n) => n > 0);
+              const lo = mins.length ? Math.min(...mins) : 0;
+              const hi = maxs.length ? Math.max(...maxs) : 0;
+              return lo > 0 ? `${lo} m²${hi > lo ? `–${hi} m²` : ""} BUA` : "—";
+            })()
+          : "—";
+      const landDisplay = comp?.areaSize || "—";
 
       const unitTypeDisplay = isAll
         ? comp?.types?.join(", ") || "Standalone Villa, Townhouse, Twin House"
@@ -199,6 +209,7 @@ export function ComparePage() {
           pricePerSqmEgp,
           delivery,
           areaDisplay,
+          landDisplay,
           unitTypeDisplay,
           paymentPlanDisplay,
           maintenanceFeeStr,
@@ -358,6 +369,13 @@ export function ComparePage() {
         icon: ArrowUpDown,
         isDifferent: getRowIsDifferent(areaVals),
         values: validSlots.map((s) => ({ text: s.specs.areaDisplay, isHighlight: false })),
+      },
+      {
+        category: "Layout & Specs",
+        label: "Land / Project Size",
+        icon: Layers,
+        isDifferent: getRowIsDifferent(validSlots.map((s) => s.specs.landDisplay)),
+        values: validSlots.map((s) => ({ text: s.specs.landDisplay, isHighlight: false })),
       },
       {
         category: "Financials",
@@ -544,7 +562,11 @@ export function ComparePage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-5 print:hidden">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-accent border border-accent/25">
-              Comparing {validSlots.length} of {slots.length} Projects
+              {validSlots.length === 0
+                ? "No projects selected yet"
+                : validSlots.length === 1
+                  ? "1 project selected — add one more to compare"
+                  : `Comparing ${validSlots.length} of ${slots.length} projects`}
             </span>
             <span className="text-xs text-muted-foreground hidden sm:inline">
               (Add up to 10 compounds simultaneously)

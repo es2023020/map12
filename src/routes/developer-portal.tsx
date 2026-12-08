@@ -328,13 +328,14 @@ export default function DeveloperPortalPage() {
                     type="password"
                     value={passcodeIdentifier}
                     onChange={(e) => setPasscodeIdentifier(e.target.value)}
-                    placeholder="Enter confidential passcode: DEV_[SLUG]_2026"
+                    placeholder="Enter your confidential passcode"
                     className="pl-9 rounded-xl font-mono text-xs uppercase"
                     autoFocus
                   />
                 </div>
                 <p className="text-[11px] text-muted-foreground mt-1">
-                  Format: <code>DEV_[DEVELOPER_SLUG]_2026</code>
+                  Sent to you by the Property Atlas team. Ask your account manager if you need it
+                  again.
                 </p>
               </div>
 

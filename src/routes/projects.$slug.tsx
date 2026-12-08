@@ -1188,10 +1188,11 @@ function CompoundPage() {
             </div>
           </Section>
 
-          {/* Amenities */}
+          {/* Amenities: the heading is only worth showing when there is something under it */}
+          {(c.amenities?.length ?? 0) > 0 && (
           <Section title="Amenities & features">
             <ul className="grid gap-2.5 sm:grid-cols-2">
-              {c.amenities.map((a: string) => (
+              {(c.amenities ?? []).map((a: string) => (
                 <li key={a} className="inline-flex items-center gap-2.5 text-sm text-foreground/80">
                   <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
                     <Check className="h-3 w-3" />
@@ -1201,6 +1202,7 @@ function CompoundPage() {
               ))}
             </ul>
           </Section>
+          )}
 
           {/* Payment plans */}
           <Section title="Payment plans">

@@ -11,6 +11,7 @@ import { AvailabilitySection } from "@/components/AvailabilitySection";
 import { getProjectSEO } from "@/lib/seo-templates";
 import { buildProjectSchema, buildBreadcrumbSchema, formatEGP } from "@/lib/seo";
 import { useStore } from "@/lib/store";
+import { useCurrency } from "@/lib/use-currency";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
@@ -96,6 +97,7 @@ export const Route = createFileRoute("/ar/projects/$slug")({
 
 function ArabicCompoundPage() {
   const c = Route.useLoaderData();
+  const { moneyM } = useCurrency();
   const destination = destinationBySlug(c.destination);
   const dev = developerBySlug(c.developerSlug || "") || {
     slug: c.developerSlug || "unknown",
@@ -109,7 +111,21 @@ function ArabicCompoundPage() {
     .filter((x) => x.slug !== c.slug)
     .slice(0, 4);
 
-  const priceStr = formatEGP(c.priceFrom);
+  // The destination is stored as a slug; buyers must never see "mostakbal-city".
+  const destinationName = destination?.name ?? c.destination.replace(/-/g, " ");
+  const priceStr = moneyM(c.priceFrom);
+  // The whole document is Arabic on this page, not only this block.
+  useEffect(() => {
+    const html = document.documentElement;
+    const prevLang = html.lang;
+    const prevDir = html.dir;
+    html.lang = "ar";
+    html.dir = "rtl";
+    return () => {
+      html.lang = prevLang || "en";
+      html.dir = prevDir || "ltr";
+    };
+  }, []);
   const favorites = useStore((s) => s.favorites);
   const toggleFav = useStore((s) => s.toggleFavorite);
   const isFav = favorites.includes(c.slug);
@@ -191,17 +207,12 @@ function ArabicCompoundPage() {
   return (
     <Shell>
       <div dir="rtl" className="font-sans text-right">
-        {/* Human Review Quality Badge */}
-        <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 text-xs text-amber-800 dark:text-amber-300 flex items-center justify-between">
-          <span className="flex items-center gap-1.5 font-medium">
-            <CheckCircle2 className="h-4 w-4 text-amber-600" />
-            مراجعة لهجة مصرية: تم صياغة المحتوى باللهجة المصرية التسويقية مع الحفاظ على أسماء
-            المطورين والكمبوند باللاتينية.
-          </span>
+        {/* A quiet switch back to the English page; the internal review note stays out of the page. */}
+        <div className="bg-secondary/40 border-b border-border px-4 py-1.5 text-xs flex justify-end">
           <Link
             to="/projects/$slug"
             params={{ slug: c.slug }}
-            className="underline text-[11px] font-bold"
+            className="underline text-[11px] font-bold text-muted-foreground"
           >
             English Page
           </Link>
@@ -216,10 +227,10 @@ function ArabicCompoundPage() {
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-accent mb-2">
               <span>{c.developer}</span>
               <span>•</span>
-              <span>{c.destination}</span>
+              <span>{destinationName}</span>
             </div>
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight">
-              كمبوند {c.name} — {c.destination}
+              كمبوند {c.name} — {destinationName}
             </h1>
             <p className="mt-2 text-sm sm:text-base text-white/80 max-w-2xl">{c.blurb}</p>
           </div>

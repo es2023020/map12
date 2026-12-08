@@ -25,6 +25,7 @@ import { compounds as staticCompounds, compoundBySlug } from "@/data/compounds";
 import { formatDeliveryStatus, isReadyToMove, hasRTMUnits, hasOffPlanUnits } from "@/lib/delivery";
 import { plansForProject, defaultPlan, isVerified, type PaymentPlan } from "@/data/payment-plans";
 import { telLink } from "@/lib/contact";
+import { placeName } from "@/lib/place-name";
 
 export const Route = createFileRoute("/calculator")({
   validateSearch: (search: Record<string, unknown>): { project?: string; unitId?: string; unitType?: string; price?: string } => ({
@@ -552,7 +553,18 @@ function CalculatorPage() {
       });
     });
 
-    return list.sort((a, b) => b.priceEGP - a.priceEGP);
+    // A unit can appear under more than one type row; the buyer should see it once.
+    const seen = new Set<string>();
+    return list
+      .filter((u) => {
+        const key = u.unitId
+          ? `${u.projectSlug}|${u.unitId}`
+          : `${u.projectSlug}|${u.type}|${u.areaSqm}|${u.priceEGP}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .sort((a, b) => b.priceEGP - a.priceEGP);
   }, [
     basePrice,
     budgetDestFilters,
@@ -758,8 +770,9 @@ function CalculatorPage() {
                     </div>
                     <div className="text-[10px] text-muted-foreground">{u.developer}</div>
                     <div className="text-xs text-primary mt-2 font-medium">
-                      {u.type} · {u.beds > 0 ? `${u.beds} Beds` : ""} ·{" "}
-                      {u.areaSqm > 0 ? `${u.areaSqm} sqm` : ""}
+                      {[u.type, u.beds > 0 ? `${u.beds} Beds` : "", u.areaSqm > 0 ? `${u.areaSqm} sqm` : ""]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </div>
                     <div className="text-[10px] text-muted-foreground mt-1 line-clamp-1">
                       {u.finishing} · {u.deliveryNote || "Contact for delivery"}
@@ -1069,7 +1082,7 @@ function CalculatorPage() {
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Destination</span>
                         <span className="font-medium text-primary">
-                          {selectedProject.destination.replace(/-/g, " ")}
+                          {placeName(selectedProject.destination)}
                         </span>
                       </div>
                       <div className="flex justify-between items-center">
