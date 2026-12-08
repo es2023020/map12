@@ -359,7 +359,11 @@ for (const c of compounds) {
   else map.set(c.developerSlug, { name: c.developer, count: 1 });
 }
 
+// "Developer not listed" is a bucket, not a company: keep it out of the filter.
+const NOT_A_DEVELOPER = new Set(["Developer not listed"]);
+
 export const developers: Developer[] = Array.from(map.entries())
+  .filter(([, v]) => !NOT_A_DEVELOPER.has(v.name))
   .map(([slug, v]) => ({
     slug,
     name: v.name,

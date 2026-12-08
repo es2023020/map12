@@ -6374,7 +6374,20 @@ function applyOfficialData(c: Compound): Compound {
 }
 
 /** Names that carry no information: a buyer should not read them. */
-const JUNK_DEVELOPER_NAMES = new Set(["", "unknown", "pre", "n/a", "na", "none", "-"]);
+// Project names that the sheets carry in the developer column. They are not
+// developers, so they must not appear in the developer filter.
+const JUNK_DEVELOPER_NAMES = new Set([
+  "",
+  "unknown",
+  "pre",
+  "n/a",
+  "na",
+  "none",
+  "-",
+  "the c",
+  "talala",
+  "origami",
+]);
 
 /** One spelling per developer, so the same company is never listed twice. */
 const DEVELOPER_NAME_FIXES: Record<string, string> = {
@@ -6386,6 +6399,11 @@ const DEVELOPER_NAME_FIXES: Record<string, string> = {
   "ora developers": "Ora Developers (Naguib Sawiris)",
   "ora developers (naguib sawiris)": "Ora Developers (Naguib Sawiris)",
   "al ahly sabbour": "Al Ahly Sabbour Developments",
+  "m squared": "M Squared Developments",
+  "m squared developments": "M Squared Developments",
+  ilcazar: "IL Cazar Developments",
+  "il cazar": "IL Cazar Developments",
+  "il cazar developments": "IL Cazar Developments",
   "al ahly sabbour developments": "Al Ahly Sabbour Developments",
   "city edge developments": "City Edge Developments",
   tcc: "TCC",

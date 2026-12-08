@@ -1,25 +1,6 @@
 import { useStore } from "@/lib/store";
 import { formatCurrency, formatExactPrice } from "@/lib/currency";
 import { Copy, Check } from "lucide-react";
-function parsePaymentPlan(plan?: string): { dp: number; duration: number } {
-  if (!plan) return { dp: 10, duration: 8 };
-  const lower = plan.toLowerCase();
-
-  let dp = 10;
-  const dpMatch = lower.match(/(\d+(?:\.\d+)?)\s*%\s*(?:dp|down)/);
-  if (dpMatch) {
-    dp = parseFloat(dpMatch[1]);
-  }
-
-  let duration = 8;
-  const durMatch = lower.match(/(\d+)\s*(?:years?|yrs?)/);
-  if (durMatch) {
-    duration = parseInt(durMatch[1], 10);
-  }
-
-  return { dp, duration };
-}
-
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { getGardenInfo, type ProjectAvailability, type UnitBreakdown } from "@/data/availability";
@@ -48,6 +29,9 @@ import { formatDeliveryStatus, isReadyToMove } from "@/lib/delivery";
 import { telLink } from "@/lib/contact";
 import { resolveUnitPlan } from "@/data/payment-plans";
 import { useCurrency } from "@/lib/use-currency";
+import { plansForProject, defaultPlan, isVerified } from "@/data/payment-plans";
+import { planNumbers } from "@/lib/plan-math";
+import { compoundBySlug } from "@/data/compounds";
 
 interface Props {
   data: ProjectAvailability;
@@ -170,9 +154,13 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                   {/* Light Hover Popups. A type-level "from" price carries no plan terms,
                       so a 10%/8-year estimate here would be invented. */}
                   {!row.typeLevel && (() => {
-                    const samplePrice = row.minPriceM * 1000000;
-                    const sampleDp = samplePrice * 0.10; // 10% DP
-                    const sampleMonthly = (samplePrice - sampleDp) / (8 * 12); // 8 Yrs
+                    const samplePlan = planNumbers({
+                      priceEgp: row.minPriceM * 1000000,
+                      downPaymentPct: 10,
+                      years: 8,
+                    });
+                    const sampleDp = samplePlan.downPayment;
+                    const sampleMonthly = samplePlan.monthly;
                     return (
                       <div className="mt-3 hidden group-hover:grid grid-cols-2 gap-1.5 transition-all duration-200 animate-in fade-in-50">
                         <div className="rounded-lg bg-accent/10 border border-accent/30 p-1.5 text-center">
@@ -295,19 +283,46 @@ export function UnitDetailModal({
   onClose: () => void;
   onRegisterInterest?: (unitType: string) => void;
 }) {
-  const avgPriceM = (unit.minPriceM + unit.maxPriceM) / 2;
   // A row that holds one real unit can open the calculator on that exact unit.
   const soleUnit = unit.units?.length === 1 ? unit.units[0] : undefined;
+  // The same price the calculator link below carries, so the popup and the
+  // calculator quote the same monthly for the same plan.
+  const planPriceEgp = soleUnit ? soleUnit.priceEGP : unit.minPriceM * 1_000_000;
   const currency = useStore((s) => s.currency);
   const [copied, setCopied] = useState(false);
 
   const unitRtm = isReadyToMove(deliveryYear, unit.deliveryNote, compoundStatus);
   // A unit row's own plan wins; the project's plan applies only when the row names none.
-  const planText = resolveUnitPlan(unit, undefined, { paymentPlan: projectPaymentPlan });
-  const parsedPlan = parsePaymentPlan(planText || "");
-  const estimatedDpEgp = (avgPriceM * 1_000_000) * (parsedPlan.dp / 100);
-  const estimatedRemainingEgp = (avgPriceM * 1_000_000) - estimatedDpEgp;
-  const estimatedMonthlyEgp = parsedPlan.duration > 0 ? estimatedRemainingEgp / (parsedPlan.duration * 12) : 0;
+  // When the row holds exactly one unit, the link opens the calculator on that unit,
+  // so that unit's own plan is the one to show; otherwise the type row's plan wins.
+  const planText =
+    (soleUnit as { paymentPlan?: string } | undefined)?.paymentPlan ||
+    resolveUnitPlan(unit, undefined, { paymentPlan: projectPaymentPlan });
+  // The calculator's own plan resolution and arithmetic, so the popup and the
+  // calculator can never quote two different monthlies for the same unit.
+  // The project's own record (not a stub) so the plan list is the calculator's
+  // list: unit plan first, then the project's, then its stored plans.
+  const unitPlans = plansForProject(
+    (projectSlug ? compoundBySlug(projectSlug) : undefined) ?? {
+      slug: projectSlug ?? "",
+      paymentPlan: projectPaymentPlan,
+    },
+    planText || undefined,
+  );
+  const unitPlan = unitPlans.length ? (unitPlans.find(isVerified) ?? defaultPlan(unitPlans)) : undefined;
+  const unitPlanMath = planNumbers({
+    priceEgp: planPriceEgp,
+    downPaymentPct: unitPlan?.downPaymentPct,
+    years: unitPlan?.years,
+    month3Pct: unitPlan?.month3Pct,
+    month6Pct: unitPlan?.month6Pct,
+    deliveryPct: unitPlan?.deliveryPct,
+    cash: unitPlan?.kind === "cash",
+    cashDiscountPct: unitPlan?.cashDiscountPct,
+  });
+  const dpPct = unitPlan?.downPaymentPct ?? 0;
+  const estimatedDpEgp = unitPlanMath.downPayment;
+  const estimatedMonthlyEgp = unitPlanMath.monthly;
 
   const ctaText = unitRtm
     ? "If you are interested, reply to this message to arrange a site visit or private viewing."
@@ -319,7 +334,7 @@ export function UnitDetailModal({
     `• Unit Type: ${unit.type}\n` +
     `• Built-up Area (BUA): ${unit.minSqm === unit.maxSqm ? `${unit.minSqm} m²` : `${unit.minSqm}–${unit.maxSqm} m²`}\n` +
     `• Starting Price: ${formatCurrency(unit.minPriceM, currency)}\n` +
-    `• Down Payment (${parsedPlan.dp}%): ${formatExactPrice(estimatedDpEgp, currency)}\n` +
+    `• Down Payment (${dpPct}%): ${formatExactPrice(estimatedDpEgp, currency)}\n` +
     `• Estimated Monthly: ${formatExactPrice(estimatedMonthlyEgp, currency)}/mo\n` +
     `• Payment Terms: ${planText || "Flexible Installments"}\n\n` +
     `${ctaText}`;
@@ -382,7 +397,7 @@ export function UnitDetailModal({
               {/* Quick DP & Monthly badges */}
               <div className="flex flex-col items-end gap-1">
                 <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                  💡 DP ({parsedPlan.dp}%): {formatExactPrice(estimatedDpEgp, currency)}
+                  💡 DP ({dpPct}%): {formatExactPrice(estimatedDpEgp, currency)}
                 </span>
                 {estimatedMonthlyEgp > 0 && (
                   <span className="inline-flex items-center gap-1 rounded-lg bg-blue-500/10 px-2.5 py-1 text-[11px] font-bold text-blue-700 dark:text-blue-400 border border-blue-500/20">

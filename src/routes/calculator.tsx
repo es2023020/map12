@@ -28,7 +28,7 @@ import { telLink } from "@/lib/contact";
 import { placeName } from "@/lib/place-name";
 
 export const Route = createFileRoute("/calculator")({
-  validateSearch: (search: Record<string, unknown>): { project?: string; unitId?: string; unitType?: string; price?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { project?: string; unitId?: string; unitType?: string; price?: string | number } => ({
     project: typeof search.project === "string" ? search.project : "",
     unitId: typeof search.unitId === "string" ? search.unitId : "",
     unitType: typeof search.unitType === "string" ? search.unitType : "",
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/calculator")({
     // string is still accepted so existing links keep working.
     price:
       typeof search.price === "number"
-        ? String(search.price)
+        ? search.price
         : typeof search.price === "string"
           ? search.price
           : undefined,
@@ -72,20 +72,17 @@ function fmtMoneyIn(n: number, code: CurrencyCode) {
   return formatExactPrice(n, code);
 }
 
+// The visitor types an amount in the currency they are browsing in: 20000 means
+// twenty thousand, not twenty million. "200K" and "15M" say millions explicitly.
 function parseBudgetInput(input: string): number {
   const cleaned = input.toLowerCase().replace(/[^0-9.mk]/g, "");
-  if (!cleaned) return 0;
-  if (cleaned.endsWith("m")) {
-    return parseFloat(cleaned) || 0;
-  }
-  if (cleaned.endsWith("k")) {
-    return (parseFloat(cleaned) || 0) / 1000;
-  }
-  const val = parseFloat(cleaned) || 0;
-  if (val >= 100_000) {
-    return val / 1_000_000;
-  }
-  return val;
+  const match = cleaned.match(/^([0-9]*\.?[0-9]+)([mk]?)$/);
+  if (!match) return 0;
+  const n = parseFloat(match[1]);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  if (match[2] === "m") return n * 1_000_000;
+  if (match[2] === "k") return n * 1_000;
+  return n;
 }
 
 
@@ -285,7 +282,11 @@ function CalculatorPage() {
     }
   }, [filteredMainCompounds, projectSearchQuery, projectSlug]);
 
-  const [budgetText, setBudgetText] = useState("15,000,000");
+  // 15M EGP in whatever currency the visitor is browsing in, so the default is
+  // always inside the slider's own range.
+  const [budgetText, setBudgetText] = useState(() =>
+    Math.round(toCurrency(15_000_000, useStore.getState().currency)).toLocaleString("en-US"),
+  );
   const [dpPct, setDpPct] = useState(10);
   const [duration, setDuration] = useState(8);
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
@@ -432,8 +433,9 @@ function CalculatorPage() {
 
   // The budget box is typed in the visitor's currency; the maths stays in EGP.
   const parsedPriceTyped = useMemo(() => parseBudgetInput(budgetText), [budgetText]);
+  // parseBudgetInput returns the visitor's currency units; the maths stays in EGP millions.
   const parsedPrice = useMemo(
-    () => toEgp(parsedPriceTyped * 1_000_000, currency) / 1_000_000,
+    () => toEgp(parsedPriceTyped, currency) / 1_000_000,
     [parsedPriceTyped, currency],
   );
   // Keep the same real budget when the currency is switched.
@@ -442,7 +444,7 @@ function CalculatorPage() {
     if (lastCurrency.current === currency) return;
     const typed = parseBudgetInput(budgetText);
     if (typed > 0) {
-      const egp = toEgp(typed * 1_000_000, lastCurrency.current);
+      const egp = toEgp(typed, lastCurrency.current);
       const shown = Math.round(toCurrency(egp, currency));
       setBudgetText(shown.toLocaleString("en-US"));
     }
@@ -540,7 +542,7 @@ function CalculatorPage() {
           if (budgetStatusFilter === "RTM" && !isRTM) return;
           if (budgetStatusFilter === "Off-Plan" && isRTM) return;
 
-          const budgetLimit = basePrice * 1_000_000 * 1.1;
+          const budgetLimit = basePrice * 1_000_000;
           if (u.priceEGP > 0 && u.priceEGP <= budgetLimit) {
             list.push({
               projectSlug: p.slug,
@@ -614,7 +616,8 @@ function CalculatorPage() {
             Budget
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Discover real-time inventory and starting compounds matching your budget preferences.
+            Live units and starting compounds priced at or under your budget, in the currency
+            you are browsing.
           </p>
         </div>
 

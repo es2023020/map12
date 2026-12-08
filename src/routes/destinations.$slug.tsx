@@ -202,7 +202,13 @@ function AreaPage() {
             <StatBar
               icon={Wallet}
               label="Price range"
-              value={rangeM(minPrice, maxPrice)}
+              value={
+                minPrice > 0
+                  ? rangeM(minPrice, maxPrice)
+                  : maxPrice > 0
+                    ? `Up to ${moneyM(maxPrice)}`
+                    : "—"
+              }
               color={a.color}
             />
             <StatBar
