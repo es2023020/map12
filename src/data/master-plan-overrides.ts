@@ -23,4 +23,7 @@ export const masterPlanOverrides: Record<string, string> = {
   "rock-yard": "/projects/rock-yard/master-plan.jpg",
   "eastshire": "/projects/eastshire/master-plan.jpg",
   "cityzen": "/projects/cityzen/master-plan.jpg",
+  "noll-new-cairo": "/projects/noll-new-cairo/master-plan.jpg",
+  "jadie-residence": "/projects/jadie-residence/master-plan.jpg",
+  "101-premium-compound": "/projects/101-premium-compound/master-plan.jpg",
 };
