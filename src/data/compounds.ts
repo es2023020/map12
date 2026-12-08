@@ -6,7 +6,7 @@ import { projectLocations } from "./project-locations";
 import { sahelDetails } from "./sahel-details";
 import { destinations } from "./destinations";
 import { availability } from "./availability";
-import { startingPricesFromAvailability } from "./starting-prices.generated";
+import { startingPriceM } from "./starting-price";
 import { typePricingStartingPrice } from "./type-pricing.generated";
 import { soldOutProjects } from "./sold-out.generated";
 import { onHoldProjects } from "./on-hold.generated";
@@ -6477,7 +6477,8 @@ function withAvailableUnitCount<T extends Compound>(c: T): T {
 
 function withPlans<T extends Compound>(baseIn: T): T {
   const base = withAvailableUnitCount(baseIn);
-  const startingPrice = startingPricesFromAvailability[base.slug] ?? typePricingStartingPrice(base.slug);
+  const statedPrice = typePricingStartingPrice(base.slug) ?? base.priceFrom;
+  const startingPrice = startingPriceM(base.slug, statedPrice);
   const soldOutNote = soldOutProjects[base.slug];
   const c = {
     ...base,
@@ -6608,29 +6609,8 @@ function getActiveCompounds(): Compound[] {
     }
   }
 
-  // Get active availability list (from store or static availability)
-  let availList: any[] = availability;
-  if (typeof window !== "undefined") {
-    try {
-      const storeStr = localStorage.getItem("property-atlas-broker") || localStorage.getItem("proptrack-broker");
-      if (storeStr) {
-        const parsed = JSON.parse(storeStr);
-        if (parsed?.state?.availabilityList?.length) {
-          availList = parsed.state.availabilityList;
-        }
-      }
-    } catch (e) {
-      // fallback
-    }
-  }
-
-  const availMap = new Map<string, any>();
-  if (availList && availList.length) {
-    for (const a of availList) {
-      if (a && a.slug) availMap.set(a.slug, a);
-    }
-  }
-
+  // Prices come from the project data only. A visitor's stored broker copy must never
+  // change what a buyer sees, and the availability sheet is already folded in above.
   const updatedResult = result.map((c) => {
     let lat = c.lat;
     let lng = c.lng;
@@ -6640,13 +6620,6 @@ function getActiveCompounds(): Compound[] {
       const [dx, dy] = coordOffset(c.slug);
       lat = base[0] + dx;
       lng = base[1] + dy;
-    }
-    const a = availMap.get(c.slug);
-    if (a) {
-      const lowestUnit = getLowestPriceFromAvailability(a);
-      if (lowestUnit !== null && lowestUnit > 0) {
-        return { ...c, lat, lng, priceFrom: lowestUnit };
-      }
     }
     return { ...c, lat, lng };
   });

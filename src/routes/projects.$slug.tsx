@@ -440,13 +440,9 @@ function CompoundPage() {
       ? "Starting from"
       : "Pricing";
   const hasPlanSource = !!(c.paymentPlans?.length || c.paymentPlan);
-  // Price basis for the monthly figure: the cheapest unit we actually list, else the project's from-price.
-  const planPriceM =
-    avail && avail.breakdown.length
-      ? Math.min(...avail.breakdown.map((b: { minPriceM: number }) => b.minPriceM))
-      : typeof c.priceFrom === "number"
-        ? c.priceFrom
-        : 0;
+  // Price basis for the monthly figure: the project's starting price, the same number the
+  // list, the map, the header and the calculator use.
+  const planPriceM = c.priceFrom > 0 ? c.priceFrom : 0;
 
   // Master plan popup state
   const [masterPlanOpen, setMasterPlanOpen] = useState(false);
