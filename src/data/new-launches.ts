@@ -118,6 +118,7 @@ export const newLaunchProjects: Compound[] = [
     amenities: [],
     hero: "/projects/lush-valley/1.jpg",
     gallery: ["/projects/lush-valley/1.jpg", "/projects/lush-valley/2.jpg", "/projects/lush-valley/3.jpg", "/projects/lush-valley/4.jpg"],
+    masterPlanUrl: "/projects/lush-valley/master-plan.jpg",
     blurb:
       "Lush Valley by City Edge Developments is a new residential phase in New Cairo, with a new ground-plus-five building now collecting expressions of interest. Average prices on the 10-year plan run from EGP 4,703,667 for a studio to EGP 9,922,444 for a three-bedroom.",
     highlights: [
