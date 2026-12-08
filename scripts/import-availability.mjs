@@ -287,6 +287,14 @@ function parseUniversalWorkbook(filePath, defaultSlug, defaultDev) {
     const viewKey = findHeaderKey(["view", "aspect", "unitview"]);
     const statusKey = findHeaderKey(["status", "availability", "unitstatus"]);
     const finishingKey = findHeaderKey(["finishing", "finish", "finishingtype", "finishingstatus", "specs", "state"]);
+    // A plan column, when a sheet carries one, holds the plan written on the unit row.
+    const planKey = findHeaderKey(["plan", "paymentplan", "payment plan", "payment_plan", "installmentplan", "paymentterms", "payment terms"]);
+    // Columns like price5y / price_10_years price the unit under a named plan. They are prices,
+    // not the plan text, so they are kept separately instead of being ignored.
+    const planPriceKeys = headers
+      .map((h) => ({ header: h, m: String(h).match(/^price[\s_-]*(\d+)\s*(?:y|yr|yrs|year|years)$/i) }))
+      .filter((x) => x.m)
+      .map((x) => ({ header: x.header, planId: `${parseInt(x.m[1], 10)}y` }));
 
     const knownKeys = new Set(
       [typeKey, priceKey, bedsKey, areaKey, unitNoKey, viewKey, statusKey, finishingKey].filter(Boolean),
@@ -352,7 +360,20 @@ function parseUniversalWorkbook(filePath, defaultSlug, defaultDev) {
         }
       });
 
-      const key = `${normalizedType}-${beds}`;
+      const planText =
+        planKey && rowObj[planKey] ? String(rowObj[planKey]).replace(/\s+/g, " ").trim() : "";
+      // A row priced under named plans carries those prices, in millions.
+      const unitPlanPrices = planPriceKeys
+        .map(({ header, planId }) => {
+          const raw = rowObj[header];
+          if (raw === undefined || raw === null || raw === "") return null;
+          const n = typeof raw === "number" ? raw : parsePriceRange(String(raw)).min;
+          return n > 0 ? { planId, priceM: n / 1000000 } : null;
+        })
+        .filter(Boolean);
+      // The plan is part of the grouping key, so a type that carries two plans stays two rows
+      // instead of silently taking whichever plan was read first.
+      const key = `${normalizedType}-${beds}${planText ? `-${planText}` : ""}`;
       if (!breakdownMap[key]) {
         breakdownMap[key] = {
           type: normalizedType,
@@ -363,6 +384,7 @@ function parseUniversalWorkbook(filePath, defaultSlug, defaultDev) {
           minPriceM: priceRange.min / 1000000,
           maxPriceM: priceRange.max / 1000000,
           finishing: finishingVal,
+          ...(planText ? { paymentPlan: planText } : {}),
           units: [],
         };
       }
@@ -375,6 +397,13 @@ function parseUniversalWorkbook(filePath, defaultSlug, defaultDev) {
       if (priceRange.min > 0 && (bd.minPriceM === 0 || priceRange.min / 1000000 < bd.minPriceM))
         bd.minPriceM = priceRange.min / 1000000;
       if (priceRange.max / 1000000 > bd.maxPriceM) bd.maxPriceM = priceRange.max / 1000000;
+      if (planText && bd.paymentPlan && bd.paymentPlan !== planText) bd.paymentPlan = undefined;
+      unitPlanPrices.forEach(({ planId, priceM }) => {
+        if (!bd.planPrices) bd.planPrices = [];
+        const existing = bd.planPrices.find((x) => x.planId === planId);
+        if (existing) existing.priceM = Math.min(existing.priceM, priceM);
+        else bd.planPrices.push({ planId, priceM });
+      });
 
       bd.units.push({
         id: `${defaultSlug}-${rIdx + 1}`,
@@ -385,6 +414,8 @@ function parseUniversalWorkbook(filePath, defaultSlug, defaultDev) {
         view,
         priceEGP: priceRange.min,
         status: isSold ? "Sold" : "Available",
+        ...(planText ? { paymentPlan: planText } : {}),
+        ...(unitPlanPrices.length ? { planPrices: unitPlanPrices } : {}),
         ...extraFields,
       });
     });

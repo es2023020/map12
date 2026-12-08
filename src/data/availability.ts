@@ -3,6 +3,12 @@
 
 // ─── Interfaces ──────────────────────────────────────────────────────────────
 
+/** A price a unit carries under a named payment plan (e.g. the 5-year plan). */
+export interface PlanPrice {
+  planId: string;
+  priceM: number;
+}
+
 export interface UnitListing {
   id: string;
   cluster?: string; // e.g. "NHF", "R1", "PS", "Boardwalk"
@@ -14,6 +20,8 @@ export interface UnitListing {
   priceEGP: number;
   deliveryNote?: string; // "Ready to Move" | "1 Year" | "2.5 Years" | "4 Years"
   paymentPlan?: string;
+  /** Price of this unit under a named payment plan, when the sheet prices it separately. */
+  planPrices?: PlanPrice[];
   status: "Available" | "Last Unit" | string;
   /** True when this record stands for a unit type priced from a price guide, not a real unit. */
   typeLevel?: boolean;
@@ -32,6 +40,8 @@ export interface UnitBreakdown {
   cluster?: string;
   deliveryNote?: string;
   paymentPlan?: string;
+  /** Lowest price per named payment plan across this row's units. */
+  planPrices?: PlanPrice[];
   /** True when this row comes from type-level pricing rather than a real inventory sheet. */
   typeLevel?: boolean;
   units?: UnitListing[];

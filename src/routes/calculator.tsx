@@ -297,7 +297,13 @@ function CalculatorPage() {
   // Generate selectable unit types & specific individual units for the project
   const selectableItems = useMemo(() => {
     if (!projectAvail) return [];
-    const list: Array<{ id: string; label: string; priceM: number; paymentPlan?: string }> = [];
+    const list: Array<{
+      id: string;
+      label: string;
+      priceM: number;
+      paymentPlan?: string;
+      planPrices?: Array<{ planId: string; priceM: number }>;
+    }> = [];
     projectAvail.breakdown.forEach((b: any, bIdx: number) => {
       // Add the unit type group
       list.push({
@@ -305,6 +311,7 @@ function CalculatorPage() {
         label: `${b.type}${b.beds ? ` (${b.beds} BR)` : ""} · EGP ${b.minPriceM}M+ (Starting)`,
         priceM: b.minPriceM,
         paymentPlan: b.paymentPlan,
+        planPrices: b.planPrices,
       });
       // Add individual units inside this type group
       (b.units ?? []).forEach((u: any) => {
@@ -313,6 +320,7 @@ function CalculatorPage() {
           label: `  ↳ Unit ${u.unitNo || "U-Row"} · ${b.type} · ${u.beds} BR · ${u.areaSqm} sqm · EGP ${(u.priceEGP / 1_000_000).toFixed(2)}M (${u.status})`,
           priceM: u.priceEGP / 1_000_000,
           paymentPlan: u.paymentPlan || b.paymentPlan,
+          planPrices: u.planPrices ?? b.planPrices,
         });
       });
     });
@@ -411,11 +419,15 @@ function CalculatorPage() {
     return parseBudgetInput(budgetText);
   }, [budgetText]);
 
+  // When the sheet prices the unit under the selected plan (e.g. its 5-year price), that price
+  // is the one the calculator uses. With no plan-tied price the single price stands.
+  const planTiedPriceM = selectedPlan
+    ? activeUnitItem?.planPrices?.find((p) => p.planId === `${selectedPlan.years}y`)?.priceM
+    : undefined;
   const basePrice =
     mode === "project"
-      ? activeUnitItem
-        ? activeUnitItem.priceM
-        : (selectedProject?.priceFrom ?? 5)
+      ? (planTiedPriceM ??
+        (activeUnitItem ? activeUnitItem.priceM : (selectedProject?.priceFrom ?? 5)))
       : parsedPrice || 5;
 
   const cashDiscount = isCashPlan ? (selectedPlan!.cashDiscountPct ?? 0) : 0;
