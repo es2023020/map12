@@ -1,6 +1,7 @@
 ﻿import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useCurrency } from "@/lib/use-currency";
+import { planNumbers } from "@/lib/plan-math";
 import { Shell } from "@/components/layout/Shell";
 import { MapClient } from "@/components/map/MapClient";
 import { compoundBySlug, compoundsByDestination, showsProjectTypeBadge } from "@/data/compounds";
@@ -1206,10 +1207,19 @@ function CompoundPage() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {(hasPlanSource ? projectPlans : []).map((p) => {
                 const isRecommended = p.id === recommendedPlan?.id;
-                const monthly =
-                  planPriceM > 0 && p.years > 0 && typeof p.downPaymentPct === "number"
-                    ? (planPriceM * 1_000_000 * (1 - p.downPaymentPct / 100)) / (p.years * 12)
-                    : 0;
+                // The same arithmetic the calculator runs, so one plan can never show
+                // two different monthly figures on the two pages.
+                const planMath = planNumbers({
+                  priceEgp: planPriceM * 1_000_000,
+                  downPaymentPct: p.downPaymentPct,
+                  years: p.years,
+                  month3Pct: p.month3Pct,
+                  month6Pct: p.month6Pct,
+                  deliveryPct: p.deliveryPct,
+                  cash: p.kind === "cash",
+                  cashDiscountPct: p.cashDiscountPct,
+                });
+                const monthly = planPriceM > 0 && p.years > 0 ? planMath.monthly : 0;
                 return (
                   <div
                     key={p.id}

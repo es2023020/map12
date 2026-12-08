@@ -4,6 +4,7 @@ import { Shell } from "@/components/layout/Shell";
 import { useStore } from "@/lib/store";
 import { formatCurrency, formatExactPrice, toCurrency, toEgp, type CurrencyCode } from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
+import { planNumbers } from "@/lib/plan-math";
 import {
   Calculator,
   ChevronDown,
@@ -452,18 +453,28 @@ function CalculatorPage() {
       : parsedPrice || 5;
 
   const cashDiscount = isCashPlan ? (selectedPlan!.cashDiscountPct ?? 0) : 0;
-  const downPayment = isCashPlan
-    ? basePrice * (1 - cashDiscount / 100)
-    : basePrice * (dpPct / 100);
-  const month3Amt = planMatches && !isCashPlan ? basePrice * ((selectedPlan!.month3Pct ?? 0) / 100) : 0;
-  const month6Amt = planMatches && !isCashPlan ? basePrice * ((selectedPlan!.month6Pct ?? 0) / 100) : 0;
-  const deliveryAmt = planMatches && !isCashPlan ? basePrice * ((selectedPlan!.deliveryPct ?? 0) / 100) : 0;
-  // Balance spread over the installments (price minus down payment minus lump sums)
-  const remaining = isCashPlan ? 0 : Math.max(basePrice - downPayment - month3Amt - month6Amt - deliveryAmt, 0);
-  const totalMonths = duration * 12;
-  const monthly = remaining / totalMonths;
-  const quarterly = remaining / (duration * 4);
-  const annual = remaining / duration;
+  // One calculation, shared with the project page's plan cards: see lib/plan-math.
+  const planMath = planNumbers({
+    priceEgp: basePrice * 1_000_000,
+    downPaymentPct: isCashPlan ? 100 : dpPct,
+    years: duration,
+    month3Pct: planMatches && !isCashPlan ? selectedPlan!.month3Pct : 0,
+    month6Pct: planMatches && !isCashPlan ? selectedPlan!.month6Pct : 0,
+    deliveryPct: planMatches && !isCashPlan ? selectedPlan!.deliveryPct : 0,
+    cash: isCashPlan,
+    cashDiscountPct: isCashPlan ? selectedPlan!.cashDiscountPct : 0,
+  });
+  // plan-math works in EGP; the rest of this page works in millions, so convert once.
+  const M = 1_000_000;
+  const downPayment = planMath.downPayment / M;
+  const month3Amt = planMath.month3 / M;
+  const month6Amt = planMath.month6 / M;
+  const deliveryAmt = planMath.delivery / M;
+  const remaining = planMath.remaining / M;
+  const totalMonths = planMath.months;
+  const monthly = planMath.monthly / M;
+  const quarterly = planMath.quarterly / M;
+  const annual = planMath.annual / M;
 
   const schedule = useMemo(() => {
     return DURATIONS.map((yr) => {
