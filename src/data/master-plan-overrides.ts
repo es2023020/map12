@@ -11,4 +11,11 @@ export const masterPlanOverrides: Record<string, string> = {
   "v40-district": "/projects/v40-district/master-plan.jpg",
   "el-patio-townside": "/projects/el-patio-townside/master-plan.jpg",
   "naia-west": "/projects/naia-west/master-plan.jpg",
+  "talda": "/projects/talda/master-plan.jpg",
+  "square-one": "/projects/square-one/master-plan.jpg",
+  "the-gray-hdp": "/projects/the-gray-hdp/master-plan.jpg",
+  "grand-lane": "/projects/grand-lane/master-plan.jpg",
+  "terrace-sheikh-zayed": "/projects/terrace-sheikh-zayed/master-plan.jpg",
+  "club-hills-residence": "/projects/club-hills-residence/master-plan.jpg",
+  "the-island-marina-5": "/projects/the-island-marina-5/master-plan.jpg",
 };
