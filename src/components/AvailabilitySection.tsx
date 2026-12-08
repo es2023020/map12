@@ -310,9 +310,12 @@ export function UnitDetailModal({
     planText || undefined,
   );
   const unitPlan = unitPlans.length ? (unitPlans.find(isVerified) ?? defaultPlan(unitPlans)) : undefined;
+  // Same fallback the calculator applies: a plan that states no down payment is
+  // shown and calculated at the calculator's default, never at zero.
+  const dpPct = unitPlan?.downPaymentPct ?? 10;
   const unitPlanMath = planNumbers({
     priceEgp: planPriceEgp,
-    downPaymentPct: unitPlan?.downPaymentPct,
+    downPaymentPct: dpPct,
     years: unitPlan?.years,
     month3Pct: unitPlan?.month3Pct,
     month6Pct: unitPlan?.month6Pct,
@@ -320,7 +323,6 @@ export function UnitDetailModal({
     cash: unitPlan?.kind === "cash",
     cashDiscountPct: unitPlan?.cashDiscountPct,
   });
-  const dpPct = unitPlan?.downPaymentPct ?? 0;
   const estimatedDpEgp = unitPlanMath.downPayment;
   const estimatedMonthlyEgp = unitPlanMath.monthly;
 
