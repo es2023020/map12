@@ -33,7 +33,7 @@ import { plansForProject, defaultPlan, isVerified } from "@/data/payment-plans";
 import { planNumbers } from "@/lib/plan-math";
 import { compoundBySlug } from "@/data/compounds";
 import { formatArea } from "@/lib/format-area";
-import { arLabel, useArabic } from "@/lib/ar";
+import { arCount, arLabel, useArabic } from "@/lib/ar";
 
 interface Props {
   data: ProjectAvailability;
@@ -73,11 +73,15 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                 {t("Unit Sizing & Availability")}
               </div>
               <div className="font-display text-lg font-bold text-primary leading-tight mt-0.5">
-                {data.breakdown.length} {t(data.breakdown.length !== 1 ? "Unit Types" : "Unit Type")}
+                {ar
+                  ? `${data.breakdown.length} ${arCount(data.breakdown.length, { one: "نوع وحدة", two: "نوعا وحدة", few: "أنواع وحدات", many: "نوع وحدة" })}`
+                  : `${data.breakdown.length} Unit${data.breakdown.length !== 1 ? " Types" : " Type"}`}
               </div>
               {data.typeLevelTotal ? (
                 <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-0.5">
-                  {data.typeLevelTotal} {t("type-level")} · {t("not specific units")}
+                  {ar
+                    ? `${data.typeLevelTotal} ${arCount(data.typeLevelTotal, { one: "سعر إرشادي", two: "سعران إرشاديان", few: "أسعار إرشادية", many: "سعر إرشادي" })} · ليست وحدات محددة`
+                    : `${data.typeLevelTotal} type-level · not specific units`}
                 </div>
               ) : null}
             </div>
@@ -101,7 +105,11 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.breakdown.map((row, i) => {
             const avgPriceM = (row.minPriceM + row.maxPriceM) / 2;
-            const label = `${row.type}${row.beds ? ` · ${row.beds}${ar ? " غرف" : "BR"}` : ""}`;
+            const label = `${row.type}${
+              row.beds
+                ? ` · ${row.beds} ${ar ? arCount(row.beds, { one: "غرفة", two: "غرفتان", few: "غرف", many: "غرفة" }) : "BR"}`
+                : ""
+            }`;
 
             return (
               <button
@@ -469,7 +477,11 @@ export function UnitDetailModal({
               <DetailChip
                 icon={<Layers className="h-4 w-4 text-accent" />}
                 label={t("Available Units")}
-                value={ar ? `${unit.available} وحدات مدرجة` : `${unit.available} Units Listed`}
+                value={
+                  ar
+                    ? `${unit.available} ${arCount(unit.available, { one: "وحدة مدرجة", two: "وحدتان مدرجتان", few: "وحدات مدرجة", many: "وحدة مدرجة" })}`
+                    : `${unit.available} Units Listed`
+                }
               />
             )}
             {planText && (

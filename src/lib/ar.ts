@@ -74,6 +74,18 @@ export function useArabic(): boolean {
   return isArabicPath(pathname);
 }
 
+/** Arabic counting: 1 singular, 2 dual, 3-10 plural, 11-99 singular accusative. */
+export function arCount(
+  n: number,
+  forms: { one: string; two: string; few: string; many: string },
+): string {
+  const abs = Math.abs(Math.trunc(n));
+  if (abs === 1) return forms.one;
+  if (abs === 2) return forms.two;
+  if (abs >= 3 && abs <= 10) return forms.few;
+  return forms.many;
+}
+
 export function arLabel(english: string): string {
   return LABELS[english] ?? english;
 }
