@@ -491,7 +491,7 @@ function MapPage() {
                         className="h-1.5 w-1.5 rounded-full shrink-0"
                         style={{ background: a.color }}
                       />
-                      {a.name.split(" ")[0]} · {areaCounts.get(a.slug) ?? 0}
+                      {a.name} · {areaCounts.get(a.slug) ?? 0}
                     </button>
                     <Link
                       to="/destinations/$slug"
