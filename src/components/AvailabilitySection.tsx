@@ -47,6 +47,7 @@ import {
 import { formatDeliveryStatus, isReadyToMove } from "@/lib/delivery";
 import { telLink } from "@/lib/contact";
 import { resolveUnitPlan } from "@/data/payment-plans";
+import { useCurrency } from "@/lib/use-currency";
 
 interface Props {
   data: ProjectAvailability;
@@ -57,6 +58,7 @@ interface Props {
 }
 
 export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onRegisterInterest }: Props) {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const [selectedUnit, setSelectedUnit] = useState<UnitBreakdown | null>(null);
 
   const totalMin = Math.min(...data.breakdown.map((b) => b.minPriceM));
@@ -90,7 +92,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
               Price Range
             </div>
             <div className="font-display text-base font-bold text-primary mt-0.5">
-              EGP {totalMin.toFixed(1)}M – {totalMax.toFixed(1)}M
+              {rangeM(totalMin, totalMax)}
             </div>
           </div>
         </div>
@@ -136,7 +138,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                   )}
                   {row.typeLevel && (
                     <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">
-                      Type-level, from EGP {row.minPriceM.toFixed(1)}M, not a specific unit
+                      Type-level, from {moneyM(row.minPriceM)}, not a specific unit
                     </p>
                   )}
 
@@ -159,10 +161,10 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                     Average Price
                   </div>
                   <div className="font-display text-lg font-black text-primary group-hover:text-accent transition-colors mt-0.5">
-                    EGP {avgPriceM.toFixed(1)}M
+                    {moneyM(avgPriceM)}
                   </div>
                   <div className="text-[10px] text-muted-foreground">
-                    Range: {row.minPriceM.toFixed(1)}M – {row.maxPriceM.toFixed(1)}M
+                    Range: {rangeM(row.minPriceM, row.maxPriceM)}
                   </div>
 
                   {/* Light Hover Popups. A type-level "from" price carries no plan terms,
@@ -178,7 +180,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                             💡 10% Down Payment
                           </div>
                           <div className="text-[10px] font-bold text-accent truncate">
-                            EGP {(sampleDp / 1000000).toFixed(2)}M
+                            {moneyM(sampleDp / 1000000)}
                           </div>
                         </div>
                         <div className="rounded-lg bg-primary/10 border border-primary/20 p-1.5 text-center">
@@ -186,7 +188,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                             📅 Est. Monthly (8Y)
                           </div>
                           <div className="text-[10px] font-bold text-primary truncate">
-                            EGP {Math.round(sampleMonthly).toLocaleString()}
+                            {exact(sampleMonthly)}
                           </div>
                         </div>
                       </div>
@@ -222,7 +224,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
           <MiniStat
             icon={<TrendingUp className="h-4 w-4" />}
             label="Entry price"
-            value={`EGP ${totalMin.toFixed(1)}M`}
+            value={moneyM(totalMin)}
             accent
           />
           <MiniStat

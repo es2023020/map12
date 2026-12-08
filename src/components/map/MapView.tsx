@@ -16,6 +16,8 @@ import {
 import L from "leaflet";
 import { useLeafletContext } from "@react-leaflet/core";
 import { buildProjectPopupHtml } from "@/lib/map-popup";
+import { useCurrency } from "@/lib/use-currency";
+import { formatCurrency } from "@/lib/currency";
 
 function MapClickEvents({ onMapClick }: { onMapClick?: (lat: number, lng: number) => void }) {
   useMapEvents({
@@ -176,6 +178,7 @@ export function MapView({
   landmarks: lmProp,
   className,
 }: Props) {
+  const { currency } = useCurrency();
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const activeId = activeSlug ?? focus?.slug ?? null;
@@ -397,6 +400,7 @@ export function MapView({
                   developer: c.developer,
                   hero: c.hero,
                   priceFrom: c.priceFrom,
+                  currency,
                   deliveryYear: c.deliveryYear,
                   status: c.status,
                   km: c.km,
@@ -426,7 +430,7 @@ export function MapView({
                         {c.name} {c.km ? `(km ${c.km})` : ""}
                       </div>
                       <div style={{ fontSize: 10, color: "#64748b" }}>
-                        {c.priceFrom > 0 ? `EGP ${c.priceFrom}M+` : "Price on Request"}
+                        {c.priceFrom > 0 ? `${formatCurrency(c.priceFrom, currency)}+` : "Price on Request"}
                         {avail > 0 ? ` · ${avail} units avail.` : ""}
                       </div>
                     </Tooltip>

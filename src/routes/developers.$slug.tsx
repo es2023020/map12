@@ -58,6 +58,7 @@ import { buildDeveloperSchema, buildBreadcrumbSchema, getCanonicalUrl } from "@/
 
 import { getDeveloperSEO } from "@/lib/seo-templates";
 import { telLink } from "@/lib/contact";
+import { useCurrency } from "@/lib/use-currency";
 
 export const Route = createFileRoute("/developers/$slug")({
   loader: ({ params }) => {
@@ -123,6 +124,7 @@ export const Route = createFileRoute("/developers/$slug")({
 });
 
 function DevPage() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const d = Route.useLoaderData();
   const list = compoundsByDeveloper(d.slug);
 
@@ -214,7 +216,7 @@ function DevPage() {
         <div className="mx-auto max-w-7xl px-4 lg:px-8">
           <div className="grid grid-cols-2 divide-x divide-border sm:grid-cols-4">
             <StatBar icon={Building2} label="Total projects" value={String(list.length)} />
-            <StatBar icon={Wallet} label="Avg. starting price" value={`EGP ${avgPrice}M`} />
+            <StatBar icon={Wallet} label="Avg. starting price" value={moneyM(avgPrice)} />
             <StatBar
               icon={Calendar}
               label="RTM / Handover"

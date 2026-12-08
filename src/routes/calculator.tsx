@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { useStore } from "@/lib/store";
+import { formatCurrency, formatExactPrice, toCurrency, toEgp, type CurrencyCode } from "@/lib/currency";
+import { useCurrency } from "@/lib/use-currency";
 import {
   Calculator,
   ChevronDown,
@@ -56,8 +58,9 @@ function fmt(n: number, decimals = 2) {
   return n.toFixed(0);
 }
 
-function fmtEGP(n: number) {
-  return "EGP " + n.toLocaleString("en-EG", { maximumFractionDigits: 0 });
+// Full amounts, in whichever currency the visitor is browsing in.
+function fmtMoneyIn(n: number, code: CurrencyCode) {
+  return formatExactPrice(n, code);
 }
 
 function parseBudgetInput(input: string): number {
@@ -189,6 +192,9 @@ function matchPropertyType(typeStr: string | string[] | undefined, filterVal: st
 }
 
 function CalculatorPage() {
+  const { currency, moneyM } = useCurrency();
+  // Every figure on this page formats through the visitor's currency.
+  const fmtEGP = (n: number) => fmtMoneyIn(n, currency);
   const compoundsList = useStore((s) => s.compoundsList) || [];
   const availabilityList = useStore((s) => s.availabilityList) || [];
 
@@ -308,7 +314,7 @@ function CalculatorPage() {
       // Add the unit type group
       list.push({
         id: `type-${bIdx}`,
-        label: `${b.type}${b.beds ? ` (${b.beds} BR)` : ""} · EGP ${b.minPriceM}M+ (Starting)`,
+        label: `${b.type}${b.beds ? ` (${b.beds} BR)` : ""} · ${formatCurrency(b.minPriceM, currency)}+ (Starting)`,
         priceM: b.minPriceM,
         paymentPlan: b.paymentPlan,
         planPrices: b.planPrices,
@@ -317,7 +323,7 @@ function CalculatorPage() {
       (b.units ?? []).forEach((u: any) => {
         list.push({
           id: `unit-${u.id}`,
-          label: `  ↳ Unit ${u.unitNo || "U-Row"} · ${b.type} · ${u.beds} BR · ${u.areaSqm} sqm · EGP ${(u.priceEGP / 1_000_000).toFixed(2)}M (${u.status})`,
+          label: `  ↳ Unit ${u.unitNo || "U-Row"} · ${b.type} · ${u.beds} BR · ${u.areaSqm} sqm · ${formatCurrency(u.priceEGP / 1_000_000, currency)} (${u.status})`,
           priceM: u.priceEGP / 1_000_000,
           paymentPlan: u.paymentPlan || b.paymentPlan,
           planPrices: u.planPrices ?? b.planPrices,
@@ -325,7 +331,7 @@ function CalculatorPage() {
       });
     });
     return list;
-  }, [projectAvail]);
+  }, [projectAvail, currency]);
 
   // Auto-select unit or unit type when passed in URL params
   useEffect(() => {
@@ -415,9 +421,24 @@ function CalculatorPage() {
     setPrevProjectSlug(projectSlug);
   }, [projectSlug, prevProjectSlug]);
 
-  const parsedPrice = useMemo(() => {
-    return parseBudgetInput(budgetText);
-  }, [budgetText]);
+  // The budget box is typed in the visitor's currency; the maths stays in EGP.
+  const parsedPriceTyped = useMemo(() => parseBudgetInput(budgetText), [budgetText]);
+  const parsedPrice = useMemo(
+    () => toEgp(parsedPriceTyped * 1_000_000, currency) / 1_000_000,
+    [parsedPriceTyped, currency],
+  );
+  // Keep the same real budget when the currency is switched.
+  const lastCurrency = useRef(currency);
+  useEffect(() => {
+    if (lastCurrency.current === currency) return;
+    const typed = parseBudgetInput(budgetText);
+    if (typed > 0) {
+      const egp = toEgp(typed * 1_000_000, lastCurrency.current);
+      const shown = Math.round(toCurrency(egp, currency));
+      setBudgetText(shown.toLocaleString("en-US"));
+    }
+    lastCurrency.current = currency;
+  }, [currency, budgetText]);
 
   // When the sheet prices the unit under the selected plan (e.g. its 5-year price), that price
   // is the one the calculator uses. With no plan-tied price the single price stands.
@@ -550,7 +571,7 @@ function CalculatorPage() {
       <div className="flex justify-between items-start flex-wrap gap-3">
         <div>
           <h3 className="font-display text-base font-semibold text-primary flex items-center gap-2">
-            <TrendingDown className="h-5 w-5 text-accent" /> Properties matching EGP {basePrice}M
+            <TrendingDown className="h-5 w-5 text-accent" /> Properties matching {moneyM(basePrice)}{" "}
             Budget
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
@@ -789,7 +810,7 @@ function CalculatorPage() {
         </div>
       ) : (
         <div className="rounded-xl border border-dashed border-border p-5 text-center text-xs text-muted-foreground">
-          No live inventory units listed under EGP {basePrice}M yet matching your filter. See
+          No live inventory units listed under {moneyM(basePrice)} yet matching your filter. See
           starting projects below or adjust filters.
         </div>
       )}
@@ -821,7 +842,7 @@ function CalculatorPage() {
                 <span className="text-muted-foreground font-semibold truncate max-w-[100px]">
                   {formatDeliveryStatus(p.blurb, p.deliveryYear, p.status).shortLabel}
                 </span>
-                <span className="text-[10px] font-bold text-primary">From {p.priceFrom}M</span>
+                <span className="text-[10px] font-bold text-primary">From {moneyM(p.priceFrom)}</span>
               </div>
             </Link>
           ))}
@@ -948,7 +969,7 @@ function CalculatorPage() {
                       >
                         {filteredMainCompounds.map((c) => (
                           <option key={c.slug} value={c.slug}>
-                            {c.name} ({c.developer}) — EGP {c.priceFrom}M
+                            {c.name} ({c.developer}) — {moneyM(c.priceFrom)}
                           </option>
                         ))}
                       </select>
@@ -969,7 +990,7 @@ function CalculatorPage() {
                           className="w-full appearance-none rounded-xl border border-border bg-background px-3 py-2.5 pr-10 text-xs focus:outline-none focus:ring-2 focus:ring-accent font-mono text-[11px]"
                         >
                           <option value="">
-                            Default (Minimum EGP {selectedProject?.priceFrom}M starting)
+                            Default (Minimum {moneyM(selectedProject?.priceFrom)} starting)
                           </option>
                           {selectableItems.map((item) => (
                             <option key={item.id} value={item.id}>
@@ -1065,11 +1086,11 @@ function CalculatorPage() {
                 <div className="space-y-4">
                   <div>
                     <label className="block text-xs font-medium uppercase tracking-wider text-muted-foreground mb-1.5">
-                      Target Budget (EGP)
+                      Target Budget ({currency})
                     </label>
                     <div className="relative rounded-xl border border-border bg-background px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-accent">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground">
-                        EGP
+                        {currency}
                       </span>
                       <input
                         type="text"
@@ -1079,7 +1100,7 @@ function CalculatorPage() {
                         className="w-full bg-transparent pl-8 pr-12 text-base font-semibold focus:outline-none"
                       />
                       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-accent uppercase">
-                        {parsedPrice > 0 ? `${fmt(parsedPrice)}` : "—"}
+                        {parsedPrice > 0 ? moneyM(parsedPrice) : "—"}
                       </span>
                     </div>
                   </div>
@@ -1093,14 +1114,18 @@ function CalculatorPage() {
                       {[5, 10, 15, 20, 30, 50, 80].map((val) => (
                         <button
                           key={val}
-                          onClick={() => setBudgetText((val * 1_000_000).toLocaleString())}
+                          onClick={() =>
+                            setBudgetText(
+                              Math.round(toCurrency(val * 1_000_000, currency)).toLocaleString("en-US"),
+                            )
+                          }
                           className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all hover:bg-accent/5 hover:border-accent ${
                             parsedPrice === val
                               ? "bg-accent text-white border-accent hover:bg-accent hover:text-white"
                               : "border-border text-muted-foreground"
                           }`}
                         >
-                          {val}M
+                          {moneyM(val)}
                         </button>
                       ))}
                     </div>
@@ -1118,13 +1143,13 @@ function CalculatorPage() {
                       value={parsedPrice || 15}
                       onChange={(e) => {
                         const val = Number(e.target.value);
-                        setBudgetText(val.toLocaleString("en-US") + "M");
+                        setBudgetText(Math.round(toCurrency(val * 1_000_000, currency)).toLocaleString("en-US"));
                       }}
                       className="w-full accent-accent"
                     />
                     <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                      <span>EGP 1M</span>
-                      <span>EGP 150M</span>
+                      <span>{moneyM(1)}</span>
+                      <span>{moneyM(150)}</span>
                     </div>
                   </div>
                 </div>

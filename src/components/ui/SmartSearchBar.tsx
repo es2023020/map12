@@ -13,6 +13,7 @@ import { compounds } from "@/data/compounds";
 import { developers } from "@/data/developers";
 import { destinations } from "@/data/destinations";
 import { formatDeliveryStatus } from "@/lib/delivery";
+import { useCurrency } from "@/lib/use-currency";
 
 export interface SmartSearchBarProps {
   value: string;
@@ -51,6 +52,7 @@ export function SmartSearchBar({
   className = "",
   autoFocus = false,
 }: SmartSearchBarProps) {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -337,7 +339,7 @@ export function SmartSearchBar({
                           </div>
                           <div className="flex items-center gap-1 shrink-0 text-right">
                             <span className="text-xs font-bold text-primary">
-                              EGP {c.priceFrom}M
+                              {moneyM(c.priceFrom)}
                             </span>
                             <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60" />
                           </div>

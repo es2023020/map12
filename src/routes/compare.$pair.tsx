@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { getCompareSEO } from "@/lib/seo-templates";
+import { useCurrency } from "@/lib/use-currency";
 
 export const Route = createFileRoute("/compare/$pair")({
   loader: ({ params }) => {
@@ -73,12 +74,13 @@ export const Route = createFileRoute("/compare/$pair")({
 });
 
 function ComparePairPage() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const { compA, compB, pairSlug } = Route.useLoaderData();
   const availA = availabilityBySlug(compA.slug);
   const availB = availabilityBySlug(compB.slug);
 
-  const priceAStr = formatEGP(compA.priceFrom);
-  const priceBStr = formatEGP(compB.priceFrom);
+  const priceAStr = moneyM(compA.priceFrom);
+  const priceBStr = moneyM(compB.priceFrom);
 
   return (
     <Shell>

@@ -21,6 +21,7 @@ import {
 import { buildDestinationSchema, buildBreadcrumbSchema, getCanonicalUrl } from "@/lib/seo";
 
 import { getDestinationSEO } from "@/lib/seo-templates";
+import { useCurrency } from "@/lib/use-currency";
 
 export const Route = createFileRoute("/destinations/$slug")({
   loader: ({ params }) => {
@@ -92,6 +93,7 @@ export const Route = createFileRoute("/destinations/$slug")({
 });
 
 function AreaPage() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const a = Route.useLoaderData();
   const list = compoundsByDestination(a.slug);
 
@@ -200,13 +202,13 @@ function AreaPage() {
             <StatBar
               icon={Wallet}
               label="Price range"
-              value={`EGP ${minPrice}–${maxPrice}M`}
+              value={rangeM(minPrice, maxPrice)}
               color={a.color}
             />
             <StatBar
               icon={TrendingUp}
               label="Avg. price"
-              value={`EGP ${avgPrice}M`}
+              value={moneyM(avgPrice)}
               color={a.color}
               className="hidden md:flex"
             />
@@ -297,9 +299,9 @@ function AreaPage() {
                   <TrendingUp className="h-4 w-4 text-accent" /> Price Range & Investment Dynamics
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
-                  Entry-level pricing in {a.name} starts around EGP {minPrice}M, with premium
-                  beachfront or standalone villa compounds reaching EGP {maxPrice}M+. Average
-                  pricing across the {list.length} tracked projects stands at EGP {avgPrice}M.
+                  Entry-level pricing in {a.name} starts around {moneyM(minPrice)}, with premium
+                  beachfront or standalone villa compounds reaching {moneyM(maxPrice)}+. Average
+                  pricing across the {list.length} tracked projects stands at {moneyM(avgPrice)}.
                 </p>
               </div>
             </div>

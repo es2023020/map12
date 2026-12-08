@@ -16,8 +16,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { deliveryYearLabel } from "@/lib/delivery";
+import { useCurrency } from "@/lib/use-currency";
 
 export function NewLaunchesSlider() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "center",
     loop: true,
@@ -127,7 +129,7 @@ export function NewLaunchesSlider() {
               const priceText = c.priceFromPerSqm
                 ? formatPricePerSqm(c.priceFromPerSqm)
                 : c.priceFrom > 0
-                  ? `From EGP ${c.priceFrom}M`
+                  ? `From ${moneyM(c.priceFrom)}`
                   : "Price On Call";
 
               return (

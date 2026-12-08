@@ -5,6 +5,7 @@ import { destinationBySlug, destinations } from "@/data/destinations";
 import { compoundsByDestination } from "@/data/compounds";
 import { buildDestinationSchema, buildBreadcrumbSchema, getCanonicalUrl } from "@/lib/seo";
 import { ArrowLeft, Filter, Building2, MapPin } from "lucide-react";
+import { useCurrency } from "@/lib/use-currency";
 
 export const Route = createFileRoute("/destinations/$slug/$filter")({
   loader: ({ params }) => {
@@ -51,6 +52,7 @@ export const Route = createFileRoute("/destinations/$slug/$filter")({
 });
 
 function DestinationFilterPage() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const { dest, filter } = Route.useLoaderData();
   const allCompounds = compoundsByDestination(dest.slug);
 
@@ -134,7 +136,7 @@ function DestinationFilterPage() {
             { label: "Delivered", slug: "delivered" },
             { label: "Beachfront", slug: "beachfront" },
             { label: "Villas", slug: "villas" },
-            { label: "Under 10M EGP", slug: "under-10m" },
+            { label: `Under ${moneyM(10)}`, slug: "under-10m" },
           ].map((item) => {
             const isActive = item.slug === filter || (item.slug === "" && !filter);
             return item.slug === "" ? (

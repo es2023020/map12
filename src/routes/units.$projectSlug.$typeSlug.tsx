@@ -6,6 +6,8 @@ import { breakdownByTypeSlug, unitTypeSlug, getGardenInfo } from "@/data/availab
 import type { UnitListing, ProjectAvailability } from "@/data/availability";
 import type { Compound } from "@/data/compounds";
 import { useStore } from "@/lib/store";
+import { formatCurrency, type CurrencyCode } from "@/lib/currency";
+import { useCurrency } from "@/lib/use-currency";
 import { formatDeliveryStatus } from "@/lib/delivery";
 import {
   ArrowLeft,
@@ -90,13 +92,14 @@ export const Route = createFileRoute("/units/$projectSlug/$typeSlug")({
   component: UnitTypePage,
 });
 
-function fmtShort(egp: number) {
-  const m = egp / 1_000_000;
-  const s = m.toFixed(3).replace(/\.?0+$/, "");
-  return `EGP ${s}M`;
+// A unit price, in whichever currency the visitor is browsing in.
+function fmtShortIn(egp: number, code: CurrencyCode) {
+  return formatCurrency(egp / 1_000_000, code);
 }
 
 function UnitTypePage() {
+  const { moneyM, rangeM, currency } = useCurrency();
+  const fmtShort = (n: number) => fmtShortIn(n, currency);
   const { typeSlug: currentTypeSlug, projectSlug } = Route.useParams();
   const { compound, project: initialAvail, breakdown: initialBd } = Route.useLoaderData();
 
@@ -281,7 +284,7 @@ function UnitTypePage() {
             <StripStat
               icon={Wallet}
               label="Starting from"
-              value={`EGP ${bd.minPriceM.toFixed(2)}M`}
+              value={moneyM(bd.minPriceM)}
               accent
             />
             <StripStat
@@ -611,7 +614,7 @@ function UnitTypePage() {
                   <p className="mt-1 text-sm text-muted-foreground">
                     {bd.available} {bd.type} units across{" "}
                     {bd.minSqm === bd.maxSqm ? `${bd.minSqm} m²` : `${bd.minSqm}–${bd.maxSqm} m²`},{" "}
-                    priced EGP {bd.minPriceM.toFixed(1)}M–{bd.maxPriceM.toFixed(1)}M.
+                    priced {rangeM(bd.minPriceM, bd.maxPriceM)}.
                     {bd.finishing && ` Finishing: ${bd.finishing}.`}
                     {resolveUnitPlan(undefined, bd, compound) &&
                       ` Payment: ${resolveUnitPlan(undefined, bd, compound)}.`}
@@ -685,7 +688,7 @@ function UnitTypePage() {
                       {b.cluster ? ` (${b.cluster})` : ""}
                     </div>
                     <div className="text-xs text-muted-foreground mt-0.5">
-                      {b.available} available · from EGP {b.minPriceM.toFixed(1)}M
+                      {b.available} available · from {moneyM(b.minPriceM)}
                     </div>
                   </div>
                   <span className="text-muted-foreground group-hover:text-accent transition-colors text-lg leading-none">
@@ -706,7 +709,7 @@ function UnitTypePage() {
               {title}
             </div>
             <div className="font-display text-base font-semibold text-primary">
-              from EGP {bd.minPriceM.toFixed(1)}M
+              from {moneyM(bd.minPriceM)}
             </div>
           </div>
           <a href={telLink()}>
@@ -791,6 +794,8 @@ function UnitCard({
   /** The type row's or the project's plan, shown when this unit row names none. */
   fallbackPlan?: string;
 }) {
+  const { currency } = useCurrency();
+  const fmtShort = (n: number) => fmtShortIn(n, currency);
   return (
     <div
       className={`rounded-2xl border p-4 ${unit.status === "Last Unit" ? "border-amber-200 bg-amber-50/50 dark:border-amber-900/40 dark:bg-amber-950/10" : "border-border bg-card"}`}

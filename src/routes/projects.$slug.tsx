@@ -1,6 +1,6 @@
 ﻿import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { formatPricePerSqm } from "@/lib/currency";
+import { useCurrency } from "@/lib/use-currency";
 import { Shell } from "@/components/layout/Shell";
 import { MapClient } from "@/components/map/MapClient";
 import { compoundBySlug, compoundsByDestination, showsProjectTypeBadge } from "@/data/compounds";
@@ -313,6 +313,7 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
 
 function CompoundPage() {
   const c = Route.useLoaderData();
+  const { moneyM, exact, perSqm } = useCurrency();
   const destination = destinationBySlug(c.destination);
   const dev = developerBySlug(c.developerSlug) || {
     slug: c.developerSlug || "unknown",
@@ -430,9 +431,9 @@ function CompoundPage() {
   const recommendedPlan = defaultPlan(projectPlans);
   // A project with no price and no plan must not show "EGP 0M" or an invented plan.
   const priceHeadline = c.priceFromPerSqm
-    ? formatPricePerSqm(c.priceFromPerSqm)
+    ? perSqm(c.priceFromPerSqm)
     : c.priceFrom > 0
-      ? `EGP ${c.priceFrom}M`
+      ? moneyM(c.priceFrom)
       : "On request";
   const priceLabel = c.priceFromPerSqm
     ? "Price per m²"
@@ -803,7 +804,7 @@ function CompoundPage() {
                         </div>
                         <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-border/30">
                           <span className="text-[10px] text-accent font-bold">
-                            From EGP {phase.priceFrom}M
+                            From {moneyM(phase.priceFrom)}
                           </span>
                           <span className="text-[10px] text-muted-foreground">
                             {phase.deliveryYear}
@@ -847,7 +848,7 @@ function CompoundPage() {
                           <th className="p-3 text-center">BUA (m²)</th>
                           <th className="p-3 text-center">Avg. Plot (m²)</th>
                           <th className="p-3 text-left">Features &amp; Views</th>
-                          <th className="p-3 text-right">Starting Price (EGP)</th>
+                          <th className="p-3 text-right">Starting Price</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-border/60">
@@ -916,7 +917,7 @@ function CompoundPage() {
                             <td className="p-3 text-center text-muted-foreground">{v.plot} m²</td>
                             <td className="p-3 text-foreground font-medium">{v.feat}</td>
                             <td className="p-3 text-right">
-                              <span className="font-bold text-accent">EGP {v.price}</span>
+                              <span className="font-bold text-accent">{exact(Number(String(v.price).replace(/,/g, "")))}</span>
                               <span className="block text-[9px] text-muted-foreground">
                                 starting rate
                               </span>
@@ -958,7 +959,7 @@ function CompoundPage() {
                             <th className="p-3 text-center">BUA (m²)</th>
                             <th className="p-3 text-center">Avg. Plot (m²)</th>
                             <th className="p-3 text-left">Features</th>
-                            <th className="p-3 text-right">Starting Price (EGP)</th>
+                            <th className="p-3 text-right">Starting Price</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-border/60">
@@ -1020,7 +1021,7 @@ function CompoundPage() {
                               <td className="p-3 text-foreground font-medium">{l.feat}</td>
                               <td className="p-3 text-right">
                                 <span className="font-bold text-accent">
-                                  EGP {l.price.toLocaleString()}
+                                  {exact(Number(String(l.price).replace(/,/g, "")))}
                                 </span>
                                 <span className="block text-[9px] text-muted-foreground">
                                   starting rate
@@ -1050,7 +1051,7 @@ function CompoundPage() {
                             <th className="p-3 text-center">BUA (m²)</th>
                             <th className="p-3 text-center">Terrace / Garden</th>
                             <th className="p-3 text-left">Features</th>
-                            <th className="p-3 text-right">Starting Price (EGP)</th>
+                            <th className="p-3 text-right">Starting Price</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-border/60">
@@ -1132,7 +1133,7 @@ function CompoundPage() {
                               <td className="p-3 text-foreground font-medium">{c.feat}</td>
                               <td className="p-3 text-right">
                                 <span className="font-bold text-accent">
-                                  EGP {c.price.toLocaleString()}
+                                  {exact(Number(String(c.price).replace(/,/g, "")))}
                                 </span>
                                 <span className="block text-[9px] text-muted-foreground">
                                   starting rate
@@ -1249,7 +1250,7 @@ function CompoundPage() {
                       {monthly > 0 && (
                         <div className="mt-3 flex items-baseline gap-1.5">
                           <span className="font-display text-lg font-semibold text-accent">
-                            EGP {Math.round(monthly).toLocaleString("en-US")}
+                            {exact(monthly)}
                           </span>
                           <span className="text-xs text-muted-foreground">/month</span>
                         </div>
@@ -1270,7 +1271,7 @@ function CompoundPage() {
                     )}
                     {monthly > 0 && (
                       <div className="mt-3 text-[10px] text-muted-foreground">
-                        Indicative monthly on EGP {planPriceM.toFixed(2)}M, before fees
+                        Indicative monthly on {moneyM(planPriceM)}, before fees
                       </div>
                     )}
                   </div>

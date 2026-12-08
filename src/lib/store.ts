@@ -1888,6 +1888,7 @@ export const useStore = create<State>()(
       // that are already loaded from source files. This prevents localStorage quota errors.
       partialize: (state) => ({
         user: state.user,
+        currency: state.currency,
         favorites: state.favorites,
         compareList: state.compareList,
         leads: state.leads,

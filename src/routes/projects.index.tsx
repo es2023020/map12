@@ -12,6 +12,7 @@ import { useStore } from "@/lib/store";
 import { useDebounce } from "@/lib/useDebounce";
 import { SmartSearchBar } from "@/components/ui/SmartSearchBar";
 import { hasRTMUnits, hasOffPlanUnits } from "@/lib/delivery";
+import { useCurrency } from "@/lib/use-currency";
 
 const PAGE_SIZE = 12;
 const SORT_KEYS = ["name", "price-asc", "price-desc", "delivery"] as const;
@@ -72,6 +73,7 @@ export const Route = createFileRoute("/projects/")({
 });
 
 function ProjectsPage() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const navigate = useNavigate();
   const search = Route.useSearch();
   const searchRef = useRef<ProjectsSearch>(search);
@@ -542,7 +544,7 @@ function ProjectsPage() {
       <div className="pt-2">
         <div className="mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
           <span>Max price</span>
-          <span className="font-semibold text-primary">EGP {priceDraft ?? currentMaxPrice}M</span>
+          <span className="font-semibold text-primary">{moneyM(priceDraft ?? currentMaxPrice)}</span>
         </div>
         <input
           type="range"
@@ -553,8 +555,8 @@ function ProjectsPage() {
           className="w-full h-1.5 bg-secondary rounded-lg appearance-none cursor-pointer accent-accent"
         />
         <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground/75 font-medium">
-          <span>EGP {PRICE_MIN}M</span>
-          <span>EGP {PRICE_MAX}M</span>
+          <span>{moneyM(PRICE_MIN)}</span>
+          <span>{moneyM(PRICE_MAX)}</span>
         </div>
       </div>
     </div>

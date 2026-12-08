@@ -5,6 +5,7 @@
 // spreadsheets and scraped sources. Nothing here may reach the DOM unescaped.
 
 import { escapeHtml, safeUrl } from "./escape-html";
+import { formatCurrency, type CurrencyCode } from "./currency";
 
 export interface ProjectPopupInput {
   name: string;
@@ -12,6 +13,8 @@ export interface ProjectPopupInput {
   developer?: string;
   hero?: string;
   priceFrom?: number;
+  /** The currency the visitor is browsing in. */
+  currency?: CurrencyCode;
   deliveryYear?: string | number;
   status?: string;
   km?: number | string | null;
@@ -59,7 +62,7 @@ export function buildProjectPopupHtml(project: ProjectPopupInput): string {
                     <div class="pt-popup-stats">
                       <div class="pt-popup-stat">
                         <div class="pt-popup-stat-label">From</div>
-                        <div class="pt-popup-stat-value">${priceFrom > 0 ? `EGP ${escapeHtml(priceFrom)}M` : "Price on Request"}</div>
+                        <div class="pt-popup-stat-value">${priceFrom > 0 ? escapeHtml(formatCurrency(priceFrom, project.currency)) : "Price on Request"}</div>
                       </div>
                       <div class="pt-popup-stat">
                         <div class="pt-popup-stat-label">Delivery</div>

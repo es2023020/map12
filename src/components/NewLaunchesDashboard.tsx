@@ -5,8 +5,10 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Button } from "@/components/ui/button";
 import { Sparkles, MapPin, Search } from "lucide-react";
 import { deliveryYearLabel } from "@/lib/delivery";
+import { useCurrency } from "@/lib/use-currency";
 
 export function NewLaunchesDashboard() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDests, setSelectedDests] = useState<string[]>([]);
 
@@ -136,9 +138,9 @@ export function NewLaunchesDashboard() {
                         </h3>
                         <span className="text-[10px] uppercase font-bold text-accent bg-accent/10 px-2 py-0.5 rounded-full shrink-0">
                           {c.priceFromPerSqm
-                            ? `${Math.round(c.priceFromPerSqm / 1000)}k/m²`
+                            ? perSqm(c.priceFromPerSqm)
                             : c.priceFrom > 0
-                              ? `${c.priceFrom}M`
+                              ? moneyM(c.priceFrom)
                               : "Request"}
                         </span>
                       </div>

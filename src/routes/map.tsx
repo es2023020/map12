@@ -31,6 +31,7 @@ import { useStore } from "@/lib/store";
 import { useDebounce } from "@/lib/useDebounce";
 import { SmartSearchBar } from "@/components/ui/SmartSearchBar";
 import { telLink } from "@/lib/contact";
+import { useCurrency } from "@/lib/use-currency";
 function LogoBadge({
   src,
   name,
@@ -85,6 +86,7 @@ export const Route = createFileRoute("/map")({
 });
 
 function MapPage() {
+  const { moneyM } = useCurrency();
   const user = useStore((s) => s.user);
   const isAdmin = user?.email?.toLowerCase() === "elsayedshoeip70@gmail.com" || (user as any)?.role === "admin";
 
@@ -538,7 +540,7 @@ function MapPage() {
                       )}
                     </div>
                     <span className="shrink-0 text-[11px] font-semibold text-primary">
-                      EGP {c.priceFrom}M
+                      {moneyM(c.priceFrom)}
                     </span>
                   </div>
                   <div className="truncate text-[11px] text-muted-foreground">{c.developer}</div>
@@ -642,7 +644,7 @@ function MapPage() {
                     </div>
                     <div className="text-xs text-muted-foreground">{active.developer}</div>
                     <div className="mt-1 text-xs font-semibold text-primary">
-                      EGP {active.priceFrom}M
+                      {moneyM(active.priceFrom)}
                     </div>
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -719,6 +721,7 @@ function DetailPanel({
   activeDev: any;
   onClose: () => void;
 }) {
+  const { moneyM } = useCurrency();
   const [descOpen, setDescOpen] = useState(false);
   const isLong = active.blurb.length > 180;
 
@@ -777,7 +780,7 @@ function DetailPanel({
 
           {/* Stats grid */}
           <div className="grid grid-cols-3 gap-2 rounded-xl border border-border bg-secondary/40 p-3 text-center">
-            <MiniStat label="From" value={`EGP ${active.priceFrom}M`} />
+            <MiniStat label="From" value={moneyM(active.priceFrom)} />
             <MiniStat label="Delivery" value={String(active.deliveryYear)} />
             <MiniStat label="Sizes" value={active.unitSizes ?? "—"} />
           </div>

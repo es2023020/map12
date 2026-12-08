@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { deliveryYearLabel } from "@/lib/delivery";
+import { useCurrency } from "@/lib/use-currency";
 
 export const Route = createFileRoute("/new-launches")({
   head: () => ({
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/new-launches")({
 });
 
 function NewLaunchesPage() {
+  const { moneyM, exact, rangeM, perSqm } = useCurrency();
   const compoundsList = useStore((s) => s.compoundsList) || [];
   const launches = useMemo(() => compoundsList.filter((c) => c.isNewLaunch), [compoundsList]);
 
@@ -208,9 +210,9 @@ function NewLaunchesPage() {
                       </div>
                       <div className="text-accent text-sm font-bold">
                         {c.priceFrom > 0
-                          ? `${c.priceFrom}M EGP`
+                          ? moneyM(c.priceFrom)
                           : c.priceFromPerSqm
-                            ? `EGP ${Math.round(c.priceFromPerSqm / 1000)}k / m²`
+                            ? perSqm(c.priceFromPerSqm)
                             : "On request"}
                       </div>
                     </div>
