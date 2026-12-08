@@ -453,6 +453,15 @@ function CalculatorPage() {
       : parsedPrice || 5;
 
   const cashDiscount = isCashPlan ? (selectedPlan!.cashDiscountPct ?? 0) : 0;
+
+  // What the visitor reads must describe the plan being calculated. The developer's
+  // stored text for the unit does not move when they change the down payment or the
+  // term, so it went stale the moment they did.
+  const activePlanLabel = planMatches
+    ? (selectedPlan?.label ?? "")
+    : isCashPlan
+      ? `Cash${cashDiscount ? ` (${cashDiscount}% discount)` : ""}`
+      : `${dpPct}% down · ${duration} year${duration === 1 ? "" : "s"}`;
   // One calculation, shared with the project page's plan cards: see lib/plan-math.
   const planMath = planNumbers({
     priceEgp: basePrice * 1_000_000,
@@ -1076,7 +1085,7 @@ function CalculatorPage() {
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Calculated Plan</span>
                         <span className="font-medium text-accent">
-                          {activeUnitItem?.paymentPlan || selectedProject.paymentPlan}
+                          {activePlanLabel}
                         </span>
                       </div>
                       <div className="pt-2 border-t border-border/40 mt-2 flex justify-end">
