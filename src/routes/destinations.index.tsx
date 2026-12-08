@@ -62,7 +62,20 @@ const REGION_GROUPS = [
 ];
 
 function AreasIndex() {
-  const totalProjects = compounds.length;
+  // The header must count what the page actually renders: a zone is a card the
+  // visitor can open, and a project is one of the cards' own counts. Counting the
+  // raw arrays instead made the header disagree with the cards below it.
+  const visibleDestinations = destinations
+    .filter((a) => !a.parentSlug)
+    .filter((a) => {
+      const allowed = [a.slug, ...destinations.filter((d) => d.parentSlug === a.slug).map((d) => d.slug)];
+      return compounds.some((c) => allowed.includes(c.destination) && !c.parentSlug);
+    });
+  const zoneCount = visibleDestinations.length;
+  const totalProjects = visibleDestinations.reduce((sum, a) => {
+    const allowed = [a.slug, ...destinations.filter((d) => d.parentSlug === a.slug).map((d) => d.slug)];
+    return sum + compounds.filter((c) => allowed.includes(c.destination) && !c.parentSlug).length;
+  }, 0);
 
   return (
     <Shell>
@@ -78,8 +91,8 @@ function AreasIndex() {
                 Destinations
               </h1>
               <p className="mt-2 max-w-xl text-muted-foreground">
-                {destinations.length} market zones covered — from the Mediterranean coast to the Red
-                Sea, across Greater Cairo and beyond.
+                {zoneCount} market zones covered — from the Mediterranean coast to the Red Sea,
+                across Greater Cairo and beyond.
               </p>
             </div>
             <div className="flex gap-6 text-center">
@@ -93,7 +106,7 @@ function AreasIndex() {
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-primary">
-                  {destinations.length}
+                  {zoneCount}
                 </div>
                 <div className="text-xs uppercase tracking-wider text-muted-foreground">Zones</div>
               </div>
@@ -105,13 +118,8 @@ function AreasIndex() {
       {/* Regions */}
       <div className="mx-auto max-w-7xl px-4 py-10 lg:px-8 space-y-14">
         {REGION_GROUPS.map((g) => {
-          const regionDestinations = destinations
-            .filter((a) => a.region === g.region && !a.parentSlug)
-            // A destination with no project is an empty card; leave it out entirely.
-            .filter((a) => {
-              const allowed = [a.slug, ...destinations.filter((d) => d.parentSlug === a.slug).map((d) => d.slug)];
-              return compounds.some((c) => allowed.includes(c.destination));
-            });
+          // The same visible set the header counts, split by region.
+          const regionDestinations = visibleDestinations.filter((a) => a.region === g.region);
           if (regionDestinations.length === 0) return null;
           const allRegionSlugs = destinations.filter((a) => a.region === g.region).map((d) => d.slug);
           const regionCount = compounds.filter(
