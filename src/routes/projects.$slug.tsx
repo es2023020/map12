@@ -148,6 +148,7 @@ export const Route = createFileRoute("/projects/$slug")({
 });
 
 import { Image as ImageIcon } from "lucide-react";
+import { deliveryYearLabel } from "@/lib/delivery";
 
 function Gallery({ images, name }: { images: string[]; name: string }) {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -410,13 +411,33 @@ function CompoundPage() {
     availabilityFull.find((a: any) => a.slug === c.slug) ??
     availabilityBySlug(c.slug);
   const avail = availabilityEntry;
-  const livePaymentPlans = avail
-    ? Array.from(new Set(avail.breakdown.map((b) => b.paymentPlan).filter(Boolean)))
+  const typeRowPlans: string[] = avail
+    ? Array.from(
+        new Set(
+          avail.breakdown
+            .map((b: { paymentPlan?: string }) => b.paymentPlan)
+            .filter((p: string | undefined): p is string => !!p),
+        ),
+      )
     : [];
+  // A unit row's plan wins. When no row carries one, the project's plan is what applies.
+  const livePaymentPlans = typeRowPlans.length ? typeRowPlans : c.paymentPlan ? [c.paymentPlan] : [];
   // Every plan the project carries, with the recommended one marked. Falls back to a
   // single indicative plan parsed from the project's payment text when no plan data exists.
   const projectPlans = getPaymentPlans(c);
   const recommendedPlan = defaultPlan(projectPlans);
+  // A project with no price and no plan must not show "EGP 0M" or an invented plan.
+  const priceHeadline = c.priceFromPerSqm
+    ? formatPricePerSqm(c.priceFromPerSqm)
+    : c.priceFrom > 0
+      ? `EGP ${c.priceFrom}M`
+      : "On request";
+  const priceLabel = c.priceFromPerSqm
+    ? "Price per m²"
+    : c.priceFrom > 0
+      ? "Starting from"
+      : "Pricing";
+  const hasPlanSource = !!(c.paymentPlans?.length || c.paymentPlan);
   // Price basis for the monthly figure: the cheapest unit we actually list, else the project's from-price.
   const planPriceM =
     avail && avail.breakdown.length
@@ -641,17 +662,14 @@ function CompoundPage() {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
             {c.soldOut ? (
               <StatCard icon={Wallet} label="Availability" value="Sold out" accent />
-            ) : c.priceFromPerSqm ? (
-              <StatCard
-                icon={Wallet}
-                label="Price per m²"
-                value={formatPricePerSqm(c.priceFromPerSqm)}
-                accent
-              />
             ) : (
-              <StatCard icon={Wallet} label="Starting from" value={`EGP ${c.priceFrom}M`} accent />
+              <StatCard icon={Wallet} label={priceLabel} value={priceHeadline} accent />
             )}
-            <StatCard icon={Calendar} label="Delivery" value={c.deliveryYear ? String(c.deliveryYear) : "TBC"} />
+            <StatCard
+              icon={Calendar}
+              label={c.deliveryDerived ? "Delivery (est.)" : "Delivery"}
+              value={deliveryYearLabel(c.deliveryYear, c.deliveryDerived)}
+            />
             <StatCard icon={Ruler} label="Unit sizes" value={c.unitSizes ?? "—"} />
             <StatCard icon={Building2} label="Project size" value={c.areaSize ?? "—"} />
             {c.km && <StatCard icon={MapPin} label="Highway Location" value={`Km ${c.km}`} accent />}
@@ -1139,6 +1157,7 @@ function CompoundPage() {
                 <AvailabilitySection
                   data={availabilityEntry!}
                   projectSlug={c.slug}
+                  projectPaymentPlan={c.paymentPlan}
                   onRegisterInterest={(type) => {
                     setLeadUnit(type);
                     setInterestModalOpen(true);
@@ -1186,8 +1205,8 @@ function CompoundPage() {
           {/* Payment plans */}
           <Section title="Payment plans">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {projectPlans.map((p) => {
-                const isRecommended = p.id === recommendedPlan.id;
+              {(hasPlanSource ? projectPlans : []).map((p) => {
+                const isRecommended = p.id === recommendedPlan?.id;
                 const monthly =
                   planPriceM > 0 && p.years > 0 && typeof p.downPaymentPct === "number"
                     ? (planPriceM * 1_000_000 * (1 - p.downPaymentPct / 100)) / (p.years * 12)
@@ -1260,6 +1279,12 @@ function CompoundPage() {
                 );
               })}
             </div>
+            {!hasPlanSource && (
+              <p className="text-sm font-medium text-foreground/80">
+                No payment plan is published for this project yet. Ask your advisor for the current
+                launch terms.
+              </p>
+            )}
             <p className="mt-3 text-sm text-muted-foreground">
               Bespoke plans available — contact your Property Atlas advisor for current launch offers
               and exclusive discounts.
@@ -1356,10 +1381,15 @@ function CompoundPage() {
                       Coordinates & Maps
                     </div>
                     <div className="font-semibold text-primary text-xs mt-0.5 font-mono">
-                      {typeof c.lat === "number" && typeof c.lng === "number"
-                        ? `${c.lat.toFixed(4)}° N, ${c.lng.toFixed(4)}° E`
-                        : "Location Pinned"}
+                      {c.locationPrecision === "approximate"
+                        ? "Approximate - district level"
+                        : typeof c.lat === "number" && typeof c.lng === "number"
+                          ? `${c.lat.toFixed(4)}° N, ${c.lng.toFixed(4)}° E`
+                          : "Location Pinned"}
                     </div>
+                    {c.locationNote && (
+                      <div className="text-[11px] text-muted-foreground mt-0.5">{c.locationNote}</div>
+                    )}
                     <a
                       href={
                         c.mapsUrl ||
@@ -1435,6 +1465,16 @@ function CompoundPage() {
                 {c.city ?? destinationLocationString(c.destination)}
                 {c.km ? ` · km ${c.km}` : ""}
               </span>
+              {c.locationPrecision === "approximate" && (
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 dark:text-amber-400">
+                  <MapPin className="h-4 w-4" /> Approximate location - exact pin to be confirmed
+                </span>
+              )}
+              {c.locationPrecision !== "approximate" && c.locationNote && (
+                <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <MapPin className="h-4 w-4 text-accent" /> {c.locationNote}
+                </span>
+              )}
               <a
                 href={
                   c.mapsUrl ||
@@ -1457,10 +1497,10 @@ function CompoundPage() {
         <aside className="hidden lg:block lg:sticky lg:top-20 lg:self-start">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">
-              {c.priceFromPerSqm ? "Price per m²" : "Starting from"}
+              {priceLabel}
             </div>
             <div className="mt-1 font-display text-3xl font-semibold text-primary">
-              {c.priceFromPerSqm ? formatPricePerSqm(c.priceFromPerSqm) : `EGP ${c.priceFrom}M`}
+              {priceHeadline}
             </div>
             <div className="mt-4 space-y-2.5">
               <Button
@@ -1554,10 +1594,10 @@ function CompoundPage() {
         <div className="flex items-center gap-3">
           <div className="flex-1">
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-              {c.priceFromPerSqm ? "Per m²" : "From"}
+              {c.priceFromPerSqm ? "Per m²" : c.priceFrom > 0 ? "From" : "Pricing"}
             </div>
             <div className="font-display text-lg font-semibold text-primary">
-              {c.priceFromPerSqm ? formatPricePerSqm(c.priceFromPerSqm) : `EGP ${c.priceFrom}M`}
+              {priceHeadline}
             </div>
           </div>
           <Link to="/calculator" search={{ project: c.slug }} className="shrink-0">
@@ -1614,10 +1654,10 @@ function CompoundPage() {
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-card/95 backdrop-blur-md p-3 lg:hidden shadow-2xl flex items-center gap-2">
         <div className="flex-1 min-w-0">
           <div className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider truncate">
-            {c.priceFromPerSqm ? "Price per m²" : "Starting from"}
+            {priceLabel}
           </div>
           <div className="font-display text-base font-extrabold text-primary leading-tight truncate">
-            {c.priceFromPerSqm ? formatPricePerSqm(c.priceFromPerSqm) : `EGP ${c.priceFrom}M`}
+            {priceHeadline}
           </div>
         </div>
 

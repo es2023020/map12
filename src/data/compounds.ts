@@ -13,6 +13,7 @@ import { onHoldProjects } from "./on-hold.generated";
 import { updateSoonProjects } from "./update-soon.generated";
 import { removedProjectSlugs } from "./removed.generated";
 import { paymentPlansBySlug, type PaymentPlan } from "./payment-plans";
+import { paymentPlanOverrides } from "./payment-plan-overrides";
 
 export type Compound = {
   slug: string;
@@ -27,6 +28,8 @@ export type Compound = {
   /** Price per square metre in EGP, for projects sold by area rather than by unit. */
   priceFromPerSqm?: number;
   deliveryYear: number;
+  /** True when deliveryYear is worked out from the stated build time, not printed by the developer. */
+  deliveryDerived?: boolean;
   status: "RTM" | "Off-Plan" | "On-Hold";
   beachfront?: boolean;
   types: string[]; // Chalet, Twin, Villa, Apartment, Townhouse, Penthouse
@@ -51,6 +54,10 @@ export type Compound = {
   brochureDeleted?: boolean;
   masterPlanUrl?: string;
   mapsUrl?: string;
+  /** "pin" when the coordinates come from a map pin for this project, "approximate" when they only locate the district. */
+  locationPrecision?: "pin" | "approximate";
+  /** Short line shown under the map: the plot, or the parent development a phase sits inside. */
+  locationNote?: string;
   /** True when the developer's Nov 2026 availability files show nothing left to sell. */
   soldOut?: boolean;
   soldOutNote?: string;
@@ -6486,7 +6493,7 @@ function withPlans<T extends Compound>(baseIn: T): T {
     ...(onHoldProjects[base.slug] ? { status: "On-Hold" as const } : {}),
     ...(updateSoonProjects[base.slug] ? { updateSoon: true } : {}),
   } as T;
-  const g = paymentPlansBySlug[c.slug];
+  const g = paymentPlanOverrides[c.slug] ?? paymentPlansBySlug[c.slug];
   if (!g || !g.plans.length) return c;
   return {
     ...c,

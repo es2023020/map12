@@ -15,6 +15,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { deliveryYearLabel } from "@/lib/delivery";
 
 export function NewLaunchesSlider() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -204,7 +205,7 @@ export function NewLaunchesSlider() {
                           <Calendar className="h-3 w-3" /> Delivery
                         </div>
                         <div className="text-xs sm:text-sm font-bold text-foreground">
-                          {c.deliveryYear || 2028}
+                          {deliveryYearLabel(c.deliveryYear, c.deliveryDerived)}
                         </div>
                       </div>
                     </div>

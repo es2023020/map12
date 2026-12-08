@@ -151,6 +151,7 @@ export function CompoundCard({ c }: { c: Compound }) {
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 text-muted-foreground/50" />
               {formatDeliveryStatus(undefined, c.deliveryYear, c.status, hasRtm && hasOffPlan).label}
+              {c.deliveryDerived ? " (est.)" : ""}
             </span>
           </div>
 

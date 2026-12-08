@@ -29,6 +29,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import process from "node:process";
 import { telLink } from "@/lib/contact";
+import { resolveUnitPlan } from "@/data/payment-plans";
 
 export const getUnitsList = createServerFn({ method: "GET" })
   .validator((d: { projectSlug: string; typeSlug: string }) => d)
@@ -413,7 +414,14 @@ function UnitTypePage() {
             {/* Mobile cards */}
             <div className="grid gap-4 sm:hidden">
               {filteredUnits.length > 0 ? (
-                filteredUnits.map((unit, i) => <UnitCard key={unit.id} unit={unit} index={i + 1} />)
+                filteredUnits.map((unit, i) => (
+                  <UnitCard
+                    key={unit.id}
+                    unit={unit}
+                    index={i + 1}
+                    fallbackPlan={resolveUnitPlan(undefined, bd, compound)}
+                  />
+                ))
               ) : (
                 <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
                   No units match your selected filters. Clear filters to see all listings.
@@ -578,13 +586,13 @@ function UnitTypePage() {
             )}
 
             {/* Payment plan note */}
-            {bd.paymentPlan && (
+            {resolveUnitPlan(undefined, bd, compound) && (
               <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50/50 px-4 py-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
                   Standard Payment Plan
                 </div>
                 <p className="text-sm font-medium text-blue-800 dark:text-blue-200">
-                  {bd.paymentPlan}
+                  {resolveUnitPlan(undefined, bd, compound)}
                 </p>
               </div>
             )}
@@ -604,7 +612,8 @@ function UnitTypePage() {
                     {bd.minSqm === bd.maxSqm ? `${bd.minSqm} m²` : `${bd.minSqm}–${bd.maxSqm} m²`},{" "}
                     priced EGP {bd.minPriceM.toFixed(1)}M–{bd.maxPriceM.toFixed(1)}M.
                     {bd.finishing && ` Finishing: ${bd.finishing}.`}
-                    {bd.paymentPlan && ` Payment: ${bd.paymentPlan}.`}
+                    {resolveUnitPlan(undefined, bd, compound) &&
+                      ` Payment: ${resolveUnitPlan(undefined, bd, compound)}.`}
                   </p>
                   <p className="mt-3 text-sm text-muted-foreground">
                     Call your PropTrack advisor for a complete unit-by-unit breakdown with exact
@@ -768,7 +777,16 @@ function FinishingBadge({ label }: { label: string }) {
   );
 }
 
-function UnitCard({ unit, index }: { unit: UnitListing; index: number }) {
+function UnitCard({
+  unit,
+  index,
+  fallbackPlan,
+}: {
+  unit: UnitListing;
+  index: number;
+  /** The type row's or the project's plan, shown when this unit row names none. */
+  fallbackPlan?: string;
+}) {
   return (
     <div
       className={`rounded-2xl border p-4 ${unit.status === "Last Unit" ? "border-amber-200 bg-amber-50/50 dark:border-amber-900/40 dark:bg-amber-950/10" : "border-border bg-card"}`}
@@ -866,9 +884,9 @@ function UnitCard({ unit, index }: { unit: UnitListing; index: number }) {
             </div>
           ))}
       </div>
-      {unit.paymentPlan && (
+      {resolveUnitPlan(unit, undefined, { paymentPlan: fallbackPlan }) && (
         <div className="mt-3 rounded-lg bg-secondary/60 px-3 py-2 text-xs text-muted-foreground leading-relaxed">
-          {unit.paymentPlan}
+          {resolveUnitPlan(unit, undefined, { paymentPlan: fallbackPlan })}
         </div>
       )}
       <a href={telLink()} className="mt-3 block">

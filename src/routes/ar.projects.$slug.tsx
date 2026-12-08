@@ -415,6 +415,7 @@ function ArabicCompoundPage() {
                 <AvailabilitySection
                   data={avail}
                   projectSlug={c.slug}
+                  projectPaymentPlan={c.paymentPlan}
                   onRegisterInterest={(type) => {
                     setLeadUnit(type);
                     setInterestModalOpen(true);

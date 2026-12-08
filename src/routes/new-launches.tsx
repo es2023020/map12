@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { deliveryYearLabel } from "@/lib/delivery";
 
 export const Route = createFileRoute("/new-launches")({
   head: () => ({
@@ -203,16 +204,22 @@ function NewLaunchesPage() {
                   <div className="mt-4 pt-4 border-t border-border/40 flex items-center justify-between">
                     <div>
                       <div className="text-[9px] text-muted-foreground uppercase tracking-wide font-medium">
-                        Starting from
+                        {c.priceFrom > 0 ? "Starting from" : c.priceFromPerSqm ? "Price per m²" : "Pricing"}
                       </div>
-                      <div className="text-accent text-sm font-bold">{c.priceFrom}M EGP</div>
+                      <div className="text-accent text-sm font-bold">
+                        {c.priceFrom > 0
+                          ? `${c.priceFrom}M EGP`
+                          : c.priceFromPerSqm
+                            ? `EGP ${Math.round(c.priceFromPerSqm / 1000)}k / m²`
+                            : "On request"}
+                      </div>
                     </div>
                     <div className="text-right">
                       <div className="text-[9px] text-muted-foreground uppercase tracking-wide font-medium">
                         Delivery
                       </div>
                       <div className="text-xs font-bold flex items-center justify-end gap-1">
-                        <Calendar className="h-3 w-3 text-muted-foreground" /> {c.deliveryYear}
+                        <Calendar className="h-3 w-3 text-muted-foreground" /> {deliveryYearLabel(c.deliveryYear, c.deliveryDerived)}
                       </div>
                     </div>
                   </div>

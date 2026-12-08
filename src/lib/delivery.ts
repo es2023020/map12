@@ -148,3 +148,13 @@ export function formatDeliveryStatus(
     shortLabel: "Off-Plan",
   };
 }
+
+/**
+ * Delivery shown on cards and launch rows: the year, marked as an estimate when it was
+ * worked out from the stated build time rather than printed by the developer, and TBC when
+ * nothing is published. Never invents a year.
+ */
+export function deliveryYearLabel(deliveryYear?: number, derived?: boolean): string {
+  if (!deliveryYear) return "TBC";
+  return derived ? `${deliveryYear} est.` : String(deliveryYear);
+}

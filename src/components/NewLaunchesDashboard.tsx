@@ -4,6 +4,7 @@ import { useStore } from "@/lib/store";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Sparkles, MapPin, Search } from "lucide-react";
+import { deliveryYearLabel } from "@/lib/delivery";
 
 export function NewLaunchesDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -150,7 +151,7 @@ export function NewLaunchesDashboard() {
                         {c.developer}
                       </div>
                       <div className="text-[10px] text-muted-foreground shrink-0">
-                        {c.deliveryYear || "TBC"}
+                        {deliveryYearLabel(c.deliveryYear, c.deliveryDerived)}
                       </div>
                     </div>
                   </div>

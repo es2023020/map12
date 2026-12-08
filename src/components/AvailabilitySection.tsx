@@ -46,14 +46,17 @@ import {
 } from "lucide-react";
 import { formatDeliveryStatus, isReadyToMove } from "@/lib/delivery";
 import { telLink } from "@/lib/contact";
+import { resolveUnitPlan } from "@/data/payment-plans";
 
 interface Props {
   data: ProjectAvailability;
   projectSlug?: string;
+  /** The project's own plan, used when a unit row names none. */
+  projectPaymentPlan?: string;
   onRegisterInterest?: (type: string) => void;
 }
 
-export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: Props) {
+export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onRegisterInterest }: Props) {
   const [selectedUnit, setSelectedUnit] = useState<UnitBreakdown | null>(null);
 
   const totalMin = Math.min(...data.breakdown.map((b) => b.minPriceM));
@@ -260,6 +263,7 @@ export function AvailabilitySection({ data, projectSlug, onRegisterInterest }: P
       {selectedUnit && (
         <UnitDetailModal
           unit={selectedUnit}
+          projectPaymentPlan={projectPaymentPlan}
           onClose={() => setSelectedUnit(null)}
           onRegisterInterest={onRegisterInterest}
         />
@@ -275,6 +279,7 @@ export function UnitDetailModal({
   projectSlug,
   deliveryYear,
   compoundStatus,
+  projectPaymentPlan,
   onClose,
   onRegisterInterest,
 }: {
@@ -282,6 +287,8 @@ export function UnitDetailModal({
   projectSlug?: string;
   deliveryYear?: number;
   compoundStatus?: string;
+  /** The project's plan, used when this unit's row names none. */
+  projectPaymentPlan?: string;
   onClose: () => void;
   onRegisterInterest?: (unitType: string) => void;
 }) {
@@ -290,7 +297,9 @@ export function UnitDetailModal({
   const [copied, setCopied] = useState(false);
 
   const unitRtm = isReadyToMove(deliveryYear, unit.deliveryNote, compoundStatus);
-  const parsedPlan = parsePaymentPlan(unit.paymentPlan || "");
+  // A unit row's own plan wins; the project's plan applies only when the row names none.
+  const planText = resolveUnitPlan(unit, undefined, { paymentPlan: projectPaymentPlan });
+  const parsedPlan = parsePaymentPlan(planText || "");
   const estimatedDpEgp = (avgPriceM * 1_000_000) * (parsedPlan.dp / 100);
   const estimatedRemainingEgp = (avgPriceM * 1_000_000) - estimatedDpEgp;
   const estimatedMonthlyEgp = parsedPlan.duration > 0 ? estimatedRemainingEgp / (parsedPlan.duration * 12) : 0;
@@ -307,7 +316,7 @@ export function UnitDetailModal({
     `• Starting Price: ${formatCurrency(unit.minPriceM, currency)}\n` +
     `• Down Payment (${parsedPlan.dp}%): ${formatExactPrice(estimatedDpEgp, currency)}\n` +
     `• Estimated Monthly: ${formatExactPrice(estimatedMonthlyEgp, currency)}/mo\n` +
-    `• Payment Terms: ${unit.paymentPlan || "Flexible Installments"}\n\n` +
+    `• Payment Terms: ${planText || "Flexible Installments"}\n\n` +
     `${ctaText}`;
 
   const handleCopyQuote = () => {
@@ -419,11 +428,11 @@ export function UnitDetailModal({
                 value={`${unit.available} Units Listed`}
               />
             )}
-            {unit.paymentPlan && (
+            {planText && (
               <DetailChip
                 icon={<BadgePercent className="h-4 w-4 text-accent" />}
                 label="Payment Terms"
-                value={unit.paymentPlan}
+                value={planText}
                 fullWidth
               />
             )}

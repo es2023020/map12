@@ -67,6 +67,18 @@ export function defaultPlan(plans: PaymentPlan[]): PaymentPlan {
   return plans[0];
 }
 
+/**
+ * The plan that applies to a unit. The unit's own row wins, then its type row, then the
+ * project's plan, so a unit never shows nothing while its project carries a plan.
+ */
+export function resolveUnitPlan(
+  unit?: { paymentPlan?: string } | null,
+  typeRow?: { paymentPlan?: string } | null,
+  project?: { paymentPlan?: string } | null,
+): string | undefined {
+  return unit?.paymentPlan || typeRow?.paymentPlan || project?.paymentPlan || undefined;
+}
+
 export function isVerified(p: PaymentPlan): boolean {
   return p.kind !== "legacy";
 }

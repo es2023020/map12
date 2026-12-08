@@ -183,9 +183,8 @@ export function ComparePage() {
         ? `${bd.type}${bd.beds ? ` (${bd.beds} Beds)` : ""}`
         : "Standard Layout";
 
-      const paymentPlanDisplay = bd
-        ? bd.paymentPlan || comp?.paymentPlan || "5% DP / 8 Years Equal Installments"
-        : comp?.paymentPlan || "5% DP / 8 Years Equal Installments";
+      // The unit's own plan wins; otherwise the project's. Never a made-up default.
+      const paymentPlanDisplay = bd?.paymentPlan || comp?.paymentPlan || "Not published";
 
       const maintenanceFeeStr = isAll ? "8% Maintenance Deposit" : "8% Maintenance Deposit upon Delivery";
       const scopeLabel = isAll ? "Whole Project Masterplan" : `Unit Layout: ${bd?.type || "Specific Unit"}`;
