@@ -3328,7 +3328,7 @@ const newProjects: Compound[] = [
     blurb:
       "El Patio Townside by La Vista Developments is a brand new 390-acre waterside villa community on Gamal Abdel Nasser Axis in Fifth Settlement, New Cairo, just 3 minutes from AUC and right next to El Patio Town. Featuring a low 15% footprint across 7 exclusive residential parcels, the newly launched Waterside Parcel offers 400 villas with 70% overlooking lagoons and green landscapes, anchored by a 1.5 km commercial strip, 15-acre sports club, 5-acre clubhouse, and 20-feddan central park.",
     paymentPlan:
-      "5% Down Payment & balance over 8 years (equal) OR 12% Down Payment & balance over 9 years (equal). EOIs: 300K EGP for Twin Houses / 400K EGP for Standalones.",
+      "5% Down Payment & balance over 8 years (equal) OR 12% Down Payment & balance over 9 years (equal). EOIs required for twin houses and standalones.",
     areaSize: "390 feddan",
     unitSizes: "225–411 m²",
     type: "Residential",
@@ -4268,7 +4268,7 @@ const newProjects: Compound[] = [
     blurb:
       "Bluetree by Sky AD Developments (Sky Abu Dhabi) is an exclusive 50-feddan master-planned community in New Cairo's Golden Square, directly adjacent to Al Ahly Sporting Club. Master-planned by JZMK with landscaping by Okoplan, Bluetree emphasizes ultra-low density with only 19% built-up footprint across G+5 semi-finished residential blocks, anchored by a 10-acre central park, rooftop clubhouse, infinity pool, padel courts, and a vibrant commercial plaza.",
     paymentPlan:
-      "Early Delivery (2.5 yrs): 5% DP + 5% at 3 mos / 8 yrs (31x) | Off-Plan (4 yrs): 10% DP / 8 yrs (32x) OR 5% DP / 10 yrs back-loaded. 25% cash discount. Maintenance 8% + 300K EGP parking.",
+      "Early Delivery (2.5 yrs): 5% DP + 5% at 3 mos / 8 yrs (31x) | Off-Plan (4 yrs): 10% DP / 8 yrs (32x) OR 5% DP / 10 yrs back-loaded. 25% cash discount. Maintenance 8%, parking extra.",
     areaSize: "50 feddan",
     unitSizes: "75–240 m²",
     type: "Residential",
@@ -4497,7 +4497,6 @@ const newProjects: Compound[] = [
       "280 feddan masterplan",
       "Crystal Lagoon centrepiece",
       "465 available units",
-      "Entry from EGP 7.9M",
     ],
   },
   {
@@ -4535,7 +4534,6 @@ const newProjects: Compound[] = [
     flagship: true,
     highlights: [
       "Ultra-exclusive enclave",
-      "Starting EGP 48M",
       "Only 59 units total",
       "Villas up to 673 m²",
     ],
@@ -4574,7 +4572,6 @@ const newProjects: Compound[] = [
     type: "Residential",
     highlights: [
       "Sheikh Zayed location",
-      "Apartments from EGP 14M",
       "296 available units",
       "Mix of apartments & townhouses",
     ],
@@ -4606,7 +4603,7 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[4],
     gallery: [modernApartImgs[4]],
     blurb:
-      "Village de la Capitale is Palm Hills' entry into Egypt's New Administrative Capital — a strategic bet on the country's future administrative and commercial heart. Apartments start at EGP 13.6M and villas reach up to EGP 41.7M, making this one of the best-value Palm Hills launches.",
+      "Village de la Capitale is Palm Hills' entry into Egypt's New Administrative Capital — a strategic bet on the country's future administrative and commercial heart. Apartments and villas are both available, making this one of the best-value Palm Hills launches.",
     paymentPlan: "10% down · 8 years equal installments",
     areaSize: "70 feddan",
     unitSizes: "146–262 m²",
@@ -4614,8 +4611,6 @@ const newProjects: Compound[] = [
     highlights: [
       "New Capital location",
       "209 available units",
-      "Entry from EGP 13.6M",
-      "Villas from EGP 29.2M",
     ],
   },
 
@@ -4658,7 +4653,6 @@ const newProjects: Compound[] = [
     highlights: [
       "New Sheikh Zayed location",
       "Waterfront flowing promenade",
-      "Entry from EGP 8M",
       "Near Sphinx Airport & Al Dabaa Axis",
     ],
   },
@@ -4687,7 +4681,7 @@ const newProjects: Compound[] = [
     hero: luxuryVillaImgs[6],
     gallery: [luxuryVillaImgs[6]],
     blurb:
-      "Mountain View Kingsway is a boutique townhouse community in the heart of New Cairo's 5th Settlement. With just 2 available units remaining at EGP 16.7–17M, this is Mountain View's most sought-after current offering in the destination.",
+      "Mountain View Kingsway is a boutique townhouse community in the heart of New Cairo's 5th Settlement. With just 2 available units remaining, this is Mountain View's most sought-after current offering in the destination.",
     paymentPlan: "10% down · 8 years equal installments",
     areaSize: "30 feddan",
     unitSizes: "185–185 m²",
@@ -4761,7 +4755,7 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[7],
     gallery: [modernApartImgs[7]],
     blurb:
-      "Mountain View Chillout is a tight-knit townhouse community in 6th of October — 4 final units available at EGP 22–25M, delivering this year. Perfect for buyers seeking a ready-soon west-Cairo home.",
+      "Mountain View Chillout is a tight-knit townhouse community in 6th of October — 4 final units available, delivering this year. Perfect for buyers seeking a ready-soon west-Cairo home.",
     paymentPlan: "10% down · 7 years equal installments",
     areaSize: "20 feddan",
     unitSizes: "210–220 m²",
@@ -4796,7 +4790,7 @@ const newProjects: Compound[] = [
     hero: beachImgs[0],
     gallery: [beachImgs[0]],
     blurb:
-      "Mountain View Crystal is a multi-category beachfront community on Ras El Hekma, offering everything from affordable cabanas to ultra-premium one-storey villas. With 276 available units spanning EGP 10M to EGP 122M, Crystal is the most versatile North Coast project on the market.",
+      "Mountain View Crystal is a multi-category beachfront community on Ras El Hekma, offering everything from affordable cabanas to ultra-premium one-storey villas. With 276 available units, Crystal is the most versatile North Coast project on the market.",
     paymentPlan: "10% down · 9 years equal installments",
     areaSize: "150 feddan",
     unitSizes: "50–285 m²",
@@ -4805,8 +4799,6 @@ const newProjects: Compound[] = [
     highlights: [
       "Ras El Hekma beachfront",
       "276 available units",
-      "Entry from EGP 10M",
-      "One Storey villas up to EGP 122M",
     ],
   },
   {
@@ -4883,7 +4875,6 @@ const newProjects: Compound[] = [
     unitSizes: "50–239 m²",
     type: "Residential",
     highlights: [
-      "Entry from EGP 6.1M",
       "213 available units",
       "Within the Sarai masterplan",
       "Apartments, duplexes & villas",
@@ -4915,12 +4906,12 @@ const newProjects: Compound[] = [
     hero: luxuryVillaImgs[2],
     gallery: [luxuryVillaImgs[2]],
     blurb:
-      "Rai Valleys is a pure standalone-villa community nestled within the Sarai masterplan — 37 available villas from 175 to 212 m² at EGP 17–28M. With generous land plots and valley views, this is the premium residential offering within Madinet Masr's Sarai city.",
+      "Rai Valleys is a pure standalone-villa community nestled within the Sarai masterplan — 37 available villas from 175 to 212 m². With generous land plots and valley views, this is the premium residential offering within Madinet Masr's Sarai city.",
     paymentPlan: "10% down · 8 years equal installments",
     areaSize: "25 feddan",
     unitSizes: "175–212 m²",
     type: "Residential",
-    highlights: ["Pure villa community", "37 units available", "Valley views", "EGP 17–28M range"],
+    highlights: ["Pure villa community", "37 units available", "Valley views"],
   },
   {
     slug: "the-butterfly",
@@ -4948,14 +4939,13 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[6],
     gallery: [modernApartImgs[6]],
     blurb:
-      "The Butterfly is Madinet Masr's bold mixed-use community in New Cairo's Taj City destination. Its distinctive butterfly-shaped masterplan frames 367 available units — apartments from EGP 6M and villas up to EGP 35M — within a lush green corridor near AUC and Cairo's main highway.",
+      "The Butterfly is Madinet Masr's bold mixed-use community in New Cairo's Taj City destination. Its distinctive butterfly-shaped masterplan frames 367 available units — apartments and villas — within a lush green corridor near AUC and Cairo's main highway.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "75 feddan",
     unitSizes: "74–259 m²",
     type: "Mixed-use",
     highlights: [
       "367 available units",
-      "Entry from EGP 6M",
       "New Cairo Taj City location",
       "Near AUC",
     ],
@@ -4992,7 +4982,7 @@ const newProjects: Compound[] = [
       "/projects/club-views/6.jpg",
     ],
     blurb:
-      "Club Views sits at the heart of the Sarai masterplan, with direct frontage onto the community clubhouse and sports facilities. 212 available units — apartments from EGP 5M and villas up to EGP 25M — all with views of Sarai's central park.",
+      "Club Views sits at the heart of the Sarai masterplan, with direct frontage onto the community clubhouse and sports facilities. 212 available units — apartments and villas — all with views of Sarai's central park.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "42 feddan",
     unitSizes: "63–239 m²",
@@ -5033,7 +5023,7 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[0],
     gallery: [modernApartImgs[0]],
     blurb:
-      "TALALA is Madinet Masr's largest master-planned community to date — over 1,040 available units across apartments and villas within Sarai's final mega-zone. With entry-level apartments from EGP 4M and villas reaching EGP 46M, TALALA suits every segment of the market.",
+      "TALALA is Madinet Masr's largest master-planned community to date — over 1,040 available units across apartments and villas within Sarai's final mega-zone. With entry-level apartments and villas across the range, TALALA suits every segment of the market.",
     paymentPlan: "5% down · 10 years equal installments",
     areaSize: "300 feddan",
     unitSizes: "48–288 m²",
@@ -5042,7 +5032,6 @@ const newProjects: Compound[] = [
     highlights: [
       "1,040 available units",
       "Largest MM launch",
-      "Entry from EGP 4M",
       "10-year payment plan",
     ],
   },
@@ -5070,7 +5059,7 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[1],
     gallery: [modernApartImgs[1]],
     blurb:
-      "Sheya Residence is a boutique apartment building within Sarai — 26 available units from EGP 6M to EGP 20M, spanning 81 to 220 m². Perfect for buyers seeking a smaller, more intimate community inside Madinet Masr's thriving masterplan.",
+      "Sheya Residence is a boutique apartment building within Sarai — 26 available units spanning 81 to 220 m². Perfect for buyers seeking a smaller, more intimate community inside Madinet Masr's thriving masterplan.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "12 feddan",
     unitSizes: "81–220 m²",
@@ -5118,7 +5107,6 @@ const newProjects: Compound[] = [
     highlights: [
       "521 available units",
       "Tree-lined boulevards",
-      "Entry from EGP 4M",
       "Green-first design",
     ],
   },
@@ -5147,7 +5135,7 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[7],
     gallery: [modernApartImgs[7]],
     blurb:
-      "ORIGAMI by Madinet Masr takes its name from the Japanese art of geometric folding — reflected in its angular, award-winning architectural language. 23 boutique apartments from 115 to 131 m² at EGP 10–12M offer an artisan approach to urban living in Sarai.",
+      "ORIGAMI by Madinet Masr takes its name from the Japanese art of geometric folding — reflected in its angular, award-winning architectural language. 23 boutique apartments from 115 to 131 m² offer an artisan approach to urban living in Sarai.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "10 feddan",
     unitSizes: "115–131 m²",
@@ -5155,7 +5143,6 @@ const newProjects: Compound[] = [
     highlights: [
       "Architectural landmark design",
       "23 boutique units",
-      "EGP 10–12M range",
       "Origami-inspired façade",
     ],
   },
@@ -5184,12 +5171,12 @@ const newProjects: Compound[] = [
     hero: modernApartImgs[2],
     gallery: [modernApartImgs[2]],
     blurb:
-      "Origami Golf offers 8 exclusive apartments with direct views over Sarai's championship golf course — 81 to 129 m² priced at EGP 7–12M. A rare combination of premium golf-front living at an accessible price point.",
+      "Origami Golf offers 8 exclusive apartments with direct views over Sarai's championship golf course — 81 to 129 m². A rare combination of premium golf-front living at an accessible price point.",
     paymentPlan: "5% down · 8 years equal installments",
     areaSize: "8 feddan",
     unitSizes: "81–129 m²",
     type: "Residential",
-    highlights: ["Golf course front", "8 exclusive units", "EGP 7–12M", "Origami design language"],
+    highlights: ["Golf course front", "8 exclusive units", "Origami design language"],
   },
 
   // ══════════════════════════════════════════
@@ -5222,7 +5209,7 @@ const newProjects: Compound[] = [
     hero: sodicImgs[0],
     gallery: [sodicImgs[0]],
     blurb:
-      "VYE SODIC is a vibrant mixed-use community in New Sheikh Zayed — the third phase of SODIC's western expansion. 76 available units across apartments, townhouses and twin-houses at EGP 16–47M, set around a crystal lagoon with the SODIC signature design language.",
+      "VYE SODIC is a vibrant mixed-use community in New Sheikh Zayed — the third phase of SODIC's western expansion. 76 available units across apartments, townhouses and twin-houses, set around a crystal lagoon with the SODIC signature design language.",
     paymentPlan: "10% down · 9 years equal installments",
     areaSize: "45 feddan",
     unitSizes: "108–239 m²",
@@ -5520,7 +5507,7 @@ const newProjects: Compound[] = [
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80",
     ],
     blurb:
-      "Ramla by Marakez Properties — a fully-finished beachfront resort at km 195 Ras El Hekma, comprising 8 distinct clusters (R1–R8). All units delivered with A/Cs and water heaters included. R1 and R2 are ready-to-move or near delivery; R3 is ~2 years. Premium chalets from EGP 22.7M, twinhomes from EGP 37M, and villas up to EGP 97M.",
+      "Ramla by Marakez Properties — a fully-finished beachfront resort at km 195 Ras El Hekma, comprising 8 distinct clusters (R1–R8). All units delivered with A/Cs and water heaters included. R1 and R2 are ready-to-move or near delivery; R3 is ~2 years. Premium chalets, twinhomes and villas are all available.",
     paymentPlan: "R1: 15% DP + rest over 4 years · R2/R3: 5%+5% or 10% plans",
     areaSize: "180 feddan",
     unitSizes: "120–500 m²",
@@ -5654,14 +5641,13 @@ const newProjects: Compound[] = [
       "/projects/the-mornings/5.jpg",
     ],
     blurb:
-      "The Mornings by Al Ahly Sabbour in New Cairo — 68 available units including 1–3 bedroom apartments (50–160 m², EGP 4.3M–13.4M), admin offices and medical clinics. Core & shell delivered with an optional fully-finished upgrade. 25% cash discount available. Mixed-use community designed for modern urban living.",
+      "The Mornings by Al Ahly Sabbour in New Cairo — 68 available units including 1–3 bedroom apartments (50–160 m²), admin offices and medical clinics. Core & shell delivered with an optional fully-finished upgrade. 25% cash discount available. Mixed-use community designed for modern urban living.",
     paymentPlan: "5%+5% over 8 years · 25% cash discount available",
     areaSize: "40 feddan",
     unitSizes: "43–160 m²",
     type: "Mixed-use",
     highlights: [
       "68 units available",
-      "1BR from EGP 4.3M",
       "Mixed residential + commercial",
       "25% cash discount",
     ],
@@ -5704,7 +5690,7 @@ const newProjects: Compound[] = [
       "/projects/telal-soul/5.jpg",
     ],
     blurb:
-      "Telal Soul by Roya Developments at km 143 Sidi Abdelrahman — 1,300m of private beachfront with 38 available units across fully-finished chalets (3BR, 135 m², from EGP 12.4M), twin houses (4BR, 225–250 m², from EGP 41.25M) and standalone villas (5BR, 315 m², from EGP 52.1M). Reserve with 100K EGP fully refundable deposit.",
+      "Telal Soul by Roya Developments at km 143 Sidi Abdelrahman — 1,300m of private beachfront with 38 available units across fully-finished chalets (3BR, 135 m²), twin houses (4BR, 225–250 m²) and standalone villas (5BR, 315 m²). Reserve with a fully refundable deposit.",
     paymentPlan: "5% DP over 8 or 10 years equal installments",
     areaSize: "55 feddan",
     unitSizes: "135–315 m²",
@@ -5712,8 +5698,6 @@ const newProjects: Compound[] = [
     highlights: [
       "38 units available",
       "1,300m beach",
-      "Chalets from EGP 12.4M",
-      "Villas from EGP 52.1M",
     ],
   },
 
@@ -5801,7 +5785,7 @@ const additionalLaunches: Compound[] = [
     hero: "/projects/grova-east-hills/hero.jpg",
     gallery: [],
     blurb:
-      "Grova East Hills is Hassan Allam Holding's newest 300-feddan luxury villa community in New Cairo, adjacent to Patio Town. Starting from EGP 34M, the compound features townhouses, twin houses and standalone villas with a 7% annual maintenance fee.",
+      "Grova East Hills is Hassan Allam Holding's newest 300-feddan luxury villa community in New Cairo, adjacent to Patio Town. The compound features townhouses, twin houses and standalone villas with a 7% annual maintenance fee.",
     paymentPlan:
       "5% down payment · 5% after 3 months · 90% over 8 years equal installments · 7% annual maintenance",
     areaSize: "300 feddan",
@@ -5811,7 +5795,6 @@ const additionalLaunches: Compound[] = [
     type: "Residential",
     highlights: [
       "300 feddans in New Cairo",
-      "Starting from EGP 34M",
       "Hassan Allam signature luxury villas",
       "Adjacent to Patio Town & major corridors",
     ],
@@ -5850,7 +5833,6 @@ const additionalLaunches: Compound[] = [
     type: "Residential",
     highlights: [
       "15% Footprint",
-      "Apartments from EGP 7.5M",
       "Up to 15 Years Installments",
       "Developed by Taj Misr",
     ],
@@ -5889,7 +5871,6 @@ const additionalLaunches: Compound[] = [
     highlights: [
       "Front of Beverly Hills",
       "15% Footprint",
-      "Apartments from EGP 14M",
       "Dec-2027 Delivery",
     ],
   },
@@ -5918,7 +5899,7 @@ const additionalLaunches: Compound[] = [
     hero: "/projects/one33/1.jpg",
     gallery: ["/projects/one33/1.jpg", "/projects/one33/2.jpg"],
     blurb:
-      "ONE33 by Arkan Palm Developments — an exclusive landmark residential community near Sheikh Zayed. Offers standalone villas, townhouses, and both finished and unfinished apartments starting from EGP 5.5M. Delivered in 4 years with a 9-year payment plan.",
+      "ONE33 by Arkan Palm Developments — an exclusive landmark residential community near Sheikh Zayed. Offers standalone villas, townhouses, and both finished and unfinished apartments. Delivered in 4 years with a 9-year payment plan.",
     paymentPlan: "5% down payment · 5% after 3 months · 9 years equal installments",
     areaSize: "35 feddan",
     unitSizes: "85–261 m²",

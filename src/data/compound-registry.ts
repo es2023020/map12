@@ -40,7 +40,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     blurb:
       "Bluetree by Sky AD Developments (Sky Abu Dhabi) is an exclusive 50-feddan master-planned community in New Cairo's Golden Square, directly adjacent to Al Ahly Sporting Club. Master-planned by JZMK with landscaping by Okoplan, Bluetree emphasizes ultra-low density with only 19% built-up footprint across G+5 semi-finished residential blocks, anchored by a 10-acre central park, rooftop clubhouse, infinity pool, padel courts, and a vibrant commercial plaza.",
     paymentPlan:
-      "Early Delivery (2.5 yrs): 5% DP + 5% at 3 mos / 8 yrs (31x) | Off-Plan (4 yrs): 10% DP / 8 yrs (32x) OR 5% DP / 10 yrs back-loaded. 25% cash discount. Maintenance 8% + 300K EGP parking.",
+      "Early Delivery (2.5 yrs): 5% DP + 5% at 3 mos / 8 yrs (31x) | Off-Plan (4 yrs): 10% DP / 8 yrs (32x) OR 5% DP / 10 yrs back-loaded. 25% cash discount. Maintenance 8%, parking extra.",
     areaSize: "50 feddan",
     unitSizes: "75–240 m²",
     amenities: [
@@ -124,7 +124,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     blurb:
       "Ever New Cairo (Ever Sixth Settlement) is a premier 128-acre master-planned residential community by Cred Developments situated in the rapidly expanding Sixth Settlement / South Teseen extension corridor. Combining modern and classical architecture with low-density planning (~80% footprint for villas, green spines, artificial lakes, and a 4.5 km dedicated trail), Ever functions as a luxury counterpart to key East Cairo developments with high accessibility to South Teseen Street, the Middle Ring Road, and Ain Sokhna Road.",
     paymentPlan:
-      "Villas 3y Delivery: 5% DP/8y | 15% DP, 15% Del/6y (15% Dis) | 0% DP/3y (40% Dis) | Cash Dis 42% -- Villas 4y Delivery: 5% DP/10y | 5% DP/7y (18% Dis) | 50% DP/4y (32% Dis) | Spot Incentive up to 250K EGP",
+      "Villas 3y Delivery: 5% DP/8y | 15% DP, 15% Del/6y (15% Dis) | 0% DP/3y (40% Dis) | Cash Dis 42% -- Villas 4y Delivery: 5% DP/10y | 5% DP/7y (18% Dis) | 50% DP/4y (32% Dis) | Spot incentive available",
     areaSize: "128 feddan",
     unitSizes: "165–423 m²",
     amenities: [
@@ -142,7 +142,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
       "5 mins from Ain Sokhna Rd & 12 mins from AUC",
       "Villas Delivery in 3 Years & 4 Years options",
       "Massive cash & payment discounts up to 42%",
-      "Spot incentives of 250K EGP for Twinhouses/Standalone and 150K EGP for Townhouses",
+      "Spot incentives available for twin houses and standalones",
     ],
   },
   "31-west": {
@@ -1315,7 +1315,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     blurb:
       "El Patio Townside by La Vista Developments is a brand new 390-acre waterside villa community on Gamal Abdel Nasser Axis in Fifth Settlement, New Cairo, just 3 minutes from AUC and right next to El Patio Town. Featuring a low 15% footprint across 7 exclusive residential parcels, the newly launched Waterside Parcel offers 400 villas with 70% overlooking lagoons and green landscapes, anchored by a 1.5 km commercial strip, 15-acre sports club, 5-acre clubhouse, and 20-feddan central park.",
     paymentPlan:
-      "5% Down Payment & balance over 8 years (equal) OR 12% Down Payment & balance over 9 years (equal). EOIs: 300K EGP for Twin Houses / 400K EGP for Standalones.",
+      "5% Down Payment & balance over 8 years (equal) OR 12% Down Payment & balance over 9 years (equal). EOIs required for twin houses and standalones.",
     areaSize: "390 feddan",
     unitSizes: "225–411 m²",
     amenities: [
@@ -2874,7 +2874,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
       "280 feddan masterplan",
       "Crystal Lagoon centrepiece",
       "465 available units",
-      "Entry from EGP 7.9M",
     ],
   },
   "palm-hills-new-alamein": {
@@ -4683,7 +4682,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     deliveryYear: 2028,
     status: "Off-Plan",
     blurb:
-      "Grova East Hills is Hassan Allam Holding's newest 300-feddan luxury villa community in New Cairo, adjacent to Patio Town. Starting from EGP 34M, the compound features townhouses, twin houses and standalone villas with a 7% annual maintenance fee.",
+      "Grova East Hills is Hassan Allam Holding's newest 300-feddan luxury villa community in New Cairo, adjacent to Patio Town. The compound features townhouses, twin houses and standalone villas with a 7% annual maintenance fee.",
     paymentPlan:
       "5% down payment · 5% after 3 months · 90% over 8 years equal installments · 7% annual maintenance",
     areaSize: "300 feddan",
@@ -4709,7 +4708,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
     highlights: [
       "300 feddans in New Cairo",
-      "Starting from EGP 34M",
       "Hassan Allam signature luxury villas",
       "Adjacent to Patio Town & major corridors",
     ],

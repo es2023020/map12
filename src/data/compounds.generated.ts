@@ -53,7 +53,7 @@ export const compoundsGenerated: Compound[] = [
       "Standalone Villa"
     ],
     "isNewLaunch": true,
-    "blurb": "‼️ *Villa standalone @ Alburouj by Imkan Misr*❌❌  • BUA: 263 sqm 4 bedrooms  • Land Area: 259 sqm • Total Price: EGP 28M • Delivery: 4 years • ⁠Core and shell   ‼️Payment Plan: • 0% Down Payment over ...",
+    "blurb": "‼️ *Villa standalone @ Alburouj by Imkan Misr*❌❌  • BUA: 263 sqm 4 bedrooms  • Land Area: 259 sqm • Delivery: 4 years • ⁠Core and shell   ‼️Payment Plan: • 0% Down Payment over ...",
     "amenities": [
       "Green Spaces & Landscaping",
       "Clubhouse & Commercial Hub",
@@ -281,7 +281,7 @@ export const compoundsGenerated: Compound[] = [
       "Prime location on South Teseen Corridor & Middle Ring Rd",
       "5 mins from Ain Sokhna Rd & 12 mins from AUC",
       "Villas Delivery in 3 Years & 4 Years options",
-      "Spot incentives of 250K EGP for Twinhouses/Standalone and 150K EGP for Townhouses"
+      "Spot incentives available for twin houses and standalones"
     ],
     "hero": "/projects/ever-new-cairo/1.jpg",
     "gallery": [
@@ -465,7 +465,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/cairo-gate/5.jpg",
       "/projects/cairo-gate/6.jpg"
     ],
-    "blurb": "Cairo Gate by Emaar Misr is a luxury 133-acre master community in Sheikh Zayed (Sold Out, starting from EGP 13.3M).",
+    "blurb": "Cairo Gate by Emaar Misr is a luxury 133-acre master community in Sheikh Zayed (Sold Out).",
     "paymentPlan": "5% DP over 8 Yrs",
     "areaSize": "133 feddan",
     "unitSizes": "80–300 m²",
@@ -579,13 +579,12 @@ export const compoundsGenerated: Compound[] = [
       "/projects/mivida/8.jpg",
       "/projects/mivida/9.jpg"
     ],
-    "blurb": "Mivida by Emaar Misr is a prime master-planned development in New Cairo (Sold Out, starting from EGP 20M).",
+    "blurb": "Mivida by Emaar Misr is a prime master-planned development in New Cairo (Sold Out).",
     "paymentPlan": "5% DP over 8 Yrs",
     "areaSize": "100 feddan",
     "unitSizes": "80–300 m²",
     "type": "Residential",
     "highlights": [
-      "Sold Out — Starting price EGP 20M",
       "Mivida prime location",
       "Emaar Misr signature design",
       "Premium amenities & spaces",
@@ -3925,7 +3924,6 @@ export const compoundsGenerated: Compound[] = [
       "280 feddan masterplan",
       "Crystal Lagoon centrepiece",
       "465 available units",
-      "Entry from EGP 7.9M"
     ],
     "city": "New Zayed, Giza Governorate, Egypt",
     "masterPlanUrl": "/Masterplans/jirian.jpg"
@@ -3976,7 +3974,6 @@ export const compoundsGenerated: Compound[] = [
     "flagship": true,
     "highlights": [
       "Ultra-exclusive enclave",
-      "Starting EGP 48M",
       "Only 59 units total",
       "Villas up to 673 m²"
     ],
@@ -4022,7 +4019,6 @@ export const compoundsGenerated: Compound[] = [
     "type": "Residential",
     "highlights": [
       "Sheikh Zayed location",
-      "Apartments from EGP 14M",
       "296 available units",
       "Mix of apartments & townhouses"
     ],
@@ -4061,7 +4057,7 @@ export const compoundsGenerated: Compound[] = [
     "gallery": [
       "/projects/village-de-la-capitale/1.jpg"
     ],
-    "blurb": "Village de la Capitale is Palm Hills' entry into Egypt's New Administrative Capital — a strategic bet on the country's future administrative and commercial heart. Apartments start at EGP 13.6M and villas reach up to EGP 41.7M, making this one of the best-value Palm Hills launches.",
+    "blurb": "Village de la Capitale is Palm Hills' entry into Egypt's New Administrative Capital — a strategic bet on the country's future administrative and commercial heart. Apartments and villas are both available, making this one of the best-value Palm Hills launches.",
     "paymentPlan": "10% down · 8 years equal installments",
     "areaSize": "70 feddan",
     "unitSizes": "146–262 m²",
@@ -4069,8 +4065,6 @@ export const compoundsGenerated: Compound[] = [
     "highlights": [
       "New Capital location",
       "209 available units",
-      "Entry from EGP 13.6M",
-      "Villas from EGP 29.2M"
     ],
     "city": "Village de la Capitale, new-administrative-capital",
     "masterPlanUrl": "/masterplans/village-de-la-capitale.svg"
@@ -4449,7 +4443,6 @@ export const compoundsGenerated: Compound[] = [
     "highlights": [
       "Inside the Sarai masterplan",
       "1,804 units on 95 feddans",
-      "Entry from EGP 6.1M",
       "Apartments, duplexes and S-villas"
     ],
     "city": "Sarai, Cairo-Suez Road, Second New Cairo, Cairo Governorate, Egypt",
@@ -4490,7 +4483,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/rai-valleys/5.jpg",
       "/projects/rai-valleys/6.jpg"
     ],
-    "blurb": "Rai Valleys is a pure standalone-villa community nestled within the Sarai masterplan — 37 available villas from 175 to 212 m² at EGP 17–28M. With generous land plots and valley views, this is the premium residential offering within Madinet Masr's Sarai city.",
+    "blurb": "Rai Valleys is a pure standalone-villa community nestled within the Sarai masterplan — 37 available villas from 175 to 212 m². With generous land plots and valley views, this is the premium residential offering within Madinet Masr's Sarai city.",
     "paymentPlan": "10% - 8 Yrs",
     "areaSize": "25 feddan",
     "unitSizes": "175–212 m²",
@@ -4499,7 +4492,6 @@ export const compoundsGenerated: Compound[] = [
       "Pure villa community",
       "37 units available",
       "Valley views",
-      "EGP 17–28M range"
     ],
     "masterPlanUrl": "/masterplans/rai-valleys.svg"
   },
@@ -4537,14 +4529,13 @@ export const compoundsGenerated: Compound[] = [
       "/projects/the-butterfly/3.jpg",
       "/projects/the-butterfly/4.jpg"
     ],
-    "blurb": "The Butterfly is Madinet Masr's bold mixed-use community in New Cairo's Taj City destination. Its distinctive butterfly-shaped masterplan frames 367 available units — apartments from EGP 6M and villas up to EGP 35M — within a lush green corridor near AUC and Cairo's main highway.",
+    "blurb": "The Butterfly is Madinet Masr's bold mixed-use community in New Cairo's Taj City destination. Its distinctive butterfly-shaped masterplan frames 367 available units — apartments and villas — within a lush green corridor near AUC and Cairo's main highway.",
     "paymentPlan": "1.5% - 12Y Backloaded",
     "areaSize": "75 feddan",
     "unitSizes": "74–259 m²",
     "type": "Mixed-use",
     "highlights": [
       "367 available units",
-      "Entry from EGP 6M",
       "New Cairo Taj City location",
       "Near AUC"
     ],
@@ -4586,7 +4577,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/club-views/5.jpg",
       "/projects/club-views/6.jpg"
     ],
-    "blurb": "Club Views sits at the heart of the Sarai masterplan, with direct frontage onto the community clubhouse and sports facilities. 212 available units — apartments from EGP 5M and villas up to EGP 25M — all with views of Sarai's central park.",
+    "blurb": "Club Views sits at the heart of the Sarai masterplan, with direct frontage onto the community clubhouse and sports facilities. 212 available units — apartments and villas — all with views of Sarai's central park.",
     "paymentPlan": "5% down · 8 years equal installments",
     "areaSize": "42 feddan",
     "unitSizes": "63–239 m²",
@@ -4637,7 +4628,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/talala/4.jpg",
       "/projects/talala/5.jpg"
     ],
-    "blurb": "TALALA is Madinet Masr's largest master-planned community to date — over 1,040 available units across apartments and villas within Sarai's final mega-zone. With entry-level apartments from EGP 4M and villas reaching EGP 46M, TALALA suits every segment of the market.",
+    "blurb": "TALALA is Madinet Masr's largest master-planned community to date — over 1,040 available units across apartments and villas within Sarai's final mega-zone. With entry-level apartments and villas across the range, TALALA suits every segment of the market.",
     "paymentPlan": "5.2% - 15 Yrs",
     "areaSize": "300 feddan",
     "unitSizes": "48–288 m²",
@@ -4646,7 +4637,6 @@ export const compoundsGenerated: Compound[] = [
     "highlights": [
       "1,040 available units",
       "Largest MM launch",
-      "Entry from EGP 4M",
       "10-year payment plan"
     ],
     "city": "TALALA, new-cairo",
@@ -4682,7 +4672,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/sheya-residence/3.jpg",
       "/projects/sheya-residence/4.jpg"
     ],
-    "blurb": "Sheya Residence is a boutique apartment building within Sarai — 26 available units from EGP 6M to EGP 20M, spanning 81 to 220 m². Perfect for buyers seeking a smaller, more intimate community inside Madinet Masr's thriving masterplan.",
+    "blurb": "Sheya Residence is a boutique apartment building within Sarai — 26 available units spanning 81 to 220 m². Perfect for buyers seeking a smaller, more intimate community inside Madinet Masr's thriving masterplan.",
     "paymentPlan": "5% down · 8 years equal installments",
     "areaSize": "12 feddan",
     "unitSizes": "81–220 m²",
@@ -4776,7 +4766,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/origami/8.jpg",
       "/projects/origami/9.jpg"
     ],
-    "blurb": "ORIGAMI by Madinet Masr takes its name from the Japanese art of geometric folding — reflected in its angular, award-winning architectural language. 23 boutique apartments from 115 to 131 m² at EGP 10–12M offer an artisan approach to urban living in Sarai.",
+    "blurb": "ORIGAMI by Madinet Masr takes its name from the Japanese art of geometric folding — reflected in its angular, award-winning architectural language. 23 boutique apartments from 115 to 131 m² offer an artisan approach to urban living in Sarai.",
     "paymentPlan": "5% down · 8 years equal installments",
     "areaSize": "10 feddan",
     "unitSizes": "115–131 m²",
@@ -4784,7 +4774,6 @@ export const compoundsGenerated: Compound[] = [
     "highlights": [
       "Architectural landmark design",
       "23 boutique units",
-      "EGP 10–12M range",
       "Origami-inspired façade"
     ],
     "city": "ORIGAMI, new-cairo",
@@ -4825,7 +4814,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/origami-golf/7.jpg",
       "/projects/origami-golf/8.jpg"
     ],
-    "blurb": "Origami Golf offers 8 exclusive apartments with direct views over Sarai's championship golf course — 81 to 129 m² priced at EGP 7–12M. A rare combination of premium golf-front living at an accessible price point.",
+    "blurb": "Origami Golf offers 8 exclusive apartments with direct views over Sarai's championship golf course — 81 to 129 m². A rare combination of premium golf-front living at an accessible price point.",
     "paymentPlan": "5% down · 8 years equal installments",
     "areaSize": "8 feddan",
     "unitSizes": "81–129 m²",
@@ -4833,7 +4822,6 @@ export const compoundsGenerated: Compound[] = [
     "highlights": [
       "Golf course front",
       "8 exclusive units",
-      "EGP 7–12M",
       "Origami design language"
     ],
     "city": "Origami Golf, new-cairo",
@@ -4877,7 +4865,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/vye-sodic/6.jpg",
       "/projects/vye-sodic/7.jpg"
     ],
-    "blurb": "VYE SODIC is a vibrant mixed-use community in New Sheikh Zayed — the third phase of SODIC's western expansion. 76 available units across apartments, townhouses and twin-houses at EGP 16–47M, set around a crystal lagoon with the SODIC signature design language.",
+    "blurb": "VYE SODIC is a vibrant mixed-use community in New Sheikh Zayed — the third phase of SODIC's western expansion. 76 available units across apartments, townhouses and twin-houses, set around a crystal lagoon with the SODIC signature design language.",
     "paymentPlan": "10% down · 9 years equal installments",
     "areaSize": "45 feddan",
     "unitSizes": "108–239 m²",
@@ -5141,7 +5129,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/crescent-walk/6.jpg",
       "/projects/crescent-walk/7.jpg"
     ],
-    "blurb": "Crescent Walk by Marakez Properties — New Cairo's most complete Marakez community spanning apartments to standalone villas across three parcels: PS (South), PC (Central) and PE (East). 74 units from fully-finished 1BR apartments at EGP 8.46M to semi-finished 7BR villas at EGP 72M. Scheduled for Q4 2028 (December 2028) delivery in 6th Settlement.",
+    "blurb": "Crescent Walk by Marakez Properties — New Cairo's most complete Marakez community spanning apartments to standalone villas across three parcels: PS (South), PC (Central) and PE (East). 74 units, from fully-finished 1BR apartments to semi-finished 7BR villas. Scheduled for Q4 2028 (December 2028) delivery in 6th Settlement.",
     "paymentPlan": "5% DP over 8 Yrs",
     "areaSize": "118 feddan",
     "unitSizes": "75–500 m²",
@@ -5345,14 +5333,13 @@ export const compoundsGenerated: Compound[] = [
     "gallery": [
       "/projects/the-mornings/1.jpg"
     ],
-    "blurb": "The Mornings by Al Ahly Sabbour in New Cairo — 68 available units including 1–3 bedroom apartments (50–160 m², EGP 4.3M–13.4M), admin offices and medical clinics. Core & shell delivered with an optional fully-finished upgrade. 25% cash discount available. Mixed-use community designed for modern urban living.",
+    "blurb": "The Mornings by Al Ahly Sabbour in New Cairo — 68 available units including 1–3 bedroom apartments (50–160 m²), admin offices and medical clinics. Core & shell delivered with an optional fully-finished upgrade. 25% cash discount available. Mixed-use community designed for modern urban living.",
     "paymentPlan": "5%+5% over 8 years · 25% cash discount available",
     "areaSize": "15 feddan",
     "unitSizes": "43–160 m²",
     "type": "Mixed-use",
     "highlights": [
       "68 units available",
-      "1BR from EGP 4.3M",
       "Mixed residential + commercial",
       "25% cash discount"
     ],
@@ -11629,7 +11616,7 @@ export const compoundsGenerated: Compound[] = [
     "gallery": [
       "/projects/grova-east-hills/1.jpg"
     ],
-    "blurb": "Grova East Hills is Hassan Allam Holding's newest 300-feddan luxury villa community in New Cairo, adjacent to Patio Town. Starting from EGP 34M, the compound features townhouses, twin houses and standalone villas with a 7% annual maintenance fee.",
+    "blurb": "Grova East Hills is Hassan Allam Holding's newest 300-feddan luxury villa community in New Cairo, adjacent to Patio Town. The compound features townhouses, twin houses and standalone villas with a 7% annual maintenance fee.",
     "paymentPlan": "5% down payment · 5% after 3 months · 90% over 8 years equal installments · 7% annual maintenance",
     "areaSize": "300 feddan",
     "unitSizes": "Townhouse Middle 263 m² · Townhouse Corner 263 m² · Twin House A 276 m² · Twin House B 287 m² · Villa A1 332 m² · Villa 2A 396 m² · Villa 2B 397 m² · Villa V3 465 m²",
@@ -11637,7 +11624,6 @@ export const compoundsGenerated: Compound[] = [
     "type": "Residential",
     "highlights": [
       "300 feddans in New Cairo",
-      "Starting from EGP 34M",
       "Hassan Allam signature luxury villas",
       "Adjacent to Patio Town & major corridors"
     ],
@@ -11684,7 +11670,6 @@ export const compoundsGenerated: Compound[] = [
     "type": "Residential",
     "highlights": [
       "15% Footprint",
-      "Apartments from EGP 7.5M",
       "Up to 15 Years Installments",
       "Developed by Taj Misr"
     ],
@@ -11734,7 +11719,6 @@ export const compoundsGenerated: Compound[] = [
     "highlights": [
       "Front of Beverly Hills",
       "15% Footprint",
-      "Apartments from EGP 14M",
       "Dec-2027 Delivery"
     ],
     "city": "6th of October City, Giza, Egypt",
@@ -14729,7 +14713,7 @@ export const compoundsGenerated: Compound[] = [
       "/projects/one-hyde-park-new-cairo/5.jpg",
       "/projects/one-hyde-park-new-cairo/6.jpg"
     ],
-    "blurb": "One Hyde Park New Cairo is the exclusive new launch phase inside Hyde Park New Cairo. Featuring standalone luxury villas (SV1 to SV6), townhouses, twin houses, sky villas, and apartments with EOI 100,000 EGP, 5% down payment, and 8-year payment plans.",
+    "blurb": "One Hyde Park New Cairo is the exclusive new launch phase inside Hyde Park New Cairo. Featuring standalone luxury villas (SV1 to SV6), townhouses, twin houses, sky villas, and apartments with an expression of interest, 5% down payment, and 8-year payment plans.",
     "paymentPlan": "5%+5% DP over 8 yrs",
     "areaSize": "Exclusive Phase inside Hyde Park New Cairo",
     "unitSizes": "70 - 377 m²",
