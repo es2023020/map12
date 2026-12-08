@@ -215,7 +215,7 @@ function ArabicCompoundPage() {
             params={{ slug: c.slug }}
             className="underline text-[11px] font-bold text-muted-foreground"
           >
-            English Page
+            الصفحة الإنجليزية
           </Link>
         </div>
 
@@ -261,7 +261,15 @@ function ArabicCompoundPage() {
             </div>
             <div>
               <span className="text-xs text-muted-foreground block">حالة المشروع</span>
-              <span className="font-bold text-foreground text-lg">{c.status}</span>
+              <span className="font-bold text-foreground text-lg">
+                {c.status === "Off-Plan"
+                  ? "قيد الإنشاء"
+                  : c.status === "RTM"
+                    ? "جاهز للاستلام"
+                    : c.status === "On-Hold"
+                      ? "متوقف"
+                      : c.status}
+              </span>
             </div>
             <div>
               <span className="text-xs text-muted-foreground block">المطور العقاري</span>
