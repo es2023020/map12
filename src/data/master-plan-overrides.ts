@@ -29,4 +29,5 @@ export const masterPlanOverrides: Record<string, string> = {
   "riza-2-compound": "/projects/riza-2-compound/master-plan.jpg",
   "capital-gardens": "/projects/capital-gardens/master-plan.jpg",
   "palm-hills-october": "/projects/palm-hills-october/master-plan.jpg",
+  "beachfront-towers": "/projects/beachfront-towers/master-plan.jpg",
 };
