@@ -32,4 +32,5 @@ export const masterPlanOverrides: Record<string, string> = {
   "beachfront-towers": "/projects/beachfront-towers/master-plan.jpg",
   "bluetree": "/projects/bluetree/master-plan.jpg",
   "the-c": "/projects/the-c/master-plan.jpg",
+  "keeva": "/projects/keeva/master-plan.jpg",
 };
