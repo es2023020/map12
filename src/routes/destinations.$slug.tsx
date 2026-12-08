@@ -299,9 +299,18 @@ function AreaPage() {
                   <TrendingUp className="h-4 w-4 text-accent" /> Price Range & Investment Dynamics
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
-                  Entry-level pricing in {a.name} starts around {moneyM(minPrice)}, with premium
-                  beachfront or standalone villa compounds reaching {moneyM(maxPrice)}+. Average
-                  pricing across the {list.length} tracked projects stands at {moneyM(avgPrice)}.
+                  {minPrice > 0 ? (
+                    <>
+                      Entry-level pricing in {a.name} starts around {moneyM(minPrice)}, with premium
+                      beachfront or standalone villa compounds reaching {moneyM(maxPrice)}+. Average
+                      pricing across the {list.length} tracked projects stands at {moneyM(avgPrice)}.
+                    </>
+                  ) : (
+                    <>
+                      {list.length} projects are tracked in {a.name}, from beachfront compounds to
+                      standalone villas. Ask us for current pricing on any of them.
+                    </>
+                  )}
                 </p>
               </div>
             </div>

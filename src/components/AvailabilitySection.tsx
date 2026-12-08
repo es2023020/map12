@@ -200,7 +200,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                     search={{
                       project: data.slug,
                       unitType: row.type,
-                      price: String(row.minPriceM * 1000000)
+                      price: Math.round(row.minPriceM * 1000000)
                     }}
                     onClick={(e) => e.stopPropagation()}
                     className="mt-3 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent/10 border border-accent/30 py-2 text-[11px] font-bold text-accent hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer shadow-2xs"
@@ -451,7 +451,7 @@ export function UnitDetailModal({
                 project: projectSlug || "",
                 ...(soleUnit ? { unitId: soleUnit.id } : {}),
                 unitType: unit.type,
-                price: String(soleUnit ? soleUnit.priceEGP : unit.minPriceM * 1000000)
+                price: Math.round(soleUnit ? soleUnit.priceEGP : unit.minPriceM * 1000000)
               }}
               onClick={onClose}
               className="w-full rounded-2xl bg-accent py-3 text-xs font-bold text-accent-foreground shadow-md hover:bg-accent/90 transition-all flex items-center justify-center gap-2 cursor-pointer"

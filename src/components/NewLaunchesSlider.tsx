@@ -127,7 +127,7 @@ export function NewLaunchesSlider() {
               const isActive = idx === selectedIndex;
               const hasImgError = failedImages[c.slug];
               const priceText = c.priceFromPerSqm
-                ? formatPricePerSqm(c.priceFromPerSqm)
+                ? perSqm(c.priceFromPerSqm)
                 : c.priceFrom > 0
                   ? `From ${moneyM(c.priceFrom)}`
                   : "Price On Call";

@@ -32,6 +32,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { telLink } from "@/lib/contact";
+import { stripPriceClauses } from "@/lib/strip-prices";
 
 export const Route = createFileRoute("/ar/projects/$slug")({
   loader: ({ params }) => {
@@ -232,7 +233,9 @@ function ArabicCompoundPage() {
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight">
               كمبوند {c.name} — {destinationName}
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-white/80 max-w-2xl">{c.blurb}</p>
+            <p className="mt-2 text-sm sm:text-base text-white/80 max-w-2xl">
+              {stripPriceClauses(c.blurb)}
+            </p>
           </div>
         </div>
 
@@ -269,7 +272,7 @@ function ArabicCompoundPage() {
               <div className="space-y-3 text-sm text-muted-foreground leading-relaxed">
                 <p>
                   يعد كمبوند <strong>{c.name}</strong> من أبرز المشاريع السكنية والساحلية الصادرة عن
-                  شركة <strong>{c.developer}</strong> في منطقة <strong>{c.destination}</strong>. تم
+                  شركة <strong>{c.developer}</strong> في منطقة <strong>{destinationName}</strong>. تم
                   تصميم الماستر بلان لتقديم أعلى مستويات الخصوصية مع إطلالات مباشرة على اللاندسكيب
                   والبحيرات الصناعية.
                 </p>
@@ -337,11 +340,11 @@ function ArabicCompoundPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="bg-secondary/40 p-3.5 rounded-xl border border-border/50">
                   <span className="text-[10px] uppercase font-bold text-muted-foreground block">الوجهة الرئيسية</span>
-                  <span className="font-bold text-foreground text-sm mt-0.5 block">{destination?.name || c.destination}</span>
+                  <span className="font-bold text-foreground text-sm mt-0.5 block">{destinationName}</span>
                 </div>
                 <div className="bg-secondary/40 p-3.5 rounded-xl border border-border/50">
                   <span className="text-[10px] uppercase font-bold text-muted-foreground block">المنطقة والحي</span>
-                  <span className="font-bold text-foreground text-sm mt-0.5 block">{c.city || c.destination}</span>
+                  <span className="font-bold text-foreground text-sm mt-0.5 block">{c.city || destinationName}</span>
                 </div>
                 <div className="bg-secondary/40 p-3.5 rounded-xl border border-border/50">
                   <span className="text-[10px] uppercase font-bold text-muted-foreground block">خرائط التوجيه</span>
@@ -367,7 +370,9 @@ function ArabicCompoundPage() {
                     نقاط القوة بالموقع والكمبوند:
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {c.highlights.map((h, idx) => (
+                    {(c.highlights ?? [])
+                      .filter((h: string) => !/(?:EGP|L\.E\.?)\s?[\d.,]+/.test(h))
+                      .map((h, idx) => (
                       <div
                         key={idx}
                         className="flex items-center gap-2.5 bg-accent/5 p-3 rounded-xl border border-accent/20 text-xs font-semibold text-foreground"
@@ -397,7 +402,7 @@ function ArabicCompoundPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-1.5 text-muted-foreground font-medium">
                     <MapPin className="h-4 w-4 text-accent" />
-                    {c.city ?? c.destination}
+                    {c.city ?? destinationName}
                     {c.km ? ` · كيلو ${c.km}` : ""}
                   </span>
                   <a
@@ -484,7 +489,7 @@ function ArabicCompoundPage() {
         {related.length > 0 && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-border">
             <h2 className="font-display text-2xl font-bold text-foreground mb-6">
-              مشاريع أخرى في {c.destination}
+              مشاريع أخرى في {destinationName}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {related.map((r) => (

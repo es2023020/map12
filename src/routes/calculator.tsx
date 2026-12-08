@@ -32,7 +32,14 @@ export const Route = createFileRoute("/calculator")({
     project: typeof search.project === "string" ? search.project : "",
     unitId: typeof search.unitId === "string" ? search.unitId : "",
     unitType: typeof search.unitType === "string" ? search.unitType : "",
-    price: typeof search.price === "string" ? search.price : undefined,
+    // A number in the URL (price=21000000) stringifies cleanly; an older quoted
+    // string is still accepted so existing links keep working.
+    price:
+      typeof search.price === "number"
+        ? String(search.price)
+        : typeof search.price === "string"
+          ? search.price
+          : undefined,
   }),
   loader: async () => {
     const { loadAvailabilityAsync } = await import("@/data/availability");
@@ -557,9 +564,9 @@ function CalculatorPage() {
     const seen = new Set<string>();
     return list
       .filter((u) => {
-        const key = u.unitId
-          ? `${u.projectSlug}|${u.unitId}`
-          : `${u.projectSlug}|${u.type}|${u.areaSqm}|${u.priceEGP}`;
+        // The same home can be listed under more than one type row, and type-level
+        // rows carry no unit id, so the key describes the unit itself.
+        const key = `${u.projectSlug}|${u.type}|${u.beds}|${u.areaSqm}|${u.priceEGP}`;
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
@@ -770,7 +777,7 @@ function CalculatorPage() {
                     </div>
                     <div className="text-[10px] text-muted-foreground">{u.developer}</div>
                     <div className="text-xs text-primary mt-2 font-medium">
-                      {[u.type, u.beds > 0 ? `${u.beds} Beds` : "", u.areaSqm > 0 ? `${u.areaSqm} sqm` : ""]
+                      {[u.type, u.beds > 0 ? `${u.beds} ${u.beds === 1 ? "Bed" : "Beds"}` : "", u.areaSqm > 0 ? `${u.areaSqm} sqm` : ""]
                         .filter(Boolean)
                         .join(" · ")}
                     </div>

@@ -32,6 +32,7 @@ import { useDebounce } from "@/lib/useDebounce";
 import { SmartSearchBar } from "@/components/ui/SmartSearchBar";
 import { telLink } from "@/lib/contact";
 import { useCurrency } from "@/lib/use-currency";
+import { placeName } from "@/lib/place-name";
 function LogoBadge({
   src,
   name,
@@ -546,7 +547,7 @@ function MapPage() {
                   <div className="truncate text-[11px] text-muted-foreground">{c.developer}</div>
                   <div className="mt-0.5 inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground">
                     <MapPin className="h-2.5 w-2.5" />
-                    {destinations.find((a) => a.slug === c.destination)?.name ?? c.destination}
+                    {destinations.find((a) => a.slug === c.destination)?.name ?? placeName(c.destination)}
                     {c.km ? ` · km ${c.km}` : ""}
                   </div>
                 </div>

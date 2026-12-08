@@ -13,6 +13,7 @@ import { useDebounce } from "@/lib/useDebounce";
 import { SmartSearchBar } from "@/components/ui/SmartSearchBar";
 import { hasRTMUnits, hasOffPlanUnits } from "@/lib/delivery";
 import { useCurrency } from "@/lib/use-currency";
+import { canonicalUnitType } from "@/lib/unit-types";
 
 const PAGE_SIZE = 12;
 const SORT_KEYS = ["name", "price-asc", "price-desc", "delivery"] as const;
@@ -138,7 +139,7 @@ function ProjectsPage() {
     [compoundPrices],
   );
   const ALL_TYPES = useMemo(
-    () => Array.from(new Set(mainCompounds.flatMap((c) => c.types))).sort(),
+    () => Array.from(new Set(mainCompounds.flatMap((c) => (c.types ?? []).map(canonicalUnitType)))).sort(),
     [mainCompounds],
   );
   // Project-level type (Residential, Mixed-use, Resort, Coastal, Commercial), built from the
@@ -368,7 +369,7 @@ function ProjectsPage() {
     }
     if (typeVal) {
       const wantedType = typeVal.toLowerCase();
-      if (!(c.types ?? []).some((t: string) => t.toLowerCase() === wantedType)) return false;
+      if (!(c.types ?? []).some((t: string) => canonicalUnitType(t).toLowerCase() === wantedType)) return false;
     }
     if (c.priceFrom > maxPriceVal) return false;
     if (kiloFilterVal) {

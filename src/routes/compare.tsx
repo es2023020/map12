@@ -386,7 +386,7 @@ export function ComparePage() {
           const isLowest = minPriceVal !== null && s.specs.priceEgpM === minPriceVal;
           return {
             text: formatExactPrice(s.specs.priceEgpExact, currency),
-            badge: isLowest ? "★ Lowest Price" : undefined,
+            badge: isLowest && validSlots.length > 1 ? "★ Lowest Price" : undefined,
             isHighlight: isLowest,
           };
         }),
@@ -417,7 +417,7 @@ export function ComparePage() {
           const isEarliest = earliestYearVal !== null && yr === earliestYearVal;
           return {
             text: s.specs.delivery,
-            badge: isEarliest ? "★ Earliest Delivery" : undefined,
+            badge: isEarliest && validSlots.length > 1 ? "★ Earliest Delivery" : undefined,
             isHighlight: isEarliest,
           };
         }),

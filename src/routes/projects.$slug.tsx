@@ -150,6 +150,7 @@ export const Route = createFileRoute("/projects/$slug")({
 
 import { Image as ImageIcon } from "lucide-react";
 import { deliveryYearLabel } from "@/lib/delivery";
+import { stripPriceClauses } from "@/lib/strip-prices";
 
 function Gallery({ images, name }: { images: string[]; name: string }) {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -655,7 +656,9 @@ function CompoundPage() {
               </Section>
             </div>
           ) : (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/80">{c.blurb}</p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/80">
+              {stripPriceClauses(c.blurb)}
+            </p>
           )}
 
           {/* Key stats + Brochure */}
@@ -1424,7 +1427,9 @@ function CompoundPage() {
                     <Star className="h-3.5 w-3.5 text-accent fill-accent" /> Key Location & Project Highlights
                   </h3>
                   <div className="grid gap-2.5 sm:grid-cols-2">
-                    {c.highlights.map((h: string, idx: number) => {
+                    {(c.highlights ?? [])
+                      .filter((h: string) => !/(?:EGP|L\.E\.?)\s?[\d.,]+/.test(h))
+                      .map((h: string, idx: number) => {
                       const isLocation =
                         /location|km|road|axis|district|settlement|zayed|cairo|coast|ring|corridor|square|pyramid|sea|beach|gulf|bay|gate|street|teseen/i.test(
                           h
