@@ -264,7 +264,7 @@ function UnitTypePage() {
 
             <Link
               to="/calculator"
-              search={{ project: projectSlug, price: String(bd.minPriceM * 1000000) }}
+              search={{ project: projectSlug, unitType: bd.type, price: String(bd.minPriceM * 1000000) }}
               className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold text-accent-foreground shadow-lg hover:bg-accent/90 transition-all cursor-pointer hover:scale-105"
             >
               <Calculator className="h-4 w-4" />
@@ -419,6 +419,7 @@ function UnitTypePage() {
                     key={unit.id}
                     unit={unit}
                     index={i + 1}
+                    projectSlug={compound.slug}
                     fallbackPlan={resolveUnitPlan(undefined, bd, compound)}
                   />
                 ))
@@ -780,10 +781,13 @@ function FinishingBadge({ label }: { label: string }) {
 function UnitCard({
   unit,
   index,
+  projectSlug,
   fallbackPlan,
 }: {
   unit: UnitListing;
   index: number;
+  /** The project this unit belongs to, so the calculator opens on it. */
+  projectSlug: string;
   /** The type row's or the project's plan, shown when this unit row names none. */
   fallbackPlan?: string;
 }) {
@@ -807,7 +811,7 @@ function UnitCard({
         <div className="font-display text-xl font-bold text-primary">{fmtShort(unit.priceEGP)}</div>
         <Link
           to="/calculator"
-          search={{ project: (unit as any).projectSlug || "", price: String(unit.priceEGP) }}
+          search={{ project: projectSlug, unitId: unit.id, price: String(unit.priceEGP) }}
           className="inline-flex items-center gap-1.5 rounded-xl bg-accent/10 border border-accent/30 px-3 py-1.5 text-xs font-bold text-accent hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer shadow-2xs"
         >
           <Calculator className="h-3.5 w-3.5" />

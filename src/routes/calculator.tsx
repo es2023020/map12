@@ -20,7 +20,7 @@ import {
 import { destinations } from "@/data/destinations";
 import { compounds as staticCompounds, compoundBySlug } from "@/data/compounds";
 import { formatDeliveryStatus, isReadyToMove, hasRTMUnits, hasOffPlanUnits } from "@/lib/delivery";
-import { getPaymentPlans, defaultPlan, parseLegacyPlan, isVerified, type PaymentPlan } from "@/data/payment-plans";
+import { plansForProject, defaultPlan, isVerified, type PaymentPlan } from "@/data/payment-plans";
 import { telLink } from "@/lib/contact";
 
 export const Route = createFileRoute("/calculator")({
@@ -330,14 +330,18 @@ function CalculatorPage() {
       }
     }
     if (unitTypeParam) {
-      const match = selectableItems.find((item) => item.label.toLowerCase().includes(unitTypeParam.toLowerCase()));
+      const want = unitTypeParam.toLowerCase();
+      const match =
+        selectableItems.find((item) => item.label.toLowerCase().startsWith(want)) ??
+        selectableItems.find((item) => item.label.toLowerCase().includes(want));
       if (match) {
         setSelectedUnitId(match.id);
         return;
       }
     }
     if (priceParam) {
-      const priceNum = parseFloat(priceParam);
+      // The router stores search values JSON-encoded, so a price can arrive as "21000000".
+      const priceNum = parseFloat(String(priceParam).replace(/[^0-9.]/g, ""));
       if (!isNaN(priceNum) && priceNum > 0) {
         const priceM = priceNum > 1000 ? priceNum / 1_000_000 : priceNum;
         const closest = [...selectableItems].sort((a, b) => Math.abs(a.priceM - priceM) - Math.abs(b.priceM - priceM))[0];
@@ -352,14 +356,18 @@ function CalculatorPage() {
     return selectableItems.find((item) => item.id === selectedUnitId);
   }, [selectedUnitId, selectableItems]);
 
-  // Dynamically update payment plan values based on selected project or selected unit
-  // Plans come from stored plan data via payment-plans.ts. A unit that carries its own
-  // plan text overrides the project plans.
+  // The row the calculator falls back to when no unit is picked: the cheapest unit/type,
+  // which is what the "Default (minimum …)" option shows.
+  const defaultUnitItem = selectableItems[0];
+
+  // Plans in the order Sayed set on 8 Dec 2026: the plan stored with the unit first (the one
+  // the availability row carries), then the project's own stated plan, then the other plans.
+  // Every plan stays selectable, so he can switch at any point.
+  const unitPlanText = activeUnitItem?.paymentPlan ?? defaultUnitItem?.paymentPlan;
   const projectPlans: PaymentPlan[] = useMemo(() => {
     if (mode !== "project" || !selectedProject) return [];
-    if (activeUnitItem?.paymentPlan) return [parseLegacyPlan(activeUnitItem.paymentPlan)];
-    return getPaymentPlans(selectedProject);
-  }, [mode, selectedProject, activeUnitItem]);
+    return plansForProject(selectedProject, unitPlanText);
+  }, [mode, selectedProject, unitPlanText]);
 
   useEffect(() => {
     if (projectPlans.length) {
@@ -1119,9 +1127,13 @@ function CalculatorPage() {
                 </h2>
                 <p className="mb-4 text-xs text-muted-foreground">
                   {projectPlans.length} plan{projectPlans.length > 1 ? "s" : ""} for this project.
-                  {selectedPlan && isVerified(selectedPlan)
-                    ? ""
-                    : " Indicative only."}
+                  {selectedPlan?.source === "unit"
+                    ? " The plan stored with the unit is selected first; pick any other below."
+                    : selectedPlan?.source === "project"
+                      ? " The project's own plan is selected first; pick any other below."
+                      : selectedPlan && isVerified(selectedPlan)
+                        ? ""
+                        : " Indicative only."}
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {projectPlans.map((p) => {
@@ -1143,16 +1155,20 @@ function CalculatorPage() {
                         }`}
                       >
                         <div className="text-sm font-semibold text-primary">
-                          {p.kind === "cash"
-                            ? "Cash"
-                            : `${p.approximate ? "~" : ""}${typeof p.downPaymentPct === "number" ? `${p.downPaymentPct}% down · ` : ""}${p.years} yrs`}
+                          {p.source === "unit" || p.source === "project"
+                            ? p.label
+                            : p.kind === "cash"
+                              ? "Cash"
+                              : `${p.approximate ? "~" : ""}${typeof p.downPaymentPct === "number" ? `${p.downPaymentPct}% down · ` : ""}${p.years} yrs`}
                         </div>
                         <div className="mt-0.5 text-[11px] text-muted-foreground">
-                          {p.kind === "developer" && "Developer plan"}
-                          {p.kind === "resale" && "Resale-style plan"}
-                          {p.kind === "launch" && "Launch plan"}
-                          {p.kind === "legacy" && "Indicative"}
-                          {p.kind === "cash" && "Pay in full"}
+                          {p.source === "unit" && "The plan stored with the unit"}
+                          {p.source === "project" && "The project's own plan"}
+                          {!p.source && p.kind === "developer" && "Developer plan"}
+                          {!p.source && p.kind === "resale" && "Resale-style plan"}
+                          {!p.source && p.kind === "launch" && "Launch plan"}
+                          {!p.source && p.kind === "legacy" && "Indicative"}
+                          {!p.source && p.kind === "cash" && "Pay in full"}
                           {extras.length ? ` · ${extras.join(" · ")}` : ""}
                         </div>
                       </button>
@@ -1273,6 +1289,11 @@ function CalculatorPage() {
                   <div className="text-xs font-semibold uppercase tracking-wider text-accent">
                     Selected plan · {dpPct}% DP · {duration} years
                   </div>
+                  {(selectedPlan?.source === "unit" || selectedPlan?.source === "project") && (
+                    <div className="mt-1 max-w-md text-[11px] text-muted-foreground">
+                      {selectedPlan.label}
+                    </div>
+                  )}
                   <div className="mt-2 font-display text-4xl font-bold text-primary">
                     {fmtEGP(monthly * 1_000_000)}
                     <span className="ml-2 text-lg font-normal text-muted-foreground">/month</span>

@@ -14,7 +14,7 @@ import { AvailabilitySection } from "@/components/AvailabilitySection";
 import { projectWhatsappLink, telLink, whatsappLink } from "@/lib/contact";
 import { PriceGuideSection } from "@/components/PriceGuideSection";
 import { getTypePricing } from "@/data/type-pricing.generated";
-import { getPaymentPlans, defaultPlan, type PaymentPlan } from "@/data/payment-plans";
+import { plansForProject, defaultPlan, type PaymentPlan } from "@/data/payment-plans";
 import { BrochureButton } from "@/components/BrochureButton";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
@@ -424,7 +424,9 @@ function CompoundPage() {
   const livePaymentPlans = typeRowPlans.length ? typeRowPlans : c.paymentPlan ? [c.paymentPlan] : [];
   // Every plan the project carries, with the recommended one marked. Falls back to a
   // single indicative plan parsed from the project's payment text when no plan data exists.
-  const projectPlans = getPaymentPlans(c);
+  // Same order the calculator uses: the unit's own plan first, then the project's stated
+  // plan, then the rest. The first one is marked Recommended.
+  const projectPlans = plansForProject(c, typeRowPlans[0]);
   const recommendedPlan = defaultPlan(projectPlans);
   // A project with no price and no plan must not show "EGP 0M" or an invented plan.
   const priceHeadline = c.priceFromPerSqm
@@ -1892,6 +1894,8 @@ const PLAN_KIND_LABEL: Record<string, string> = {
 };
 
 function planKindLabel(p: PaymentPlan): string {
+  if (p.source === "unit") return "The unit's plan";
+  if (p.source === "project") return "The project's plan";
   return PLAN_KIND_LABEL[p.kind] ?? "Plan";
 }
 
