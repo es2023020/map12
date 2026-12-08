@@ -30,6 +30,38 @@ export const Route = createFileRoute("/api/save-database")({
             });
           }
 
+          // A save replaces compounds.generated.ts wholesale, so a filtered, paginated or
+          // partly loaded list would silently delete every project it does not carry.
+          // A removal has to be named explicitly in deletedSlugs.
+          const compGenPath = path.join(process.cwd(), "src", "data", "compounds.generated.ts");
+          let currentSlugs: string[] = [];
+          try {
+            const currentFile = fs.readFileSync(compGenPath, "utf-8");
+            currentSlugs = [...currentFile.matchAll(/"slug":\s*"([^"]+)"/g)].map((m) => m[1]);
+          } catch {
+            currentSlugs = [];
+          }
+          const incomingSlugs = new Set(
+            (Array.isArray(compoundsList) ? compoundsList : [])
+              .map((c: any) => c?.slug)
+              .filter((s: any) => typeof s === "string" && s.length > 0),
+          );
+          const deletedSlugs = new Set(
+            Array.isArray(body.deletedSlugs) ? body.deletedSlugs.filter((s: any) => typeof s === "string") : [],
+          );
+          const droppedSlugs = currentSlugs.filter((s) => !incomingSlugs.has(s) && !deletedSlugs.has(s));
+          if (droppedSlugs.length > 0) {
+            return new Response(
+              JSON.stringify({
+                error:
+                  "Refusing to save: this payload would remove projects it does not name in deletedSlugs",
+                droppedCount: droppedSlugs.length,
+                droppedSlugs,
+              }),
+              { status: 409, headers: { "Content-Type": "application/json" } },
+            );
+          }
+
           try {
             // 1. Write availability.generated.ts
             const availPath = path.join(process.cwd(), "src", "data", "availability.generated.ts");
@@ -50,7 +82,6 @@ export const destinationsGenerated: Destination[] = ${JSON.stringify(destination
             fs.writeFileSync(destGenPath, destContent, "utf-8");
 
             // 3. Write compounds.generated.ts
-            const compGenPath = path.join(process.cwd(), "src", "data", "compounds.generated.ts");
             const compContent = `// Auto-generated from Command Center save action — do not edit by hand.
 import type { Compound } from "./compounds";
 
