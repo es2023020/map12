@@ -30,4 +30,9 @@ export const removedProjectSlugs: ReadonlySet<string> = new Set([
   "riviera",
   "golden-heights-1",
   "golden-heights-2",
+  // Removed 8 Dec 2026: Sayed asked for Il Latini SED to come off the app.
+  "il-latini-sed",
+  // Removed 8 Dec 2026: duplicate of esse-residence (Madinet Masr, Sarai).
+  // No Esse Residence exists in the New Capital, so the NAC copy is gone.
+  "esse-residence-nac",
 ]);

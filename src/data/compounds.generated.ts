@@ -4402,18 +4402,20 @@ export const compoundsGenerated: Compound[] = [
   {
     "slug": "esse-residence",
     "name": "Esse Residence",
-    "destination": "new-cairo",
-    "lat": 30.097,
-    "lng": 31.628,
+    "destination": "sarai",
+    "lat": 30.096142,
+    "lng": 31.692379,
     "developer": "Madinet Masr",
     "developerSlug": "madinet-masr",
-    "priceFrom": 6.2,
-    "deliveryYear": 2027,
+    "priceFrom": 6.12,
+    "deliveryYear": 2028,
+    "deliveryDerived": true,
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
       "Apartment",
-      "Standalone Villa"
+      "Duplex",
+      "Villa"
     ],
     "amenities": [
       "Clubhouse",
@@ -4439,17 +4441,18 @@ export const compoundsGenerated: Compound[] = [
       "/projects/esse-residence/8.jpg",
       "/projects/esse-residence/9.jpg"
     ],
-    "blurb": "Esse Residence is a premium residential phase located within the Sarai compound on Cairo-Suez Road, developed by Madinet Masr. Featuring a wide range of luxurious apartments, duplexes, and signature S-villas, the project integrates modern architecture with vast open landscapes and crystal lagoons.",
-    "paymentPlan": "1.5% - 12 Yrs",
-    "areaSize": "35 feddan",
+    "blurb": "Esse Residence is Madinet Masr's phase inside Sarai on the Cairo-Suez Road: 95 feddans holding 1,804 units, from 50 m² studios and apartments up to 239 m² S-villas. It sits about five minutes from the New Administrative Capital, which is why listings often file it under the Capital, but the project is inside Sarai in New Cairo.",
+    "paymentPlan": "5% down · 12 years equal installments",
+    "areaSize": "95 feddan",
     "unitSizes": "50–239 m²",
     "type": "Residential",
     "highlights": [
-      "Premium phase inside Sarai Compound",
-      "Developed by Madinet Masr",
-      "Eco-friendly layout with crystal lagoons and open green spaces"
+      "Inside the Sarai masterplan",
+      "1,804 units on 95 feddans",
+      "Entry from EGP 6.1M",
+      "Apartments, duplexes and S-villas"
     ],
-    "city": "Cairo-Suez Road, New Cairo, Egypt (within Sarai Compound)",
+    "city": "Sarai, Cairo-Suez Road, Second New Cairo, Cairo Governorate, Egypt",
     "masterPlanUrl": "/Masterplans/esse-residence.jpg",
     "brochureUrl": "/brochures/Sarai.pdf",
     "brochureFileName": "Sarai.pdf"

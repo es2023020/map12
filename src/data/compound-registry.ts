@@ -1417,14 +1417,19 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
   },
   "esse-residence": {
-    destination: "new-administrative-capital",
-    lat: 30.097382,
-    lng: 31.691956,
-    developer: "Cred Developments",
-    city: "R8 District, New Administrative Capital, Egypt",
+    destination: "sarai",
+    lat: 30.096142,
+    lng: 31.692379,
+    developer: "Madinet Masr",
+    city: "Sarai, Cairo-Suez Road, Second New Cairo, Cairo Governorate, Egypt",
+    priceFrom: 6.12,
+    deliveryYear: 2028,
+    status: "Off-Plan",
     blurb:
-      "Esse Residence is a modern luxury residential compound by Cred Developments in the R8 District of the New Capital, focused on elegant architecture, smart planning, and extensive landscaping for families and professionals.",
-    paymentPlan: "10% down, installments up to 10 years",
+      "Esse Residence is Madinet Masr's phase inside Sarai on the Cairo-Suez Road: 95 feddans holding 1,804 units, from 50 m² studios and apartments up to 239 m² S-villas, about five minutes from the New Administrative Capital.",
+    paymentPlan: "5% down, installments up to 12 years",
+    areaSize: "95 feddan",
+    unitSizes: "50–239 m²",
     amenities: [
       "Clubhouse",
       "Swimming pools",
@@ -1437,12 +1442,12 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
       "Kids' areas",
       "24/7 security",
     ],
-    types: ["Apartment", "Duplex", "Penthouse"],
+    types: ["Apartment", "Duplex", "Villa"],
     highlights: [
-            "213 available units",
-"Luxury living in the New Capital R8",
-      "Elegant contemporary architecture",
-      "Smart community planning",
+      "213 available units",
+      "Inside the Sarai masterplan",
+      "1,804 units on 95 feddans",
+      "Five minutes from the New Capital",
     ],
   },
   "fouka-bay": {
@@ -4830,12 +4835,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     amenities: ["Integrated Social Clubhouse", "Infinity Swimming Pools", "Gold's Gym Fitness Partnership", "Kids Play Zones", "Green Landscapes & Water Features", "Retail & F&B Outlets", "On-site Concierge", "24/7 Security"]
   },
 
-  "esse-residence-nac": {
-    name: "Esse Residence NAC",
-    destination: "new-administrative-capital",
-    lat: 30.096142,
-    lng: 31.692379,
-  },
   "palm-hills-october": {
     name: "Palm Hills October",
     destination: "6th-october",

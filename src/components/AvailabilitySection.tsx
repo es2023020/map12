@@ -263,6 +263,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
       {selectedUnit && (
         <UnitDetailModal
           unit={selectedUnit}
+          projectSlug={projectSlug || data.slug}
           projectPaymentPlan={projectPaymentPlan}
           onClose={() => setSelectedUnit(null)}
           onRegisterInterest={onRegisterInterest}
@@ -293,6 +294,8 @@ export function UnitDetailModal({
   onRegisterInterest?: (unitType: string) => void;
 }) {
   const avgPriceM = (unit.minPriceM + unit.maxPriceM) / 2;
+  // A row that holds one real unit can open the calculator on that exact unit.
+  const soleUnit = unit.units?.length === 1 ? unit.units[0] : undefined;
   const currency = useStore((s) => s.currency);
   const [copied, setCopied] = useState(false);
 
@@ -443,9 +446,10 @@ export function UnitDetailModal({
             <Link
               to="/calculator"
               search={{
-                project: projectSlug || (unit as any).projectSlug || "",
+                project: projectSlug || "",
+                ...(soleUnit ? { unitId: soleUnit.id } : {}),
                 unitType: unit.type,
-                price: String(unit.minPriceM * 1000000)
+                price: String(soleUnit ? soleUnit.priceEGP : unit.minPriceM * 1000000)
               }}
               onClick={onClose}
               className="w-full rounded-2xl bg-accent py-3 text-xs font-bold text-accent-foreground shadow-md hover:bg-accent/90 transition-all flex items-center justify-center gap-2 cursor-pointer"

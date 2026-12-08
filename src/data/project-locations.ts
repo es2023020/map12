@@ -386,9 +386,9 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "esse-residence": {
     name: "Esse Residence",
-    destination: "new-cairo",
-    location: "New Cairo, Cairo Governorate, Egypt",
-    mapsUrl: "https://www.google.com/maps/place/30.097382,31.691956/@30.097382,31.691956,17z",
+    destination: "sarai",
+    location: "Sarai, Cairo-Suez Road, New Cairo, Cairo Governorate, Egypt",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Esse+Residence&query_place_id=ChIJeTm5UQD3VxQRd_JWacVO_gY",
   },
   "fouka-bay": {
     name: "Fouka Bay North Coast",
@@ -1283,12 +1283,6 @@ export const projectLocations: Record<string, ProjectLocation> = {
     mapsUrl: "https://www.google.com/maps/place/30.050088,31.024011/@30.050088,31.024011,17z",
   },
 
-  "esse-residence-nac": {
-    name: "Esse Residence NAC",
-    destination: "new-administrative-capital",
-    location: "Esse Residence NAC, New Administrative Capital, Egypt",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Esse+Residence&query_place_id=ChIJeTm5UQD3VxQRd_JWacVO_gY",
-  },
   "palm-hills-october": {
     name: "Palm Hills October",
     destination: "6th-october",
