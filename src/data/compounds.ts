@@ -14,6 +14,7 @@ import { updateSoonProjects } from "./update-soon.generated";
 import { removedProjectSlugs } from "./removed.generated";
 import { paymentPlansBySlug, type PaymentPlan } from "./payment-plans";
 import { paymentPlanOverrides } from "./payment-plan-overrides";
+import { masterPlanOverrides } from "./master-plan-overrides";
 
 export type Compound = {
   slug: string;
@@ -6539,7 +6540,7 @@ export const staticCompounds: Compound[] = launchBase.map((c) => {
   return {
     ...c,
     isNewLaunch: newLaunchSet.has(c.slug) || undefined,
-    masterPlanUrl: c.masterPlanUrl ?? parent?.masterPlanUrl,
+    masterPlanUrl: c.masterPlanUrl ?? parent?.masterPlanUrl ?? masterPlanOverrides[c.slug],
     brochureUrl: c.brochureUrl ?? parent?.brochureUrl,
   };
 });
