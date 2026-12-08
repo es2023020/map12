@@ -234,7 +234,16 @@ function ArabicCompoundPage() {
               كمبوند {c.name} — {destinationName}
             </h1>
             <p className="mt-2 text-sm sm:text-base text-white/80 max-w-2xl">
-              {stripPriceClauses(c.blurb)}
+              {/* The sheets' blurbs are English, so the Arabic page carries a summary
+                  built from the record rather than an English paragraph. */}
+              {c.developer}
+              {((c as { types?: string[] }).types ?? []).length
+                ? ` — ${((c as { types?: string[] }).types ?? []).slice(0, 3).join("، ")}`
+                : ""}
+              {" في "}
+              {destinationName}
+              {priceStr ? `، بأسعار تبدأ من ${priceStr}` : ""}
+              {c.deliveryYear ? `، والتسليم ${c.deliveryYear}` : ""}.
             </p>
           </div>
         </div>

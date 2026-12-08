@@ -6426,6 +6426,9 @@ export function normalizeDeveloperName(name: string): string {
   return trimmed;
 }
 
+// The price the import gave each project, before any hand edit in the registry.
+const generatedPriceFrom = new Map(compoundsGenerated.map((c) => [c.slug, c.priceFrom]));
+
 const baseStaticCompounds: Compound[] = merged.map((c) => {
   const enriched = applyOfficialData(c);
   const normalizedDev = normalizeDeveloperName(enriched.developer);
@@ -6470,7 +6473,6 @@ const vieParent: Compound = {
 
 import { compoundsGenerated } from "./compounds.generated";
 import { availability as availabilityGenerated } from "./availability.generated";
-
 // Availability is the single source of truth for unit counts. Project page copy
 // (highlights and blurb) hard-codes "N available units" in several data files;
 // normalise any such figure to the availability total so the page never
@@ -6499,7 +6501,16 @@ function withAvailableUnitCount<T extends Compound>(c: T): T {
 
 function withPlans<T extends Compound>(baseIn: T): T {
   const base = withAvailableUnitCount(baseIn);
-  const statedPrice = typePricingStartingPrice(base.slug) ?? base.priceFrom;
+  // The guard in startingPriceM compares a sheet against the project's own stated
+  // price. When the hand-edited registry and the imported sheet disagree, the lower
+  // figure is the stated entry price: a hand edit must not lift it on its own, and a
+  // type-level price guide is not a stated price at all.
+  const generatedPrice = generatedPriceFrom.get(base.slug) ?? 0;
+  const handPrice = base.priceFrom > 0 ? base.priceFrom : 0;
+  const statedPrice =
+    generatedPrice > 0 && handPrice > 0
+      ? Math.min(generatedPrice, handPrice)
+      : handPrice || generatedPrice || typePricingStartingPrice(base.slug);
   const startingPrice = startingPriceM(base.slug, statedPrice);
   const soldOutNote = soldOutProjects[base.slug];
   const c = {

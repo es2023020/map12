@@ -32,6 +32,7 @@ import { useCurrency } from "@/lib/use-currency";
 import { plansForProject, defaultPlan, isVerified } from "@/data/payment-plans";
 import { planNumbers } from "@/lib/plan-math";
 import { compoundBySlug } from "@/data/compounds";
+import { formatArea } from "@/lib/format-area";
 
 interface Props {
   data: ProjectAvailability;
@@ -47,6 +48,13 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
 
   const totalMin = Math.min(...data.breakdown.map((b) => b.minPriceM));
   const totalMax = Math.max(...data.breakdown.map((b) => b.maxPriceM));
+  // The project's one guarded starting price, the same value the header shows. The
+  // sheet may hold a cheaper unit, but the entry price a buyer reads must not differ
+  // between the header, this range and the stat row.
+  const guardedEntryM = compoundBySlug(data.slug)?.priceFrom ?? 0;
+  const entryPriceM = guardedEntryM > 0 ? guardedEntryM : totalMin;
+  const rangeLowM = entryPriceM;
+  const rangeHighM = Math.max(totalMax, entryPriceM);
 
   return (
     <>
@@ -76,7 +84,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
               Project price range
             </div>
             <div className="font-display text-base font-bold text-primary mt-0.5">
-              {rangeM(totalMin, totalMax)}
+              {rangeM(rangeLowM, rangeHighM)}
             </div>
           </div>
         </div>
@@ -133,8 +141,8 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                       {!row.minSqm
                         ? "Size not on sheet"
                         : row.minSqm === row.maxSqm
-                          ? `${row.minSqm} m²`
-                          : `${row.minSqm}–${row.maxSqm} m²`}
+                          ? `${formatArea(row.minSqm)} m²`
+                          : `${formatArea(row.minSqm)}–${formatArea(row.maxSqm)} m²`}
                     </span>
                   </div>
                 </div>
@@ -212,13 +220,13 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
           <MiniStat
             icon={<TrendingUp className="h-4 w-4" />}
             label="Entry price"
-            value={moneyM(totalMin)}
+            value={moneyM(entryPriceM)}
             accent
           />
           <MiniStat
             icon={<Home className="h-4 w-4" />}
             label="Max size"
-            value={`${Math.max(...data.breakdown.map((b) => b.maxSqm))} m²`}
+            value={`${formatArea(Math.max(...data.breakdown.map((b) => b.maxSqm)))} m²`}
           />
           <MiniStat
             icon={<Clock className="h-4 w-4" />}
@@ -334,7 +342,7 @@ export function UnitDetailModal({
     `Discover premium living at ${projectSlug ? projectSlug.replace(/-/g, " ").toUpperCase() : "Property Atlas"}.\n\n` +
     `Property Specifications & Financials\n` +
     `• Unit Type: ${unit.type}\n` +
-    `• Built-up Area (BUA): ${unit.minSqm === unit.maxSqm ? `${unit.minSqm} m²` : `${unit.minSqm}–${unit.maxSqm} m²`}\n` +
+    `• Built-up Area (BUA): ${unit.minSqm === unit.maxSqm ? `${formatArea(unit.minSqm)} m²` : `${formatArea(unit.minSqm)}–${formatArea(unit.maxSqm)} m²`}\n` +
     `• Starting Price: ${formatCurrency(unit.minPriceM, currency)}\n` +
     `• Down Payment (${dpPct}%): ${formatExactPrice(estimatedDpEgp, currency)}\n` +
     `• Estimated Monthly: ${formatExactPrice(estimatedMonthlyEgp, currency)}/mo\n` +
@@ -417,8 +425,8 @@ export function UnitDetailModal({
               label="BUA / Unit Area"
               value={
                 unit.minSqm === unit.maxSqm
-                  ? `${unit.minSqm} m²`
-                  : `${unit.minSqm}–${unit.maxSqm} m²`
+                  ? `${formatArea(unit.minSqm)} m²`
+                  : `${formatArea(unit.minSqm)}–${formatArea(unit.maxSqm)} m²`
               }
             />
             {(() => {

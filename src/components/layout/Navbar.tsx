@@ -140,7 +140,7 @@ export function Navbar() {
                 linkCls(moreLinks.some((l) => pathname === l.to)) + " flex items-center gap-1"
               }
             >
-              More{" "}
+              {L("More")}{" "}
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`}
               />
@@ -268,7 +268,7 @@ export function Navbar() {
           ) : (
             <Link to="/auth" className="hidden md:block">
               <Button size="sm" className="rounded-full">
-                Sign in
+                {L("Sign in")}
               </Button>
             </Link>
           )}
@@ -338,7 +338,7 @@ export function Navbar() {
               <div className="px-3 py-3">
                 <Link to="/auth" onClick={() => setOpen(false)}>
                   <Button size="sm" className="w-full rounded-full h-11 font-bold text-sm">
-                    Sign in
+                    {L("Sign in")}
                   </Button>
                 </Link>
               </div>

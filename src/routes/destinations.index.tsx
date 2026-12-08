@@ -105,7 +105,13 @@ function AreasIndex() {
       {/* Regions */}
       <div className="mx-auto max-w-7xl px-4 py-10 lg:px-8 space-y-14">
         {REGION_GROUPS.map((g) => {
-          const regionDestinations = destinations.filter((a) => a.region === g.region && !a.parentSlug);
+          const regionDestinations = destinations
+            .filter((a) => a.region === g.region && !a.parentSlug)
+            // A destination with no project is an empty card; leave it out entirely.
+            .filter((a) => {
+              const allowed = [a.slug, ...destinations.filter((d) => d.parentSlug === a.slug).map((d) => d.slug)];
+              return compounds.some((c) => allowed.includes(c.destination));
+            });
           if (regionDestinations.length === 0) return null;
           const allRegionSlugs = destinations.filter((a) => a.region === g.region).map((d) => d.slug);
           const regionCount = compounds.filter(
