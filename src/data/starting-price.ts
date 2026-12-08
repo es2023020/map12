@@ -39,14 +39,24 @@ function pricedUnits(slug: string): { count: number; cheapest: number | null } {
   return { count, cheapest: Number.isFinite(best) ? Math.round(best * 100) / 100 : null };
 }
 
-/**
- * The starting price is the cheapest unit a buyer can actually buy today, taken from the
- * developer's own availability sheet. A sheet that lists only a few units still tells the
- * truth about what is for sale, so it wins; projects with no priced unit keep the price
- * they state.
- */
+// A sheet may always lower the stated price: a cheaper unit that is really for sale is
+// the truth. It may raise it only when the sheet looks like full availability, which is
+// 25 or more priced buyable units in that project. Below that the import is partial, and
+// a partial import (SODIC West lists 3 units, Origami Golf 2) must not push the entry
+// price up on evidence that thin. 25 is the line Sayed drew on 8 Dec 2026: the fullest
+// sheets run to hundreds of units, the partial ones to single digits.
+const FULL_SHEET_UNITS = 25;
+
 /** The starting price to show: the cheapest buyable unit, else the price the project states. */
 export function startingPriceM(slug: string, statedPrice: number | undefined): number | undefined {
-  const { cheapest } = pricedUnits(slug);
-  return cheapest ?? statedPrice;
+  const { cheapest, count } = pricedUnits(slug);
+  const stated =
+    typeof statedPrice === "number" && Number.isFinite(statedPrice) && statedPrice > 0
+      ? statedPrice
+      : undefined;
+  if (cheapest == null) return stated;
+  // No stated price at all: the sheet is the only answer we have, however thin.
+  if (stated == null) return cheapest;
+  if (cheapest <= stated) return cheapest;
+  return count >= FULL_SHEET_UNITS ? cheapest : stated;
 }
