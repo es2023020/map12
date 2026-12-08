@@ -33,6 +33,7 @@ import { plansForProject, defaultPlan, isVerified } from "@/data/payment-plans";
 import { planNumbers } from "@/lib/plan-math";
 import { compoundBySlug } from "@/data/compounds";
 import { formatArea } from "@/lib/format-area";
+import { arLabel, useArabic } from "@/lib/ar";
 
 interface Props {
   data: ProjectAvailability;
@@ -51,6 +52,8 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
   // The project's one guarded starting price, the same value the header shows. The
   // sheet may hold a cheaper unit, but the entry price a buyer reads must not differ
   // between the header, this range and the stat row.
+  const ar = useArabic();
+  const t = (en: string) => (ar ? arLabel(en) : en);
   const guardedEntryM = compoundBySlug(data.slug)?.priceFrom ?? 0;
   const entryPriceM = guardedEntryM > 0 ? guardedEntryM : totalMin;
   const rangeLowM = entryPriceM;
@@ -67,21 +70,21 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
             </span>
             <div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                Unit Sizing & Availability
+                {t("Unit Sizing & Availability")}
               </div>
               <div className="font-display text-lg font-bold text-primary leading-tight mt-0.5">
-                {data.breakdown.length} Unit{data.breakdown.length !== 1 ? " Types" : " Type"}
+                {data.breakdown.length} {t(data.breakdown.length !== 1 ? "Unit Types" : "Unit Type")}
               </div>
               {data.typeLevelTotal ? (
                 <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-0.5">
-                  {data.typeLevelTotal} type-level · not specific units
+                  {data.typeLevelTotal} {t("type-level")} · {t("not specific units")}
                 </div>
               ) : null}
             </div>
           </div>
           <div className="text-right">
             <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Project price range
+              {t("Project price range")}
             </div>
             <div className="font-display text-base font-bold text-primary mt-0.5">
               {rangeM(rangeLowM, rangeHighM)}
@@ -91,14 +94,14 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
 
         {/* Instruction hint */}
         <p className="text-xs text-muted-foreground text-center font-medium tracking-wide">
-          Click any unit type below to view full details
+          {t("Click any unit type below to view full details")}
         </p>
 
         {/* Unit breakdown grid - Simple, consistent, clean */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.breakdown.map((row, i) => {
             const avgPriceM = (row.minPriceM + row.maxPriceM) / 2;
-            const label = `${row.type}${row.beds ? ` · ${row.beds}BR` : ""}`;
+            const label = `${row.type}${row.beds ? ` · ${row.beds}${ar ? " غرف" : "BR"}` : ""}`;
 
             return (
               <button
@@ -114,7 +117,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                     </span>
                     <div className="flex items-center gap-1.5">
                       <span className="inline-flex items-center gap-0.5 rounded-full bg-secondary/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground group-hover:bg-accent/10 group-hover:text-accent transition-colors border border-border/40">
-                        View Unit Details
+                        {t("View Unit Details")}
                         <ChevronRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -125,12 +128,12 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                   </h3>
                   {row.cluster && (
                     <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">
-                      Phase: {row.cluster}
+                      {t("Phase")}: {row.cluster}
                     </p>
                   )}
                   {row.typeLevel && (
                     <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">
-                      Type-level, from {moneyM(row.minPriceM)}, not a specific unit
+                      {t("type-level")}, {ar ? "يبدأ من" : "from"} {moneyM(row.minPriceM)}, {t("not a specific unit")}
                     </p>
                   )}
 
@@ -139,7 +142,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                     <Ruler className="h-3 w-3 shrink-0" />
                     <span>
                       {!row.minSqm
-                        ? "Size not on sheet"
+                        ? t("Size not on sheet")
                         : row.minSqm === row.maxSqm
                           ? `${formatArea(row.minSqm)} m²`
                           : `${formatArea(row.minSqm)}–${formatArea(row.maxSqm)} m²`}
@@ -150,13 +153,13 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                 {/* Price & Hover Popups */}
                 <div className="mt-5 pt-3 border-t border-border/40 w-full">
                   <div className="text-[9px] uppercase tracking-widest text-muted-foreground font-semibold">
-                    Average Price
+                    {t("Average Price")}
                   </div>
                   <div className="font-display text-lg font-black text-primary group-hover:text-accent transition-colors mt-0.5">
                     {moneyM(avgPriceM)}
                   </div>
                   <div className="text-[10px] text-muted-foreground">
-                    Range: {rangeM(row.minPriceM, row.maxPriceM)}
+                    {t("Range")}: {rangeM(row.minPriceM, row.maxPriceM)}
                   </div>
 
                   {/* Light Hover Popups. A type-level "from" price carries no plan terms,
@@ -173,7 +176,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                       <div className="mt-3 hidden group-hover:grid grid-cols-2 gap-1.5 transition-all duration-200 animate-in fade-in-50">
                         <div className="rounded-lg bg-accent/10 border border-accent/30 p-1.5 text-center">
                           <div className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">
-                            💡 10% Down Payment
+                            💡 {t("10% Down Payment")}
                           </div>
                           <div className="text-[10px] font-bold text-accent truncate">
                             {moneyM(sampleDp / 1000000)}
@@ -181,7 +184,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                         </div>
                         <div className="rounded-lg bg-primary/10 border border-primary/20 p-1.5 text-center">
                           <div className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">
-                            📅 Est. Monthly (8Y)
+                            📅 {t("Est. Monthly (8Y)")}
                           </div>
                           <div className="text-[10px] font-bold text-primary truncate">
                             {exact(sampleMonthly)}
@@ -202,7 +205,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                     className="mt-3 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-accent/10 border border-accent/30 py-2 text-[11px] font-bold text-accent hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer shadow-2xs"
                   >
                     <Calculator className="h-3.5 w-3.5" />
-                    Calculate Payment
+                    {t("Calculate Payment")}
                   </Link>
                 </div>
               </button>
@@ -214,23 +217,23 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <MiniStat
             icon={<BarChart2 className="h-4 w-4" />}
-            label="Unit categories"
+            label={t("Unit categories")}
             value={String(data.breakdown.length)}
           />
           <MiniStat
             icon={<TrendingUp className="h-4 w-4" />}
-            label="Entry price"
+            label={t("Entry price")}
             value={moneyM(entryPriceM)}
             accent
           />
           <MiniStat
             icon={<Home className="h-4 w-4" />}
-            label="Max size"
+            label={t("Max size")}
             value={`${formatArea(Math.max(...data.breakdown.map((b) => b.maxSqm)))} m²`}
           />
           <MiniStat
             icon={<Clock className="h-4 w-4" />}
-            label="Data as of"
+            label={t("Data as of")}
             value={data.lastUpdated}
           />
         </div>
@@ -249,7 +252,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
             className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow hover:bg-primary/95 transition-all"
           >
             <Phone className="h-3.5 w-3.5" />
-            Request Live Price List
+            {t("Request Live Price List")}
           </a>
           <span className="text-[11px] font-medium text-muted-foreground bg-secondary/50 border border-border px-3 py-1 rounded-lg">
             Developer: {data.developer}
@@ -297,6 +300,8 @@ export function UnitDetailModal({
   // calculator quote the same monthly for the same plan.
   const planPriceEgp = soleUnit ? soleUnit.priceEGP : unit.minPriceM * 1_000_000;
   const currency = useStore((s) => s.currency);
+  const ar = useArabic();
+  const t = (en: string) => (ar ? arLabel(en) : en);
   const [copied, setCopied] = useState(false);
 
   const unitRtm = isReadyToMove(deliveryYear, unit.deliveryNote, compoundStatus);
@@ -362,7 +367,7 @@ export function UnitDetailModal({
         <div className="relative border-b border-border/40 p-6 bg-gradient-to-r from-secondary/50 via-card to-secondary/30">
           <button
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t("Close modal")}
             className="absolute right-4 top-4 rounded-full p-2 text-muted-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
@@ -394,7 +399,7 @@ export function UnitDetailModal({
             <div className="flex items-baseline justify-between flex-wrap gap-2">
               <div>
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                  Unit starting price
+                  {t("Unit starting price")}
                 </div>
                 <div className="font-display text-3xl font-black text-primary mt-0.5 tracking-tight">
                   {formatCurrency(unit.minPriceM, currency)}
@@ -407,11 +412,11 @@ export function UnitDetailModal({
               {/* Quick DP & Monthly badges */}
               <div className="flex flex-col items-end gap-1">
                 <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                  💡 DP ({dpPct}%): {formatExactPrice(estimatedDpEgp, currency)}
+                  💡 {t("DP")} ({dpPct}%): {formatExactPrice(estimatedDpEgp, currency)}
                 </span>
                 {estimatedMonthlyEgp > 0 && (
                   <span className="inline-flex items-center gap-1 rounded-lg bg-blue-500/10 px-2.5 py-1 text-[11px] font-bold text-blue-700 dark:text-blue-400 border border-blue-500/20">
-                    📅 {formatExactPrice(estimatedMonthlyEgp, currency)}/mo
+                    📅 {formatExactPrice(estimatedMonthlyEgp, currency)}{t("/mo")}
                   </span>
                 )}
               </div>
@@ -422,7 +427,7 @@ export function UnitDetailModal({
           <div className="grid grid-cols-2 gap-3 text-xs">
             <DetailChip
               icon={<Ruler className="h-4 w-4 text-accent" />}
-              label="BUA / Unit Area"
+              label={t("BUA / Unit Area")}
               value={
                 unit.minSqm === unit.maxSqm
                   ? `${formatArea(unit.minSqm)} m²`
@@ -434,7 +439,7 @@ export function UnitDetailModal({
               return (
                 <DetailChip
                   icon={g.hasGarden ? <Trees className="h-4 w-4 text-emerald-600" /> : <Building className="h-4 w-4 text-accent" />}
-                  label="Garden / Unit Type"
+                  label={t("Garden / Unit Type")}
                   value={g.hasGarden ? g.label : "Millennial"}
                 />
               );
@@ -442,26 +447,35 @@ export function UnitDetailModal({
             {unit.finishing && (
               <DetailChip
                 icon={<Paintbrush2 className="h-4 w-4 text-accent" />}
-                label="Finishing Type"
+                label={t("Finishing Type")}
                 value={unit.finishing}
               />
             )}
             <DetailChip
               icon={<Calendar className="h-4 w-4 text-accent" />}
-              label="Delivery Timeline"
-              value={formatDeliveryStatus(unit.deliveryNote, deliveryYear, compoundStatus).label}
+              label={t("Delivery Timeline")}
+              value={
+                ar
+                  ? unitRtm
+                    ? "جاهز للاستلام"
+                    : `قيد الإنشاء، تسليم ${
+                        formatDeliveryStatus(unit.deliveryNote, deliveryYear, compoundStatus).label.match(/\d{4}/)?.[0] ??
+                        "غير محدد"
+                      }`
+                  : formatDeliveryStatus(unit.deliveryNote, deliveryYear, compoundStatus).label
+              }
             />
             {unit.available > 0 && (
               <DetailChip
                 icon={<Layers className="h-4 w-4 text-accent" />}
-                label="Available Units"
-                value={`${unit.available} Units Listed`}
+                label={t("Available Units")}
+                value={ar ? `${unit.available} وحدات مدرجة` : `${unit.available} Units Listed`}
               />
             )}
             {planText && (
               <DetailChip
                 icon={<BadgePercent className="h-4 w-4 text-accent" />}
-                label="Payment Terms"
+                label={t("Payment Terms")}
                 value={planText}
                 fullWidth
               />
@@ -482,7 +496,7 @@ export function UnitDetailModal({
               className="w-full rounded-2xl bg-accent py-3 text-xs font-bold text-accent-foreground shadow-md hover:bg-accent/90 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <Calculator className="h-4 w-4" />
-              Open Live Mortgage &amp; Installment Calculator
+              {t("Open Live Mortgage & Installment Calculator")}
             </Link>
 
             {onRegisterInterest && (
@@ -493,7 +507,7 @@ export function UnitDetailModal({
                 }}
                 className="w-full rounded-2xl bg-primary py-3 text-xs font-bold text-primary-foreground shadow hover:bg-primary/95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                Register Interest for this Unit
+                {t("Register Interest for this Unit")}
                 <ArrowRight className="h-4 w-4" />
               </button>
             )}
@@ -503,7 +517,7 @@ export function UnitDetailModal({
               className="w-full rounded-2xl border border-border bg-card py-2.5 text-xs font-bold text-primary text-center hover:bg-secondary transition-all flex items-center justify-center gap-2"
             >
               <Phone className="h-4 w-4 text-accent" />
-              Speak with Property Representative
+              {t("Speak with Property Representative")}
             </a>
           </div>
         </div>
