@@ -477,7 +477,7 @@ function MapPage() {
               >
                 All · {compounds.length}
               </button>
-              {destinations.filter((a) => !a.parentSlug).map((a) => {
+              {destinations.filter((a) => !a.parentSlug && (areaCounts.get(a.slug) ?? 0) > 0).map((a) => {
                 const isActive = destinationSlug === a.slug;
                 return (
                   <span

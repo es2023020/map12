@@ -73,7 +73,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
           </div>
           <div className="text-right">
             <div className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Price Range
+              Project price range
             </div>
             <div className="font-display text-base font-bold text-primary mt-0.5">
               {rangeM(totalMin, totalMax)}
@@ -386,7 +386,7 @@ export function UnitDetailModal({
             <div className="flex items-baseline justify-between flex-wrap gap-2">
               <div>
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                  Starting Price
+                  Unit starting price
                 </div>
                 <div className="font-display text-3xl font-black text-primary mt-0.5 tracking-tight">
                   {formatCurrency(unit.minPriceM, currency)}

@@ -4,6 +4,7 @@ import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Heart, Menu, X, ChevronDown, User, Settings, LogOut, Upload, Building2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import { arLabel, isArabicPath, languageSwitchTarget } from "@/lib/ar";
 
 const publicLinks = [
   { to: "/map" as const, label: "Map" },
@@ -30,6 +31,9 @@ export function Navbar() {
   const signOut = useStore((s) => s.signOut);
   const favCount = useStore((s) => s.favorites.length);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // The Arabic pages carry Arabic bodies; the shared chrome follows them.
+  const ar = isArabicPath(pathname);
+  const L = (label: string) => (ar ? arLabel(label) : label);
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -94,7 +98,10 @@ export function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-xl">
+    <header
+      dir={ar ? "rtl" : "ltr"}
+      className="sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-xl"
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 lg:px-8">
         <Link
           to="/"
@@ -106,13 +113,21 @@ export function Navbar() {
           </span>
         </Link>
 
+        <a
+          href={languageSwitchTarget(pathname)}
+          className="shrink-0 rounded-md border border-border px-2.5 py-1 text-xs font-bold text-muted-foreground transition-colors hover:border-accent hover:text-accent"
+          aria-label={ar ? "Switch to English" : "Switch to Arabic"}
+        >
+          {ar ? "English" : "العربية"}
+        </a>
+
         {/* Desktop nav */}
         <nav className="ml-2 hidden items-center gap-0.5 md:flex">
           {links.map((l) => {
             const active = pathname === l.to || pathname.startsWith(l.to + "/");
             return (
               <Link key={l.to} to={l.to} className={linkCls(active)}>
-                {l.label}
+                {L(l.label)}
               </Link>
             );
           })}
@@ -143,7 +158,7 @@ export function Navbar() {
                         : "text-muted-foreground hover:bg-secondary/60 hover:text-primary"
                     }`}
                   >
-                    {l.label}
+                    {L(l.label)}
                   </Link>
                 ))}
               </div>
@@ -284,7 +299,7 @@ export function Navbar() {
                       : "text-muted-foreground hover:bg-secondary/60 hover:text-primary"
                   }`}
                 >
-                  {l.label}
+                  {L(l.label)}
                 </Link>
               );
             })}

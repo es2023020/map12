@@ -1,11 +1,17 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { whatsappLink } from "@/lib/contact";
 import { MessageCircle } from "lucide-react";
 import { useStore } from "@/lib/store";
+import { arLabel, isArabicPath } from "@/lib/ar";
 export function Footer() {
   const user = useStore((s) => s.user);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const ar = isArabicPath(pathname);
   return (
-    <footer className="mt-16 border-t border-border/60 bg-primary text-primary-foreground">
+    <footer
+      dir={ar ? "rtl" : "ltr"}
+      className="mt-16 border-t border-border/60 bg-primary text-primary-foreground"
+    >
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-4 lg:px-8">
         <div>
           <div className="flex items-center gap-3">
@@ -15,7 +21,9 @@ export function Footer() {
             </div>
           </div>
           <p className="mt-3 max-w-xs text-sm text-primary-foreground/70">
-            Real-estate intelligence for Egyptian brokers. Every compound, on one map.
+            {ar
+              ? "معلومات عقارية للوسطاء في مصر. كل مشروع على خريطة واحدة."
+              : "Real-estate intelligence for Egyptian brokers. Every compound, on one map."}
           </p>
           <a
             href={whatsappLink("Hello, I found Property Atlas and would like to talk.")}
@@ -24,7 +32,7 @@ export function Footer() {
             className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent hover:text-accent-foreground transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
-            Talk to us on WhatsApp
+            {ar ? arLabel("Talk to us on WhatsApp") : "Talk to us on WhatsApp"}
           </a>
         </div>
         <FooterCol
@@ -75,16 +83,18 @@ function FooterCol({
   title: string;
   links: Array<{ to: string; label: string }>;
 }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const ar = isArabicPath(pathname);
   return (
     <div>
       <h4 className="text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
-        {title}
+        {ar ? arLabel(title) : title}
       </h4>
       <ul className="mt-3 space-y-2 text-sm text-primary-foreground/70">
         {links.map((l) => (
           <li key={l.to}>
             <Link to={l.to as any} className="transition-colors hover:text-accent">
-              {l.label}
+              {ar ? arLabel(l.label) : l.label}
             </Link>
           </li>
         ))}

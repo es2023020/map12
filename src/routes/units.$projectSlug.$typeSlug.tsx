@@ -32,6 +32,7 @@ import * as path from "node:path";
 import process from "node:process";
 import { telLink } from "@/lib/contact";
 import { resolveUnitPlan } from "@/data/payment-plans";
+import { formatArea } from "@/lib/format-area";
 
 export const getUnitsList = createServerFn({ method: "GET" })
   .validator((d: { projectSlug: string; typeSlug: string }) => d)
@@ -501,7 +502,7 @@ function UnitTypePage() {
                             </td>
                           )}
                           <td className="px-4 py-3.5">
-                            <span className="font-bold text-primary">{unit.areaSqm} m²</span>
+                            <span className="font-bold text-primary">{formatArea(unit.areaSqm)} m²</span>
                           </td>
                           <td className="px-4 py-3.5 text-muted-foreground text-xs hidden lg:table-cell font-medium">
                             {unit.areaNote ?? <span className="text-border">—</span>}
@@ -827,7 +828,7 @@ function UnitCard({
         <div>
           <span className="text-muted-foreground">Size</span>
           <div className="font-medium text-primary">
-            {unit.areaSqm} m²{unit.areaNote ? ` ${unit.areaNote}` : ""}
+            {formatArea(unit.areaSqm)} m²{unit.areaNote ? ` ${unit.areaNote}` : ""}
           </div>
         </div>
         {unit.view && (

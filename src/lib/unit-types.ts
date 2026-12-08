@@ -17,8 +17,12 @@ const CANON: Record<string, string> = {
   duplexes: "Duplex",
 };
 
+// Type codes the sheets append to a type name: "Twin House A", "Villa 2A", "Townhouse B1".
+const TYPE_CODE = /\s+(?:[A-Z]{1,2}\d{0,2}|\d{1,2}[A-Z]{1,2})$/;
+
 export function canonicalUnitType(type?: string): string {
   if (!type) return "";
   const trimmed = type.trim();
-  return CANON[trimmed.toLowerCase()] ?? trimmed;
+  const base = trimmed.replace(TYPE_CODE, "").trim() || trimmed;
+  return CANON[base.toLowerCase()] ?? base;
 }

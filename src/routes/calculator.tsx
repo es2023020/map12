@@ -26,6 +26,7 @@ import { formatDeliveryStatus, isReadyToMove, hasRTMUnits, hasOffPlanUnits } fro
 import { plansForProject, defaultPlan, isVerified, type PaymentPlan } from "@/data/payment-plans";
 import { telLink } from "@/lib/contact";
 import { placeName } from "@/lib/place-name";
+import { formatArea } from "@/lib/format-area";
 
 export const Route = createFileRoute("/calculator")({
   validateSearch: (search: Record<string, unknown>): { project?: string; unitId?: string; unitType?: string; price?: string | number } => ({
@@ -780,7 +781,7 @@ function CalculatorPage() {
                     </div>
                     <div className="text-[10px] text-muted-foreground">{u.developer}</div>
                     <div className="text-xs text-primary mt-2 font-medium">
-                      {[u.type, u.beds > 0 ? `${u.beds} ${u.beds === 1 ? "Bed" : "Beds"}` : "", u.areaSqm > 0 ? `${u.areaSqm} sqm` : ""]
+                      {[u.type, u.beds > 0 ? `${u.beds} ${u.beds === 1 ? "Bed" : "Beds"}` : "", u.areaSqm > 0 ? `${formatArea(u.areaSqm)} sqm` : ""]
                         .filter(Boolean)
                         .join(" · ")}
                     </div>
