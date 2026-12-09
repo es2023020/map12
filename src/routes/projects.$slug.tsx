@@ -17,6 +17,7 @@ import { PriceGuideSection } from "@/components/PriceGuideSection";
 import { getTypePricing } from "@/data/type-pricing.generated";
 import { plansForProject, defaultPlan, type PaymentPlan } from "@/data/payment-plans";
 import { BrochureButton } from "@/components/BrochureButton";
+import { AddToCompareButton } from "@/components/AddToCompareButton";
 import { useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -689,6 +690,7 @@ function CompoundPage() {
           )}
           <div className="mt-4 flex flex-wrap gap-3">
             <BrochureButton projectSlug={c.slug} projectName={c.name} />
+            <AddToCompareButton slug={c.slug} name={c.name} />
             <button
               onClick={() => setMasterPlanOpen(true)}
               className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-primary shadow-soft hover:border-accent/60 hover:bg-accent/5 hover:text-accent transition-all duration-200 group cursor-pointer"
