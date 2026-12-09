@@ -34,14 +34,16 @@ function typeLevelBreakdown(slug: string, tp: TypePricing): UnitBreakdown[] {
     const deliveryNote = row.delivery ?? tp.delivery;
     const paymentPlan = row.plan ?? tp.plan;
 
+    const cluster = row.cluster;
     const unit: UnitListing = {
-      id: `${slug}--type-${typeSlug(row.type)}`,
+      id: `${slug}--type-${cluster ? typeSlug(cluster) + "-" : ""}${typeSlug(row.type)}`,
       beds: 0,
       finishing: finishing ?? "",
       areaSqm: minSqm,
       priceEGP: Math.round(minPriceM * 1_000_000),
       status: "Type-level",
       typeLevel: true,
+      ...(cluster ? { cluster } : {}),
       ...(deliveryNote ? { deliveryNote } : {}),
       ...(paymentPlan ? { paymentPlan } : {}),
       ...(row.land ? { landNote: row.land } : {}),
@@ -55,6 +57,7 @@ function typeLevelBreakdown(slug: string, tp: TypePricing): UnitBreakdown[] {
       minPriceM,
       maxPriceM,
       typeLevel: true,
+      ...(cluster ? { cluster } : {}),
       ...(finishing ? { finishing } : {}),
       ...(deliveryNote ? { deliveryNote } : {}),
       ...(paymentPlan ? { paymentPlan } : {}),
@@ -89,13 +92,28 @@ export function typeLevelAvailabilityFor(slug: string): ProjectAvailability | un
 export function withTypeLevelAvailability(list: ProjectAvailability[]): ProjectAvailability[] {
   const bySlug = new Map(list.map((a) => [a.slug, a]));
   const extra: ProjectAvailability[] = [];
+  // A project with a real sheet keeps it untouched; a type-priced phase of that same
+  // project (The Lakes inside SODIC East) is added beside the sheet's own rows.
+  const merged = list.map((entry) => {
+    const tp = typePricingBySlug[entry.slug];
+    if (!tp || !Array.isArray(entry.breakdown) || entry.breakdown.length === 0) return entry;
+    const rows = typeLevelBreakdown(entry.slug, tp);
+    const known = new Set(entry.breakdown.map((b) => `${b.cluster ?? ""}|${b.type}`));
+    const fresh = rows.filter((r) => !known.has(`${r.cluster ?? ""}|${r.type}`));
+    if (!fresh.length) return entry;
+    return {
+      ...entry,
+      breakdown: [...entry.breakdown, ...fresh],
+      typeLevelTotal: (entry.typeLevelTotal ?? 0) + fresh.length,
+    };
+  });
   for (const slug of Object.keys(typePricingBySlug)) {
     const existing = bySlug.get(slug);
     if (existing && Array.isArray(existing.breakdown) && existing.breakdown.length > 0) continue;
     const entry = typeLevelAvailabilityFor(slug);
     if (entry) extra.push(entry);
   }
-  return extra.length ? [...list, ...extra] : list;
+  return extra.length ? [...merged, ...extra] : merged;
 }
 
 export const availabilityFull: ProjectAvailability[] = withTypeLevelAvailability(generatedAvailability);

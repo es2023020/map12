@@ -4,6 +4,8 @@ export interface TypePriceRow {
   type: string;
   /** "average" when the figure is an average price across available units, not a starting price. */
   priceKind?: "average" | "starting";
+  /** The phase or neighbourhood inside the project these rows belong to. */
+  cluster?: string;
   minSqm?: number;
   maxSqm?: number;
   minPriceM?: number;
@@ -41,19 +43,36 @@ export interface TypePricing {
 }
 
 export const typePricingBySlug: Record<string, TypePricing> = {
+  // The Lakes, a phase inside the existing SODIC East. Sayed's figures, 9 Dec 2026.
+  // These rows sit beside the project's own developer sheet; they do not replace it and
+  // they never set the project's starting price.
+  "sodic-east": {
+    "slug": "sodic-east",
+    "plan": "0% down payment, 10 years equal installments",
+    "delivery": "4 Years (2030)",
+    "note": "The Lakes phase: starting prices per unit type, as supplied 9 Dec 2026.",
+    "rows": [
+      { "type": "1 Bedroom", "cluster": "The Lakes", "minPriceM": 8.2, "maxPriceM": 8.2, "note": "Starting price · The Lakes" },
+      { "type": "2 Bedrooms + Nanny", "cluster": "The Lakes", "minPriceM": 13.1, "maxPriceM": 13.1, "note": "Starting price · The Lakes" },
+      { "type": "3 Bedrooms + Nanny", "cluster": "The Lakes", "minPriceM": 15.1, "maxPriceM": 15.1, "note": "Starting price · The Lakes" },
+      { "type": "3 Bedroom Duplex", "cluster": "The Lakes", "minPriceM": 20.5, "maxPriceM": 20.5, "note": "Starting price · The Lakes" },
+      { "type": "3 Bedroom Loft", "cluster": "The Lakes", "minPriceM": 23.5, "maxPriceM": 23.5, "note": "Starting price · The Lakes" },
+      { "type": "4 Bedrooms + Nanny", "cluster": "The Lakes", "minPriceM": 26.5, "maxPriceM": 26.5, "note": "Starting price · The Lakes" }
+    ]
+  },
   // Eastvale (SODIC, Mada City) - Sayed's figures, 9 Dec 2026.
   // These are AVERAGE prices per unit type, not starting prices, and are labelled as such.
   // Per-type areas and delivery dates are not published by SODIC, so they are left out.
   "eastvale": {
     "slug": "eastvale",
     "plan": "2.5% down payment, 10 years equal instalments (EGP 250,000 EOI)",
-    "note": "Average price per unit type across the available units, as supplied 9 Dec 2026. These are averages, not starting prices.",
+    "note": "Average price and average area per unit type, as supplied 9 Dec 2026. These are averages, not starting prices.",
     "rows": [
-      { "type": "1 Bedroom Apartment", "priceKind": "average", "minPriceM": 10.5, "maxPriceM": 10.5, "note": "Average price" },
-      { "type": "2 Bedrooms + Nanny", "priceKind": "average", "minPriceM": 17.0, "maxPriceM": 17.0, "note": "Average price" },
-      { "type": "3 Bedrooms + Nanny", "priceKind": "average", "minPriceM": 22.3, "maxPriceM": 22.3, "note": "Average price" },
-      { "type": "3 Bedroom Duplex", "priceKind": "average", "minPriceM": 25.3, "maxPriceM": 25.3, "note": "Average price" },
-      { "type": "3 Bedroom Loft", "priceKind": "average", "minPriceM": 26.8, "maxPriceM": 26.8, "note": "Average price" }
+      { "type": "1 Bedroom Apartment", "priceKind": "average", "minPriceM": 10.5, "maxPriceM": 10.5, "minSqm": 77, "maxSqm": 77, "note": "Average price and average area · typical floors" },
+      { "type": "2 Bedrooms + Nanny", "priceKind": "average", "minPriceM": 17.0, "maxPriceM": 17.0, "minSqm": 134, "maxSqm": 134, "note": "Average price and average area · typical floors" },
+      { "type": "3 Bedrooms + Nanny", "priceKind": "average", "minPriceM": 22.3, "maxPriceM": 22.3, "minSqm": 177, "maxSqm": 177, "note": "Average price and average area · typical floors" },
+      { "type": "3 Bedroom Loft", "priceKind": "average", "minPriceM": 26.8, "maxPriceM": 26.8, "minSqm": 222, "maxSqm": 222, "note": "Average price and average area · double height, 3rd and 4th floors" },
+      { "type": "3 Bedroom Duplex", "priceKind": "average", "minPriceM": 25.3, "maxPriceM": 25.3, "minSqm": 213, "maxSqm": 213, "note": "Average price and average area · ground floor and 3rd and 4th floors" }
     ]
   },
   // Park Sight (IL Cazar, New Capital) — Sayed's own figures, given 7 Dec 2026.

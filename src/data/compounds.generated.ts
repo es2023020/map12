@@ -14,7 +14,7 @@ export const compoundsGenerated: Compound[] = [
     "locationPrecision": "approximate",
     "locationNote": "Mada City, Mostakbal City - district-level pin, not the plot",
     "priceFrom": 9.88,
-    "deliveryYear": 0,
+    "deliveryYear": 2030,
     "status": "Off-Plan",
     "beachfront": false,
     "types": ["Apartment", "Loft", "Duplex", "Townhouse", "Twin House", "Standalone Villa"],
@@ -27,7 +27,9 @@ export const compoundsGenerated: Compound[] = [
       "Edible gardens",
       "Forest trails",
       "Flowing waterways",
-      "Meditative gardens"
+      "Meditative gardens",
+      "Private storage in every unit",
+      "Six residential buildings, double-loaded design"
     ],
     "hero": "/projects/eastvale/1.jpg",
     "gallery": [
@@ -41,11 +43,14 @@ export const compoundsGenerated: Compound[] = [
     ],
     "blurb": "Eastvale is SODIC's wellness community in Mada City, East Cairo, built around flowing waterways, edible gardens and forest trails. Its Wellness Boulevard brings together Club S, a private sports club, a business park and a retail village.",
     "paymentPlan": "2.5% down payment, 10 years equal instalments (EGP 250,000 EOI)",
+    "areaSize": "6 residential buildings",
+    "unitSizes": "77–222 m²",
     "type": "Residential",
     "highlights": [
       "SODIC wellness community in Mada City, East Cairo",
       "Wellness Boulevard with Club S private sports club",
       "Apartments, lofts, duplexes, townhouses, twin villas and villas",
+      "Six buildings, double-loaded, private storage in every unit",
       "2.5% down payment over 10 years"
     ],
     "masterPlanUrl": "/Masterplans/eastvale.jpg"

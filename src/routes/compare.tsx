@@ -102,7 +102,29 @@ function scopeRowFor(slug: string, token: string): UnitBreakdown | null {
     ? { kind: "unit" as const, key: token.slice(2) }
     : { kind: "cluster" as const, key: token.slice(2) };
   const units = unitsInScope(slug, choice);
-  if (!units.length) return null;
+  if (!units.length) {
+    // A phase that is priced by unit type has no individual units; its own rows still
+    // describe the phase, so they are summarised instead of the link being dropped.
+    if (choice.kind !== "cluster") return null;
+    const rows = (availabilityBySlug(slug)?.breakdown ?? []).filter((b) => b.cluster === choice.key);
+    const priced = rows.filter((b) => b.minPriceM > 0);
+    if (!priced.length) return null;
+    const areas = rows.flatMap((b) => [b.minSqm, b.maxSqm]).filter((a) => a > 0);
+    const types = [...new Set(rows.map((b) => b.type).filter(Boolean))];
+    return {
+      type: types.slice(0, 3).join(", ") + (types.length > 3 ? ` +${types.length - 3} more` : ""),
+      available: 0,
+      minSqm: areas.length ? Math.min(...areas) : 0,
+      maxSqm: areas.length ? Math.max(...areas) : 0,
+      minPriceM: Math.min(...priced.map((b) => b.minPriceM)),
+      maxPriceM: Math.max(...priced.map((b) => b.maxPriceM)),
+      cluster: choice.key,
+      deliveryNote: rows.find((b) => b.deliveryNote)?.deliveryNote,
+      paymentPlan: rows.find((b) => b.paymentPlan)?.paymentPlan,
+      typeLevel: true,
+      units: [],
+    };
+  }
   const prices = units.map((u) => u.priceEGP);
   const areas = units.map((u) => u.areaSqm).filter((a) => a > 0);
   const cheapest = [...units].sort((a, b) => a.priceEGP - b.priceEGP)[0];
@@ -364,10 +386,14 @@ export function ComparePage() {
           ? (avail?.breakdown[typeIdx] ?? null)
           : scopeRowFor(slot.slug, scopeToken);
 
-      const isRtm =
-        comp?.status === "RTM" ||
-        comp?.deliveryYear === 2026 ||
-        bd?.deliveryNote?.toLowerCase().includes("ready");
+      // A row that states its own delivery decides readiness too: The Lakes delivers in
+      // 2030 even though the project record it sits inside is marked ready.
+      const rowYear = bd?.deliveryNote?.match(/\b(202[6-9]|203[0-5])\b/)?.[1];
+      const isRtm = rowYear
+        ? Number(rowYear) <= 2026
+        : comp?.status === "RTM" ||
+          comp?.deliveryYear === 2026 ||
+          bd?.deliveryNote?.toLowerCase().includes("ready");
 
       // The unit's own price when a unit row is selected, the project's entry price otherwise.
       const priceEgpM = bd ? bd.minPriceM : comp?.priceFrom ?? 0;
@@ -423,7 +449,13 @@ export function ComparePage() {
       const pricePerSqmFromScope =
         areaSqmVal > 0 && priceEgpExact > 0 ? Math.round(priceEgpExact / areaSqmVal) : 0;
 
-      const delivery = formatDeliveryStatus(bd?.deliveryNote, comp?.deliveryYear, comp?.status).label;
+      // A row that states its own delivery wins over the project's year: The Lakes inside
+      // SODIC East delivers in 2030 while the project record still carries an older year.
+      const delivery = formatDeliveryStatus(
+        bd?.deliveryNote,
+        bd?.deliveryNote ? undefined : comp?.deliveryYear,
+        bd?.deliveryNote ? undefined : comp?.status,
+      ).label;
 
       // Built-up area is the size of a home. The project's land size is a different
       // fact and used to be shown in this row ("128 Feddans" is not a BUA), so it now
@@ -1060,6 +1092,17 @@ export function ComparePage() {
               const comp = compoundBySlug(slot.slug);
               const avail = availabilityBySlug(slot.slug);
               const opts = availabilityReady ? scopeOptions(slot.slug) : { clusters: [], types: [], units: [] };
+              // Phases can be priced by unit type only (The Lakes inside SODIC East), so the
+              // phase list comes from every breakdown row, not just from real units.
+              const slotAvail = availabilityBySlug(slot.slug);
+              const clusterNames = [
+                ...new Set([
+                  ...opts.clusters,
+                  ...((slotAvail?.breakdown ?? [])
+                    .map((b) => b.cluster)
+                    .filter((c): c is string => !!c)),
+                ]),
+              ].sort();
               const isSearchOpen = activeSearchSlotId === slot.id;
 
               return (
@@ -1156,13 +1199,17 @@ export function ComparePage() {
                         className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-semibold text-foreground focus:outline-none focus:border-accent cursor-pointer"
                       >
                         <option value="all">Whole project</option>
-                        {opts.clusters.length > 0 && (
+                        {clusterNames.length > 0 && (
                           <optgroup label="Phase / cluster">
-                            {opts.clusters.map((cluster) => (
-                              <option key={cluster} value={`c:${cluster}`}>
-                                {cluster} ({opts.units.filter((u) => u.cluster === cluster).length} units)
-                              </option>
-                            ))}
+                            {clusterNames.map((cluster) => {
+                              const real = opts.units.filter((u) => u.cluster === cluster).length;
+                              const rows = (slotAvail?.breakdown ?? []).filter((b) => b.cluster === cluster).length;
+                              return (
+                                <option key={cluster} value={`c:${cluster}`}>
+                                  {cluster} ({real > 0 ? `${real} units` : `${rows} unit types`})
+                                </option>
+                              );
+                            })}
                           </optgroup>
                         )}
                         {avail.breakdown.length > 0 && (
