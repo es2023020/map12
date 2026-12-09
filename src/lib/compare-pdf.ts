@@ -35,6 +35,8 @@ export interface ComparePdfOptions {
   generatedAt?: Date;
   currency?: string;
   fileName?: string;
+  /** Said in the document itself when the plans are not like-for-like. */
+  planNote?: string | null;
 }
 
 // Brand palette (deep navy + turquoise accent + warm sand), matching the site.
@@ -311,6 +313,23 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
       }
     });
     y += h;
+  }
+
+  if (opts.planNote) {
+    const note = doc.splitTextToSize(opts.planNote, contentW - 14);
+    const noteH = note.length * 9 + 12;
+    ensure(noteH + 8);
+    y += 8;
+    doc.setFillColor(253, 246, 231);
+    doc.rect(margin, y, contentW, noteH, "F");
+    doc.setDrawColor(226, 190, 120);
+    doc.setLineWidth(0.6);
+    doc.rect(margin, y, contentW, noteH, "S");
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.6);
+    doc.setTextColor(...INK);
+    doc.text(note, margin + 7, y + 11);
+    y += noteH;
   }
 
   ensure(46);

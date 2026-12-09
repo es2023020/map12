@@ -7,7 +7,7 @@ import { buyableUnits, cheapestBuyableUnitWithArea } from "@/data/starting-price
 import { compoundBySlug } from "@/data/compounds";
 import { comparePlanFor } from "@/lib/compare-plan";
 import { pricePerSqmCard, scopeLabel, unitsInScope, type CompareScopeChoice } from "@/lib/compare-scope";
-import { perSqmCardLines, planCardLines, scopeNote } from "@/lib/compare-report";
+import { perSqmCardLines, planBasisNote, planCardLines, scopeNote } from "@/lib/compare-report";
 import { compareChatSummary } from "@/lib/compare-selection";
 import { formatExactPrice } from "@/lib/currency";
 import { planNumbers } from "@/lib/plan-math";
@@ -163,5 +163,33 @@ describe("scope", () => {
     // A single unit is priced on itself, not on the project's entry price.
     expect(unit.plan!.basis).not.toBe(whole.plan!.basis);
     expect(unit.plan!.basis).toBe(buyableUnits("ogami").find((u) => u.id === ogamiUnit)!.priceEGP);
+  });
+});
+
+describe("not like-for-like plans", () => {
+  it("says so when the two sides are computed on different unit sizes", () => {
+    const phase = side("ogami", { kind: "cluster", key: ogamiCluster });
+    const whole = side("badya", { kind: "project", key: "" });
+    const note = planBasisNote([phase.plan!.basisArea, whole.plan!.basisArea]);
+    expect(note).toBe(
+      `These plans are computed on different unit sizes (${Math.round(
+        Math.min(phase.plan!.basisArea, whole.plan!.basisArea),
+      )} m² to ${Math.round(
+        Math.max(phase.plan!.basisArea, whole.plan!.basisArea),
+      )} m²), so the monthly instalments are not like-for-like.`,
+    );
+  });
+
+  it("stays quiet when the sizes match, or are within 5%", () => {
+    expect(planBasisNote([100, 100])).toBeNull();
+    expect(planBasisNote([100, 104])).toBeNull();
+    expect(planBasisNote([100])).toBeNull();
+    expect(planBasisNote([0, 0])).toBeNull();
+  });
+
+  it("the page and the PDF get the same sentence from one function", () => {
+    const areas = [63, 58];
+    expect(planBasisNote(areas)).toContain("58 m² to 63 m²");
+    expect(planBasisNote(areas)).toContain("not like-for-like");
   });
 });

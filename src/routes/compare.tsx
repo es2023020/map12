@@ -22,7 +22,7 @@ import {
 import { buyableUnits, cheapestBuyableUnitWithArea } from "@/data/starting-price";
 import { pricePerSqmCard, scopeOptions, unitsInScope } from "@/lib/compare-scope";
 import { comparePlanFor } from "@/lib/compare-plan";
-import { perSqmCardLines, planCardLines, scopeNote } from "@/lib/compare-report";
+import { perSqmCardLines, planBasisNote, planCardLines, scopeNote } from "@/lib/compare-report";
 import { useStore } from "@/lib/store";
 import { formatDeliveryStatus } from "@/lib/delivery";
 import { Button } from "@/components/ui/button";
@@ -881,7 +881,8 @@ export function ComparePage() {
         isDifferent: r.isDifferent,
         values: r.values.map((v) => ({ text: v.text, badge: v.badge, isHighlight: v.isHighlight })),
       }));
-      const fileName = await downloadComparePdf({ projects, rows, currency });
+      const planNote = planBasisNote(validSlots.map((s) => s.specs.planSummary?.basisArea ?? 0));
+      const fileName = await downloadComparePdf({ projects, rows, currency, planNote });
       toast.success(`Comparison PDF saved as ${fileName}`);
     } catch (err) {
       console.error(err);
@@ -1306,21 +1307,11 @@ export function ComparePage() {
                 );
               })}
             </div>
-            {(() => {
-              const areas = validSlots
-                .map((s) => s.specs.planSummary?.basisArea ?? 0)
-                .filter((a) => a > 0);
-              if (areas.length < 2) return null;
-              const lo = Math.min(...areas);
-              const hi = Math.max(...areas);
-              if (hi - lo <= Math.max(1, lo * 0.05)) return null;
-              return (
-                <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[11px] text-foreground">
-                  These plans are computed on different unit sizes ({Math.round(lo)} m² to{" "}
-                  {Math.round(hi)} m²), so the monthly instalments are not like-for-like.
-                </p>
-              );
-            })()}
+            {planBasisNote(validSlots.map((s) => s.specs.planSummary?.basisArea ?? 0)) && (
+              <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[11px] text-foreground">
+                {planBasisNote(validSlots.map((s) => s.specs.planSummary?.basisArea ?? 0))}
+              </p>
+            )}
           </div>
         )}
 

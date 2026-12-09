@@ -64,3 +64,17 @@ export function scopeNote(scopeLabel: string): string {
     ? ""
     : scopeLabel;
 }
+
+/** The page and the PDF say the same thing when the plans are not like-for-like:
+ *  monthly instalments computed on units of different sizes cannot be compared
+ *  directly. Silent when the sizes are the same, or within 5% of each other. */
+export function planBasisNote(areas: number[]): string | null {
+  const positive = areas.filter((a) => a > 0);
+  if (positive.length < 2) return null;
+  const lo = Math.min(...positive);
+  const hi = Math.max(...positive);
+  if (hi - lo <= Math.max(1, lo * 0.05)) return null;
+  return `These plans are computed on different unit sizes (${Math.round(lo)} m² to ${Math.round(
+    hi,
+  )} m²), so the monthly instalments are not like-for-like.`;
+}
