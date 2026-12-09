@@ -12,6 +12,10 @@ export interface ComparePlanSummary {
   years: number;
   months: number;
   monthly: number;
+  /** Set when the plan's instalments grow: the yearly increase, in percent. */
+  monthlyRisingPct?: number;
+  /** Set when the plan has a schedule: what the schedule collects, in EGP. */
+  scheduleTotal?: number;
   total: number;
   basis: number;
   basisArea: number;
@@ -63,6 +67,7 @@ export function summarizePlan(
     cashDiscountPct: plan.cashDiscountPct,
     scheduleSpec: plan.scheduleSpec,
   });
+  const schedule = money.schedule;
   return {
     label: readableLabel(plan),
     downPayment: money.downPayment,
@@ -70,6 +75,9 @@ export function summarizePlan(
     years: plan.years,
     months: money.months,
     monthly: money.monthly,
+    ...(schedule && plan.scheduleSpec
+      ? { monthlyRisingPct: plan.scheduleSpec.monthlyGrowthPct, scheduleTotal: schedule.total }
+      : {}),
     total:
       money.downPayment + money.month3 + money.month6 + money.delivery + money.remaining,
     basis: opts.basisEgp,

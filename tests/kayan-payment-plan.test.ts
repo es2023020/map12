@@ -3,6 +3,7 @@ import { compoundBySlug } from "../src/data/compounds";
 import { typePricingBySlug } from "../src/data/type-pricing.generated";
 import { planNumbers } from "../src/lib/plan-math";
 import { defaultPlan, plansForProject } from "../src/data/payment-plans";
+import { comparisonPlan, summarizePlan } from "../src/lib/compare-plan";
 
 /**
  * Kayan City's plan is not flat: 10% down over three months, a monthly instalment that
@@ -151,5 +152,45 @@ describe("the project's plan list", () => {
       scheduleSpec: defaultPlan(plans).scheduleSpec,
     });
     expect(card.monthly).toBe(17_000);
+  });
+});
+
+describe("the comparison shows the plan's own terms", () => {
+  test("Kayan City's monthly figure in a comparison is year 1 of the schedule, and it says it rises", () => {
+    const comp = compoundBySlug("kayan-city") as never;
+    const summary = summarizePlan(comparisonPlan(comp), {
+      basisEgp: 6_900_000,
+      basisArea: 133,
+      basisLabel: "the project's starting price",
+    })!;
+    expect(summary.monthly).toBe(17_000);
+    expect(summary.monthlyRisingPct).toBe(10);
+    expect(summary.scheduleTotal).toBe(6_210_000);
+    expect(summary.total).toBe(6_900_000);
+  });
+
+  test("a flat plan still reports no rising figure", () => {
+    const comp = compoundBySlug("eastvale") as never;
+    const summary = summarizePlan(comparisonPlan(comp), {
+      basisEgp: 9_880_000,
+      basisArea: 77,
+      basisLabel: "the project's starting price",
+    })!;
+    expect(summary.monthlyRisingPct).toBeUndefined();
+    expect(summary.scheduleTotal).toBeUndefined();
+  });
+});
+
+describe("delivery status after the correction", () => {
+  test("Marsa Baghush is off-plan with delivery 2027, not ready to move", () => {
+    const c = compoundBySlug("marsa-baghush") as { status: string; deliveryYear: number };
+    expect(c.status).toBe("Off-Plan");
+    expect(c.deliveryYear).toBe(2027);
+  });
+
+  test("Koun is off-plan with the last phase in 2029, not ready to move", () => {
+    const c = compoundBySlug("koun") as { status: string; deliveryYear: number };
+    expect(c.status).toBe("Off-Plan");
+    expect(c.deliveryYear).toBe(2029);
   });
 });

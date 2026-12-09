@@ -2153,8 +2153,9 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     beachfront: true,
     type: "Resort",
     priceFrom: 5,
-    deliveryYear: 2027,
-    status: "RTM",
+    // Phased: 3-bedrooms handed over Dec 2026, the rest 2028-2029 (enwankeg, read 9 Dec 2026).
+    deliveryYear: 2029,
+    status: "Off-Plan",
     blurb:
       "Koun by Mabany Edris is a 106-acre coastal resort in Ras El Hekma (km 201) with 15% footprint, 100% lagoon/sea-facing units, boutique hotel, and full finishing.",
     paymentPlan:

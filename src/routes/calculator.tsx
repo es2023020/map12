@@ -1522,13 +1522,25 @@ function CalculatorPage() {
                           <td className="py-2 pl-2 text-primary">Year {row.year}</td>
                           <td className="py-2 text-right">{fmtEGP(row.monthly)}</td>
                           <td className="py-2 text-right text-muted-foreground">{row.monthlyCount}</td>
-                          <td className="py-2 text-right">{fmtEGP(row.annualBulk)}</td>
+                          <td className="py-2 text-right">
+                            {fmtEGP(row.annualBulk)}
+                            {row.closingAdjustment !== undefined && (
+                              <span className="ml-1 text-[10px] font-bold text-accent" title="This payment balances the schedule">
+                                †
+                              </span>
+                            )}
+                          </td>
                           <td className="py-2 text-right font-semibold">{fmtEGP(row.yearTotal)}</td>
                           <td className="py-2 pr-2 text-right text-muted-foreground">{fmtEGP(row.runningTotal)}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
+                  <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
+                    † The last annual payment is set to balance the schedule to the price less the down
+                    payment, so it differs from the amount the annual bulk holds at. The schedule is
+                    modelled from the plan as given, not the developer's published sheet.
+                  </p>
                 </div>
               </div>
             )}

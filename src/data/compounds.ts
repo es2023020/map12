@@ -133,7 +133,8 @@ const sahelRaw: SahelInput[] = [
   ["Ogami", 205, "ras-el-hekma", "SODIC", 18.8, 2029, true],
   ["La Vista Ras El Hekma", 204, "ras-el-hekma", "La Vista Developments", 11, 2027, true],
   ["Caesar Sodic", 202, "ras-el-hekma", "SODIC", 50.3, 2027, true],
-  ["Koun", 202, "ras-el-hekma", "Mabany Edris", 6, 2027, true],
+  // Koun is phased: 3-bedrooms handed over Dec 2026, the rest 2028-2029 (enwankeg, 9 Dec 2026).
+  ["Koun", 202, "ras-el-hekma", "Mabany Edris", 6, 2029, true],
   ["Caesar Bay", 201, "ras-el-hekma", "Mediterranean Tourism Investment Company", 37, 2026, true],
   ["Lyv", 200, "ras-el-hekma", "Cred", 13, 2027, true],
   ["Mountain View Ras El Hekma", 200, "ras-el-hekma", "Mountain View", 16, 2028, true],

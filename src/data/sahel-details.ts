@@ -83,8 +83,10 @@ export const sahelDetails: Record<string, SahelDetail> = {
     areaSize: "338 feddan",
     unitSizes: "115–400+ m²",
     priceFrom: 13.5,
+    // Delivery Q4 2027 per the developer's own listing (westcapital, updated 29 Nov 2026);
+    // a few resale units are already handed over, which is not the project being ready.
     deliveryYear: 2027,
-    status: "RTM",
+    status: "Off-Plan",
     paymentPlan: "5%–10% down payment, remaining balance spread over 7 to 9 years interest-free",
     blurb:
       "Marsa Baghush by Shehab Mazhar (SQM Developments) is a boutique 338-feddan community in Sidi Heneish, designed with tiered elevations to ensure panoramic sea views from every residence.",
@@ -110,8 +112,11 @@ export const sahelDetails: Record<string, SahelDetail> = {
     blurb:
       "Koun by Mabany Edris is a 106-acre coastal resort in Ras El Hekma (km 201) with 15% footprint, 100% lagoon/sea-facing units, boutique hotel, and full finishing.",
     priceFrom: 5,
-    deliveryYear: 2027,
-    status: "RTM",
+    // Phased: the 3-bedroom units were handed over in Dec 2026, the rest run to 2028-2029
+    // (enwankeg, read 9 Dec 2026; ahlanhomes states handover 2029). Not ready to move as a
+    // project, so it is not flagged RTM.
+    deliveryYear: 2029,
+    status: "Off-Plan",
     paymentPlan:
       "0%–5% down payment (or 10%), remaining balance spread over 8 to 12 years interest-free",
     highlights: [

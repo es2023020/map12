@@ -10,6 +10,7 @@ import {
   encodeSelection,
 } from "@/lib/compare-selection";
 import { downloadComparePdf } from "@/lib/compare-pdf";
+import { copyText } from "@/lib/copy-text";
 import { SoldOutBadge } from "@/components/PriceGuideSection";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useEffect } from "react";
@@ -841,6 +842,11 @@ export function ComparePage() {
   // reads as a comparison in a chat instead of a bare link.
   const handleShareLink = async () => {
     if (typeof window === "undefined") return;
+    if (validSlots.length === 0) {
+      // A share with nothing in it copies a link that opens an empty comparison.
+      toast.error("Pick at least one project, then share");
+      return;
+    }
     const selection = validSlots.map((s) => ({
       slug: s.comp?.slug ?? "",
       scope: s.slot.selectedTypeIdx,
@@ -854,20 +860,27 @@ export function ComparePage() {
       })),
     );
     const payload = summary ? `${summary}\n${url}` : url;
-    try {
-      await navigator.clipboard.writeText(payload);
-      setCopiedLink(true);
-      toast.success("Comparison link copied to clipboard!");
-      setTimeout(() => setCopiedLink(false), 2500);
-    } catch {
-      toast.error("Could not copy. The address bar holds the same link.");
+    const outcome = await copyText(payload, {
+      clipboard: typeof navigator !== "undefined" ? navigator.clipboard : null,
+      execCommandCopy,
+    });
+    if (outcome === "manual") {
+      setManualCopy({ title: "Copy the comparison link", text: payload });
+      return;
     }
+    setCopiedLink(true);
+    toast.success("Comparison link copied to clipboard!");
+    setTimeout(() => setCopiedLink(false), 2500);
   };
 
   // A short summary a broker can paste into a chat. Built from the same figures the
   // matrix and the PDF show, and ending in the link that reproduces the comparison.
   const handleChatSummary = async () => {
-    if (typeof window === "undefined" || validSlots.length === 0) return;
+    if (typeof window === "undefined") return;
+    if (validSlots.length === 0) {
+      toast.error("Pick at least one project, then build a summary");
+      return;
+    }
     const selection = validSlots.map((s) => ({
       slug: s.comp?.slug ?? "",
       scope: s.slot.selectedTypeIdx,
@@ -887,7 +900,11 @@ export function ComparePage() {
         perSqm: perSqmCardLines(s.specs.sqmCard, (v) => formatExactPrice(v, currency))?.figure ?? "",
         monthly:
           s.specs.planSummary && !s.specs.planSummary.cash
-            ? `${formatExactPrice(s.specs.planSummary.monthly, currency)}/month`
+            ? `${formatExactPrice(s.specs.planSummary.monthly, currency)}/month${
+                s.specs.planSummary.monthlyRisingPct
+                  ? ` then +${s.specs.planSummary.monthlyRisingPct}% a year`
+                  : ""
+              }`
             : "",
         // A broker who pastes "Ogami" while meaning one parcel of it is the failure this
         // line prevents: a narrowed side says what it is.
@@ -895,15 +912,38 @@ export function ComparePage() {
       })),
       url,
     );
-    try {
-      await navigator.clipboard.writeText(text);
-      toast.success("Chat summary copied, ready to paste");
-    } catch {
-      toast.error("Could not copy the summary");
+    const outcome = await copyText(text, {
+      clipboard: typeof navigator !== "undefined" ? navigator.clipboard : null,
+      execCommandCopy,
+    });
+    if (outcome === "manual") {
+      setManualCopy({ title: "Copy the chat summary", text });
+      return;
     }
+    toast.success("Chat summary copied, ready to paste");
   };
 
   const [pdfBusy, setPdfBusy] = useState(false);
+  // Shown when the browser refuses both copy paths, so the link is still obtainable.
+  const [manualCopy, setManualCopy] = useState<{ title: string; text: string } | null>(null);
+
+  const execCommandCopy = (text: string) => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  };
 
   const handleDownloadPdf = async () => {
     if (typeof window === "undefined" || validSlots.length === 0 || pdfBusy) return;
@@ -1345,7 +1385,11 @@ export function ComparePage() {
                       </div>
                       <div className="flex justify-between gap-3">
                         <dt className="text-muted-foreground">
-                          {plan.cash ? "Total" : "Monthly instalment"}
+                          {plan.cash
+                            ? "Total"
+                            : plan.monthlyRisingPct
+                              ? `Monthly instalment (+${plan.monthlyRisingPct}% a year)`
+                              : "Monthly instalment"}
                         </dt>
                         <dd className="font-semibold text-foreground">
                           {plan.cash
@@ -1531,6 +1575,36 @@ export function ComparePage() {
         </div>
 
       </div>
+
+      {manualCopy && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-5 shadow-xl">
+            <div className="font-display text-lg font-bold text-foreground">{manualCopy.title}</div>
+            <p className="mt-1 text-xs text-muted-foreground">
+              This browser would not copy for us. The text below is selected: copy it with
+              Ctrl+C (Cmd+C on a Mac).
+            </p>
+            <textarea
+              readOnly
+              autoFocus
+              onFocus={(e) => e.currentTarget.select()}
+              value={manualCopy.text}
+              rows={6}
+              className="mt-3 w-full resize-none rounded-xl border border-border bg-secondary/40 p-3 text-xs text-foreground"
+            />
+            <div className="mt-3 flex justify-end gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-full text-xs font-bold cursor-pointer"
+                onClick={() => setManualCopy(null)}
+              >
+                Close
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </Shell>
   );
 }

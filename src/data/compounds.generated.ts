@@ -6347,8 +6347,8 @@ export const compoundsGenerated: Compound[] = [
     "developer": "Mabany Edris",
     "developerSlug": "mabany-edris",
     "priceFrom": 10,
-    "deliveryYear": 2026,
-    "status": "RTM",
+    "deliveryYear": 2029,
+    "status": "Off-Plan",
     "beachfront": true,
     "types": [
       "Apartment",

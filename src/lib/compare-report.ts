@@ -51,7 +51,12 @@ export function planCardLines(
       : [
           { label: "Down payment", value: money(plan.downPayment) },
           { label: "Years", value: String(plan.years) },
-          { label: "Monthly instalment", value: money(plan.monthly) },
+          {
+            label: "Monthly instalment",
+            value: plan.monthlyRisingPct
+              ? `${money(plan.monthly)} then +${plan.monthlyRisingPct}% a year`
+              : money(plan.monthly),
+          },
           { label: "Total paid", value: money(plan.total) },
         ]),
     basis: `Computed on ${money(plan.basis)}${area > 0 ? ` · ${area} m²` : ""} · ${plan.basisLabel}`,

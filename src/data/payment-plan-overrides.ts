@@ -38,7 +38,7 @@ export const paymentPlanOverrides: Record<string, ProjectPaymentPlans> = {
         },
       },
     ],
-    text: "10% down over 3 months (2.5% + 2.5% + 5%), then 9 years: 17,000 monthly rising 10% a year, and a 150,000 annual bulk rising 100,000 a year until it stops. The last annual payment lands the schedule on the price.",
+    text: "10% down over 3 months (2.5% + 2.5% + 5%), then 9 years: 17,000 monthly rising 10% a year, and a 150,000 annual bulk rising 100,000 a year until it stops. The last annual payment lands the schedule on the price. Modelled from the plan as given; confirm the schedule with the developer.",
   },
   "la-vista-city": {
     verifiedAt: "2026-12-08",
