@@ -4465,7 +4465,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
   },
   "makadi-heights": {
-    destination: "ain-sokhna",
+    destination: "red-sea",
     lat: 26.973075,
     lng: 33.895115,
     developer: "Orascom Development",
@@ -5200,8 +5200,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   "joya": {
     name: "Joya",
     destination: "6th-october",
-    lat: 29.965546,
-    lng: 31.772251,
   },
   "montania-park": {
     name: "Montania Park",
