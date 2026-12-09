@@ -1166,22 +1166,62 @@ function CompoundPage() {
                 </div>
               </div>
             </Section>
+          ) : availabilityEntry ? (
+            <Section
+              title={availabilityEntry.typeLevelTotal ? "Unit sheet · type-level" : "Live Availability"}
+            >
+              <AvailabilitySection
+                data={availabilityEntry}
+                projectSlug={c.slug}
+                projectPaymentPlan={c.paymentPlan}
+                onRegisterInterest={(type) => {
+                  setLeadUnit(type);
+                  setInterestModalOpen(true);
+                }}
+              />
+            </Section>
           ) : (
-            availabilityEntry && (
-              <Section
-                title={availabilityEntry.typeLevelTotal ? "Unit sheet · type-level" : "Live Availability"}
-              >
-                <AvailabilitySection
-                  data={availabilityEntry!}
-                  projectSlug={c.slug}
-                  projectPaymentPlan={c.paymentPlan}
-                  onRegisterInterest={(type) => {
-                    setLeadUnit(type);
-                    setInterestModalOpen(true);
-                  }}
-                />
-              </Section>
-            )
+            /* No inventory sheet and no published price guide for this project. Say so plainly
+               and give the visitor a way to ask, rather than leaving the page looking unfinished. */
+            <Section title="Current availability">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
+                <div className="flex flex-wrap items-start justify-between gap-5">
+                  <div className="min-w-0 max-w-xl">
+                    <h3 className="font-display text-base font-semibold text-primary">
+                      Availability on request
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                      {c.developer} does not publish a live unit sheet for {c.name}. We confirm
+                      what is open today, with the current price list and payment plan, when you
+                      ask, so nothing here reads as a stale unit count.
+                    </p>
+                    {(c.types?.length ?? 0) > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {c.types.map((t: string) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-primary"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLeadUnit("");
+                      setInterestModalOpen(true);
+                    }}
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Ask about availability
+                  </button>
+                </div>
+              </div>
+            </Section>
           )}
 
           {getTypePricing(c.slug) &&
