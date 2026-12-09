@@ -92,6 +92,7 @@ const locationStrings: Record<string, string> = {
   "red-sea": "Hurghada, Red Sea Governorate, Egypt",
   "south-sinai": "South Sinai Governorate, Egypt",
   fayoum: "Fayoum, Fayoum Governorate, Egypt",
+  assiut: "Assiut, Assiut Governorate, Egypt",
   sarai: "Sarai, New Cairo East, Cairo Governorate, Egypt",
   alexandria: "Alexandria Governorate, Egypt",
   shorouk: "El Shorouk City, Cairo Governorate, Egypt",

@@ -380,5 +380,19 @@ export const destinationsGenerated: Destination[] = [
     ],
     "zoom": 12,
     "parentSlug": "north-coast"
+  },
+  {
+    "slug": "assiut",
+    "name": "Assiut",
+    "region": "other",
+    "color": "#7C3AED",
+    "city": "Assiut",
+    "blurb": "Upper Egypt's largest city on the Nile, 375 km south of Cairo. Madinet Masr's Zahw is the first master-planned community in West Assiut.",
+    "hero": "/destinations/new-cairo.jpg",
+    "center": [
+      27.1809,
+      31.1837
+    ],
+    "zoom": 11
   }
 ];

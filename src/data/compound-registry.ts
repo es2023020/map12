@@ -5013,7 +5013,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   },
   "zahw-assuit": {
     name: "Zahw Assiut",
-    destination: "new-cairo",
+    destination: "assiut",
     lat: 27.079604,
     lng: 31.065418,
   },
