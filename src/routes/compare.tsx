@@ -452,11 +452,10 @@ export function ComparePage() {
 
       // A row that states its own delivery wins over the project's year: The Lakes inside
       // SODIC East delivers in 2030 while the project record still carries an older year.
-      const delivery = formatDeliveryStatus(
-        bd?.deliveryNote,
-        bd?.deliveryNote ? undefined : comp?.deliveryYear,
-        bd?.deliveryNote ? undefined : comp?.status,
-      ).label;
+      // The row's own words come first and the project's record fills in when the row
+      // says nothing: a ready project must not read as off-plan because a sheet left a
+      // note like "Upon contract".
+      const delivery = formatDeliveryStatus(bd?.deliveryNote, comp?.deliveryYear, comp?.status).label;
 
       // Built-up area is the size of a home. The project's land size is a different
       // fact and used to be shown in this row ("128 Feddans" is not a BUA), so it now

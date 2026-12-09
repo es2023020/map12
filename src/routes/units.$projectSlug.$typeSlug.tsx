@@ -518,7 +518,13 @@ function UnitTypePage() {
                           </td>
                           <td className="px-4 py-3.5 hidden lg:table-cell">
                             {(() => {
-                              const delInfo = formatDeliveryStatus(unit.deliveryNote);
+                              // The unit's own note first, then the project's record, so a
+                              // ready project's units never read as "schedule pending".
+                              const delInfo = formatDeliveryStatus(
+                                unit.deliveryNote,
+                                compound.deliveryYear,
+                                compound.status
+                              );
                               const isRtm = delInfo.category === "rtm" || delInfo.category === "delivered";
                               return (
                                 <span
