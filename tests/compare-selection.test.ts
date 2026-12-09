@@ -85,3 +85,50 @@ describe("compare selection in a URL", () => {
     expect(compareHeadline(["A", "B", "C", "D"]).title).toContain("and 2 more");
   });
 });
+
+import { compareChatSummary } from "../src/lib/compare-selection";
+
+describe("the chat summary", () => {
+  const entries = [
+    {
+      name: "Ogami",
+      developer: "SODIC",
+      destination: "Ras El Hekma",
+      priceText: "from EGP 22,750,000",
+      bua: "63–394 m²",
+      delivery: "2028",
+      payment: "5% down, up to 8 years",
+      perSqm: "EGP 151,616 / m²",
+    },
+    {
+      name: "Marassi",
+      developer: "Emaar Misr",
+      destination: "Sidi Abdel Rahman",
+      priceText: "from EGP 16,000,000",
+      bua: "—",
+      delivery: "Delivered",
+      payment: "Not published",
+      perSqm: "—",
+    },
+  ];
+
+  test("one block per project, the link last, and no dashes", () => {
+    const text = compareChatSummary(entries, "https://x/compare?c=a");
+    expect(text.split("\n\n")).toHaveLength(4);
+    expect(text).toContain("1. Ogami (SODIC · Ras El Hekma)");
+    expect(text).toContain("from EGP 22,750,000 · 63–394 m² · 2028");
+    expect(text).not.toContain("—");
+    expect(text).not.toContain("Not published");
+    expect(text.endsWith("https://x/compare?c=a")).toBe(true);
+  });
+
+  test("stays short enough to paste", () => {
+    const many = Array.from({ length: 10 }, () => entries[0]);
+    const text = compareChatSummary(many, "https://x/compare?c=a");
+    expect(text.length).toBeLessThan(2000);
+  });
+
+  test("an empty comparison is just the link", () => {
+    expect(compareChatSummary([], "https://x")).toBe("https://x");
+  });
+});

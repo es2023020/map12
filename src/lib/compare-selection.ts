@@ -105,3 +105,30 @@ export function compareHeadline(names: string[]): { title: string; description: 
     description: `${clean.join(", ")} compared side by side: unit sizes, starting prices, delivery dates and payment plans.`,
   };
 }
+
+export interface ChatSummaryEntry {
+  name: string;
+  developer: string;
+  destination: string;
+  priceText: string;
+  bua: string;
+  delivery: string;
+  payment: string;
+  perSqm: string;
+}
+
+/**
+ * A short summary a broker can paste into a WhatsApp chat: one block per project with
+ * the same figures the matrix and the PDF show, and the link that reproduces it.
+ */
+export function compareChatSummary(entries: ChatSummaryEntry[], url: string): string {
+  if (!entries.length) return url;
+  const lines = entries.map((e, i) => {
+    const where = [e.developer, e.destination].filter(Boolean).join(" · ");
+    const facts = [e.priceText, e.bua, e.delivery, e.payment, e.perSqm]
+      .filter((f) => f && f !== "—" && f !== "Not published")
+      .join(" · ");
+    return `${i + 1}. ${e.name}${where ? ` (${where})` : ""}\n${facts}`;
+  });
+  return ["Property Atlas comparison", ...lines, url].join("\n\n");
+}

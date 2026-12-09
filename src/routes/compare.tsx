@@ -3,6 +3,7 @@ import { formatExactPrice } from "@/lib/currency";
 import { BASE_SITE_URL } from "@/lib/seo";
 import {
   buildCompareUrl,
+  compareChatSummary,
   compareHeadline,
   compareShareSummary,
   decodeSelection,
@@ -44,6 +45,7 @@ import {
   ExternalLink,
   ArrowRight,
   Filter,
+  MessageCircle,
 } from "lucide-react";
 
 const CURRENCY_CODES = ["EGP", "USD", "SAR", "AED"] as const;
@@ -737,6 +739,41 @@ export function ComparePage() {
     }
   };
 
+  // A short summary a broker can paste into a chat. Built from the same figures the
+  // matrix and the PDF show, and ending in the link that reproduces the comparison.
+  const handleChatSummary = async () => {
+    if (typeof window === "undefined" || validSlots.length === 0) return;
+    const selection = validSlots.map((s) => ({
+      slug: s.comp?.slug ?? "",
+      scope: s.slot.selectedTypeIdx,
+    }));
+    const url = buildCompareUrl(window.location.origin, selection, { currency });
+    const text = compareChatSummary(
+      validSlots.map((s) => ({
+        name: s.comp?.name ?? "",
+        developer: s.comp?.developer ?? "",
+        destination: (s.comp?.destination ?? "")
+          .replace(/-/g, " ")
+          .replace(/\b[a-z]/g, (ch) => ch.toUpperCase()),
+        priceText: `from ${formatExactPrice(s.specs.priceEgpExact, currency)}`,
+        bua: s.specs.areaDisplay ?? "",
+        delivery: s.specs.delivery,
+        payment: s.specs.paymentPlanDisplay,
+        perSqm:
+          s.specs.pricePerSqmEgp > 0
+            ? `${formatExactPrice(s.specs.pricePerSqmEgp, currency)} / m²`
+            : "",
+      })),
+      url,
+    );
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Chat summary copied, ready to paste");
+    } catch {
+      toast.error("Could not copy the summary");
+    }
+  };
+
   const [pdfBusy, setPdfBusy] = useState(false);
 
   const handleDownloadPdf = async () => {
@@ -805,6 +842,16 @@ export function ComparePage() {
               >
                 {copiedLink ? <Check className="h-3.5 w-3.5 text-accent mr-1.5" /> : <Share2 className="h-3.5 w-3.5 mr-1.5 text-accent" />}
                 {copiedLink ? "Link Copied" : "Share Comparison"}
+              </Button>
+
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleChatSummary}
+                className="rounded-full border-white/20 bg-white/5 text-white hover:bg-white/15 hover:text-white backdrop-blur-md text-xs font-semibold h-9.5 px-4 cursor-pointer transition-all"
+              >
+                <MessageCircle className="h-3.5 w-3.5 mr-1.5 text-accent" />
+                Chat Summary
               </Button>
 
               <Button
