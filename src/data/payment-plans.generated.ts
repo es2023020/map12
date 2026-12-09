@@ -3,6 +3,20 @@
 import type { ProjectPaymentPlans } from "./payment-plans";
 
 export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
+  "eastvale": {
+    "verifiedAt": "2026-12-09",
+    "plans": [
+      {
+        "id": "eastvale-1",
+        "label": "2.5% down · 10 years equal installments",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 2.5,
+        "years": 10,
+        "installmentType": "Equal"
+      }
+    ]
+  },
   // Park Sight (IL Cazar) — plans as given by Sayed on 7 Dec 2026. The down payment is not
   // part of those figures, so it is left out rather than invented; per-plan prices live in
   // type-pricing.generated.ts under the same plan ids.

@@ -23,6 +23,8 @@ export function PriceGuideSection({ slug }: { slug: string }) {
   const data = getTypePricing(slug);
   if (!data) return null;
   const plans = data.pricePlans ?? [];
+  // Averages must not read as starting prices: the header and each row say which it is.
+  const hasAverage = data.rows.some((r) => r.priceKind === "average");
   const facts = [
     data.delivery && ["Delivery", data.delivery],
     data.finishing && ["Finishing", data.finishing],
@@ -60,7 +62,9 @@ export function PriceGuideSection({ slug }: { slug: string }) {
                   </th>
                 ))
               ) : (
-                <th className="py-2 pr-3 font-semibold">Starting price</th>
+                <th className="py-2 pr-3 font-semibold">
+                  {hasAverage ? "Price" : "Starting price"}
+                </th>
               )}
               <th className="py-2 font-semibold">Details</th>
             </tr>
@@ -101,7 +105,14 @@ export function PriceGuideSection({ slug }: { slug: string }) {
                       {r.soldOut ? (
                         <span className="rounded-full bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">Sold out</span>
                       ) : (
-                        price(r.minPriceM, r.maxPriceM, currency)
+                        <>
+                          {price(r.minPriceM, r.maxPriceM, currency)}
+                          {r.priceKind === "average" && (
+                            <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+                              avg
+                            </span>
+                          )}
+                        </>
                       )}
                     </td>
                   )}

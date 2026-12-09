@@ -27,6 +27,24 @@ export type CompoundRegistryEntry = {
 };
 
 export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
+  eastvale: {
+    name: "Eastvale",
+    destination: "mostakbal-city",
+    developer: "SODIC",
+    city: "Mada City, Mostakbal City, East Cairo, Egypt",
+    priceFrom: 9.88,
+    status: "Off-Plan",
+    type: "Residential",
+    blurb:
+      "Eastvale is SODIC's wellness community in Mada City, East Cairo, built around flowing waterways, edible gardens and forest trails, with a Wellness Boulevard, the Club S private sports club, a business park and a retail village.",
+    paymentPlan: "2.5% down payment, 10 years equal instalments (EGP 250,000 EOI)",
+    types: ["Apartment", "Loft", "Duplex", "Townhouse", "Twin House", "Standalone Villa"],
+    highlights: [
+      "SODIC wellness community in Mada City, East Cairo",
+      "Wellness Boulevard with Club S private sports club",
+      "2.5% down payment over 10 years",
+    ],
+  },
   bluetree: {
     name: "Bluetree New Cairo",
     destination: "new-cairo",

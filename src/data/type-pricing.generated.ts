@@ -2,6 +2,8 @@
 // Unit types, not individual units: these rows are NOT availability and must not be shown as unit counts.
 export interface TypePriceRow {
   type: string;
+  /** "average" when the figure is an average price across available units, not a starting price. */
+  priceKind?: "average" | "starting";
   minSqm?: number;
   maxSqm?: number;
   minPriceM?: number;
@@ -39,6 +41,21 @@ export interface TypePricing {
 }
 
 export const typePricingBySlug: Record<string, TypePricing> = {
+  // Eastvale (SODIC, Mada City) - Sayed's figures, 9 Dec 2026.
+  // These are AVERAGE prices per unit type, not starting prices, and are labelled as such.
+  // Per-type areas and delivery dates are not published by SODIC, so they are left out.
+  "eastvale": {
+    "slug": "eastvale",
+    "plan": "2.5% down payment, 10 years equal instalments (EGP 250,000 EOI)",
+    "note": "Average price per unit type across the available units, as supplied 9 Dec 2026. These are averages, not starting prices.",
+    "rows": [
+      { "type": "1 Bedroom Apartment", "priceKind": "average", "minPriceM": 10.5, "maxPriceM": 10.5, "note": "Average price" },
+      { "type": "2 Bedrooms + Nanny", "priceKind": "average", "minPriceM": 17.0, "maxPriceM": 17.0, "note": "Average price" },
+      { "type": "3 Bedrooms + Nanny", "priceKind": "average", "minPriceM": 22.3, "maxPriceM": 22.3, "note": "Average price" },
+      { "type": "3 Bedroom Duplex", "priceKind": "average", "minPriceM": 25.3, "maxPriceM": 25.3, "note": "Average price" },
+      { "type": "3 Bedroom Loft", "priceKind": "average", "minPriceM": 26.8, "maxPriceM": 26.8, "note": "Average price" }
+    ]
+  },
   // Park Sight (IL Cazar, New Capital) — Sayed's own figures, given 7 Dec 2026.
   // Row minPriceM is the lowest plan price for that unit type (used as the project's "starting from");
   // every plan's price is kept in planPrices.

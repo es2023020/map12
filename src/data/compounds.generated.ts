@@ -3,6 +3,54 @@ import type { Compound } from "./compounds";
 
 export const compoundsGenerated: Compound[] = [
   {
+    "slug": "eastvale",
+    "name": "Eastvale",
+    "developer": "SODIC",
+    "developerSlug": "sodic",
+    "destination": "mostakbal-city",
+    "city": "Mada City, Mostakbal City, East Cairo, Egypt",
+    "lat": 30.075,
+    "lng": 31.66,
+    "locationPrecision": "approximate",
+    "locationNote": "Mada City, Mostakbal City - district-level pin, not the plot",
+    "priceFrom": 9.88,
+    "deliveryYear": 0,
+    "status": "Off-Plan",
+    "beachfront": false,
+    "types": ["Apartment", "Loft", "Duplex", "Townhouse", "Twin House", "Standalone Villa"],
+    "amenities": [
+      "Wellness Boulevard",
+      "Club S private sports club",
+      "Business Park",
+      "Garden Trails",
+      "Retail Village",
+      "Edible gardens",
+      "Forest trails",
+      "Flowing waterways",
+      "Meditative gardens"
+    ],
+    "hero": "/projects/eastvale/1.jpg",
+    "gallery": [
+      "/projects/eastvale/1.jpg",
+      "/projects/eastvale/2.jpg",
+      "/projects/eastvale/3.jpg",
+      "/projects/eastvale/4.jpg",
+      "/projects/eastvale/5.jpg",
+      "/projects/eastvale/6.jpg",
+      "/projects/eastvale/7.jpg"
+    ],
+    "blurb": "Eastvale is SODIC's wellness community in Mada City, East Cairo, built around flowing waterways, edible gardens and forest trails. Its Wellness Boulevard brings together Club S, a private sports club, a business park and a retail village.",
+    "paymentPlan": "2.5% down payment, 10 years equal instalments (EGP 250,000 EOI)",
+    "type": "Residential",
+    "highlights": [
+      "SODIC wellness community in Mada City, East Cairo",
+      "Wellness Boulevard with Club S private sports club",
+      "Apartments, lofts, duplexes, townhouses, twin villas and villas",
+      "2.5% down payment over 10 years"
+    ],
+    "masterPlanUrl": "/Masterplans/eastvale.jpg"
+  },
+  {
     "slug": "101-premium-compound",
     "name": "101 Premium Compound",
     "developer": "Biography Developments",
