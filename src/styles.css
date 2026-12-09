@@ -255,6 +255,36 @@
   }
 }
 
+/* Home hero: the map is an object on the navy rather than a bleed to the page edges. */
+.hero-frame {
+  isolation: isolate;
+}
+.hero-frame-body {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow:
+    0 26px 60px -30px oklch(0.14 0.03 240 / 0.7),
+    0 2px 6px oklch(0.14 0.03 240 / 0.28);
+  outline: 1px solid color-mix(in oklab, var(--teal) 30%, transparent);
+  outline-offset: -1px;
+}
+.hero-glow {
+  position: absolute;
+  inset: -16%;
+  z-index: -1;
+  border-radius: 44px;
+  background: radial-gradient(
+    58% 58% at 62% 34%,
+    color-mix(in oklab, var(--teal) 34%, transparent),
+    transparent 72%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}
+
 /* Project dot pins */
 .pt-dot-icon {
   background: transparent !important;

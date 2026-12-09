@@ -66,6 +66,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Which hero framing is on screen. "restrained" is the ring and the soft shadow alone;
+// "glow" adds the faint teal light behind the frame. One of these ships, the other does not.
+const HERO_FRAME: "restrained" | "glow" = "restrained";
+
 function Index() {
   const featured = compounds.filter((c) =>
     ["marassi", "jefaira", "soul", "mivida", "almaza-bay", "hacienda-bay"].includes(c.slug),
@@ -74,24 +78,18 @@ function Index() {
     <Shell>
       {/* ─── HERO SECTION ────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        {/* Full-bleed map on the right: a picture of where the atlas covers, no map chrome */}
-        <div className="layer-map absolute inset-y-0 right-0 hidden w-[54%] lg:block">
-          <HeroMap className="h-full w-full" />
-          <div
-            className="absolute inset-0"
-            style={{
-              zIndex: 1,
-              background:
-                "linear-gradient(to right, var(--primary) 0%, color-mix(in oklab, var(--primary) 55%, transparent) 18%, transparent 55%)",
-            }}
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 h-24"
-            style={{
-              zIndex: 1,
-              background: "linear-gradient(to top, var(--primary) 0%, transparent 100%)",
-            }}
-          />
+        {/* The map is an object sitting on the navy, not a bleed to the page edges: pulled in
+            off the right and bottom, generously rounded, with a hairline ring and a soft shadow
+            under it. Half the hero width, so the navy still frames it on both sides. */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] lg:block">
+          <div className="flex h-full items-center justify-end p-6 xl:p-8">
+            <div className="hero-frame relative h-full w-full">
+              {HERO_FRAME === "glow" && <div className="hero-glow" aria-hidden />}
+              <div className="hero-frame-body layer-map">
+                <HeroMap className="h-full w-full" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -149,17 +147,13 @@ function Index() {
             </div>
           </div>
 
-          {/* Phone: the map sits under the copy, full width, instead of trailing the page */}
-          <div className="layer-map relative -mx-4 h-[300px] sm:-mx-6 lg:hidden">
-            <HeroMap className="h-full w-full" />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                zIndex: 1,
-                background:
-                  "linear-gradient(to top, var(--primary) 0%, transparent 45%, color-mix(in oklab, var(--primary) 60%, transparent) 100%)",
-              }}
-            />
+          {/* Phone: the map stays a band inside the hero, framed the same way, and never
+              wider than the page (no negative margins, so 360 has no horizontal overflow). */}
+          <div className="hero-frame relative mt-7 h-[280px] sm:h-[320px] lg:hidden">
+            {HERO_FRAME === "glow" && <div className="hero-glow" aria-hidden />}
+            <div className="hero-frame-body layer-map">
+              <HeroMap className="h-full w-full" />
+            </div>
           </div>
         </div>
 
