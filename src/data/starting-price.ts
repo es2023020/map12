@@ -17,13 +17,22 @@ export function cheapestBuyableUnitM(slug: string): number | null {
   return cheapest;
 }
 
-/** The cheapest buyable unit in a project with the area it is sold at, or null when the sheet has none. */
-export function cheapestBuyableUnitWithArea(
-  slug: string,
-): { priceEGP: number; areaSqm: number } | null {
+/** A unit a buyer can still act on, as the sheet lists it. */
+export interface BuyableUnit {
+  priceEGP: number;
+  areaSqm: number;
+  beds: number;
+  type: string;
+  cluster: string;
+  deliveryNote: string;
+  paymentPlan: string;
+}
+
+/** Every priced, buyable unit in a project. Type-level price guides are not units. */
+export function buyableUnits(slug: string): BuyableUnit[] {
   const entry = realInventory.find((a) => a.slug === slug);
-  if (!entry?.breakdown?.length) return null;
-  let best: { priceEGP: number; areaSqm: number } | null = null;
+  if (!entry?.breakdown?.length) return [];
+  const out: BuyableUnit[] = [];
   for (const row of entry.breakdown) {
     if (row.typeLevel) continue;
     for (const unit of row.units ?? []) {
@@ -31,9 +40,28 @@ export function cheapestBuyableUnitWithArea(
       if (!Number.isFinite(price) || price <= 0) continue;
       const status = String(unit.status ?? "").toLowerCase();
       if (status && !BUYABLE_STATUSES.has(status)) continue;
-      if (!best || price < best.priceEGP) {
-        best = { priceEGP: price, areaSqm: Number(unit.areaSqm) || 0 };
-      }
+      out.push({
+        priceEGP: price,
+        areaSqm: Number(unit.areaSqm) || 0,
+        beds: Number(unit.beds ?? row.beds) || 0,
+        type: String(unit.type ?? row.type ?? ""),
+        cluster: String(unit.cluster ?? row.cluster ?? ""),
+        deliveryNote: String(unit.deliveryNote ?? row.deliveryNote ?? ""),
+        paymentPlan: String(unit.paymentPlan ?? row.paymentPlan ?? ""),
+      });
+    }
+  }
+  return out;
+}
+
+/** The cheapest buyable unit in a project with the area it is sold at, or null when the sheet has none. */
+export function cheapestBuyableUnitWithArea(
+  slug: string,
+): { priceEGP: number; areaSqm: number } | null {
+  let best: { priceEGP: number; areaSqm: number } | null = null;
+  for (const unit of buyableUnits(slug)) {
+    if (!best || unit.priceEGP < best.priceEGP) {
+      best = { priceEGP: unit.priceEGP, areaSqm: unit.areaSqm };
     }
   }
   return best;

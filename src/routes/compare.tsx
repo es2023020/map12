@@ -18,7 +18,7 @@ import {
   type ProjectAvailability,
   type UnitBreakdown,
 } from "@/data/availability";
-import { cheapestBuyableUnitWithArea } from "@/data/starting-price";
+import { buyableUnits, cheapestBuyableUnitWithArea } from "@/data/starting-price";
 import { useStore } from "@/lib/store";
 import { formatDeliveryStatus } from "@/lib/delivery";
 import { Button } from "@/components/ui/button";
@@ -338,8 +338,45 @@ export function ComparePage() {
       // buyable unit is sold at. With neither there is no honest figure, so the row is
       // dropped rather than filled with a default size.
       const cheapestUnit = availabilityReady ? cheapestBuyableUnitWithArea(slot.slug) : null;
+
+      // Price per m² for this scope: the cheapest buyable unit's own figure, with the
+      // range across every priced unit in scope beside it.
+      const scopeUnits = (() => {
+        if (!availabilityReady) return [];
+        const all = buyableUnits(slot.slug);
+        if (!bd) return all;
+        const prices = new Set((bd.units ?? []).map((u) => Number(u.priceEGP)));
+        return all.filter((u) => prices.has(u.priceEGP));
+      })();
+      const perSqmList = scopeUnits
+        .filter((u) => u.areaSqm > 0 && u.priceEGP > 0)
+        .map((u) => Math.round(u.priceEGP / u.areaSqm));
+      const cheapestByPrice = scopeUnits
+        .filter((u) => u.areaSqm > 0 && u.priceEGP > 0)
+        .sort((a, b) => a.priceEGP - b.priceEGP)[0];
+      const sqmHeadline = perSqmList.length
+        ? {
+            cheapest:
+              cheapestByPrice != null
+                ? Math.round(cheapestByPrice.priceEGP / cheapestByPrice.areaSqm)
+                : Math.min(...perSqmList),
+            lo: Math.min(...perSqmList),
+            hi: Math.max(...perSqmList),
+            area: cheapestByPrice?.areaSqm ?? 0,
+            price: cheapestByPrice?.priceEGP ?? 0,
+            units: perSqmList.length,
+          }
+        : null;
+
+      // Maintenance and service charge, only when the project's own plan text states a
+      // percentage. Nothing is inferred from a similar project or a typical figure.
+      const planText = `${bd?.paymentPlan ?? ""} ${comp?.paymentPlan ?? ""}`;
+      const maintenancePct = planText.match(/(\d+(?:\.\d+)?)\s*%\s*(?:annual\s+)?maintenance/i);
+      const servicePct = planText.match(/(\d+(?:\.\d+)?)\s*%\s*service charge/i);
+      const maintenanceText = maintenancePct ? `${maintenancePct[1]}% of unit price` : null;
+      const serviceChargeText = servicePct ? `${servicePct[1]}% of unit price` : null;
       const areaSqmVal = bd ? bd.minSqm || 0 : cheapestUnit?.areaSqm ?? 0;
-      const pricePerSqmEgp =
+      const pricePerSqmFromScope =
         areaSqmVal > 0 && priceEgpExact > 0 ? Math.round(priceEgpExact / areaSqmVal) : 0;
 
       const delivery = formatDeliveryStatus(bd?.deliveryNote, comp?.deliveryYear, comp?.status).label;
@@ -368,12 +405,17 @@ export function ComparePage() {
         specs: {
           priceEgpM,
           priceEgpExact,
-          pricePerSqmEgp,
+          // One figure for price per m² on the whole page: the headline's, so the card
+          // and the matrix row cannot print two different numbers for the same thing.
+          pricePerSqmEgp: sqmHeadline?.cheapest ?? pricePerSqmFromScope,
           delivery,
           areaDisplay,
           landDisplay,
           unitTypeDisplay,
           paymentPlanDisplay,
+          sqmHeadline,
+          maintenanceText,
+          serviceChargeText,
           finishing: bd?.finishing || "Project Standard",
           cluster: bd?.cluster || "All Phases",
           scopeLabel,
@@ -627,6 +669,32 @@ export function ComparePage() {
                   .map((part) => part.trim())
                   .filter(Boolean),
           badge: s.specs.paymentPlanDisplay.includes("0%") ? "0% Down Payment" : undefined,
+          isHighlight: false,
+        })),
+      },
+      {
+        category: "Financials",
+        label: "Maintenance Deposit",
+        icon: ShieldCheck,
+        emptyText: "Not stated",
+        isDifferent: getRowIsDifferent(
+          validSlots.map((s) => s.specs.maintenanceText ?? ""),
+        ),
+        values: validSlots.map((s) => ({
+          text: s.specs.maintenanceText ?? "",
+          isHighlight: false,
+        })),
+      },
+      {
+        category: "Financials",
+        label: "Service Charge",
+        icon: ShieldCheck,
+        emptyText: "Not stated",
+        isDifferent: getRowIsDifferent(
+          validSlots.map((s) => s.specs.serviceChargeText ?? ""),
+        ),
+        values: validSlots.map((s) => ({
+          text: s.specs.serviceChargeText ?? "",
           isHighlight: false,
         })),
       },
@@ -963,6 +1031,45 @@ export function ComparePage() {
             })}
           </div>
         </div>
+
+        {/* ─── PRICE PER M² HEADLINE ──────────────────────────────── */}
+        {validSlots.some((s) => s.specs.sqmHeadline) && (
+          <div className="space-y-4">
+            <div className="text-xs font-extrabold uppercase tracking-widest text-primary flex items-center gap-2">
+              <Wallet className="h-4 w-4 text-accent" />
+              <span>Price per m²</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {validSlots.map((s) => {
+                const h = s.specs.sqmHeadline;
+                if (!h) return null;
+                return (
+                  <div
+                    key={s.slot.id}
+                    className="rounded-2xl border border-border bg-card p-4 shadow-soft space-y-1"
+                  >
+                    <div className="text-[10px] font-black uppercase tracking-wider text-accent">
+                      {s.comp?.name}
+                    </div>
+                    <div className="font-display text-2xl font-extrabold text-foreground">
+                      {formatExactPrice(h.cheapest, currency)}
+                      <span className="text-xs font-semibold text-muted-foreground"> / m²</span>
+                    </div>
+                    <div className="text-[11px] text-muted-foreground">
+                      Cheapest unit: {Math.round(h.area)} m² at{" "}
+                      {formatExactPrice(Math.round(h.price / 1e4) * 1e4, currency)}
+                    </div>
+                    <div className="text-[11px] text-muted-foreground">
+                      Range {formatExactPrice(h.lo, currency)} – {formatExactPrice(h.hi, currency)} / m²
+                      {" · "}
+                      {h.units} priced {h.units === 1 ? "unit" : "units"}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* ─── SECTION 2: SPECIFICATION MATRIX TABLE ──────────────── */}
         <div className="space-y-4">
