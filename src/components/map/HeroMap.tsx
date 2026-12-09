@@ -22,14 +22,24 @@ const labelled = ["ras-el-hekma", "hacienda-bay", "marassi"];
 export function HeroMap({ className }: { className?: string }) {
   const [ready, setReady] = useState(false);
   const [wheelOn, setWheelOn] = useState(false);
+  // On a touch screen the hero map starts with drag switched off, so a finger that
+  // lands on it still scrolls the page. One tap hands the map the gesture.
+  const [coarse, setCoarse] = useState(false);
+  const [armed, setArmed] = useState(false);
   const [map, setMap] = useState<L.Map | null>(null);
   const navigate = useNavigate();
 
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    setReady(true);
+    setCoarse(typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
+  }, []);
 
   useEffect(() => {
     if (!map) return;
-    const arm = () => setWheelOn(true);
+    const arm = () => {
+      setWheelOn(true);
+      setArmed(true);
+    };
     map.on("click", arm);
     return () => {
       map.off("click", arm);
@@ -93,7 +103,7 @@ export function HeroMap({ className }: { className?: string }) {
           zoom={9}
           zoomControl={false}
           attributionControl={false}
-          dragging
+          dragging={!coarse || armed}
           scrollWheelZoom={wheelOn}
           doubleClickZoom
           touchZoom
