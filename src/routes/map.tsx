@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { MapClient } from "@/components/map/MapClient";
+import { pickFlyTarget } from "@/components/map/fly-target";
 import { compounds } from "@/data/compounds";
 import { destinations, destinationColor } from "@/data/destinations";
 import { compoundCount } from "@/lib/atlas-counts";
@@ -284,6 +285,12 @@ function MapPage() {
 
   const mapCenter: [number, number] = selectedDestination?.center ?? [29.5, 31.0];
   const mapZoom = selectedDestination?.zoom ?? 6;
+  // initialCenter/initialZoom only apply when the map mounts. Everything after that has to fly,
+  // otherwise picking an area, or a search that leaves one project, moves nothing.
+  const flyTarget = useMemo(
+    () => pickFlyTarget({ active, area: selectedDestination, matches: filtered }),
+    [active, selectedDestination, filtered],
+  );
   const hasFilters = !!(q || dev || destinationSlug || flagshipOnly || kiloFilter);
 
   function clearAll() {
@@ -517,7 +524,7 @@ function MapPage() {
           </div>
 
           {/* Project list */}
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="min-h-0 flex-1 overflow-y-auto pb-14 md:pb-0">
             {filtered.map((c) => (
               <button
                 key={c.slug}
@@ -608,12 +615,14 @@ function MapPage() {
             showLandmarks={showLandmarks}
             activeSlug={activeSlug}
             onSelect={(slug) => {
+              // Tapping a pin keeps the map on screen: the floating card is the mobile detail
+              // view. Jumping to the list hid the map (a 0x0 container), so the fly-to crashed.
               setActiveSlug(slug);
-              setMobileView("list");
             }}
             initialCenter={mapCenter}
             initialZoom={mapZoom}
-            className="h-full w-full flex-1"
+            flyTarget={flyTarget}
+            className="h-full w-full flex-1 layer-map"
           />
 
           {/* Map legend (desktop) */}
@@ -687,7 +696,7 @@ function MapPage() {
       </div>
 
       {/* Mobile bottom tab bar */}
-      <div className="fixed bottom-0 inset-x-0 z-30 flex border-t border-border/60 bg-card md:hidden">
+      <div className="fixed bottom-0 inset-x-0 z-30 layer-shelf flex border-t border-border/60 bg-card md:hidden">
         <button
           onClick={() => setMobileView("list")}
           className={`flex flex-1 items-center justify-center gap-1.5 py-3 text-sm font-medium transition-colors ${mobileView === "list" ? "text-primary" : "text-muted-foreground"}`}

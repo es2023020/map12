@@ -16,6 +16,7 @@ import {
 import L from "leaflet";
 import { useLeafletContext } from "@react-leaflet/core";
 import { buildProjectPopupHtml } from "@/lib/map-popup";
+import type { FlyTarget } from "./fly-target";
 import { useCurrency } from "@/lib/use-currency";
 import { formatCurrency } from "@/lib/currency";
 
@@ -141,15 +142,54 @@ function landmarkIcon(l: Landmark) {
   return L.divIcon({ html, className: "pt-lm-icon", iconSize: [10, 10], iconAnchor: [5, 5] });
 }
 
-function FlyTo({ center, zoom }: { center?: [number, number]; zoom?: number }) {
+function FlyTo({ target }: { target?: FlyTarget | null }) {
   const map = useMap();
+  const lat = target?.center?.[0];
+  const lng = target?.center?.[1];
+  const zoom = target?.zoom;
+  const token = target?.token;
+
   useEffect(() => {
-    if (!center) return;
+    if (!token || typeof lat !== "number" || typeof lng !== "number") return;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
     // Surrounding panels resize the map container after Leaflet measured it, which leaves the
     // pin off-centre. Re-measure before flying so the searched project lands in view.
-    map.invalidateSize();
-    map.flyTo(center, zoom ?? map.getZoom(), { duration: 1.0 });
-  }, [center?.[0], center?.[1], zoom]); // eslint-disable-line
+    const fly = () => {
+      const size = map.getSize();
+      // On phones the map lives behind a tab that hides it, and a hidden panel measures 0x0.
+      // Leaflet turns a 0x0 size into NaN coordinates inside flyTo and throws, which used to
+      // take the whole page down. Wait for a real size instead of flying blind.
+      if (!size || size.x === 0 || size.y === 0) return false;
+      try {
+        map.invalidateSize();
+        map.flyTo([lat, lng], Number.isFinite(zoom) ? (zoom as number) : map.getZoom(), {
+          duration: 1.0,
+        });
+      } catch (err) {
+        // A bad target must never break the page; the pin is still on the map either way.
+        console.error("Map fly-to skipped:", err);
+      }
+      return true;
+    };
+
+    if (fly()) return;
+
+    const container = map.getContainer();
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(() => {
+            if (fly()) observer?.disconnect();
+          });
+    observer?.observe(container);
+    const giveUp = window.setTimeout(() => observer?.disconnect(), 6000);
+    return () => {
+      observer?.disconnect();
+      window.clearTimeout(giveUp);
+    };
+  }, [token, lat, lng, zoom, map]);
+
   return null;
 }
 
@@ -164,6 +204,8 @@ type Props = {
   showLandmarks?: boolean;
   landmarks?: Landmark[];
   className?: string;
+  /** Where the map should fly to after mount. Also drives area and single-match search. */
+  flyTarget?: FlyTarget | null;
 };
 
 export function MapView({
@@ -177,6 +219,7 @@ export function MapView({
   showLandmarks = true,
   landmarks: lmProp,
   className,
+  flyTarget,
 }: Props) {
   const { currency } = useCurrency();
   const [ready, setReady] = useState(false);
@@ -442,14 +485,7 @@ export function MapView({
         </LayersControl>
         <ZoomControl position="bottomright" />
         <ScaleControl position="bottomleft" metric imperial={false} />
-        <FlyTo
-          center={
-            focused && typeof focused.lat === "number" && typeof focused.lng === "number" && Number.isFinite(focused.lat) && Number.isFinite(focused.lng)
-              ? [focused.lat, focused.lng]
-              : undefined
-          }
-          zoom={focused ? Math.max(14, initialZoom) : undefined}
-        />
+        <FlyTo target={flyTarget ?? null} />
 
         {showLandmarks &&
           lmList.map((l) => {

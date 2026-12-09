@@ -238,6 +238,15 @@
   filter: grayscale(0.4) contrast(0.95) brightness(1.04) saturate(0.85);
 }
 
+/* Phone bottom tab bar sits over the map, so Leaflet's own bottom controls (scale bar,
+   zoom buttons) move above it. Without this the scale bar paints on top of the Projects
+   tab and swallows the tap. */
+@media (max-width: 767px) {
+  .leaflet-bottom {
+    bottom: 46px;
+  }
+}
+
 /* Project dot pins */
 .pt-dot-icon {
   background: transparent !important;
