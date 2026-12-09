@@ -81,19 +81,28 @@ function Index() {
         {/* The map is an object sitting on the navy, not a bleed to the page edges: pulled in
             off the right and bottom, generously rounded, with a hairline ring and a soft shadow
             under it. Half the hero width, so the navy still frames it on both sides. */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] lg:block">
+        <div className="absolute inset-y-0 right-0 z-20 hidden w-[52%] lg:block">
           <div className="flex h-full items-center justify-end p-6 xl:p-8">
             <div className="hero-frame relative h-full w-full">
               {HERO_FRAME === "glow" && <div className="hero-glow" aria-hidden />}
               <div className="hero-frame-body layer-map">
                 <HeroMap className="h-full w-full" />
               </div>
+              {/* Inside the frame, inset from the corner, and above the map's own panes so it is
+                  never painted over. Nothing crosses the ring. */}
+              <Link
+                to="/map"
+                search={{ destination: "", dev: "", q: "" }}
+                className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-primary/60 px-3.5 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur-sm transition-colors hover:bg-primary/80"
+              >
+                Open full map <span aria-hidden>&#8599;</span>
+              </Link>
             </div>
           </div>
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-end pt-4">
+          <div className="flex items-center justify-end pt-4 lg:hidden">
             <Link
               to="/map"
               search={{ destination: "", dev: "", q: "" }}
