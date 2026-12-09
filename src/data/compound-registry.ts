@@ -3524,8 +3524,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     km: 188,
     city: "Ras El Hekma, North Coast (km 188), Matrouh Governorate, Egypt",
     mapsUrl: "https://maps.google.com/?q=The+C+Ras+El+Hekma+Egypt",
-    lat: 30.00563,
-    lng: 31.75283,
   },
   "the-commons": {
     lat: 30.0527971,
@@ -3580,8 +3578,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     km: 173,
     city: "Al Dabaa, North Coast (km 173), Matrouh Governorate, Egypt",
     mapsUrl: "https://maps.google.com/?q=The+Waterway+Sahel+Egypt",
-    lat: 30.041138,
-    lng: 31.475470,
   },
   "waterway-1": {
     name: "Waterway 1 New Cairo",
@@ -5423,11 +5419,12 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     lat: 31.075234,
     lng: 27.987757,
   },
+  "zahra": {
+    destination: "new-alamein",
+  },
   "perla": {
     name: "Perla",
     destination: "al-dabaa",
-    lat: 29.971618,
-    lng: 31.015711,
   },
   "salt-marina": {
     name: "Salt Marina",
