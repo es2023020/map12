@@ -151,9 +151,9 @@ function Index() {
       {/* ─── DESTINATIONS DISCOVERY STRIP ──────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:py-16 lg:px-8">
         <SectionHeader
-          title="Destinations We Cover"
-          subtitle="Explore compounds grouped by Egypt's top investment hotspots — North Coast to Tagamo3."
-          link={{ to: "/destinations", label: "All Destinations" }}
+          title="Destinations we cover"
+          subtitle="Compounds grouped by Egypt's investment hotspots, North Coast to Tagamo3."
+          link={{ to: "/destinations", label: `All ${destinationCount} destinations` }}
         />
         <div className="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {destinations.slice(0, 6).map((a) => (
