@@ -2864,6 +2864,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
 ],
   },
 "palm-hills-jirian": {
+    name: "Palm Hills Jirian",
     destination: "new-zayed",
     lat: 30.057025,
     lng: 30.826801,
@@ -5555,12 +5556,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     destination: "new-cairo",
     lat: 30.098026,
     lng: 31.698722,
-  },
-  "palm-hills-jirian": {
-    name: "Palm Hills Jirian",
-    destination: "new-zayed",
-    lat: 30.057025,
-    lng: 30.826801,
   },
   "solana-east": {
     name: "Solana East",
