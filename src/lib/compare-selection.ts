@@ -1,0 +1,107 @@
+// One description of a comparison, shared by the URL, the copied text, the page title
+// and the PDF, so a shared link, a chat message and an export cannot disagree.
+import { MAX_COMPARE_SLOTS } from "./compare-constants";
+
+export type CompareScope = number | "all";
+
+export interface SelectionSlot {
+  slug: string;
+  scope: CompareScope;
+}
+
+export interface DecodedSelection {
+  slots: SelectionSlot[];
+  missing: string[];
+}
+
+/** "ogami~-1,marassi~2": one token per slot, -1 meaning the whole project. */
+export function encodeSelection(slots: SelectionSlot[]): string {
+  return slots
+    .filter((s) => s.slug)
+    .slice(0, MAX_COMPARE_SLOTS)
+    .map((s) => `${encodeURIComponent(s.slug)}~${s.scope === "all" ? -1 : s.scope}`)
+    .join(",");
+}
+
+/** Read a selection back, keeping the order, dropping and naming slugs the site no longer has. */
+export function decodeSelection(
+  raw: string | undefined,
+  isKnown: (slug: string) => boolean,
+): DecodedSelection {
+  if (!raw) return { slots: [], missing: [] };
+  const slots: SelectionSlot[] = [];
+  const missing: string[] = [];
+  for (const token of raw.split(",")) {
+    const [rawSlug, rawScope] = token.split("~");
+    let slug = "";
+    try {
+      slug = decodeURIComponent((rawSlug ?? "").trim());
+    } catch {
+      slug = (rawSlug ?? "").trim();
+    }
+    if (!slug) continue;
+    if (!isKnown(slug)) {
+      if (!missing.includes(slug)) missing.push(slug);
+      continue;
+    }
+    if (slots.some((s) => s.slug === slug)) continue;
+    const idx = Number.parseInt(rawScope ?? "", 10);
+    slots.push({ slug, scope: Number.isFinite(idx) && idx >= 0 ? idx : "all" });
+    if (slots.length >= MAX_COMPARE_SLOTS) break;
+  }
+  return { slots, missing };
+}
+
+/** The link a visitor copies: the whole selection, in a URL short enough to read. */
+export function buildCompareUrl(
+  origin: string,
+  slots: SelectionSlot[],
+  opts: { lang?: "en" | "ar"; currency?: string } = {},
+): string {
+  const path = opts.lang === "ar" ? "/ar/compare" : "/compare";
+  const params = new URLSearchParams();
+  const encoded = encodeSelection(slots);
+  if (encoded) params.set("c", encoded);
+  if (opts.currency) params.set("cur", opts.currency);
+  const query = params.toString();
+  return `${origin.replace(/\/$/, "")}${path}${query ? `?${query}` : ""}`;
+}
+
+export interface SummaryEntry {
+  name: string;
+  priceText: string;
+  delivery: string;
+}
+
+/** One line a broker can paste above the link, so the message reads as a comparison. */
+export function compareShareSummary(entries: SummaryEntry[]): string {
+  if (!entries.length) return "";
+  const names = entries.map((e) => e.name).join(" vs ");
+  const facts = entries
+    .map((e) => `${e.name}: ${e.priceText}${e.delivery ? `, ${e.delivery}` : ""}`)
+    .join(" | ");
+  return `${names}: ${facts}`;
+}
+
+/** The page title and description for a shared comparison, used for the preview card. */
+export function compareHeadline(names: string[]): { title: string; description: string } {
+  const clean = names.filter(Boolean);
+  if (clean.length === 0) {
+    return {
+      title: "Multi-Project Side-by-Side Comparison | Property Atlas",
+      description:
+        "Compare Egyptian compounds side by side: unit sizes, starting prices, delivery dates and payment plans.",
+    };
+  }
+  if (clean.length === 1) {
+    return {
+      title: `${clean[0]}: prices, units and payment plans | Property Atlas`,
+      description: `Unit sizes, starting prices, delivery dates and payment plans for ${clean[0]}.`,
+    };
+  }
+  const listed = clean.length <= 3 ? clean.join(" vs ") : `${clean.slice(0, 2).join(" vs ")} and ${clean.length - 2} more`;
+  return {
+    title: `${listed}: side-by-side comparison | Property Atlas`,
+    description: `${clean.join(", ")} compared side by side: unit sizes, starting prices, delivery dates and payment plans.`,
+  };
+}

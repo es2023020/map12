@@ -1,0 +1,87 @@
+import { describe, expect, test } from "vitest";
+import {
+  buildCompareUrl,
+  compareHeadline,
+  compareShareSummary,
+  decodeSelection,
+  encodeSelection,
+} from "../src/lib/compare-selection";
+
+const known = (slug: string) => ["ogami", "marassi", "badya", "mivida"].includes(slug);
+
+describe("compare selection in a URL", () => {
+  test("round-trips projects, scope and order", () => {
+    const slots = [
+      { slug: "marassi", scope: 2 as const },
+      { slug: "ogami", scope: "all" as const },
+    ];
+    const decoded = decodeSelection(encodeSelection(slots), known);
+    expect(decoded.slots).toEqual([
+      { slug: "marassi", scope: 2 },
+      { slug: "ogami", scope: "all" },
+    ]);
+    expect(decoded.missing).toEqual([]);
+  });
+
+  test("names projects the site no longer has and keeps the rest in order", () => {
+    const raw = "gone-project~-1,badya~0,another-gone~3";
+    const decoded = decodeSelection(raw, known);
+    expect(decoded.slots).toEqual([{ slug: "badya", scope: 0 }]);
+    expect(decoded.missing).toEqual(["gone-project", "another-gone"]);
+  });
+
+  test("a link with only dead projects decodes to nothing and names them", () => {
+    const decoded = decodeSelection("gone~-1,also-gone~-1", known);
+    expect(decoded.slots).toEqual([]);
+    expect(decoded.missing).toEqual(["gone", "also-gone"]);
+  });
+
+  test("ten projects fit and an eleventh is dropped, never truncated mid-slug", () => {
+    const slots = Array.from({ length: 12 }, (_, i) => ({ slug: `project-number-${i}`, scope: "all" as const }));
+    const encoded = encodeSelection(slots);
+    expect(encoded.split(",")).toHaveLength(10);
+    expect(encoded.split(",").every((t) => t.endsWith("~-1"))).toBe(true);
+  });
+
+  test("garbage scope falls back to the whole project, duplicates collapse", () => {
+    const decoded = decodeSelection("ogami~abc,ogami~4,marassi~", known);
+    expect(decoded.slots).toEqual([
+      { slug: "ogami", scope: "all" },
+      { slug: "marassi", scope: "all" },
+    ]);
+  });
+
+  test("an empty selection makes a clean URL", () => {
+    expect(buildCompareUrl("https://example.com/", [], { currency: "EGP" })).toBe(
+      "https://example.com/compare?cur=EGP",
+    );
+  });
+
+  test("the Arabic link carries the language in its path", () => {
+    const url = buildCompareUrl("https://example.com", [{ slug: "ogami", scope: "all" }], {
+      lang: "ar",
+      currency: "USD",
+    });
+    expect(url.startsWith("https://example.com/ar/compare?")).toBe(true);
+    expect(url).toContain("cur=USD");
+    expect(decodeSelection(new URL(url).searchParams.get("c") ?? "", known).slots).toEqual([
+      { slug: "ogami", scope: "all" },
+    ]);
+  });
+
+  test("the chat line names every project with its price and delivery", () => {
+    const line = compareShareSummary([
+      { name: "Ogami", priceText: "EGP 22.75M", delivery: "2028" },
+      { name: "Marassi", priceText: "EGP 16.00M", delivery: "Delivered" },
+    ]);
+    expect(line).toBe(
+      "Ogami vs Marassi: Ogami: EGP 22.75M, 2028 | Marassi: EGP 16.00M, Delivered",
+    );
+  });
+
+  test("the preview headline reads as a comparison", () => {
+    expect(compareHeadline(["Ogami", "Marassi"]).title).toContain("Ogami vs Marassi");
+    expect(compareHeadline([]).title).toContain("Side-by-Side");
+    expect(compareHeadline(["A", "B", "C", "D"]).title).toContain("and 2 more");
+  });
+});

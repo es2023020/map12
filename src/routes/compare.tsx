@@ -1,5 +1,13 @@
 import { toast } from "sonner";
 import { formatExactPrice } from "@/lib/currency";
+import { BASE_SITE_URL } from "@/lib/seo";
+import {
+  buildCompareUrl,
+  compareHeadline,
+  compareShareSummary,
+  decodeSelection,
+  encodeSelection,
+} from "@/lib/compare-selection";
 import { downloadComparePdf } from "@/lib/compare-pdf";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useEffect } from "react";
@@ -38,17 +46,46 @@ import {
   Filter,
 } from "lucide-react";
 
+const CURRENCY_CODES = ["EGP", "USD", "SAR", "AED"] as const;
+
 export const Route = createFileRoute("/compare")({
-  head: () => ({
-    meta: [
-      { title: "Multi-Project Side-by-Side Comparison & Technical Matrix | Property Atlas" },
-      {
-        name: "description",
-        content:
-          "Compare 2 up to 10 Egyptian real estate compounds side-by-side. Compare masterplan feddan specs or unit-level layouts, indoor BUA, prices per sqm, payment terms, and delivery timelines.",
-      },
-    ],
-  }),
+  validateSearch: (search: Record<string, unknown>): { c?: string; cur?: string } => {
+    const out: { c?: string; cur?: string } = {};
+    if (typeof search.c === "string" && search.c) out.c = search.c;
+    if (typeof search.cur === "string" && search.cur) out.cur = search.cur;
+    return out;
+  },
+  loaderDeps: ({ search }) => ({ c: search.c ?? "", cur: search.cur ?? "" }),
+  loader: ({ deps }) => deps,
+  // A shared link has to read as a comparison before it is opened: the title and
+  // description come from the selection itself, rendered with the page.
+  head: ({ loaderData }) => {
+    const { slots } = decodeSelection(loaderData?.c, (slug) => !!compoundBySlug(slug));
+    const names = slots
+      .map((slot) => compoundBySlug(slot.slug)?.name ?? "")
+      .filter(Boolean);
+    const { title, description } = compareHeadline(names);
+    const hero = slots.length ? compoundBySlug(slots[0].slug)?.hero : undefined;
+    const image = hero
+      ? hero.startsWith("http")
+        ? hero
+        : `${BASE_SITE_URL}${hero}`
+      : `${BASE_SITE_URL}/logo.png`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:image", content: image },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image },
+      ],
+    };
+  },
   component: ComparePage,
 });
 
@@ -91,6 +128,9 @@ interface SelectedSlot {
 export function ComparePage() {
   const compareList = useStore((s) => s.compareList);
   const currency = useStore((s) => s.currency);
+  const setCurrency = useStore((s) => s.setCurrency);
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
 
   // Availability is a heavy file loaded on demand. The matrix cannot say anything about
   // unit sizes or unit-level prices until it has landed.
@@ -107,8 +147,20 @@ export function ComparePage() {
     };
   }, []);
 
-  // Initialize slots with store items or 2 default flagship projects
+  // A shared link wins over the store: it is what the visitor was sent to see.
   const [slots, setSlots] = useState<SelectedSlot[]>(() => {
+    const fromUrl = decodeSelection(search.c, (slug) => !!compoundBySlug(slug));
+    if (fromUrl.slots.length) {
+      const list: SelectedSlot[] = fromUrl.slots.map((slot, idx) => ({
+        id: `url-${idx}-${slot.slug}`,
+        slug: slot.slug,
+        selectedTypeIdx: slot.scope,
+      }));
+      while (list.length < 2) {
+        list.push({ id: `url-fill-${list.length}`, slug: "", selectedTypeIdx: "all" });
+      }
+      return list;
+    }
     if (compareList.length >= 2) {
       return compareList.map((slug, idx) => ({
         id: `slot-${idx}-${Date.now()}`,
@@ -128,6 +180,38 @@ export function ComparePage() {
       { id: `slot-1-${Date.now()}`, slug: "", selectedTypeIdx: "all" },
     ];
   });
+
+  // Projects a shared link asked for that the site no longer has. Read once, from the
+  // link the visitor arrived on: the address bar is rewritten to the surviving
+  // selection, and the notice has to keep naming what was dropped.
+  const [missingFromLink] = useState(
+    () => decodeSelection(search.c, (slug) => !!compoundBySlug(slug)).missing,
+  );
+
+  // The currency travels with the link too, so a shared comparison opens in the
+  // currency the sender was looking at. Until it is applied the address bar is left
+  // alone, otherwise this page would rewrite the link's currency before reading it.
+  const linkedCurrency =
+    search.cur && (CURRENCY_CODES as readonly string[]).includes(search.cur)
+      ? (search.cur as (typeof CURRENCY_CODES)[number])
+      : undefined;
+  useEffect(() => {
+    if (linkedCurrency && linkedCurrency !== currency) setCurrency(linkedCurrency);
+  }, [linkedCurrency, currency, setCurrency]);
+
+  // Keep the address bar on the current selection, so copying from the bar works too.
+  useEffect(() => {
+    if (linkedCurrency && linkedCurrency !== currency) return;
+    const encoded = encodeSelection(
+      slots.map((s) => ({ slug: s.slug, scope: s.selectedTypeIdx })),
+    );
+    if ((search.c ?? "") === encoded && (search.cur ?? currency) === currency) return;
+    navigate({
+      to: "/compare",
+      search: { c: encoded || undefined, cur: currency },
+      replace: true,
+    });
+  }, [slots, currency]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const [activeSearchSlotId, setActiveSearchSlotId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -267,7 +351,27 @@ export function ComparePage() {
         },
       };
     });
-  }, [slots]);
+  }, [slots, availabilityReady]);
+
+  // A link can name a unit row that the sheet has since lost; fall back to the whole
+  // project rather than showing a select with a value that is not in the list.
+  useEffect(() => {
+    if (!availabilityReady) return;
+    const needsFix = slots.some((s) => {
+      if (s.selectedTypeIdx === "all") return false;
+      const avail = availabilityBySlug(s.slug);
+      return !avail || !avail.breakdown[s.selectedTypeIdx as number];
+    });
+    if (!needsFix) return;
+    setSlots((prev) =>
+      prev.map((s) => {
+        if (s.selectedTypeIdx === "all") return s;
+        const avail = availabilityBySlug(s.slug);
+        if (avail && avail.breakdown[s.selectedTypeIdx as number]) return s;
+        return { ...s, selectedTypeIdx: "all" as const };
+      }),
+    );
+  }, [availabilityReady, slots]);
 
   const validSlots = useMemo(() => resolvedSlots.filter((rs) => rs.comp), [resolvedSlots]);
 
@@ -507,14 +611,31 @@ export function ComparePage() {
     return tableRows;
   }, [tableRows, showDiffsOnly]);
 
-  const handleShareLink = () => {
+  // The copied text carries the selection in the URL and a one-line summary, so it
+  // reads as a comparison in a chat instead of a bare link.
+  const handleShareLink = async () => {
     if (typeof window === "undefined") return;
-    const slugs = validSlots.map((s) => s.comp?.slug).filter(Boolean);
-    const url = `${window.location.origin}/compare?projects=${slugs.join(",")}`;
-    navigator.clipboard.writeText(url);
-    setCopiedLink(true);
-    toast.success("Comparison link copied to clipboard!");
-    setTimeout(() => setCopiedLink(false), 2500);
+    const selection = validSlots.map((s) => ({
+      slug: s.comp?.slug ?? "",
+      scope: s.slot.selectedTypeIdx,
+    }));
+    const url = buildCompareUrl(window.location.origin, selection, { currency });
+    const summary = compareShareSummary(
+      validSlots.map((s) => ({
+        name: s.comp?.name ?? "",
+        priceText: formatExactPrice(s.specs.priceEgpExact, currency),
+        delivery: s.specs.delivery,
+      })),
+    );
+    const payload = summary ? `${summary}\n${url}` : url;
+    try {
+      await navigator.clipboard.writeText(payload);
+      setCopiedLink(true);
+      toast.success("Comparison link copied to clipboard!");
+      setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      toast.error("Could not copy. The address bar holds the same link.");
+    }
   };
 
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -620,6 +741,21 @@ export function ComparePage() {
 
       {/* ─── MAIN CONTENT AREA ──────────────────────────────────── */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+        {missingFromLink.length > 0 && (
+          <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-foreground print:hidden">
+            <span className="font-bold">
+              {missingFromLink.length === 1
+                ? "One project in this link is"
+                : `${missingFromLink.length} projects in this link are`}{" "}
+              no longer on the site
+            </span>
+            : {missingFromLink.join(", ")}.{" "}
+            {validSlots.length > 0
+              ? "The rest of the comparison is below."
+              : "Nothing is left to compare."}
+          </div>
+        )}
 
         {/* ─── CONTROLS BAR ─────────────────────────────────────── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-5 print:hidden">
