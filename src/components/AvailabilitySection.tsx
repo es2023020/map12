@@ -144,9 +144,9 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
           <div key={group.name} className="space-y-4">
             {grouped && (
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl border border-border bg-secondary/25 px-4 py-2.5">
-                <div className="font-display text-sm font-bold text-primary">
-                  {group.name}
-                  <span className="ms-2 text-[11px] font-medium text-muted-foreground">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <span className="font-display text-sm font-bold text-primary">{group.name}</span>
+                  <span className="text-[11px] font-medium text-muted-foreground">
                     {group.rows.length} {group.rows.length === 1 ? t("unit type") : t("unit types")}
                   </span>
                 </div>

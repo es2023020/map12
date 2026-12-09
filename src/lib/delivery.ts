@@ -105,22 +105,27 @@ export function formatDeliveryStatus(
     };
   }
 
-  // Check Off-Plan delivery year / note
+  // Check Off-Plan delivery year / note. A row's own note wins over the project's year:
+  // a phase that says "1.5 Years" must not be printed as the project's 2028, and a build
+  // time stated in half years is kept as stated, not rounded to 2.
   let targetYear = deliveryYear;
-  // A build time the developer states in half years ("1.5 Years") is kept as stated: the
-  // phase header on the project page says 1.5, so the comparison must not say 2.
   let statedYears: number | undefined;
 
-  if (!targetYear && deliveryNote) {
-    const yearMatch = deliveryNote.match(/\b(202[6-9]|203[0-5])\b/);
+  // Only a note is read this way. Some callers pass a project's whole blurb, and a
+  // sentence that mentions "installments up to 8 years" is not a delivery date.
+  const note = (deliveryNote || "").trim();
+  // A note that names one build time ("1.5 Years", "4 Years") is the row's own answer.
+  // A range ("1 to 4.5 years", "2 & 3 years") names several, so the project's year stands.
+  const noteIsDelivery =
+    note.length > 0 && note.length <= 40 && !/\bto\b|&/i.test(note);
+  if (noteIsDelivery) {
+    const yearMatch = note.match(/\b(202[6-9]|203[0-5])\b/);
+    const yearCountMatch = note.match(/(\d+(\.\d+)?)\s*year/i);
     if (yearMatch) {
       targetYear = parseInt(yearMatch[1], 10);
-    } else {
-      const yearCountMatch = deliveryNote.match(/(\d+(\.\d+)?)\s*year/i);
-      if (yearCountMatch) {
-        statedYears = parseFloat(yearCountMatch[1]);
-        targetYear = CURRENT_YEAR + Math.ceil(statedYears);
-      }
+    } else if (yearCountMatch) {
+      statedYears = parseFloat(yearCountMatch[1]);
+      targetYear = CURRENT_YEAR + Math.ceil(statedYears);
     }
   }
 
