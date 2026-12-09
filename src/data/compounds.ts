@@ -1106,6 +1106,15 @@ function paymentPlan(price: number) {
   const years = price > 15 ? 9 : price > 10 ? 8 : 7;
   return `${dp}% down payment over ${years} years equal installments`;
 }
+// A delivery year is not evidence that a project is ready to move. A project reads
+// ready-to-move only when its delivery year has already arrived; anything due in a
+// later year is off-plan, whatever the year's number looks like.
+const CURRENT_YEAR = new Date().getFullYear();
+
+function statusForDeliveryYear(year?: number): "RTM" | "Off-Plan" {
+  return year != null && year <= CURRENT_YEAR ? "RTM" : "Off-Plan";
+}
+
 
 const sahelCompounds: Compound[] = sahelRaw.map(
   ([name, km, destination, dev, price, year, beach], idx) => {
@@ -1122,7 +1131,7 @@ const sahelCompounds: Compound[] = sahelRaw.map(
       developerSlug: slugify(dev),
       priceFrom: price,
       deliveryYear: year,
-      status: year <= 2027 ? "RTM" : "Off-Plan",
+      status: statusForDeliveryYear(year),
       beachfront: !!beach,
       types: typesFor(price, !!beach),
       amenities: buildAmenities(idx + 3, !!beach),
@@ -1148,7 +1157,7 @@ const cairoCompounds: Compound[] = cairoRaw.map((c, idx) => {
     developerSlug: slugify(c.developer),
     priceFrom: c.price,
     deliveryYear: c.year,
-    status: c.year <= 2027 ? "RTM" : "Off-Plan",
+    status: statusForDeliveryYear(c.year),
     beachfront: false,
     types: typesFor(c.price, false),
     amenities: buildAmenities(idx + 11, false),
@@ -1174,7 +1183,7 @@ const extraCompounds: Compound[] = extraRaw.map((c, idx) => {
     developerSlug: slugify(c.developer),
     priceFrom: c.price,
     deliveryYear: c.year,
-    status: c.year <= 2027 ? "RTM" : "Off-Plan",
+    status: statusForDeliveryYear(c.year),
     beachfront: beach,
     types: typesFor(c.price, beach),
     amenities: buildAmenities(idx + 23, beach),
@@ -1200,7 +1209,7 @@ const newZayedCompounds: Compound[] = newZayedRaw.map((c, idx) => {
     developerSlug: slugify(c.developer),
     priceFrom: c.price,
     deliveryYear: c.year,
-    status: c.year <= 2027 ? "RTM" : "Off-Plan",
+    status: statusForDeliveryYear(c.year),
     beachfront: false,
     types: typesFor(c.price, false),
     amenities: buildAmenities(idx + 51, false),
@@ -6545,10 +6554,24 @@ const launchBase: Compound[] = [...enrichedGenerated, ...extraFromBase].filter(
 );
 const launchBaseBySlug = new Map(launchBase.map((c) => [c.slug, c]));
 
+// A future delivery year never reads ready-to-move, whichever row it came from: the
+// generated sheet and the hand-written lists each carry their own status, and a year
+// typed into one of them is not evidence that a project is handed over. Curated status
+// (compoundRegistry, or the Sahel detail sheet) still wins where it exists, and an
+// explicit On-Hold stays On-Hold.
+const curatedStatus = (slug: string) =>
+  compoundRegistry[slug]?.status ?? sahelDetails[slug]?.status;
+
 export const staticCompounds: Compound[] = launchBase.map((c) => {
   const parent = c.parentSlug ? launchBaseBySlug.get(c.parentSlug) : undefined;
+  const curated = curatedStatus(c.slug);
+  const status: Compound["status"] =
+    c.status === "On-Hold"
+      ? "On-Hold"
+      : (curated ?? (c.deliveryYear != null && c.deliveryYear > CURRENT_YEAR ? "Off-Plan" : c.status));
   return {
     ...c,
+    status,
     isNewLaunch: newLaunchSet.has(c.slug) || undefined,
     masterPlanUrl: c.masterPlanUrl ?? parent?.masterPlanUrl ?? masterPlanOverrides[c.slug],
     brochureUrl: c.brochureUrl ?? parent?.brochureUrl,
