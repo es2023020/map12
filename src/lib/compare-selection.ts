@@ -2,7 +2,9 @@
 // and the PDF, so a shared link, a chat message and an export cannot disagree.
 import { MAX_COMPARE_SLOTS } from "./compare-constants";
 
-export type CompareScope = number | "all";
+/** "all" is the whole project; "t2" a unit-type row by index; "c:Name" a phase;
+ *  "u:<id>" a single unit. */
+export type CompareScope = string;
 
 export interface SelectionSlot {
   slug: string;
@@ -19,7 +21,7 @@ export function encodeSelection(slots: SelectionSlot[]): string {
   return slots
     .filter((s) => s.slug)
     .slice(0, MAX_COMPARE_SLOTS)
-    .map((s) => `${encodeURIComponent(s.slug)}~${s.scope === "all" ? -1 : s.scope}`)
+    .map((s) => `${encodeURIComponent(s.slug)}~${s.scope || "all"}`)
     .join(",");
 }
 
@@ -45,8 +47,18 @@ export function decodeSelection(
       continue;
     }
     if (slots.some((s) => s.slug === slug)) continue;
-    const idx = Number.parseInt(rawScope ?? "", 10);
-    slots.push({ slug, scope: Number.isFinite(idx) && idx >= 0 ? idx : "all" });
+    let scope = "all";
+    try {
+      scope = decodeURIComponent((rawScope ?? "").trim()) || "all";
+    } catch {
+      scope = "all";
+    }
+    // Links shared before the scope had levels carry a bare row index.
+    if (/^\d+$/.test(scope)) scope = `t${scope}`;
+    const known =
+      scope === "all" || /^t\d+$/.test(scope) || scope.startsWith("c:") || scope.startsWith("u:");
+    if (!known) scope = "all";
+    slots.push({ slug, scope });
     if (slots.length >= MAX_COMPARE_SLOTS) break;
   }
   return { slots, missing };

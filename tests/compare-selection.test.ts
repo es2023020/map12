@@ -12,12 +12,12 @@ const known = (slug: string) => ["ogami", "marassi", "badya", "mivida"].includes
 describe("compare selection in a URL", () => {
   test("round-trips projects, scope and order", () => {
     const slots = [
-      { slug: "marassi", scope: 2 as const },
+      { slug: "marassi", scope: "t2" },
       { slug: "ogami", scope: "all" as const },
     ];
     const decoded = decodeSelection(encodeSelection(slots), known);
     expect(decoded.slots).toEqual([
-      { slug: "marassi", scope: 2 },
+      { slug: "marassi", scope: "t2" },
       { slug: "ogami", scope: "all" },
     ]);
     expect(decoded.missing).toEqual([]);
@@ -26,7 +26,7 @@ describe("compare selection in a URL", () => {
   test("names projects the site no longer has and keeps the rest in order", () => {
     const raw = "gone-project~-1,badya~0,another-gone~3";
     const decoded = decodeSelection(raw, known);
-    expect(decoded.slots).toEqual([{ slug: "badya", scope: 0 }]);
+    expect(decoded.slots).toEqual([{ slug: "badya", scope: "t0" }]);
     expect(decoded.missing).toEqual(["gone-project", "another-gone"]);
   });
 
@@ -37,10 +37,10 @@ describe("compare selection in a URL", () => {
   });
 
   test("ten projects fit and an eleventh is dropped, never truncated mid-slug", () => {
-    const slots = Array.from({ length: 12 }, (_, i) => ({ slug: `project-number-${i}`, scope: "all" as const }));
+    const slots = Array.from({ length: 12 }, (_, i) => ({ slug: `project-number-${i}`, scope: "all" }));
     const encoded = encodeSelection(slots);
     expect(encoded.split(",")).toHaveLength(10);
-    expect(encoded.split(",").every((t) => t.endsWith("~-1"))).toBe(true);
+    expect(encoded.split(",").every((t) => t.endsWith("~all"))).toBe(true);
   });
 
   test("garbage scope falls back to the whole project, duplicates collapse", () => {
@@ -49,6 +49,14 @@ describe("compare selection in a URL", () => {
       { slug: "ogami", scope: "all" },
       { slug: "marassi", scope: "all" },
     ]);
+  });
+
+  test("a phase and a single unit survive the round trip", () => {
+    const slots = [
+      { slug: "ogami", scope: "c:Bloom Island" },
+      { slug: "marassi", scope: "u:marassi-17" },
+    ];
+    expect(decodeSelection(encodeSelection(slots), known).slots).toEqual(slots);
   });
 
   test("an empty selection makes a clean URL", () => {

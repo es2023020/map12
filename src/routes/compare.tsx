@@ -20,6 +20,7 @@ import {
   type UnitBreakdown,
 } from "@/data/availability";
 import { buyableUnits, cheapestBuyableUnitWithArea } from "@/data/starting-price";
+import { scopeOptions, unitsInScope } from "@/lib/compare-scope";
 import { comparePlanFor } from "@/lib/compare-plan";
 import { useStore } from "@/lib/store";
 import { formatDeliveryStatus } from "@/lib/delivery";
@@ -92,6 +93,37 @@ export const Route = createFileRoute("/compare")({
   component: ComparePage,
 });
 
+/** A phase or a single unit, summarised into the shape a sheet row has, so the matrix,
+ *  the plan card and the price card all read it the same way. Null when it covers
+ *  nothing, which is how a stale link falls back instead of widening. */
+function scopeRowFor(slug: string, token: string): UnitBreakdown | null {
+  const choice = token.startsWith("u:")
+    ? { kind: "unit" as const, key: token.slice(2) }
+    : { kind: "cluster" as const, key: token.slice(2) };
+  const units = unitsInScope(slug, choice);
+  if (!units.length) return null;
+  const prices = units.map((u) => u.priceEGP);
+  const areas = units.map((u) => u.areaSqm).filter((a) => a > 0);
+  const cheapest = [...units].sort((a, b) => a.priceEGP - b.priceEGP)[0];
+  const types = [...new Set(units.map((u) => u.type).filter(Boolean))];
+  return {
+    type:
+      choice.kind === "unit"
+        ? `${cheapest.type}${cheapest.areaSqm ? ` ${Math.round(cheapest.areaSqm)} m²` : ""}`
+        : types.slice(0, 3).join(", ") + (types.length > 3 ? ` +${types.length - 3} more` : ""),
+    beds: choice.kind === "unit" ? cheapest.beds || undefined : undefined,
+    available: units.length,
+    minSqm: areas.length ? Math.min(...areas) : 0,
+    maxSqm: areas.length ? Math.max(...areas) : 0,
+    minPriceM: Math.min(...prices) / 1_000_000,
+    maxPriceM: Math.max(...prices) / 1_000_000,
+    cluster: choice.kind === "cluster" ? choice.key : cheapest.cluster,
+    deliveryNote: cheapest.deliveryNote || undefined,
+    paymentPlan: cheapest.paymentPlan || undefined,
+    units: units as never,
+  };
+}
+
 /** Min to max built-up area across the real unit rows in scope, or null when the data has none. */
 function buaRange(bd: UnitBreakdown | null, avail?: ProjectAvailability): string | null {
   const sizes: number[] = [];
@@ -156,7 +188,8 @@ function MatrixValue({
 interface SelectedSlot {
   id: string;
   slug: string;
-  selectedTypeIdx: number | "all";
+  /** "all" the whole project, "t2" a unit-type row, "c:Name" a phase, "u:<id>" one unit. */
+  selectedTypeIdx: string;
 }
 
 export function ComparePage() {
@@ -280,10 +313,7 @@ export function ComparePage() {
   };
 
   const handleSelectUnitType = (slotId: string, value: string) => {
-    const selectedTypeIdx = value === "all" ? "all" : parseInt(value, 10);
-    setSlots((prev) =>
-      prev.map((s) => (s.id === slotId ? { ...s, selectedTypeIdx } : s))
-    );
+    setSlots((prev) => prev.map((s) => (s.id === slotId ? { ...s, selectedTypeIdx: value } : s)));
   };
 
   // Curated presets tailored to Egyptian luxury markets
@@ -322,11 +352,16 @@ export function ComparePage() {
     return slots.map((slot) => {
       const comp = compoundBySlug(slot.slug);
       const avail = availabilityBySlug(slot.slug);
-      const isAll = slot.selectedTypeIdx === "all";
-      const bd =
-        !isAll && avail && typeof slot.selectedTypeIdx === "number"
-          ? avail.breakdown[slot.selectedTypeIdx]
-          : null;
+      const scopeToken = slot.selectedTypeIdx;
+      const isAll = scopeToken === "all";
+      const typeIdx = /^t\d+$/.test(scopeToken) ? parseInt(scopeToken.slice(1), 10) : -1;
+      // A unit-type row is a row of the sheet; a phase or a single unit is the units the
+      // scope covers, summarised into the same shape so the rest of the page is unchanged.
+      const bd = isAll
+        ? null
+        : typeIdx >= 0
+          ? (avail?.breakdown[typeIdx] ?? null)
+          : scopeRowFor(slot.slug, scopeToken);
 
       const isRtm =
         comp?.status === "RTM" ||
@@ -406,12 +441,18 @@ export function ComparePage() {
         ? comp?.types?.join(", ") || "Standalone Villa, Townhouse, Twin House"
         : bd
         ? `${bd.type}${bd.beds ? ` (${bd.beds} Beds)` : ""}`
-        : "Standard Layout";
+        : "";
 
       // The unit's own plan wins; otherwise the project's. Never a made-up default.
       const paymentPlanDisplay = bd?.paymentPlan || comp?.paymentPlan || "Not published";
 
-      const scopeLabel = isAll ? "Whole Project Masterplan" : `Unit Layout: ${bd?.type || "Specific Unit"}`;
+      const scopeLabel = isAll
+        ? "Whole Project Masterplan"
+        : scopeToken.startsWith("c:")
+          ? `Phase: ${scopeToken.slice(2)}`
+          : scopeToken.startsWith("u:")
+            ? `One unit: ${bd?.type ?? "selected unit"}${bd?.cluster ? ` · ${bd.cluster}` : ""}`
+            : `Unit Layout: ${bd?.type || "Specific Unit"}`;
 
       return {
         slot,
@@ -435,7 +476,19 @@ export function ComparePage() {
           finishing: bd?.finishing || "Project Standard",
           cluster: bd?.cluster || "All Phases",
           scopeLabel,
-          isSpecificUnit: !isAll,
+          isSpecificUnit: scopeToken.startsWith("u:"),
+          bedsLabel: (() => {
+            if (scopeToken.startsWith("c:")) {
+              const beds = unitsInScope(slot.slug, { kind: "cluster", key: scopeToken.slice(2) })
+                .map((u) => u.beds)
+                .filter((b) => b > 0);
+              if (!beds.length) return "";
+              const lo = Math.min(...beds);
+              const hi = Math.max(...beds);
+              return lo === hi ? String(lo) : `${lo}–${hi}`;
+            }
+            return bd?.beds ? String(bd.beds) : "";
+          })(),
           isRtm,
         },
       };
@@ -449,15 +502,22 @@ export function ComparePage() {
     const needsFix = slots.some((s) => {
       if (s.selectedTypeIdx === "all") return false;
       const avail = availabilityBySlug(s.slug);
-      return !avail || !avail.breakdown[s.selectedTypeIdx as number];
+      if (/^t\d+$/.test(s.selectedTypeIdx)) {
+        return !avail || !avail.breakdown[parseInt(s.selectedTypeIdx.slice(1), 10)];
+      }
+      return !scopeRowFor(s.slug, s.selectedTypeIdx);
     });
     if (!needsFix) return;
     setSlots((prev) =>
       prev.map((s) => {
         if (s.selectedTypeIdx === "all") return s;
         const avail = availabilityBySlug(s.slug);
-        if (avail && avail.breakdown[s.selectedTypeIdx as number]) return s;
-        return { ...s, selectedTypeIdx: "all" as const };
+        if (/^t\d+$/.test(s.selectedTypeIdx)) {
+          if (avail && avail.breakdown[parseInt(s.selectedTypeIdx.slice(1), 10)]) return s;
+          return { ...s, selectedTypeIdx: "all" };
+        }
+        if (scopeRowFor(s.slug, s.selectedTypeIdx)) return s;
+        return { ...s, selectedTypeIdx: "all" };
       }),
     );
   }, [availabilityReady, slots]);
@@ -591,6 +651,17 @@ export function ComparePage() {
         icon: Sliders,
         isDifferent: getRowIsDifferent(typeVals),
         values: validSlots.map((s) => ({ text: s.specs.unitTypeDisplay, isHighlight: false })),
+      },
+      {
+        category: "Layout & Specs",
+        label: "Bedrooms",
+        icon: Sliders,
+        emptyText: "Not stated",
+        isDifferent: getRowIsDifferent(validSlots.map((s) => s.specs.bedsLabel ?? "")),
+        values: validSlots.map((s) => ({
+          text: s.specs.bedsLabel ?? "",
+          isHighlight: false,
+        })),
       },
       {
         category: "Layout & Specs",
@@ -957,6 +1028,20 @@ export function ComparePage() {
           </div>
         </div>
 
+        {/* What is being compared, in one line, before any figure is read. */}
+        {validSlots.length > 0 && (
+          <p className="text-[11px] leading-relaxed text-muted-foreground">
+            <span className="font-bold text-foreground">Comparing:</span>{" "}
+            {validSlots.map((s, idx) => (
+              <span key={s.slot.id}>
+                {idx > 0 ? " · " : ""}
+                <span className="font-semibold text-foreground">{s.comp?.name}</span> —{" "}
+                {s.specs.scopeLabel}
+              </span>
+            ))}
+          </p>
+        )}
+
         {/* ─── SECTION 1: PROJECT SLOTS OVERVIEW ─────────────────── */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
@@ -970,6 +1055,7 @@ export function ComparePage() {
             {slots.map((slot, idx) => {
               const comp = compoundBySlug(slot.slug);
               const avail = availabilityBySlug(slot.slug);
+              const opts = availabilityReady ? scopeOptions(slot.slug) : { clusters: [], types: [], units: [] };
               const isSearchOpen = activeSearchSlotId === slot.id;
 
               return (
@@ -1065,12 +1151,37 @@ export function ComparePage() {
                         onChange={(e) => handleSelectUnitType(slot.id, e.target.value)}
                         className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-semibold text-foreground focus:outline-none focus:border-accent cursor-pointer"
                       >
-                        <option value="all">Whole Masterplan</option>
-                        {avail.breakdown.map((b, bIdx) => (
-                          <option key={bIdx} value={bIdx}>
-                            Unit: {b.type} ({b.minSqm}m²)
-                          </option>
-                        ))}
+                        <option value="all">Whole project</option>
+                        {opts.clusters.length > 0 && (
+                          <optgroup label="Phase / cluster">
+                            {opts.clusters.map((cluster) => (
+                              <option key={cluster} value={`c:${cluster}`}>
+                                {cluster} ({opts.units.filter((u) => u.cluster === cluster).length} units)
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
+                        {avail.breakdown.length > 0 && (
+                          <optgroup label="Unit type">
+                            {avail.breakdown.map((b, bIdx) => (
+                              <option key={bIdx} value={`t${bIdx}`}>
+                                {b.type}
+                                {b.beds ? ` (${b.beds} beds)` : ""} ({Math.round(b.minSqm)}m²)
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
+                        {opts.units.length > 0 && (
+                          <optgroup label="One unit">
+                            {opts.units.slice(0, 200).map((u) => (
+                              <option key={u.id} value={`u:${u.id}`}>
+                                {u.beds ? `${u.beds} bed ` : ""}
+                                {u.type} {Math.round(u.areaSqm)}m² · {u.cluster || "no cluster"} ·{" "}
+                                {formatExactPrice(u.priceEGP, currency)}
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
                       </select>
                     </div>
                   )}
