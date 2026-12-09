@@ -20,6 +20,8 @@ import {
   type UnitBreakdown,
 } from "@/data/availability";
 import { buyableUnits, cheapestBuyableUnitWithArea } from "@/data/starting-price";
+import { defaultPlan, plansForProject } from "@/data/payment-plans";
+import { planNumbers } from "@/lib/plan-math";
 import { useStore } from "@/lib/store";
 import { formatDeliveryStatus } from "@/lib/delivery";
 import { Button } from "@/components/ui/button";
@@ -376,6 +378,71 @@ export function ComparePage() {
       const maintenancePct = planText.match(/(\d+(?:\.\d+)?)\s*%\s*(?:annual\s+)?maintenance/i);
       const servicePct = planText.match(/(\d+(?:\.\d+)?)\s*%\s*service charge/i);
       const maintenanceText = maintenancePct ? `${maintenancePct[1]}% of unit price` : null;
+
+      // The project's own plan, turned into money on the price this scope compares.
+      const planBasisEgp = bd ? bd.minPriceM * 1_000_000 : priceEgpExact;
+      const planBasisArea = bd ? bd.minSqm || 0 : cheapestUnit?.areaSqm ?? 0;
+      const plans = comp
+        ? plansForProject(
+            {
+              slug: comp.slug,
+              paymentPlan: comp.paymentPlan,
+              paymentPlans: (comp as { paymentPlans?: never }).paymentPlans,
+            } as never,
+            bd?.paymentPlan,
+          )
+        : [];
+      const chosenPlan = plans.length ? defaultPlan(plans) : null;
+      const planMoney =
+        chosenPlan && planBasisEgp > 0
+          ? planNumbers({
+              priceEgp: planBasisEgp,
+              downPaymentPct: chosenPlan.downPaymentPct,
+              years: chosenPlan.years,
+              month3Pct: chosenPlan.month3Pct,
+              month6Pct: chosenPlan.month6Pct,
+              deliveryPct: chosenPlan.deliveryPct,
+              cash: chosenPlan.kind === "cash",
+              cashDiscountPct: chosenPlan.cashDiscountPct,
+            })
+          : null;
+      const planSummary =
+        chosenPlan && planMoney
+          ? {
+              // A parsed plan's label can be the developer's whole paragraph. Keep the
+              // card readable by naming the plan from its own stated figures.
+              label:
+                chosenPlan.label.length <= 60
+                  ? chosenPlan.label
+                  : [
+                      chosenPlan.kind === "cash"
+                        ? "Cash"
+                        : typeof chosenPlan.downPaymentPct === "number"
+                          ? `${chosenPlan.downPaymentPct}% down`
+                          : null,
+                      chosenPlan.kind === "cash" || !chosenPlan.years
+                        ? null
+                        : `${chosenPlan.years} ${chosenPlan.years === 1 ? "year" : "years"}`,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || chosenPlan.label.slice(0, 60).trimEnd(),
+              downPayment: planMoney.downPayment,
+              downPaymentPct: chosenPlan.downPaymentPct,
+              years: chosenPlan.years,
+              monthly: planMoney.monthly,
+              months: planMoney.months,
+              total:
+                planMoney.downPayment +
+                planMoney.month3 +
+                planMoney.month6 +
+                planMoney.delivery +
+                planMoney.remaining,
+              basis: planBasisEgp,
+              basisArea: planBasisArea,
+              basisLabel: bd ? `${bd.type} from the sheet` : "the project's starting price",
+              cash: chosenPlan.kind === "cash",
+            }
+          : null;
       const serviceChargeText = servicePct ? `${servicePct[1]}% of unit price` : null;
       const areaSqmVal = bd ? bd.minSqm || 0 : cheapestUnit?.areaSqm ?? 0;
       const pricePerSqmFromScope =
@@ -416,6 +483,7 @@ export function ComparePage() {
           unitTypeDisplay,
           paymentPlanDisplay,
           sqmHeadline,
+          planSummary,
           maintenanceText,
           serviceChargeText,
           finishing: bd?.finishing || "Project Standard",
@@ -1115,6 +1183,84 @@ export function ComparePage() {
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {/* ─── PAYMENT PLANS SIDE BY SIDE ─────────────────────────── */}
+        {validSlots.some((s) => s.specs.planSummary) && (
+          <div className="space-y-4">
+            <div className="text-xs font-extrabold uppercase tracking-widest text-primary flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-accent" />
+              <span>Payment plans</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {validSlots.map((s) => {
+                const plan = s.specs.planSummary;
+                if (!plan) return null;
+                return (
+                  <div
+                    key={s.slot.id}
+                    className="rounded-2xl border border-border bg-card p-4 shadow-soft space-y-2"
+                  >
+                    <div className="text-[10px] font-black uppercase tracking-wider text-accent">
+                      {s.comp?.name}
+                    </div>
+                    <div className="text-xs font-bold text-foreground">{plan.label}</div>
+                    <dl className="space-y-1 text-[11px]">
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-muted-foreground">Down payment</dt>
+                        <dd className="font-semibold text-foreground">
+                          {formatExactPrice(plan.downPayment, currency)}
+                          {typeof plan.downPaymentPct === "number" ? ` (${plan.downPaymentPct}%)` : ""}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-muted-foreground">Years</dt>
+                        <dd className="font-semibold text-foreground">
+                          {plan.cash ? "Cash" : plan.years || "Not stated"}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-muted-foreground">
+                          {plan.cash ? "Total" : "Monthly instalment"}
+                        </dt>
+                        <dd className="font-semibold text-foreground">
+                          {plan.cash
+                            ? formatExactPrice(plan.total, currency)
+                            : formatExactPrice(plan.monthly, currency)}
+                        </dd>
+                      </div>
+                      {!plan.cash && (
+                        <div className="flex justify-between gap-3">
+                          <dt className="text-muted-foreground">Total paid</dt>
+                          <dd className="font-semibold text-foreground">
+                            {formatExactPrice(plan.total, currency)}
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+                    <div className="text-[10px] text-muted-foreground">
+                      Computed on {formatExactPrice(plan.basis, currency)} · {plan.basisLabel}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {(() => {
+              const areas = validSlots
+                .map((s) => s.specs.planSummary?.basisArea ?? 0)
+                .filter((a) => a > 0);
+              if (areas.length < 2) return null;
+              const lo = Math.min(...areas);
+              const hi = Math.max(...areas);
+              if (hi - lo <= Math.max(1, lo * 0.05)) return null;
+              return (
+                <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[11px] text-foreground">
+                  These plans are computed on different unit sizes ({Math.round(lo)} m² to{" "}
+                  {Math.round(hi)} m²), so the monthly instalments are not like-for-like.
+                </p>
+              );
+            })()}
           </div>
         )}
 
