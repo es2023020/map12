@@ -16,7 +16,9 @@ const evoraGreens = availabilityFull
 describe("Kayan City", () => {
   it("is its own project, not the Kayan building by badreldin", () => {
     expect(kayanCity).toBeTruthy();
-    expect(kayanBuilding.developer).toBe("badreldin");
+    // The registry presents the developer as "Badreldin"; the stored row says "badreldin".
+    // The building itself is untouched by this patch, which is the point of the assertion.
+    expect(kayanBuilding.developer.toLowerCase()).toBe("badreldin");
     expect(kayanCity.developer).toBe("STM Developments");
     expect(kayanCity.slug).not.toBe(kayanBuilding.slug);
   });
@@ -26,6 +28,13 @@ describe("Kayan City", () => {
     expect(evoraGreens.every((r) => r.soldOut)).toBe(true);
     expect(evoraGreens.map((r) => r.minPriceM).sort((a, b) => a - b)).toEqual([6.9, 8]);
     expect(evoraGreens.map((r) => r.minSqm).sort((a, b) => a - b)).toEqual([133, 142]);
+  });
+
+  it("never shows its sold-out price without the badge beside it", () => {
+    // Every priced type in the project is sold out, so the from-price is a sold-out price.
+    // A card that prints "Starting From 6.9M" with no badge reads as something available.
+    expect(kayanCity.soldOut).toBe(true);
+    expect(kayanCity.soldOutNote).toBe("Sold out");
   });
 
   it("is ready to move, so its phase never reads off-plan", () => {

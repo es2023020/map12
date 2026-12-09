@@ -51,5 +51,8 @@ export const soldOutProjects: Record<string, string> = {
   "al-rehab": "Sold out",
   "madinaty": "Sold out",
   "lake-residence-by-rotana": "Sold out",
-  "mountain-view-hyde-park": "Sold out"
+  "mountain-view-hyde-park": "Sold out",
+  // Its only priced phase, Evora Greens, is sold out, so the from-price is a sold-out
+  // price: the card has to carry the badge rather than read as something available.
+  "kayan-city": "Sold out"
 };
