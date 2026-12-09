@@ -43,10 +43,12 @@ describe("Kayan City", () => {
     expect(delivery.label).not.toMatch(/off-plan/i);
   });
 
-  it("states no payment plan while his plan is outstanding", () => {
+  it("states his plan on the project and keeps it off the sold-out unit rows", () => {
+    // The plan arrived on 9 Dec 2026. It belongs to the project; Evora Greens is sold out,
+    // so no unit row carries a plan of its own.
     const pricing = getTypePricing("kayan-city")!;
-    expect(pricing.plan).toBeUndefined();
     expect(pricing.rows.every((r) => !r.plan)).toBe(true);
-    expect(kayanCity.paymentPlan).toBeFalsy();
+    expect(kayanCity.paymentPlan).toMatch(/10% down over 3 months/);
+    expect(kayanCity.paymentPlans?.[0]?.scheduleSpec?.monthlyStart).toBe(17000);
   });
 });

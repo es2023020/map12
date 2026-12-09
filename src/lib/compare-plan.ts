@@ -61,6 +61,7 @@ export function summarizePlan(
     deliveryPct: plan.deliveryPct,
     cash: plan.kind === "cash",
     cashDiscountPct: plan.cashDiscountPct,
+    scheduleSpec: plan.scheduleSpec,
   });
   return {
     label: readableLabel(plan),

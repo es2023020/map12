@@ -417,6 +417,7 @@ export function UnitDetailModal({
     deliveryPct: unitPlan?.deliveryPct,
     cash: unitPlan?.kind === "cash",
     cashDiscountPct: unitPlan?.cashDiscountPct,
+    scheduleSpec: unitPlan?.scheduleSpec,
   });
   const estimatedDpEgp = unitPlanMath.downPayment;
   const estimatedMonthlyEgp = unitPlanMath.monthly;

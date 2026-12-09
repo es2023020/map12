@@ -1,4 +1,5 @@
 import { paymentPlansGenerated } from "./payment-plans.generated";
+import type { PlanScheduleSpec } from "@/lib/plan-math";
 
 export type PaymentPlanKind = "developer" | "resale" | "cash" | "launch" | "legacy";
 
@@ -19,6 +20,8 @@ export type PaymentPlan = {
   maintenancePct?: number;
   cashDiscountPct?: number;
   installmentType?: string;
+  /** A plan whose instalments grow instead of staying flat (Kayan City). Absent for every flat plan. */
+  scheduleSpec?: PlanScheduleSpec;
   approximate?: boolean; // percentages rounded from per-unit prices
   /** unit: the plan stored on the unit/type row. project: the developer's plan for the project.
    *  stored: a structured plan from the plan data. Undefined means stored. */

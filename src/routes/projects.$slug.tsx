@@ -1237,6 +1237,7 @@ function CompoundPage() {
                   deliveryPct: p.deliveryPct,
                   cash: p.kind === "cash",
                   cashDiscountPct: p.cashDiscountPct,
+                  scheduleSpec: p.scheduleSpec,
                 });
                 const monthly = planPriceM > 0 && p.years > 0 ? planMath.monthly : 0;
                 return (

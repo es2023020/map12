@@ -483,6 +483,7 @@ function CalculatorPage() {
     deliveryPct: planMatches && !isCashPlan ? selectedPlan!.deliveryPct : 0,
     cash: isCashPlan,
     cashDiscountPct: isCashPlan ? selectedPlan!.cashDiscountPct : 0,
+    scheduleSpec: planMatches && !isCashPlan ? selectedPlan!.scheduleSpec : undefined,
   });
   // plan-math works in EGP; the rest of this page works in millions, so convert once.
   const M = 1_000_000;
@@ -1475,6 +1476,62 @@ function CalculatorPage() {
                 </table>
               </div>
             </div>
+
+            {/* A growing plan has no single monthly figure for the whole term, so the schedule
+                is shown year by year instead of summarised into one number. */}
+            {planMath.schedule && (
+              <div className="rounded-2xl border border-border bg-card shadow-soft overflow-hidden">
+                <div className="border-b border-border px-4 py-3">
+                  <div className="text-sm font-semibold text-primary">Year by year</div>
+                  <div className="mt-0.5 text-xs text-muted-foreground">
+                    Down payment {planMath.schedule.downPayments.map((d) => fmtEGP(d)).join(" + ")} over{" "}
+                    {planMath.schedule.downPayments.length} months. The monthly instalment grows{" "}
+                    {selectedPlan?.scheduleSpec?.monthlyGrowthPct ?? 0}% a year and holds from year{" "}
+                    {planMath.schedule.monthlyStopYear}; the annual bulk grows until year{" "}
+                    {planMath.schedule.annualStopYear}. The last annual payment closes the schedule at{" "}
+                    {fmtEGP(planMath.schedule.total)}.
+                  </div>
+                </div>
+                <div className="overflow-x-auto p-4">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b border-border">
+                        <th className="pb-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          Year
+                        </th>
+                        <th className="pb-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          Monthly
+                        </th>
+                        <th className="pb-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          Payments
+                        </th>
+                        <th className="pb-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          Annual bulk
+                        </th>
+                        <th className="pb-3 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          Year total
+                        </th>
+                        <th className="pb-3 pr-2 text-right text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          Running total
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/60">
+                      {planMath.schedule.rows.map((row) => (
+                        <tr key={row.year}>
+                          <td className="py-2 pl-2 text-primary">Year {row.year}</td>
+                          <td className="py-2 text-right">{fmtEGP(row.monthly)}</td>
+                          <td className="py-2 text-right text-muted-foreground">{row.monthlyCount}</td>
+                          <td className="py-2 text-right">{fmtEGP(row.annualBulk)}</td>
+                          <td className="py-2 text-right font-semibold">{fmtEGP(row.yearTotal)}</td>
+                          <td className="py-2 pr-2 text-right text-muted-foreground">{fmtEGP(row.runningTotal)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
 
             {/* Full summary */}
             <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
