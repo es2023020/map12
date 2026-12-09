@@ -29,6 +29,8 @@ describe("Kayan City payment plan", () => {
       annualStart: 150000,
       annualStep: 100000,
     });
+    // The monthly never stops growing; only the annual bulk does.
+    expect((plan.scheduleSpec as { monthlyStopYear?: number }).monthlyStopYear).toBeUndefined();
   });
 
   test("on the 8.0m unit the schedule collects the balance to the pound", () => {
@@ -44,11 +46,14 @@ describe("Kayan City payment plan", () => {
     expect(s.rows[1].monthly).toBe(18_700);
     expect(s.rows[2].monthly).toBe(20_570);
     expect(s.rows[3].monthly).toBe(22_627);
-    // The monthly stops growing after year 4 and holds.
-    expect(s.rows.slice(4).every((r) => r.monthly === 22_627)).toBe(true);
-    // The annual bulk keeps growing to the last year, which then closes the schedule.
-    expect(s.annualStopYear).toBe(9);
-    expect(s.rows[8].annualBulk).toBe(946_616);
+    // The monthly keeps growing 10% a year for all nine years, never holding.
+    for (let i = 1; i < s.rows.length; i += 1) {
+      expect(s.rows[i].monthly).toBe(Math.round(s.rows[i - 1].monthly * 1.1));
+    }
+    // The annual bulk is the one that stops growing; the last year closes the schedule.
+    expect(s.annualStopYear).toBe(6);
+    expect(s.rows[5].annualBulk).toBe(650_000);
+    expect(s.rows[8].annualBulk).toBeGreaterThan(650_000);
     expect(s.rows[8].runningTotal).toBe(7_200_000);
     // Year 1 monthly figure is the one the buyer signs up to.
     expect(math.monthly).toBe(17_000);
@@ -62,18 +67,22 @@ describe("Kayan City payment plan", () => {
     expect(s.downPayments).toEqual([172_500, 172_500, 345_000]);
     expect(s.financed).toBe(6_210_000);
     expect(s.total).toBe(6_210_000);
-    expect(s.annualStopYear).toBe(5);
-    expect(s.rows[8].annualBulk).toBe(556_616);
+    expect(s.annualStopYear).toBe(4);
+    expect(s.rows[3].annualBulk).toBe(450_000);
+    expect(s.rows[8].annualBulk).toBeGreaterThan(450_000);
     expect(s.rows[8].runningTotal).toBe(6_210_000);
   });
 
   test("every year collects more than the year before, and the balance is never overshot before the last year", () => {
     const plan = kayanPlan();
-    const s = planNumbers({ priceEgp: 8_000_000, downPaymentPct: 10, years: 9, scheduleSpec: plan.scheduleSpec as never }).schedule!;
-    for (let i = 1; i < s.rows.length; i += 1) {
-      expect(s.rows[i].yearTotal).toBeGreaterThan(s.rows[i - 1].yearTotal);
+    for (const price of [6_900_000, 8_000_000, 12_500_000]) {
+      const s = planNumbers({ priceEgp: price, downPaymentPct: 10, years: 9, scheduleSpec: plan.scheduleSpec as never }).schedule!;
+      expect(s.total).toBe(s.financed);
+      for (let i = 1; i < s.rows.length; i += 1) {
+        expect(s.rows[i].yearTotal).toBeGreaterThan(s.rows[i - 1].yearTotal);
+      }
+      expect(s.rows[s.rows.length - 2].runningTotal).toBeLessThan(s.financed);
     }
-    expect(s.rows[s.rows.length - 2].runningTotal).toBeLessThan(s.financed);
   });
 
   test("the plan stays off the sold-out unit rows", () => {

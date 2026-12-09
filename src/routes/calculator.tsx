@@ -1486,10 +1486,10 @@ function CalculatorPage() {
                   <div className="mt-0.5 text-xs text-muted-foreground">
                     Down payment {planMath.schedule.downPayments.map((d) => fmtEGP(d)).join(" + ")} over{" "}
                     {planMath.schedule.downPayments.length} months. The monthly instalment grows{" "}
-                    {selectedPlan?.scheduleSpec?.monthlyGrowthPct ?? 0}% a year and holds from year{" "}
-                    {planMath.schedule.monthlyStopYear}; the annual bulk grows until year{" "}
-                    {planMath.schedule.annualStopYear}. The last annual payment closes the schedule at{" "}
-                    {fmtEGP(planMath.schedule.total)}.
+                    {selectedPlan?.scheduleSpec?.monthlyGrowthPct ?? 0}% a year through the term
+                    {planMath.schedule.monthlyStopYear ? ` and holds from year ${planMath.schedule.monthlyStopYear}` : ""}; the
+                    annual bulk grows until year {planMath.schedule.annualStopYear}. The last annual payment closes the
+                    schedule at {fmtEGP(planMath.schedule.total)}.
                   </div>
                 </div>
                 <div className="overflow-x-auto p-4">

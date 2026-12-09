@@ -39,8 +39,8 @@ export type PlanScheduleSpec = {
   monthlyStart: number;
   /** The monthly instalment grows by this percent each year, before rounding to whole EGP. */
   monthlyGrowthPct: number;
-  /** The monthly grows in the years before this one and holds from it on. */
-  monthlyStopYear: number;
+  /** The year the monthly stops growing. Omit when the monthly grows through the whole term. */
+  monthlyStopYear?: number;
   /** First-year annual bulk payment, in EGP. */
   annualStart: number;
   /** The annual bulk grows by this many EGP a year. */
@@ -74,7 +74,8 @@ export type PlanSchedule = {
   financed: number;
   /** Sum of the year rows. Equals financed when the last annual bulk closes the schedule. */
   total: number;
-  monthlyStopYear: number;
+  /** The year the monthly stops growing, when the plan names one. Undefined means it grows to the end. */
+  monthlyStopYear?: number;
   annualStopYear: number;
 };
 
@@ -104,10 +105,11 @@ const whole = (n: number) => Math.round(n);
 
 function monthlyByYear(spec: PlanScheduleSpec, years: number): number[] {
   const out: number[] = [];
-  let m = spec.monthlyStart;
+  let m = whole(spec.monthlyStart);
   for (let y = 1; y <= years; y += 1) {
-    out.push(whole(m));
-    if (y < spec.monthlyStopYear) m *= 1 + spec.monthlyGrowthPct / 100;
+    out.push(m);
+    // The next year grows from the figure printed this year, so the table reads as one series.
+    if (spec.monthlyStopYear === undefined || y < spec.monthlyStopYear) m = whole(m * (1 + spec.monthlyGrowthPct / 100));
   }
   return out;
 }

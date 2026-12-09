@@ -10,9 +10,10 @@ import type { ProjectPaymentPlans } from "./payment-plans";
 export const paymentPlanOverrides: Record<string, ProjectPaymentPlans> = {
   // Kayan City (STM) — the plan Sayed gave on 9 Dec 2026, which is not flat: 10% down over
   // three months, then a monthly instalment that starts at 17,000 and grows 10% a year and an
-  // annual bulk payment that starts at 150,000 and grows 100,000 a year. The growth stops
-  // partway through the nine years and the last annual payment takes the difference, so the
-  // schedule collects exactly the price less the down payment. Evora Greens, the only phase
+  // annual bulk payment that starts at 150,000 and grows 100,000 a year. The monthly keeps
+  // growing through the nine years; the annual bulk stops growing at the year that lands
+  // closest to the balance, and the last annual payment takes the difference, so the schedule
+  // collects exactly the price less the down payment. Evora Greens, the only phase
   // in the app, is sold out, so this plan sits on the project and never on a unit row.
   "kayan-city": {
     verifiedAt: "2026-12-09",
@@ -20,7 +21,7 @@ export const paymentPlanOverrides: Record<string, ProjectPaymentPlans> = {
       {
         id: "kayan-city-escalating",
         label:
-          "10% down over 3 months (2.5% + 2.5% + 5%) · 9 years · 17,000 monthly rising 10% a year · 150,000 annual bulk rising 100,000 a year",
+          "10% down over 3 months (2.5% + 2.5% + 5%) · 9 years · 17,000 monthly rising 10% a year · 150,000 annual bulk rising 100,000 a year until it stops",
         kind: "developer",
         type: "installment",
         downPaymentPct: 10,
@@ -31,14 +32,13 @@ export const paymentPlanOverrides: Record<string, ProjectPaymentPlans> = {
           downSplitPct: [2.5, 2.5, 5],
           monthlyStart: 17000,
           monthlyGrowthPct: 10,
-          monthlyStopYear: 4,
           annualStart: 150000,
           annualStep: 100000,
           closeOnLastAnnual: true,
         },
       },
     ],
-    text: "10% down over 3 months (2.5% + 2.5% + 5%), then 9 years: 17,000 monthly rising 10% a year and a 150,000 annual bulk rising 100,000 a year. The increases stop partway through the term and the last annual payment lands the schedule on the price.",
+    text: "10% down over 3 months (2.5% + 2.5% + 5%), then 9 years: 17,000 monthly rising 10% a year, and a 150,000 annual bulk rising 100,000 a year until it stops. The last annual payment lands the schedule on the price.",
   },
   "la-vista-city": {
     verifiedAt: "2026-12-08",
