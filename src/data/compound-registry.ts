@@ -27,6 +27,38 @@ export type CompoundRegistryEntry = {
 };
 
 export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
+  "kayan-city": {
+    name: "Kayan City",
+    destination: "new-administrative-capital",
+    developer: "STM Developments",
+    city: "West of the New Administrative Capital, East Cairo, Egypt",
+    mapsUrl: "https://maps.app.goo.gl/w4LXjRdCL44SUB5e6",
+    priceFrom: 6.9,
+    status: "RTM",
+    type: "Residential",
+    areaSize: "More than 25,000 acres",
+    unitSizes: "133-142 m2",
+    blurb:
+      "Kayan City is STM Investment's integrated city west of the New Administrative Capital, planned across more than 25,000 acres with more than 20,000 apartments and more than 2,000 villas. Its apartment community is Evora, and Evora Greens, its first phase, is built and ready to move.",
+    types: ["Apartment"],
+    amenities: [
+      "Kayan Plaza (149 retail units)",
+      "Karma Sports Club",
+      "Kayan Equestrian Club",
+      "80-feddan Central Park",
+      "Schools and universities",
+      "Hospitals and healthcare",
+      "Mosques",
+      "24/7 security",
+    ],
+    highlights: [
+      "Integrated STM city west of the New Administrative Capital",
+      "Evora Greens, phase 1 of the Evora apartment community",
+      "Phase 1 is sold out",
+      "Ready to move",
+      "10% maintenance, 2% club subscription",
+    ],
+  },
   eastvale: {
     name: "Eastvale",
     destination: "mostakbal-city",

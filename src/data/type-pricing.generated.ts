@@ -43,6 +43,19 @@ export interface TypePricing {
 }
 
 export const typePricingBySlug: Record<string, TypePricing> = {
+  // Kayan City (STM, west of the New Administrative Capital) - Sayed's figures, 9 Dec 2026.
+  // Evora Greens is phase 1 and it is sold out: a sold-out phase keeps its prices and shows the
+  // badge. No payment plan has been supplied for Evora Greens, so none is stated rather than guessed.
+  "kayan-city": {
+    "slug": "kayan-city",
+    "delivery": "Ready to Move",
+    "maintenance": "10% of unit price",
+    "note": "Evora Greens, phase 1, is sold out. The prices are the starting prices supplied on 9 Dec 2026 and stay beside the badge. Club subscription 2% of unit price. No payment plan has been supplied yet, so none is shown.",
+    "rows": [
+      { "type": "3 Bedrooms", "cluster": "Evora Greens", "minSqm": 133, "maxSqm": 133, "minPriceM": 6.9, "maxPriceM": 6.9, "soldOut": true, "delivery": "Ready to Move", "note": "Starting price, 133 m2" },
+      { "type": "3 Bedrooms", "cluster": "Evora Greens", "minSqm": 142, "maxSqm": 142, "minPriceM": 8.0, "maxPriceM": 8.0, "soldOut": true, "delivery": "Ready to Move", "note": "Starting price, 142 m2" }
+    ]
+  },
   // O West (Orascom Development, 6th of October) — phases and unit types from the
   // available-inventory sheet of 7 Dec 2026: one row per unit type per section, with the
   // section's own finishing, delivery and payment plan. Prices and areas are the sheet's

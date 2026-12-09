@@ -1,0 +1,43 @@
+// Kayan City (STM) is its own project, not the unrelated "Kayan" building by badreldin.
+// Its first phase, Evora Greens, is sold out: the prices stay beside the badge, the project
+// is ready to move, and no payment plan is stated while Sayed's plan is still outstanding.
+import { describe, expect, it } from "vitest";
+import { availabilityFull } from "@/data/availability-full";
+import { compoundBySlug } from "@/data/compounds";
+import { getTypePricing } from "@/data/type-pricing.generated";
+import { formatDeliveryStatus } from "@/lib/delivery";
+
+const kayanCity = compoundBySlug("kayan-city")!;
+const kayanBuilding = compoundBySlug("kayan")!;
+const evoraGreens = availabilityFull
+  .find((a) => a.slug === "kayan-city")!
+  .breakdown.filter((r) => r.cluster === "Evora Greens");
+
+describe("Kayan City", () => {
+  it("is its own project, not the Kayan building by badreldin", () => {
+    expect(kayanCity).toBeTruthy();
+    expect(kayanBuilding.developer).toBe("badreldin");
+    expect(kayanCity.developer).toBe("STM Developments");
+    expect(kayanCity.slug).not.toBe(kayanBuilding.slug);
+  });
+
+  it("keeps the sold-out first phase and its two starting prices", () => {
+    expect(evoraGreens.length).toBe(2);
+    expect(evoraGreens.every((r) => r.soldOut)).toBe(true);
+    expect(evoraGreens.map((r) => r.minPriceM).sort((a, b) => a - b)).toEqual([6.9, 8]);
+    expect(evoraGreens.map((r) => r.minSqm).sort((a, b) => a - b)).toEqual([133, 142]);
+  });
+
+  it("is ready to move, so its phase never reads off-plan", () => {
+    const delivery = formatDeliveryStatus("Ready to Move", kayanCity.deliveryYear, kayanCity.status);
+    expect(delivery.category).toBe("rtm");
+    expect(delivery.label).not.toMatch(/off-plan/i);
+  });
+
+  it("states no payment plan while his plan is outstanding", () => {
+    const pricing = getTypePricing("kayan-city")!;
+    expect(pricing.plan).toBeUndefined();
+    expect(pricing.rows.every((r) => !r.plan)).toBe(true);
+    expect(kayanCity.paymentPlan).toBeFalsy();
+  });
+});

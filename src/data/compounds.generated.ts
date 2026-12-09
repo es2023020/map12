@@ -3,6 +3,61 @@ import type { Compound } from "./compounds";
 
 export const compoundsGenerated: Compound[] = [
   {
+    "slug": "kayan-city",
+    "name": "Kayan City",
+    "destination": "new-administrative-capital",
+    "developer": "STM Developments",
+    "developerSlug": "stm-developments",
+    "city": "West of the New Administrative Capital, East Cairo, Egypt",
+    "lat": 29.9602286,
+    "lng": 31.6217563,
+    "locationPrecision": "pin",
+    "locationNote": "STM's own map pin for Kayan City, west of the New Administrative Capital",
+    "mapsUrl": "https://maps.app.goo.gl/w4LXjRdCL44SUB5e6",
+    "priceFrom": 6.9,
+    "deliveryYear": 2026,
+    "status": "RTM",
+    "beachfront": false,
+    "types": [
+      "Apartment"
+    ],
+    "amenities": [
+      "Kayan Plaza (149 retail units)",
+      "Karma Sports Club",
+      "Kayan Equestrian Club",
+      "80-feddan Central Park",
+      "Schools and universities",
+      "Hospitals and healthcare",
+      "Mosques",
+      "24/7 security"
+    ],
+    "hero": "/projects/kayan-city/1.jpg",
+    "gallery": [
+      "/projects/kayan-city/1.jpg",
+      "/projects/kayan-city/2.jpg",
+      "/projects/kayan-city/3.jpg",
+      "/projects/kayan-city/4.jpg",
+      "/projects/kayan-city/5.jpg",
+      "/projects/kayan-city/6.jpg",
+      "/projects/kayan-city/7.jpg",
+      "/projects/kayan-city/8.jpg",
+      "/projects/kayan-city/9.jpg"
+    ],
+    "blurb": "Kayan City is STM Investment's integrated city west of the New Administrative Capital, planned across more than 25,000 acres with more than 20,000 apartments and more than 2,000 villas. Its apartment community is Evora, and Evora Greens, its first phase, is built and ready to move.",
+    "paymentPlan": "",
+    "areaSize": "More than 25,000 acres",
+    "unitSizes": "133-142 m2",
+    "type": "Residential",
+    "highlights": [
+      "Integrated STM city west of the New Administrative Capital",
+      "Evora Greens, phase 1 of the Evora apartment community",
+      "Phase 1 is sold out",
+      "Ready to move",
+      "10% maintenance, 2% club subscription"
+    ],
+    "masterPlanUrl": "/Masterplans/kayan-city.jpg"
+  },
+  {
     "slug": "eastvale",
     "name": "Eastvale",
     "developer": "SODIC",

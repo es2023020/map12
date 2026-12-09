@@ -8,6 +8,7 @@
  * Files live at public/projects/<slug>/master-plan.jpg.
  */
 export const masterPlanOverrides: Record<string, string> = {
+  "kayan-city": "/Masterplans/kayan-city.jpg",
   "eastvale": "/Masterplans/eastvale.jpg",
   "v40-district": "/projects/v40-district/master-plan.jpg",
   "el-patio-townside": "/projects/el-patio-townside/master-plan.jpg",
