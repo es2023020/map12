@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { formatCurrency, formatPricePerSqm } from "@/lib/currency";
+import { priceSlot } from "@/lib/price-slot";
 import { showsProjectTypeBadge } from "@/data/compounds";
 import { Link } from "@tanstack/react-router";
 import { Heart, MapPin, Waves, Calendar, GitCompareArrows } from "lucide-react";
@@ -16,6 +17,7 @@ export function CompoundCard({ c }: { c: Compound }) {
   const toggleCmp = useStore((s) => s.toggleCompare);
   const availabilityList = useStore((s) => s.availabilityList);
   const currency = useStore((s) => s.currency);
+  const slot = priceSlot(c);
 
   const developerInfo = developers.find((d) => d.slug === c.developerSlug);
   const avail = availabilityList.find((a) => a.slug === c.slug);
@@ -148,11 +150,11 @@ export function CompoundCard({ c }: { c: Compound }) {
           <div className="mt-6 flex items-end justify-between border-t border-border/40 pt-4 mt-auto">
             <div className="flex flex-col">
               <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground/60">
-                {c.soldOut ? "Availability" : c.priceFromPerSqm ? "Price per m²" : "Starting From"}
+                {slot.label}
               </span>
               <span className="font-display text-lg font-bold text-primary tracking-tight">
-                {c.soldOut
-                  ? "Sold out"
+                {slot.onRequest
+                  ? "Price on request"
                   : c.priceFromPerSqm
                     ? formatPricePerSqm(c.priceFromPerSqm, currency)
                     : formatCurrency(c.priceFrom, currency)}

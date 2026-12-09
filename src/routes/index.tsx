@@ -4,7 +4,12 @@ import { CompoundCard } from "@/components/CompoundCard";
 import { HeroMap } from "@/components/map/HeroMap";
 import { compounds } from "@/data/compounds";
 import { destinations } from "@/data/destinations";
-import { compoundCount, developerCount, destinationCount } from "@/lib/atlas-counts";
+import {
+  compoundCount,
+  developerCount,
+  destinationCount,
+  topLevelCompoundCount,
+} from "@/lib/atlas-counts";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -215,7 +220,7 @@ function Index() {
           <SectionHeader
             title="Featured benchmark compounds"
             subtitle="Hand-picked flagship developments, luxury resorts and high-demand communities."
-            link={{ to: "/projects", label: `View all ${compoundCount} projects` }}
+            link={{ to: "/projects", label: `View all ${topLevelCompoundCount} projects` }}
           />
           <div className="mt-8 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((c) => (

@@ -10,6 +10,8 @@ import {
   developerCount,
   destinationCount,
   launchCount,
+  phaseCompoundCount,
+  topLevelCompoundCount,
 } from "@/lib/atlas-counts";
 
 const route = (name: string) =>
@@ -52,5 +54,26 @@ describe("atlas counts", () => {
         .map((m) => `${page}: ${m[0]}`);
     });
     expect(offenders).toEqual([]);
+  });
+});
+
+// /projects shows one card per top-level project; phases open inside their parent.
+// The listing, the "showing N of M" line and the home page link must all agree.
+describe("the projects listing count", () => {
+  it("splits the atlas into top-level projects and their phases", () => {
+    expect(topLevelCompoundCount).toBe(compounds.filter((c) => !c.parentSlug).length);
+    expect(phaseCompoundCount).toBe(compounds.filter((c) => c.parentSlug).length);
+    expect(topLevelCompoundCount + phaseCompoundCount).toBe(compoundCount);
+  });
+
+  it("takes the listing count from the data, never a typed number", () => {
+    const listing = route("projects.index.tsx");
+    expect(listing).toContain("mainCompounds.length} projects");
+    expect(listing).toContain("compounds.length - mainCompounds.length} phases");
+  });
+
+  it("links to the listing with the number the listing shows", () => {
+    const home = route("index.tsx");
+    expect(home).toContain("View all ${topLevelCompoundCount} projects");
   });
 });

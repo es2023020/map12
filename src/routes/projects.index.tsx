@@ -577,7 +577,8 @@ function ProjectsPage() {
                 All projects
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                {mainCompounds.length} compounds across Sahel, Cairo, Red Sea & beyond.
+                {mainCompounds.length} projects across Sahel, Cairo, Red Sea & beyond. Their{" "}
+                {compounds.length - mainCompounds.length} phases are listed inside each project.
               </p>
             </div>
             {/* Mobile: Filters toggle button */}

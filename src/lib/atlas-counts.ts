@@ -6,8 +6,12 @@ import { developers } from "@/data/developers";
 import { destinations } from "@/data/destinations";
 import { newLaunchProjects } from "@/data/new-launches";
 
-/** Compounds currently in the atlas. */
+/** Compounds currently in the atlas, phases included. */
 export const compoundCount = compounds.length;
+/** Projects that get their own card on /projects: everything that is not a phase. */
+export const topLevelCompoundCount = compounds.filter((c) => !c.parentSlug).length;
+/** Phases that are listed inside their parent project rather than on their own card. */
+export const phaseCompoundCount = compoundCount - topLevelCompoundCount;
 /** Developers currently in the atlas. */
 export const developerCount = developers.length;
 /** Destinations currently in the atlas. */
