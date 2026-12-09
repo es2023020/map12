@@ -75,12 +75,12 @@ function Index() {
       {/* ─── HERO SECTION ────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
         {/* Full-bleed map on the right: a picture of where the atlas covers, no map chrome */}
-        <div className="absolute inset-y-0 right-0 hidden w-[54%] lg:block">
+        <div className="layer-map absolute inset-y-0 right-0 hidden w-[54%] lg:block">
           <HeroMap className="h-full w-full" />
           <div
             className="absolute inset-0"
             style={{
-              zIndex: 450,
+              zIndex: 1,
               background:
                 "linear-gradient(to right, var(--primary) 0%, color-mix(in oklab, var(--primary) 55%, transparent) 18%, transparent 55%)",
             }}
@@ -88,7 +88,7 @@ function Index() {
           <div
             className="absolute inset-x-0 bottom-0 h-24"
             style={{
-              zIndex: 450,
+              zIndex: 1,
               background: "linear-gradient(to top, var(--primary) 0%, transparent 100%)",
             }}
           />
@@ -150,12 +150,12 @@ function Index() {
           </div>
 
           {/* Phone: the map sits under the copy, full width, instead of trailing the page */}
-          <div className="relative -mx-4 h-[300px] sm:-mx-6 lg:hidden">
+          <div className="layer-map relative -mx-4 h-[300px] sm:-mx-6 lg:hidden">
             <HeroMap className="h-full w-full" />
             <div
               className="pointer-events-none absolute inset-0"
               style={{
-                zIndex: 450,
+                zIndex: 1,
                 background:
                   "linear-gradient(to top, var(--primary) 0%, transparent 45%, color-mix(in oklab, var(--primary) 60%, transparent) 100%)",
               }}
@@ -166,7 +166,7 @@ function Index() {
       </section>
 
       {/* One search shelf, straddling the bottom edge of the hero */}
-      <div className="relative z-20 mx-auto -mt-8 max-w-7xl px-4 sm:-mt-9 sm:px-6 lg:px-8">
+      <div id="home-search" className="layer-shelf relative mx-auto -mt-8 max-w-7xl px-4 sm:-mt-9 sm:px-6 lg:px-8">
         <HomeQuickSearch />
       </div>
 
@@ -234,16 +234,18 @@ function Index() {
       <TopDevelopersSection />
 
       {/* ─── BROKER & INVESTOR VALUE PROPOSITION ────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:py-20 lg:px-8 border-t border-border/40">
+      {/* The dark band: a full-bleed break between the cream sections above and below */}
+      <section className="bg-primary py-16 text-primary-foreground sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-teal-ink/25 px-3.5 py-1 text-xs font-semibold text-teal-ink mb-3">
-            <ShieldCheck className="h-3.5 w-3.5" /> Built For Real Estate Professionals
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-accent mb-3">
+            <ShieldCheck className="h-3.5 w-3.5" /> Built for real estate professionals
           </div>
-          <h2 className="font-display text-3xl font-semibold text-primary tracking-tight sm:text-4xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Why Egyptian brokers and investors use Property Atlas
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-muted-foreground">
-            Save hours of searching across scattered PDFs, brochures, and developer price lists.
+          <p className="mt-2.5 text-sm text-primary-foreground/70 sm:text-base">
+            Save hours of searching across scattered PDFs, brochures and developer price lists.
           </p>
         </div>
 
@@ -267,54 +269,56 @@ function Index() {
           ].map((v) => (
             <div
               key={v.title}
-              className="rounded-xl border border-border/60 bg-card p-6 sm:p-8 transition-colors hover:border-accent/40"
+              className="rounded-xl border border-white/10 bg-white/[0.06] p-6 transition-colors hover:border-accent/40 sm:p-8"
             >
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent mb-5">
                 <v.icon className="h-6 w-6" />
               </div>
-              <h3 className="font-display text-xl font-bold text-primary">{v.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{v.body}</p>
-              <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-emerald-600">
+              <h3 className="font-display text-xl font-bold text-white">{v.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-primary-foreground/70">{v.body}</p>
+              <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-accent">
                 <CheckCircle2 className="h-4 w-4" /> 100% Free Access for Registered Agents
               </div>
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* ─── BOTTOM CONVERSION CTA BANNER ─────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:pb-24 lg:px-8">
-        <div className="relative overflow-hidden rounded-xl bg-primary p-8 sm:p-12 lg:p-16 text-primary-foreground">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')] bg-cover bg-center opacity-15 mix-blend-overlay pointer-events-none" />
+        <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-card p-8 text-primary shadow-soft sm:p-12 lg:p-16">
+          <div className="pointer-events-none absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')] bg-cover bg-center opacity-[0.07]" />
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold backdrop-blur">
-                <TrendingUp className="h-3.5 w-3.5 text-accent" /> Upgrade Your Real-Estate Workflow
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-ink/25 px-3.5 py-1 text-xs font-semibold text-teal-ink">
+                <TrendingUp className="h-3.5 w-3.5" /> Upgrade your real-estate workflow
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-                Stop Juggling PDFs & Spreadsheets. <br />
-                <span className="text-accent">Start Closing More Deals.</span>
+              <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                Stop juggling PDFs and spreadsheets.
+                <br />
+                <span className="text-teal-ink">Start closing more deals.</span>
               </h2>
-              <p className="max-w-xl text-sm sm:text-base text-primary-foreground/80 leading-relaxed">
-                Access the full {compoundCount} compound atlas, interactive GIS map, broker dashboard, and availability scanner in one platform.
+              <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Access all {topLevelCompoundCount} mapped projects, the interactive map, the broker dashboard and the availability scanner in one place.
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
               <Link to="/auth" className="w-full">
                 <Button
                   size="lg"
-                  className="w-full rounded-full bg-teal text-primary hover:bg-teal/90 h-12 px-8 text-sm font-semibold transition-colors"
+                  className="h-12 w-full rounded-full bg-teal px-8 text-sm font-semibold text-primary transition-colors hover:bg-teal/90"
                 >
-                  Get Started Free
+                  Get started free
                 </Button>
               </Link>
               <Link to="/map" search={{ destination: "", dev: "", q: "" }} className="w-full">
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full rounded-full border-white/30 bg-transparent text-white hover:bg-white/10 h-12 px-8 text-sm font-semibold transition-colors"
+                  className="h-12 w-full rounded-full border-border bg-transparent px-8 text-sm font-semibold text-primary transition-colors hover:bg-secondary/60"
                 >
-                  Explore Interactive Map
+                  Explore the map
                 </Button>
               </Link>
             </div>

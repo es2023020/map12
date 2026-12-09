@@ -345,3 +345,21 @@
 .animate-fade-in {
   animation: pt-fade-in 0.3s ease-out forwards;
 }
+
+/* ─── Layering scale ──────────────────────────────────────────────────────────
+   One ordered scale for anything that stacks, so a new section cannot paint
+   over the header or the search shelf by accident. Leaflet draws its own panes
+   at z-index 400 inside the map, which is why the map container is isolated:
+   everything the map draws stays inside its own box and can never escape the
+   hero, whatever the scroll position or zoom level. */
+:root {
+  --z-map: 0;
+  --z-map-overlay: 1;
+  --z-shelf: 30;
+  --z-header: 40;
+  --z-popover: 50;
+}
+.layer-map { isolation: isolate; z-index: var(--z-map); overflow: hidden; }
+.layer-shelf { z-index: var(--z-shelf); }
+.layer-header { z-index: var(--z-header); }
+.layer-popover { z-index: var(--z-popover); }
