@@ -62,3 +62,31 @@ export function decodeScope(raw: string | undefined): CompareScopeChoice {
   }
   return { kind: "project", key: "" };
 }
+
+export interface PricePerSqmCard {
+  /** The headline figure: price per m2 of the cheapest priced unit in scope. */
+  figure: number;
+  cheapestArea: number;
+  cheapestPrice: number;
+  /** The range across every priced unit in scope. */
+  lo: number;
+  hi: number;
+  units: number;
+}
+
+/** The price-per-m2 block: one computation for the matrix row, the page card, the chat
+ *  summary and the PDF, so four surfaces cannot print four different numbers. */
+export function pricePerSqmCard(units: BuyableUnit[]): PricePerSqmCard | null {
+  const priced = units.filter((u) => u.areaSqm > 0 && u.priceEGP > 0);
+  if (!priced.length) return null;
+  const per = priced.map((u) => Math.round(u.priceEGP / u.areaSqm));
+  const cheapest = [...priced].sort((a, b) => a.priceEGP - b.priceEGP)[0];
+  return {
+    figure: Math.round(cheapest.priceEGP / cheapest.areaSqm),
+    cheapestArea: cheapest.areaSqm,
+    cheapestPrice: cheapest.priceEGP,
+    lo: Math.min(...per),
+    hi: Math.max(...per),
+    units: per.length,
+  };
+}

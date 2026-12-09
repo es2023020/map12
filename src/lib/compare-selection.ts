@@ -127,6 +127,10 @@ export interface ChatSummaryEntry {
   delivery: string;
   payment: string;
   perSqm: string;
+  /** The plan's own monthly figure, when the project's plan states one. */
+  monthly?: string;
+  /** What this side compares when it is not the whole project ("Phase: Nobu Parcel"). */
+  scope?: string;
 }
 
 /**
@@ -137,10 +141,11 @@ export function compareChatSummary(entries: ChatSummaryEntry[], url: string): st
   if (!entries.length) return url;
   const lines = entries.map((e, i) => {
     const where = [e.developer, e.destination].filter(Boolean).join(" · ");
-    const facts = [e.priceText, e.bua, e.delivery, e.payment, e.perSqm]
+    const facts = [e.priceText, e.bua, e.delivery, e.payment, e.monthly, e.perSqm]
       .filter((f) => f && f !== "—" && f !== "Not published")
       .join(" · ");
-    return `${i + 1}. ${e.name}${where ? ` (${where})` : ""}\n${facts}`;
+    const what = e.scope ? `${e.name} — ${e.scope}` : e.name;
+    return `${i + 1}. ${what}${where ? ` (${where})` : ""}\n${facts}`;
   });
   return ["Property Atlas comparison", ...lines, url].join("\n\n");
 }

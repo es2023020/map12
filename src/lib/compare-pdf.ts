@@ -1,5 +1,8 @@
 // Client-side comparison PDF, built with jsPDF (no browser print dialog).
-// Mirrors the compare page's matrix: one column per project, one row per spec.
+// Mirrors the compare page: one column per project, one row per spec, then the
+// price-per-m2 block and the payment plans, all from the same computed scope spec the
+// matrix, the page cards and the chat summary print.
+import type { PerSqmLines, PlanLines } from "@/lib/compare-report";
 
 export interface ComparePdfProject {
   name: string;
@@ -7,6 +10,10 @@ export interface ComparePdfProject {
   destination: string;
   priceEgpM: number;
   delivery: string;
+  /** What this side compares, when it is not the whole project. Empty otherwise. */
+  scope?: string;
+  perSqm?: PerSqmLines | null;
+  plan?: PlanLines | null;
 }
 
 export interface ComparePdfRowValue {
@@ -106,10 +113,22 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
     }
   }
 
+  function sectionHeader(title: string) {
+    doc.setFillColor(...NAVY);
+    doc.rect(margin, y, contentW, 16, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7.5);
+    doc.setTextColor(255, 255, 255);
+    doc.text(title, margin + 7, y + 11);
+    y += 16;
+  }
+
   header();
 
-  // Project header cards
-  const cardH = 56;
+  // Project header cards. A side narrowed to a phase or a single unit says so here, so
+  // the heading cannot be read as the whole project's figures.
+  const hasScope = opts.projects.some((p) => p.scope);
+  const cardH = hasScope ? 70 : 56;
   doc.setFillColor(...SAND);
   doc.rect(margin, y, contentW, cardH, "F");
   doc.setDrawColor(...LINE);
@@ -123,16 +142,30 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10.5);
     doc.setTextColor(...NAVY);
-    const name = doc.splitTextToSize(p.name, colW - 14).slice(0, 2);
-    doc.text(name, x + 7, y + 20);
+    const name = doc.splitTextToSize(p.name, colW - 14).slice(0, 1);
+    doc.text(name, x + 7, y + 18);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.8);
     doc.setTextColor(...MUTED);
-    doc.text(doc.splitTextToSize(p.developer, colW - 14).slice(0, 1), x + 7, y + 38);
+    doc.text(doc.splitTextToSize(p.developer, colW - 14).slice(0, 1), x + 7, y + 32);
+    if (p.scope) {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.6);
+      doc.setTextColor(...ACCENT);
+      doc.text(
+        doc.splitTextToSize(`Comparing: ${p.scope}`, colW - 14).slice(0, 2),
+        x + 7,
+        y + 45,
+      );
+    }
     doc.setTextColor(...ACCENT);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
-    doc.text(`from EGP ${p.priceEgpM}M`, x + 7, y + 50);
+    doc.text(
+      `${p.scope ? "" : "from "}EGP ${p.priceEgpM}M`,
+      x + 7,
+      y + (hasScope ? 62 : 50),
+    );
   });
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
@@ -187,6 +220,97 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
       }
     });
     y += rowH;
+  }
+
+  // Price per m2, one card per project, from the same block the matrix row prints.
+  if (opts.projects.some((p) => p.perSqm)) {
+    ensure(76);
+    y += 6;
+    sectionHeader("PRICE PER M²");
+    const h = 58;
+    ensure(h + 6);
+    doc.setFillColor(...SAND);
+    doc.rect(margin, y, contentW, h, "F");
+    doc.setDrawColor(...LINE);
+    doc.rect(margin, y, contentW, h, "S");
+    opts.projects.forEach((p, i) => {
+      const x = margin + labelW + colW * i;
+      if (i > 0) {
+        doc.setDrawColor(...LINE);
+        doc.line(x, y + 6, x, y + h - 6);
+      }
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.6);
+      doc.setTextColor(...ACCENT);
+      doc.text(p.name.toUpperCase(), x + 7, y + 13);
+      if (p.perSqm) {
+        doc.setFontSize(11);
+        doc.setTextColor(...NAVY);
+        doc.text(p.perSqm.figure, x + 7, y + 27);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.4);
+        doc.setTextColor(...INK);
+        doc.text(doc.splitTextToSize(p.perSqm.detail, colW - 14).slice(0, 1), x + 7, y + 39);
+        doc.setTextColor(...MUTED);
+        doc.text(doc.splitTextToSize(p.perSqm.range, colW - 14).slice(0, 1), x + 7, y + 50);
+      } else {
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.6);
+        doc.setTextColor(...MUTED);
+        doc.text("No unit data", x + 7, y + 27);
+      }
+    });
+    y += h;
+  }
+
+  // Payment plans, the same figures the page's plan cards show.
+  if (opts.projects.some((p) => p.plan)) {
+    ensure(96);
+    y += 10;
+    sectionHeader("PAYMENT PLANS");
+    const h = 98;
+    ensure(h + 6);
+    doc.setFillColor(...SAND);
+    doc.rect(margin, y, contentW, h, "F");
+    doc.setDrawColor(...LINE);
+    doc.rect(margin, y, contentW, h, "S");
+    opts.projects.forEach((p, i) => {
+      const x = margin + labelW + colW * i;
+      if (i > 0) {
+        doc.setDrawColor(...LINE);
+        doc.line(x, y + 6, x, y + h - 6);
+      }
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.6);
+      doc.setTextColor(...ACCENT);
+      doc.text(p.name.toUpperCase(), x + 7, y + 13);
+      if (p.plan) {
+        doc.setTextColor(...NAVY);
+        doc.setFontSize(8.6);
+        doc.text(doc.splitTextToSize(p.plan.title, colW - 14).slice(0, 1), x + 7, y + 25);
+        let ly = y + 36;
+        for (const row of p.plan.rows) {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7.4);
+          doc.setTextColor(...MUTED);
+          doc.text(row.label, x + 7, ly);
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(...INK);
+          doc.text(row.value, x + colW * 0.56, ly, { align: "right" });
+          ly += 9;
+        }
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.9);
+        doc.setTextColor(...MUTED);
+        doc.text(doc.splitTextToSize(p.plan.basis, colW - 14).slice(0, 2), x + 7, y + h - 12);
+      } else {
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.6);
+        doc.setTextColor(...MUTED);
+        doc.text("No plan published", x + 7, y + 27);
+      }
+    });
+    y += h;
   }
 
   ensure(46);

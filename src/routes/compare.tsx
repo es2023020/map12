@@ -20,8 +20,9 @@ import {
   type UnitBreakdown,
 } from "@/data/availability";
 import { buyableUnits, cheapestBuyableUnitWithArea } from "@/data/starting-price";
-import { scopeOptions, unitsInScope } from "@/lib/compare-scope";
+import { pricePerSqmCard, scopeOptions, unitsInScope } from "@/lib/compare-scope";
 import { comparePlanFor } from "@/lib/compare-plan";
+import { perSqmCardLines, planCardLines, scopeNote } from "@/lib/compare-report";
 import { useStore } from "@/lib/store";
 import { formatDeliveryStatus } from "@/lib/delivery";
 import { Button } from "@/components/ui/button";
@@ -386,23 +387,16 @@ export function ComparePage() {
         const prices = new Set((bd.units ?? []).map((u) => Number(u.priceEGP)));
         return all.filter((u) => prices.has(u.priceEGP));
       })();
-      const perSqmList = scopeUnits
-        .filter((u) => u.areaSqm > 0 && u.priceEGP > 0)
-        .map((u) => Math.round(u.priceEGP / u.areaSqm));
-      const cheapestByPrice = scopeUnits
-        .filter((u) => u.areaSqm > 0 && u.priceEGP > 0)
-        .sort((a, b) => a.priceEGP - b.priceEGP)[0];
-      const sqmHeadline = perSqmList.length
+      // One computation for the matrix row, the page card, the chat summary and the PDF.
+      const sqmCard = pricePerSqmCard(scopeUnits);
+      const sqmHeadline = sqmCard
         ? {
-            cheapest:
-              cheapestByPrice != null
-                ? Math.round(cheapestByPrice.priceEGP / cheapestByPrice.areaSqm)
-                : Math.min(...perSqmList),
-            lo: Math.min(...perSqmList),
-            hi: Math.max(...perSqmList),
-            area: cheapestByPrice?.areaSqm ?? 0,
-            price: cheapestByPrice?.priceEGP ?? 0,
-            units: perSqmList.length,
+            cheapest: sqmCard.figure,
+            lo: sqmCard.lo,
+            hi: sqmCard.hi,
+            area: sqmCard.cheapestArea,
+            price: sqmCard.cheapestPrice,
+            units: sqmCard.units,
           }
         : null;
 
@@ -470,6 +464,7 @@ export function ComparePage() {
           unitTypeDisplay,
           paymentPlanDisplay,
           sqmHeadline,
+          sqmCard,
           planSummary,
           maintenanceText,
           serviceChargeText,
@@ -844,10 +839,14 @@ export function ComparePage() {
         bua: s.specs.areaDisplay ?? "",
         delivery: s.specs.delivery,
         payment: s.specs.paymentPlanDisplay,
-        perSqm:
-          s.specs.pricePerSqmEgp > 0
-            ? `${formatExactPrice(s.specs.pricePerSqmEgp, currency)} / m²`
+        perSqm: perSqmCardLines(s.specs.sqmCard, (v) => formatExactPrice(v, currency))?.figure ?? "",
+        monthly:
+          s.specs.planSummary && !s.specs.planSummary.cash
+            ? `${formatExactPrice(s.specs.planSummary.monthly, currency)}/month`
             : "",
+        // A broker who pastes "Ogami" while meaning one parcel of it is the failure this
+        // line prevents: a narrowed side says what it is.
+        scope: scopeNote(s.specs.scopeLabel),
       })),
       url,
     );
@@ -865,12 +864,16 @@ export function ComparePage() {
     if (typeof window === "undefined" || validSlots.length === 0 || pdfBusy) return;
     setPdfBusy(true);
     try {
+      const money = (v: number) => formatExactPrice(v, currency);
       const projects = validSlots.map((s) => ({
         name: s.comp?.name ?? "Project",
         developer: s.comp?.developer ?? "",
         destination: (s.comp?.destination ?? "").replace(/-/g, " "),
         priceEgpM: s.specs.priceEgpM,
         delivery: s.specs.delivery,
+        scope: scopeNote(s.specs.scopeLabel),
+        perSqm: perSqmCardLines(s.specs.sqmCard, money),
+        plan: planCardLines(s.specs.planSummary, money),
       }));
       const rows = tableRows.map((r) => ({
         category: r.category,
