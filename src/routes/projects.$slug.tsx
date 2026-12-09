@@ -11,6 +11,7 @@ import { developerBySlug } from "@/data/developers";
 import { CompoundCard } from "@/components/CompoundCard";
 import { availabilityBySlug } from "@/data/availability";
 import { availabilityFull } from "@/data/availability-full";
+import { typeLevelFacts } from "@/lib/availability-facts";
 import { AvailabilitySection } from "@/components/AvailabilitySection";
 import { projectWhatsappLink, telLink, whatsappLink } from "@/lib/contact";
 import { PriceGuideSection } from "@/components/PriceGuideSection";
@@ -414,6 +415,7 @@ function CompoundPage() {
     storeAvailability.find((a: any) => a.slug === c.slug) ??
     availabilityFull.find((a: any) => a.slug === c.slug) ??
     availabilityBySlug(c.slug);
+  const typeFacts = typeLevelFacts(c);
   const avail = availabilityEntry;
   const typeRowPlans: string[] = avail
     ? Array.from(
@@ -1180,8 +1182,64 @@ function CompoundPage() {
                 }}
               />
             </Section>
+          ) : typeFacts ? (
+            /* No live unit sheet, but the project record holds a published starting price.
+               It belongs in the block as a type-level figure, labelled so nobody reads it as a
+               count of units in stock. Sizes and delivery come from the same record. */
+            <Section title="Unit sheet · type-level">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
+                <div className="flex flex-wrap items-start justify-between gap-5">
+                  <div className="min-w-0 max-w-xl">
+                    <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      Type-level · not a specific unit
+                    </span>
+                    <div className="mt-1 font-display text-2xl font-semibold text-primary">
+                      {typeFacts.soldOut ? "Last published from " : "From "}
+                      {moneyM(typeFacts.priceFromM)}
+                    </div>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                      {typeFacts.soldOut
+                        ? `The last starting price ${c.developer} published for ${c.name}. The project is sold out, so nothing is open to buy today; we confirm resale and launch prices when you ask.`
+                        : `${c.developer}'s published starting price for ${c.name}, with the unit types it builds here. This is a type-level figure, not a count of units in stock, so nothing here reads as a stale inventory.`}
+                    </p>
+                    {typeFacts.types.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {typeFacts.types.map((t: string) => (
+                          <span
+                            key={t}
+                            className="rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-xs font-medium text-primary"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted-foreground">
+                      {typeFacts.unitSizes && <span>Sizes {typeFacts.unitSizes}</span>}
+                      {typeFacts.deliveryYear > 0 && (
+                        <span>
+                          Delivery {typeFacts.deliveryYear}
+                          {typeFacts.deliveryDerived ? " (from the stated build time)" : ""}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLeadUnit("");
+                      setInterestModalOpen(true);
+                    }}
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Ask about availability
+                  </button>
+                </div>
+              </div>
+            </Section>
           ) : (
-            /* No inventory sheet and no published price guide for this project. Say so plainly
+            /* No inventory sheet and no published price at all. Say so plainly
                and give the visitor a way to ask, rather than leaving the page looking unfinished. */
             <Section title="Current availability">
               <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
