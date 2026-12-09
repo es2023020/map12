@@ -24,7 +24,7 @@ export function CompoundCard({ c }: { c: Compound }) {
 
   return (
     <>
-      <div className="group flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-soft hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 bg-gradient-to-b from-card to-background/5">
+      <div className="group flex flex-col overflow-hidden rounded-xl border border-border/60 bg-card transition-colors duration-200 hover:border-foreground/25">
         <Link to="/projects/$slug" params={{ slug: c.slug }} className="relative block">
           <div className="relative aspect-[4/3] w-full overflow-hidden bg-secondary">
             <img

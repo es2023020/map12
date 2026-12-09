@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/layout/Shell";
 import { CompoundCard } from "@/components/CompoundCard";
-import { MapClient } from "@/components/map/MapClient";
+import { HeroMap } from "@/components/map/HeroMap";
 import { compounds } from "@/data/compounds";
 import { destinations } from "@/data/destinations";
 import { compoundCount, developerCount, destinationCount } from "@/lib/atlas-counts";
@@ -65,117 +65,85 @@ function Index() {
   const featured = compounds.filter((c) =>
     ["marassi", "jefaira", "soul", "mivida", "almaza-bay", "hacienda-bay"].includes(c.slug),
   );
-  const sahelCompounds = compounds.filter(
-    (c) => destinations.find((a) => a.slug === c.destination)?.region === "north-coast",
-  );
-
   return (
     <Shell>
       {/* ─── HERO SECTION ────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-primary text-primary-foreground pt-6 sm:pt-10 pb-12 sm:pb-20">
-        {/* Ambient Gradient Mesh Background */}
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=80')] bg-cover bg-center opacity-25 mix-blend-overlay pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary to-background z-0 pointer-events-none" />
-        <div
-          className="absolute inset-0 opacity-60 mix-blend-screen pointer-events-none"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse at 20% 0%, oklch(0.72 0.12 195 / .4), transparent 50%), radial-gradient(ellipse at 80% 100%, oklch(0.7 0.18 40 / .35), transparent 60%)",
-          }}
-        />
+      <section className="relative overflow-hidden bg-primary text-primary-foreground">
+        {/* Full-bleed map on the right: a picture of where the atlas covers, no map chrome */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[54%] lg:block">
+          <HeroMap className="h-full w-full" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-primary/80 to-transparent" />
+        </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/15 px-3.5 py-1.5 text-xs font-semibold text-accent shadow-soft backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Egypt's #1 Real-Estate Atlas & Intelligence Engine</span>
-              </div>
+          <div className="flex items-center justify-end pt-4">
+            <Link
+              to="/map"
+              search={{ destination: "", dev: "", q: "" }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-1.5 text-[11px] font-semibold text-white/85 hover:bg-white/10 transition-colors"
+            >
+              Open full map <span aria-hidden>&#8599;</span>
+            </Link>
+          </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-white">
-                Every Compound. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-amber-300 to-amber-500">
-                  One Unified Map.
-                </span>
-              </h1>
-
-              <p className="max-w-xl text-base sm:text-lg text-primary-foreground/85 leading-relaxed">
-                Empowering Egyptian real-estate brokers, investors, and home buyers with instant
-                access to {compoundCount}+ mapped compounds, masterplans, inventory availability, and developer insights.
-              </p>
-
-              {/* Quick Call to Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to="/map"
-                  search={{ destination: "", dev: "", q: "" }}
-                  className="w-full sm:w-auto"
-                >
-                  <Button
-                    size="lg"
-                    className="w-full sm:w-auto rounded-full bg-accent text-accent-foreground hover:bg-accent/90 h-13 px-7 text-sm font-extrabold shadow-xl hover:shadow-accent/20 transition-all"
-                  >
-                    Explore Interactive Map <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link
-                  to="/projects"
-                  search={{ destination: "", dev: "", q: "" }}
-                  className="w-full sm:w-auto"
-                >
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="w-full sm:w-auto rounded-full border-white/25 bg-white/5 text-white hover:bg-white/15 hover:text-white h-13 px-7 text-sm font-bold backdrop-blur-md transition-all"
-                  >
-                    Browse {compoundCount} Compounds
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Live Market Counter Ticker */}
-              <div className="pt-4 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg rounded-2xl bg-card/10 border border-white/10 p-4 backdrop-blur-md">
-                <Stat label="Mapped Compounds" value={String(compoundCount)} />
-                <Stat label="Tier-1 Developers" value={String(developerCount)} />
-                <Stat label="Master Destinations" value={String(destinationCount)} />
-              </div>
+          <div className="max-w-xl pb-8 pt-4 sm:pb-12 sm:pt-6 lg:max-w-[46%] lg:pb-16 lg:pt-10">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-6 bg-white/40" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                Egypt's property atlas
+              </span>
             </div>
 
-            {/* Right Map Preview Column */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative h-[340px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-3xl border border-white/15 shadow-2xl group">
-                <MapClient
-                  compounds={sahelCompounds}
-                  className="h-full w-full"
-                  initialCenter={[31.0, 28.3]}
-                  initialZoom={9}
-                />
+            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Every compound.
+              <br />
+              <span className="text-teal">One unified map.</span>
+            </h1>
 
-                {/* Floating Map Overlay Badge */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-background/90 border border-border/80 px-3 py-1 text-[11px] font-bold text-foreground shadow-lg backdrop-blur-md">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Live Sahel & Cairo Pins
-                  </span>
-                  <Link
-                    to="/map"
-                    search={{ destination: "", dev: "", q: "" }}
-                    className="pointer-events-auto rounded-full bg-accent text-accent-foreground px-3.5 py-1 text-xs font-bold shadow-md hover:bg-accent/90 transition-colors"
-                  >
-                    Full Screen →
-                  </Link>
-                </div>
-              </div>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
+              {compoundCount} mapped compounds with masterplans, live unit availability and
+              developer payment plans, in one place instead of forty PDFs.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link to="/map" search={{ destination: "", dev: "", q: "" }}>
+                <Button
+                  size="lg"
+                  className="rounded-full bg-teal px-6 text-sm font-semibold text-primary hover:bg-teal/90 h-11"
+                >
+                  Open the map <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+              <Link
+                to="/projects"
+                search={{ destination: "", dev: "", q: "" }}
+                className="text-sm font-medium text-white/85 underline-offset-4 hover:text-white hover:underline"
+              >
+                Browse {compoundCount} compounds
+              </Link>
+            </div>
+
+            <div className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-5">
+              <Stat label="Compounds" value={String(compoundCount)} />
+              <Stat label="Developers" value={String(developerCount)} />
+              <Stat label="Destinations" value={String(destinationCount)} />
             </div>
           </div>
 
-          {/* Interactive Search Bar Widget embedded inside Hero */}
-          <div className="mt-10 sm:mt-14">
-            <HomeQuickSearch />
+          {/* Phone: the map sits under the copy, full width, instead of trailing the page */}
+          <div className="relative -mx-4 h-[240px] sm:-mx-6 lg:hidden">
+            <HeroMap className="h-full w-full" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-primary/60" />
           </div>
         </div>
+
       </section>
+
+      {/* One search shelf, straddling the bottom edge of the hero */}
+      <div className="relative z-20 mx-auto -mt-8 max-w-7xl px-4 sm:-mt-9 sm:px-6 lg:px-8">
+        <HomeQuickSearch />
+      </div>
 
       {/* ─── NEW LAUNCHES SLIDER ──────────────────────────────────── */}
       <NewLaunchesSlider />
@@ -187,13 +155,13 @@ function Index() {
           subtitle="Explore compounds grouped by Egypt's top investment hotspots — North Coast to Tagamo3."
           link={{ to: "/destinations", label: "All Destinations" }}
         />
-        <div className="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {destinations.map((a) => (
+        <div className="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {destinations.slice(0, 6).map((a) => (
             <Link
               key={a.slug}
               to="/destinations/$slug"
               params={{ slug: a.slug }}
-              className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card shadow-soft transition-all duration-300 hover:shadow-xl hover:border-accent/50 hover:-translate-y-1"
+              className="group relative overflow-hidden rounded-xl border border-border/60 bg-card transition-colors hover:border-accent/50"
             >
               <div className="aspect-[16/10] sm:aspect-[4/3] overflow-hidden">
                 <img
@@ -225,8 +193,8 @@ function Index() {
       <section className="bg-gradient-sand py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            title="Featured Benchmark Compounds"
-            subtitle="Hand-picked flagship developments, luxury resorts, and high-demand communities."
+            title="Featured benchmark compounds"
+            subtitle="Hand-picked flagship developments, luxury resorts and high-demand communities."
             link={{ to: "/projects", label: `View all ${compoundCount} projects` }}
           />
           <div className="mt-8 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -243,11 +211,11 @@ function Index() {
       {/* ─── BROKER & INVESTOR VALUE PROPOSITION ────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:py-20 lg:px-8 border-t border-border/40">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1 text-xs font-bold text-accent mb-3">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-teal-ink/25 px-3.5 py-1 text-xs font-semibold text-teal-ink mb-3">
             <ShieldCheck className="h-3.5 w-3.5" /> Built For Real Estate Professionals
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
-            Why Egyptian Brokers & Investors Use Property Atlas
+          <h2 className="font-display text-3xl font-semibold text-primary tracking-tight sm:text-4xl">
+            Why Egyptian brokers and investors use Property Atlas
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-muted-foreground">
             Save hours of searching across scattered PDFs, brochures, and developer price lists.
@@ -274,7 +242,7 @@ function Index() {
           ].map((v) => (
             <div
               key={v.title}
-              className="rounded-3xl border border-border/60 bg-card p-6 sm:p-8 shadow-soft transition-all duration-300 hover:shadow-xl hover:border-accent/40"
+              className="rounded-xl border border-border/60 bg-card p-6 sm:p-8 transition-colors hover:border-accent/40"
             >
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent mb-5">
                 <v.icon className="h-6 w-6" />
@@ -291,7 +259,7 @@ function Index() {
 
       {/* ─── BOTTOM CONVERSION CTA BANNER ─────────────────────────── */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:pb-24 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-primary p-8 sm:p-12 lg:p-16 text-primary-foreground shadow-2xl">
+        <div className="relative overflow-hidden rounded-xl bg-primary p-8 sm:p-12 lg:p-16 text-primary-foreground">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')] bg-cover bg-center opacity-15 mix-blend-overlay pointer-events-none" />
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-3">
@@ -310,7 +278,7 @@ function Index() {
               <Link to="/auth" className="w-full">
                 <Button
                   size="lg"
-                  className="w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90 h-13 px-8 text-sm font-extrabold shadow-xl transition-all"
+                  className="w-full rounded-full bg-teal text-primary hover:bg-teal/90 h-12 px-8 text-sm font-semibold transition-colors"
                 >
                   Get Started Free
                 </Button>
@@ -319,7 +287,7 @@ function Index() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full rounded-full border-white/30 bg-transparent text-white hover:bg-white/10 h-13 px-8 text-sm font-bold backdrop-blur-md transition-all"
+                  className="w-full rounded-full border-white/30 bg-transparent text-white hover:bg-white/10 h-12 px-8 text-sm font-semibold transition-colors"
                 >
                   Explore Interactive Map
                 </Button>
@@ -344,7 +312,7 @@ function SectionHeader({
   return (
     <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
-        <h2 className="font-display text-2.5xl sm:text-4xl font-bold tracking-tight text-primary">
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-primary sm:text-4xl">
           {title}
         </h2>
         <p className="mt-1 text-sm sm:text-base text-muted-foreground">{subtitle}</p>
@@ -352,7 +320,7 @@ function SectionHeader({
       <Link
         to={link.to}
         search={{ destination: "", dev: "", q: "" }}
-        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-accent hover:text-accent/80 transition-colors group shrink-0"
+        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-teal-ink hover:text-teal-ink/80 transition-colors group shrink-0"
       >
         <span>{link.label}</span>
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -364,10 +332,10 @@ function SectionHeader({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="font-display text-2xl sm:text-3xl font-extrabold text-accent leading-none">
+      <div className="font-display text-2xl font-semibold text-white leading-none sm:text-3xl">
         {value}
       </div>
-      <div className="mt-1 text-[11px] sm:text-xs font-semibold text-primary-foreground/75 leading-tight">
+      <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary-foreground/55 leading-tight">
         {label}
       </div>
     </div>

@@ -108,8 +108,8 @@ export function Navbar() {
           className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight shrink-0"
         >
           <img src="/logo.png" alt="Property Atlas" className="h-9 w-9 object-contain" />
-          <span className="hidden sm:inline">
-            Property <span className="text-accent">Atlas</span>
+          <span className="text-[15px] font-semibold sm:text-base">
+            Property <span className="text-teal-ink">Atlas</span>
           </span>
         </Link>
 
