@@ -1598,7 +1598,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     developer: "Palm Hills Developments",
     beachfront: true,
     type: "Resort",
-    priceFrom: 19.5,
+    priceFrom: 25.86,
     deliveryYear: 2028,
     status: "Off-Plan",
     blurb:

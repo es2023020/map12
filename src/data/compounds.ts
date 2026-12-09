@@ -6426,9 +6426,6 @@ export function normalizeDeveloperName(name: string): string {
   return trimmed;
 }
 
-// The price the import gave each project, before any hand edit in the registry.
-const generatedPriceFrom = new Map(compoundsGenerated.map((c) => [c.slug, c.priceFrom]));
-
 const baseStaticCompounds: Compound[] = merged.map((c) => {
   const enriched = applyOfficialData(c);
   const normalizedDev = normalizeDeveloperName(enriched.developer);
@@ -6502,15 +6499,10 @@ function withAvailableUnitCount<T extends Compound>(c: T): T {
 function withPlans<T extends Compound>(baseIn: T): T {
   const base = withAvailableUnitCount(baseIn);
   // The guard in startingPriceM compares a sheet against the project's own stated
-  // price. When the hand-edited registry and the imported sheet disagree, the lower
-  // figure is the stated entry price: a hand edit must not lift it on its own, and a
-  // type-level price guide is not a stated price at all.
-  const generatedPrice = generatedPriceFrom.get(base.slug) ?? 0;
-  const handPrice = base.priceFrom > 0 ? base.priceFrom : 0;
-  const statedPrice =
-    generatedPrice > 0 && handPrice > 0
-      ? Math.min(generatedPrice, handPrice)
-      : handPrice || generatedPrice || typePricingStartingPrice(base.slug);
+  // price. The hand-edited registry is the curated field, so it wins over the import
+  // rather than losing to it; a type-level price guide is not a stated price and only
+  // fills a gap when neither the registry nor the import has one.
+  const statedPrice = base.priceFrom > 0 ? base.priceFrom : typePricingStartingPrice(base.slug);
   const startingPrice = startingPriceM(base.slug, statedPrice);
   const soldOutNote = soldOutProjects[base.slug];
   const c = {
