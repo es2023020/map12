@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { compoundBySlug } from "../src/data/compounds";
 import { typePricingBySlug } from "../src/data/type-pricing.generated";
 import { planNumbers } from "../src/lib/plan-math";
+import { defaultPlan, plansForProject } from "../src/data/payment-plans";
 
 /**
  * Kayan City's plan is not flat: 10% down over three months, a monthly instalment that
@@ -132,5 +133,23 @@ describe("other compounds keep their figures", () => {
     expect(math.remaining).toBe(5_362_500);
     expect(Math.round(math.monthly)).toBe(44_688);
     expect(math.schedule).toBeUndefined();
+  });
+});
+
+describe("the project's plan list", () => {
+  test("recommends the stored escalating plan, not a flat plan parsed from its text", () => {
+    const comp = compoundBySlug("kayan-city") as { slug: string; paymentPlan?: string; paymentPlans?: Array<Record<string, unknown>> };
+    const plans = plansForProject(comp);
+    const withSchedule = plans.filter((p) => p.scheduleSpec);
+    expect(withSchedule).toHaveLength(1);
+    expect(defaultPlan(plans).scheduleSpec).toBeTruthy();
+    // and the card's monthly figure is year 1's instalment, not the flat average
+    const card = planNumbers({
+      priceEgp: 6_900_000,
+      downPaymentPct: defaultPlan(plans).downPaymentPct,
+      years: defaultPlan(plans).years,
+      scheduleSpec: defaultPlan(plans).scheduleSpec,
+    });
+    expect(card.monthly).toBe(17_000);
   });
 });

@@ -142,7 +142,18 @@ export function plansForProject(
   };
   if (unitPlanText && unitPlanText.trim()) add(parseStatedPlan(unitPlanText, "unit", `unit-${c.slug}`));
   if (c.paymentPlan && c.paymentPlan.trim()) add(parseStatedPlan(c.paymentPlan, "project", `project-${c.slug}`));
-  for (const p of getPaymentPlans(c)) add({ ...p, source: p.source ?? "stored" });
+  for (const p of getPaymentPlans(c)) {
+    const stored: PaymentPlan = { ...p, source: p.source ?? "stored" };
+    // A plan whose instalments grow carries terms a text parse cannot see: when the
+    // project's own text parses to the same down payment and term, the stored plan wins,
+    // otherwise the card would show a flat monthly figure for a plan that is not flat.
+    if (stored.scheduleSpec && seen.has(planKey(stored))) {
+      const at = out.findIndex((q) => planKey(q) === planKey(stored));
+      if (at >= 0) out[at] = stored;
+      continue;
+    }
+    add(stored);
+  }
   return out;
 }
 
