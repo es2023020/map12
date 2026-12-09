@@ -3,6 +3,7 @@ import { Shell } from "@/components/layout/Shell";
 import { CompoundCard } from "@/components/CompoundCard";
 import { compounds } from "@/data/compounds";
 import { destinations } from "@/data/destinations";
+import { compoundCount } from "@/lib/atlas-counts";
 import { buildWebsiteSchema, buildOrganizationSchema, BASE_SITE_URL } from "@/lib/seo";
 import { ArrowLeft, MapPin, Building2, Sparkles, Search, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -93,7 +94,7 @@ function ArabicHomePage() {
                   search={{ search: "", sort: "name-asc", view: "grid" } as any}
                   className="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent text-white px-6 py-3 text-sm font-semibold hover:bg-white/10"
                 >
-                  تصفح جميع الكمبوندات (328+)
+                  تصفح جميع الكمبوندات ({compoundCount}+)
                 </Link>
               </div>
             </div>

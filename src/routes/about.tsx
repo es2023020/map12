@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/layout/Shell";
 import { MapPin, Calendar, Building, Building2, Star, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { compoundCount, developerCount, destinationCount } from "@/lib/atlas-counts";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Property Atlas is Egypt's real estate intelligence platform, mapping 328+ compounds across 26 prime destinations for real estate professionals.",
+          `Property Atlas is Egypt's real estate intelligence platform, mapping ${compoundCount}+ compounds across ${destinationCount} prime destinations for real estate professionals.`,
       },
     ],
   }),
@@ -18,9 +19,9 @@ export const Route = createFileRoute("/about")({
 });
 
 const stats = [
-  { label: "Compounds Mapped", value: "328+", icon: Building2 },
-  { label: "Real Estate Developers", value: "136+", icon: Building },
-  { label: "Prime Destinations", value: "26", icon: MapPin },
+  { label: "Compounds Mapped", value: `${compoundCount}+`, icon: Building2 },
+  { label: "Real Estate Developers", value: `${developerCount}+`, icon: Building },
+  { label: "Prime Destinations", value: String(destinationCount), icon: MapPin },
   { label: "Built In", value: "2026", icon: Calendar },
 ];
 
@@ -32,7 +33,7 @@ const values = [
   },
   {
     title: "Complete Market Coverage",
-    desc: "We catalog pricing, unit availability, payment terms, and developer portfolios across 328+ compounds spanning the entire Egyptian real estate market.",
+    desc: `We catalog pricing, unit availability, payment terms, and developer portfolios across ${compoundCount}+ compounds spanning the entire Egyptian real estate market.`,
     icon: "📊",
   },
   {
@@ -51,7 +52,7 @@ const timeline = [
   {
     year: "2026",
     title: "Property Atlas Platform Launch",
-    desc: "Built in 2026 to map Egypt's real estate market — cataloging 328+ compounds across 26 prime destinations.",
+    desc: `Built in 2026 to map Egypt's real estate market — cataloging ${compoundCount}+ compounds across ${destinationCount} prime destinations.`,
   },
   {
     year: "2026",
@@ -70,7 +71,7 @@ function AboutPage() {
             Built for Egypt's Real Estate Market
           </h1>
           <p className="mt-5 text-lg text-primary-foreground/80 max-w-2xl mx-auto leading-relaxed">
-            Property Atlas is the real-estate intelligence platform mapping 328+ compounds across 26 prime Egyptian destinations — giving professionals instant access to project data, availability, and pricing.
+            Property Atlas is the real-estate intelligence platform mapping {compoundCount}+ compounds across {destinationCount} prime Egyptian destinations — giving professionals instant access to project data, availability, and pricing.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/map" search={{ destination: "", dev: "", q: "" }}>
@@ -109,7 +110,7 @@ function AboutPage() {
         <section className="text-center max-w-3xl mx-auto">
           <h2 className="font-display text-3xl font-bold text-primary mb-4">Our Mission</h2>
           <p className="text-foreground/70 leading-relaxed text-base">
-            Egypt's real estate market is one of the fastest-growing in the region — yet project information has traditionally been fragmented across offline spreadsheets and launch PDFs. Property Atlas was built in 2026 to solve this by creating a single, unified map and intelligence platform for 328+ compounds.
+            Egypt's real estate market is one of the fastest-growing in the region — yet project information has traditionally been fragmented across offline spreadsheets and launch PDFs. Property Atlas was built in 2026 to solve this by creating a single, unified map and intelligence platform for {compoundCount}+ compounds.
           </p>
         </section>
 
@@ -194,7 +195,7 @@ function AboutPage() {
             Explore Egypt's Property Intelligence Map
           </h2>
           <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
-            Discover 328+ compounds across Sahel, New Cairo, Sheikh Zayed, and Red Sea with live availability and installment calculators.
+            Discover {compoundCount}+ compounds across Sahel, New Cairo, Sheikh Zayed, and Red Sea with live availability and installment calculators.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/map" search={{ destination: "", dev: "", q: "" }}>

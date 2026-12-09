@@ -4,6 +4,7 @@ import { Shell } from "@/components/layout/Shell";
 import { MapClient } from "@/components/map/MapClient";
 import { compounds } from "@/data/compounds";
 import { destinations, destinationColor } from "@/data/destinations";
+import { compoundCount } from "@/lib/atlas-counts";
 import { developers } from "@/data/developers";
 import { landmarks } from "@/data/landmarks";
 import { Input } from "@/components/ui/input";
@@ -79,7 +80,7 @@ export const Route = createFileRoute("/map")({
       {
         name: "description",
         content:
-          "155+ projects across Egyptian markets — pinned on a private map briefing for advisors.",
+          `${compoundCount}+ projects across Egyptian markets — pinned on a private map briefing for advisors.`,
       },
     ],
   }),

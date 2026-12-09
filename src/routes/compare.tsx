@@ -1,6 +1,7 @@
 import { toast } from "sonner";
 import { formatExactPrice } from "@/lib/currency";
 import { BASE_SITE_URL } from "@/lib/seo";
+import { compoundCount } from "@/lib/atlas-counts";
 import {
   buildCompareUrl,
   compareChatSummary,
@@ -1549,7 +1550,7 @@ export function ComparePage() {
               Egypt's Most Comprehensive Compound Atlas
             </div>
             <p className="text-xs text-muted-foreground">
-              Data verified across 380+ residential and coastal masterplans.
+              Data verified across {compoundCount}+ residential and coastal masterplans.
             </p>
           </div>
 

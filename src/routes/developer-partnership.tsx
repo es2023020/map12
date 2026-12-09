@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/layout/Shell";
 import { Building2, TrendingUp, Users, MapPin, Check, ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { compoundCount } from "@/lib/atlas-counts";
 
 export const Route = createFileRoute("/developer-partnership")({
   head: () => ({
@@ -100,7 +101,7 @@ function DeveloperPartnershipPage() {
             Put your project in front of every top Egyptian broker
           </h1>
           <p className="mt-5 text-lg text-primary-foreground/80 max-w-2xl mx-auto leading-relaxed">
-            Property Atlas showcases your development alongside 328+ compounds across Cairo, North Coast, New Capital, and all of Egypt.
+            Property Atlas showcases your development alongside {compoundCount}+ compounds across Cairo, North Coast, New Capital, and all of Egypt.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/contact">

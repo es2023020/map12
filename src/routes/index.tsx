@@ -4,7 +4,7 @@ import { CompoundCard } from "@/components/CompoundCard";
 import { MapClient } from "@/components/map/MapClient";
 import { compounds } from "@/data/compounds";
 import { destinations } from "@/data/destinations";
-import { developers } from "@/data/developers";
+import { compoundCount, developerCount, destinationCount } from "@/lib/atlas-counts";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Explore 380+ compounds in Sahel, New Cairo, Sheikh Zayed, and across Egypt. Built for Egyptian buyers, investors, and real estate brokers.",
+          `Explore ${compoundCount}+ compounds in Sahel, New Cairo, Sheikh Zayed, and across Egypt. Built for Egyptian buyers, investors, and real estate brokers.`,
       },
       { name: "robots", content: "index, follow" },
       {
@@ -102,7 +102,7 @@ function Index() {
 
               <p className="max-w-xl text-base sm:text-lg text-primary-foreground/85 leading-relaxed">
                 Empowering Egyptian real-estate brokers, investors, and home buyers with instant
-                access to 380+ mapped compounds, masterplans, inventory availability, and developer insights.
+                access to {compoundCount}+ mapped compounds, masterplans, inventory availability, and developer insights.
               </p>
 
               {/* Quick Call to Action Buttons */}
@@ -129,16 +129,16 @@ function Index() {
                     variant="outline"
                     className="w-full sm:w-auto rounded-full border-white/25 bg-white/5 text-white hover:bg-white/15 hover:text-white h-13 px-7 text-sm font-bold backdrop-blur-md transition-all"
                   >
-                    Browse {compounds.length} Compounds
+                    Browse {compoundCount} Compounds
                   </Button>
                 </Link>
               </div>
 
               {/* Live Market Counter Ticker */}
               <div className="pt-4 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg rounded-2xl bg-card/10 border border-white/10 p-4 backdrop-blur-md">
-                <Stat label="Mapped Compounds" value={`${compounds.length}+`} />
-                <Stat label="Tier-1 Developers" value={String(developers.length)} />
-                <Stat label="Master Destinations" value={String(destinations.length)} />
+                <Stat label="Mapped Compounds" value={String(compoundCount)} />
+                <Stat label="Tier-1 Developers" value={String(developerCount)} />
+                <Stat label="Master Destinations" value={String(destinationCount)} />
               </div>
             </div>
 
@@ -227,7 +227,7 @@ function Index() {
           <SectionHeader
             title="Featured Benchmark Compounds"
             subtitle="Hand-picked flagship developments, luxury resorts, and high-demand communities."
-            link={{ to: "/projects", label: "View All 380+ Projects" }}
+            link={{ to: "/projects", label: `View all ${compoundCount} projects` }}
           />
           <div className="mt-8 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((c) => (
@@ -303,7 +303,7 @@ function Index() {
                 <span className="text-accent">Start Closing More Deals.</span>
               </h2>
               <p className="max-w-xl text-sm sm:text-base text-primary-foreground/80 leading-relaxed">
-                Access the full 380+ compound atlas, interactive GIS map, broker dashboard, and availability scanner in one platform.
+                Access the full {compoundCount} compound atlas, interactive GIS map, broker dashboard, and availability scanner in one platform.
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-end">
