@@ -19,6 +19,8 @@ export function cheapestBuyableUnitM(slug: string): number | null {
 
 /** A unit a buyer can still act on, as the sheet lists it. */
 export interface BuyableUnit {
+  id: string;
+  unitNo: string;
   priceEGP: number;
   areaSqm: number;
   beds: number;
@@ -41,6 +43,8 @@ export function buyableUnits(slug: string): BuyableUnit[] {
       const status = String(unit.status ?? "").toLowerCase();
       if (status && !BUYABLE_STATUSES.has(status)) continue;
       out.push({
+        id: String(unit.id ?? ""),
+        unitNo: String(unit.unitNo ?? ""),
         priceEGP: price,
         areaSqm: Number(unit.areaSqm) || 0,
         beds: Number(unit.beds ?? row.beds) || 0,
