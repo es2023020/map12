@@ -17,6 +17,7 @@ import L from "leaflet";
 import { useLeafletContext } from "@react-leaflet/core";
 import { buildProjectPopupHtml } from "@/lib/map-popup";
 import type { FlyTarget } from "./fly-target";
+import { nearestPin } from "./nearest-pin";
 import { useCurrency } from "@/lib/use-currency";
 import { formatCurrency } from "@/lib/currency";
 
@@ -193,8 +194,59 @@ function FlyTo({ target }: { target?: FlyTarget | null }) {
   return null;
 }
 
-type Props = {
-  compounds: Compound[];
+// How far from a pin's centre a thumb may land and still mean that pin.
+const PIN_TAP_RADIUS_PX = 22;
+
+/**
+ * Phone-only tap resolution. On a narrow screen the pin icons stop taking pointer events, and a
+ * tap on the map is matched to the nearest pin within a small radius instead. Desktop and tablet
+ * keep Leaflet's own hit testing untouched: the pin under the cursor always wins, and a click in
+ * open map stays a click in open map.
+ */
+function NearestPinTap({
+  pins,
+  onSelect,
+}: {
+  pins: { slug: string; lat: number; lng: number }[];
+  onSelect?: (slug: string) => void;
+}) {
+  const map = useMap();
+  const [narrow, setNarrow] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const sync = () => setNarrow(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const container = map.getContainer();
+    container.classList.toggle("pt-coarse-hit", narrow);
+    return () => container.classList.remove("pt-coarse-hit");
+  }, [narrow, map]);
+
+  useEffect(() => {
+    if (!narrow || !onSelect) return;
+    const onMapClick = (event: L.LeafletMouseEvent) => {
+      const points = pins.map((p) => {
+        const point = map.latLngToContainerPoint([p.lat, p.lng]);
+        return { slug: p.slug, x: point.x, y: point.y };
+      });
+      const slug = nearestPin(points, event.containerPoint, PIN_TAP_RADIUS_PX);
+      if (slug) onSelect(slug);
+    };
+    map.on("click", onMapClick);
+    return () => {
+      map.off("click", onMapClick);
+    };
+  }, [narrow, onSelect, pins, map]);
+
+  return null;
+}
+
+type Props = {  compounds: Compound[];
   initialCenter?: [number, number];
   initialZoom?: number;
   focus?: Compound | null;
@@ -284,6 +336,20 @@ export function MapView({
   }, [activeId, markerList, coordGroups]);
   const lmList = lmProp ?? allLandmarks;
   const lmIcons = useMemo(() => new Map(lmList.map((l) => [l.id, landmarkIcon(l)])), [lmList]);
+  // Every pin the map actually draws, for phone tap resolution.
+  const pinPoints = useMemo(
+    () =>
+      markerList
+        .filter(
+          (c) =>
+            typeof c.lat === "number" &&
+            typeof c.lng === "number" &&
+            Number.isFinite(c.lat) &&
+            Number.isFinite(c.lng),
+        )
+        .map((c) => ({ slug: c.slug, lat: c.lat as number, lng: c.lng as number })),
+    [markerList],
+  );
   const containerRef = useRef<HTMLDivElement>(null);
 
   if (!ready) {
@@ -486,6 +552,7 @@ export function MapView({
         <ZoomControl position="bottomright" />
         <ScaleControl position="bottomleft" metric imperial={false} />
         <FlyTo target={flyTarget ?? null} />
+        <NearestPinTap pins={pinPoints} onSelect={onSelect} />
 
         {showLandmarks &&
           lmList.map((l) => {

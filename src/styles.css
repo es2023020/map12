@@ -247,6 +247,14 @@
   }
 }
 
+/* Phones resolve a tap to the nearest pin inside a small radius, so the pin icon itself stops
+   taking pointer events there. 768px and up keeps the desktop hit testing untouched. */
+@media (max-width: 767px) {
+  .pt-coarse-hit .pt-dot-icon {
+    pointer-events: none;
+  }
+}
+
 /* Project dot pins */
 .pt-dot-icon {
   background: transparent !important;
