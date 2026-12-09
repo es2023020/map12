@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { compoundBySlug, compounds } from "@/data/compounds";
+import { plansForProject } from "@/data/payment-plans";
 
 type Plan = {
   id: string;
@@ -67,6 +68,13 @@ describe("Hacienda Blue carries Palm Hills' published plan", () => {
     expect(plans[0]?.years).toBe(10);
     expect(blue?.paymentPlanSource).toContain("2026-12-09");
     expect(blue?.paymentPlan ?? "").toContain("Palm Hills");
+  });
+
+  it("offers one plan, not two that disagree on the down payment", () => {
+    const offers = plansForProject(blue!);
+    expect(offers).toHaveLength(1);
+    expect(offers[0].downPaymentPct).toBe(10);
+    expect(offers[0].years).toBe(10);
   });
 
   it("drops the Hassan Allam terms that were pasted onto it", () => {

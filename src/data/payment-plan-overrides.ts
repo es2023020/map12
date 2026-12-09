@@ -62,7 +62,7 @@ export const paymentPlanOverrides: Record<string, ProjectPaymentPlans> = {
         approximate: true,
       },
     ],
-    text: "5% down payment, 5% on contract, then 10 years. Palm Hills' published plan escalates and the rate is not published, so the instalments here are equal. Source: palmhills-eg.com/hacienda-blue, read 9 December 2026.",
+    text: "10% paid at contract (5% at reservation, 5% at contract), then 10 years. Palm Hills' published plan escalates and the rate is not published, so the instalments here are equal. Source: palmhills-eg.com/hacienda-blue, read 9 December 2026.",
   },
   "la-vista-city": {
     verifiedAt: "2026-12-08",
