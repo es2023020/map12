@@ -15,6 +15,7 @@ import { removedProjectSlugs } from "./removed.generated";
 import { paymentPlansBySlug, type PaymentPlan } from "./payment-plans";
 import { paymentPlanOverrides } from "./payment-plan-overrides";
 import { masterPlanOverrides } from "./master-plan-overrides";
+import { statusFromDelivery } from "@/lib/status";
 
 export type Compound = {
   slug: string;
@@ -1106,13 +1107,23 @@ function paymentPlan(price: number) {
   const years = price > 15 ? 9 : price > 10 ? 8 : 7;
   return `${dp}% down payment over ${years} years equal installments`;
 }
-// A delivery year is not evidence that a project is ready to move. A project reads
-// ready-to-move only when its delivery year has already arrived; anything due in a
-// later year is off-plan, whatever the year's number looks like.
-const CURRENT_YEAR = new Date().getFullYear();
+// Ready to move follows the owner's window rule in src/lib/status.ts: delivered
+// already, or delivering within the next nine months. Nothing here reads a year as
+// "the end of the year", and nothing lets a stale curated status override the window.
+const curatedDeliveryDate = (slug: string) => compoundRegistry[slug]?.deliveryDate ?? null;
 
-function statusForDeliveryYear(year?: number): "RTM" | "Off-Plan" {
-  return year != null && year <= CURRENT_YEAR ? "RTM" : "Off-Plan";
+function statusForProject(
+  slug: string,
+  year?: number | null,
+  curated?: "RTM" | "Off-Plan" | "On-Hold",
+): Compound["status"] {
+  // A sold-out project still has a delivery, so it takes its status from the window and
+  // carries the Sold out flag on top; a stale "on hold" note must not hide that it sold.
+  if (soldOutProjects[slug]) {
+    return statusFromDelivery({ deliveryYear: year, deliveryDate: curatedDeliveryDate(slug) });
+  }
+  if (onHoldProjects[slug] || curated === "On-Hold") return "On-Hold";
+  return statusFromDelivery({ deliveryYear: year, deliveryDate: curatedDeliveryDate(slug) });
 }
 
 
@@ -1131,7 +1142,7 @@ const sahelCompounds: Compound[] = sahelRaw.map(
       developerSlug: slugify(dev),
       priceFrom: price,
       deliveryYear: year,
-      status: statusForDeliveryYear(year),
+      status: statusForProject(slug, year),
       beachfront: !!beach,
       types: typesFor(price, !!beach),
       amenities: buildAmenities(idx + 3, !!beach),
@@ -1157,7 +1168,7 @@ const cairoCompounds: Compound[] = cairoRaw.map((c, idx) => {
     developerSlug: slugify(c.developer),
     priceFrom: c.price,
     deliveryYear: c.year,
-    status: statusForDeliveryYear(c.year),
+    status: statusForProject(slug, c.year),
     beachfront: false,
     types: typesFor(c.price, false),
     amenities: buildAmenities(idx + 11, false),
@@ -1183,7 +1194,7 @@ const extraCompounds: Compound[] = extraRaw.map((c, idx) => {
     developerSlug: slugify(c.developer),
     priceFrom: c.price,
     deliveryYear: c.year,
-    status: statusForDeliveryYear(c.year),
+    status: statusForProject(slug, c.year),
     beachfront: beach,
     types: typesFor(c.price, beach),
     amenities: buildAmenities(idx + 23, beach),
@@ -1209,7 +1220,7 @@ const newZayedCompounds: Compound[] = newZayedRaw.map((c, idx) => {
     developerSlug: slugify(c.developer),
     priceFrom: c.price,
     deliveryYear: c.year,
-    status: statusForDeliveryYear(c.year),
+    status: statusForProject(slug, c.year),
     beachfront: false,
     types: typesFor(c.price, false),
     amenities: buildAmenities(idx + 51, false),
@@ -6554,21 +6565,20 @@ const launchBase: Compound[] = [...enrichedGenerated, ...extraFromBase].filter(
 );
 const launchBaseBySlug = new Map(launchBase.map((c) => [c.slug, c]));
 
-// A future delivery year never reads ready-to-move, whichever row it came from: the
-// generated sheet and the hand-written lists each carry their own status, and a year
-// typed into one of them is not evidence that a project is handed over. Curated status
-// (compoundRegistry, or the Sahel detail sheet) still wins where it exists, and an
-// explicit On-Hold stays On-Hold.
-const curatedStatus = (slug: string) =>
-  compoundRegistry[slug]?.status ?? sahelDetails[slug]?.status;
+// Readiness comes from the delivery date, not from a row's own status: the generated
+// sheet and the hand-written lists each carry their own status, and a year typed into
+// one of them is not evidence that a project is handed over. What survives is the
+// hand-curated hold note, wherever it sits (compoundRegistry or the Sahel detail sheet).
+const curatedStatus = (slug: string): "RTM" | "Off-Plan" | "On-Hold" | undefined => {
+  const registry = compoundRegistry[slug]?.status;
+  const sahel = sahelDetails[slug]?.status as string | undefined;
+  if (registry === "On-Hold" || sahel === "On-Hold") return "On-Hold";
+  return registry ?? (sahel as "RTM" | "Off-Plan" | undefined);
+};
 
 export const staticCompounds: Compound[] = launchBase.map((c) => {
   const parent = c.parentSlug ? launchBaseBySlug.get(c.parentSlug) : undefined;
-  const curated = curatedStatus(c.slug);
-  const status: Compound["status"] =
-    c.status === "On-Hold"
-      ? "On-Hold"
-      : (curated ?? (c.deliveryYear != null && c.deliveryYear > CURRENT_YEAR ? "Off-Plan" : c.status));
+  const status = statusForProject(c.slug, c.deliveryYear, curatedStatus(c.slug));
   return {
     ...c,
     status,

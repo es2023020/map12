@@ -1,38 +1,78 @@
 import { describe, it, expect } from "vitest";
-import { compounds, compoundBySlug } from "@/data/compounds";
+import { compoundBySlug } from "@/data/compounds";
 import { compoundRegistry } from "@/data/compound-registry";
-import { sahelDetails } from "@/data/sahel-details";
+import { deliveryDateFor, readyWindowEnd, statusFromDelivery } from "@/lib/status";
 
-const CURRENT_YEAR = new Date().getFullYear();
-const curated = (slug: string) => compoundRegistry[slug]?.status ?? sahelDetails[slug]?.status;
+// The owner's rule, given on 9 December 2026: a delivery counts as ready to move
+// if it is already delivered, or if it lands between today and nine months out.
+// On that date the window ran to 9 September 2027.
+const TODAY = new Date("2026-12-09T12:00:00Z");
 
-describe("ready-to-move is never inferred from a future delivery year", () => {
-  it("keeps every future-delivery project off-plan unless curated data says ready", () => {
-    const offenders = compounds
-      .filter((c) => c.deliveryYear != null && c.deliveryYear > CURRENT_YEAR)
-      .filter((c) => c.status === "RTM" && curated(c.slug) !== "RTM")
-      .map((c) => `${c.name} (${c.slug}) delivery ${c.deliveryYear}`);
-    expect(offenders).toEqual([]);
+describe("the nine month ready window", () => {
+  it("ends nine months out", () => {
+    expect(readyWindowEnd(TODAY).toISOString().slice(0, 10)).toBe("2027-09-09");
   });
 
-  it("reads the projects he checks against listings as off-plan", () => {
-    // Reedy Group's own page and Property Finder put Azzar Islands at Q4 2027.
+  it("reads a delivery on the last day of the window as ready", () => {
+    expect(statusFromDelivery({ deliveryDate: "2027-09-09" }, TODAY)).toBe("RTM");
+  });
+
+  it("reads a delivery one day past the window as off-plan", () => {
+    expect(statusFromDelivery({ deliveryDate: "2027-09-10" }, TODAY)).toBe("Off-Plan");
+  });
+
+  it("reads anything already delivered as ready", () => {
+    expect(statusFromDelivery({ deliveryDate: "2024-03-01" }, TODAY)).toBe("RTM");
+    expect(statusFromDelivery({ deliveryYear: 2015 }, TODAY)).toBe("RTM");
+  });
+
+  it("takes a year-only delivery as mid-year, so 2027 is in and 2028 is out", () => {
+    expect(deliveryDateFor({ deliveryYear: 2027 })?.toISOString().slice(0, 10)).toBe("2027-06-30");
+    expect(statusFromDelivery({ deliveryYear: 2027 }, TODAY)).toBe("RTM");
+    expect(statusFromDelivery({ deliveryYear: 2028 }, TODAY)).toBe("Off-Plan");
+  });
+
+  it("prefers a known date over the year", () => {
+    // Q4 2027 starts no earlier than 1 October, which is past 9 September.
+    expect(statusFromDelivery({ deliveryYear: 2027, deliveryDate: "2027-10-01" }, TODAY)).toBe(
+      "Off-Plan",
+    );
+  });
+
+  it("says off-plan when nothing is known", () => {
+    expect(statusFromDelivery({}, TODAY)).toBe("Off-Plan");
+  });
+});
+
+describe("the window as the app applies it", () => {
+  it("keeps the quarter-dated 2027 projects off-plan", () => {
+    // Reedy Group and Property Finder put Azzar Islands at Q4 2027;
+    // West Capital puts Marsa Baghush at Q4 2027.
+    expect(compoundRegistry["azzar-islands"]?.deliveryDate).toBe("2027-10-01");
+    expect(compoundRegistry["marsa-baghush"]?.deliveryDate).toBe("2027-10-01");
     expect(compoundBySlug("azzar-islands")?.status).toBe("Off-Plan");
-    // Shehab Mazhar / SQM: Marsa Baghush delivers Q4 2027.
     expect(compoundBySlug("marsa-baghush")?.status).toBe("Off-Plan");
-    // Mabany Edris: Koun's phases run to 2029.
-    expect(compoundBySlug("koun")?.status).toBe("Off-Plan");
   });
 
-  it("lets curated status win over a sheet that disagrees", () => {
+  it("keeps 2028 and 2029 projects off-plan", () => {
+    expect(compoundBySlug("koun")?.status).toBe("Off-Plan");
     // The generated sheet marks Keeva ready to move while its delivery is 2028;
-    // the registry says off-plan, and the registry is the curated field.
+    // the registry is the curated field and it is not.
     expect(compoundBySlug("keeva")?.status).toBe("Off-Plan");
   });
 
-  it("leaves an on-hold project on hold", () => {
-    for (const c of compounds.filter((c) => c.status === "On-Hold")) {
-      expect(c.status).toBe("On-Hold");
-    }
+  it("reads a 2027 delivery as ready", () => {
+    expect(compoundBySlug("trio")?.status).toBe("RTM");
+    expect(compoundBySlug("kayan-city")?.status).toBe("RTM");
+  });
+
+  it("keeps a curated on-hold on hold", () => {
+    expect(compoundBySlug("the-crest")?.status).toBe("On-Hold");
+  });
+
+  it("shows Eastown as sold out rather than on hold", () => {
+    const eastown = compoundBySlug("eastown");
+    expect(eastown?.soldOut).toBe(true);
+    expect(eastown?.status).not.toBe("On-Hold");
   });
 });

@@ -16,6 +16,8 @@ export type CompoundRegistryEntry = {
   type?: "Residential" | "Mixed-use" | "Resort" | "Coastal";
   priceFrom?: number;
   deliveryYear?: number;
+  /** A known delivery date, or the first day of its quarter, when it is more precise than the year. */
+  deliveryDate?: string;
   status?: "RTM" | "Off-Plan" | "On-Hold";
   blurb?: string;
   paymentPlan?: string;
@@ -2427,6 +2429,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     lat: 30.084634,
     lng: 30.863535,},
   "marsa-baghush": {
+    // West Capital's page (updated 29 November 2026) says delivery Q4 2027.
+    deliveryDate: "2027-10-01",
     destination: "sidi-heneish",
     city: "Sidi Heneish, North Coast, Egypt",
     lat: 31.177472,
@@ -3784,6 +3788,9 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   "azzar-islands": {
     destination: "ras-el-hekma",
     km: 182,
+    // Reedy Group and Property Finder both put delivery in Q4 2027, so the earliest it
+    // could land is 1 October 2027, which is outside a nine month window ending 9 Sep 2027.
+    deliveryDate: "2027-10-01",
     city: "Ras El Hekma, North Coast (km 182), Matrouh Governorate, Egypt",
     lat: 31.080819,
     lng: 28.178952,
@@ -4034,7 +4041,9 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     city: "Golden Square, Fifth Settlement, New Cairo, Egypt",
     priceFrom: 12,
     deliveryYear: 2020,
-    status: "On-Hold",
+    // The owner confirmed on 9 December 2026 that Eastown is sold out, not on hold.
+    // It stays in sold-out.generated.ts with its price visible.
+    status: undefined,
     blurb:
       "Eastown by SODIC is a mature, fully operational 200-acre residential and commercial community adjacent to AUC in New Cairo's Golden Square, featuring low-rise apartments and the EDNC commercial hub.",
     paymentPlan:
