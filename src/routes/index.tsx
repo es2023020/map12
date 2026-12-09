@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/layout/Shell";
-import { CompoundCard } from "@/components/CompoundCard";
+import { FeaturedCompoundCard } from "@/components/FeaturedCompoundCard";
 import { HeroMap } from "@/components/map/HeroMap";
 import { compounds } from "@/data/compounds";
 import { destinations } from "@/data/destinations";
@@ -75,7 +75,7 @@ function Index() {
       {/* ─── HERO SECTION ────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
         {/* Full-bleed map on the right: a picture of where the atlas covers, no map chrome */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[54%] lg:block">
+        <div className="absolute inset-y-0 right-0 hidden w-[54%] lg:block">
           <HeroMap className="h-full w-full" />
           <div
             className="absolute inset-0"
@@ -120,7 +120,7 @@ function Index() {
             </h1>
 
             <p className="mt-5 max-w-md text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
-              {compoundCount} mapped compounds with masterplans, live unit availability and
+              {topLevelCompoundCount} projects mapped with masterplans, live unit availability and
               developer payment plans, in one place instead of forty PDFs.
             </p>
 
@@ -138,19 +138,19 @@ function Index() {
                 search={{ destination: "", dev: "", q: "" }}
                 className="text-sm font-medium text-white/85 underline-offset-4 hover:text-white hover:underline"
               >
-                Browse {compoundCount} compounds
+                Browse {topLevelCompoundCount} projects
               </Link>
             </div>
 
             <div className="mt-9 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-5">
-              <Stat label="Compounds" value={String(compoundCount)} />
+              <Stat label="Projects" value={String(topLevelCompoundCount)} />
               <Stat label="Developers" value={String(developerCount)} />
               <Stat label="Destinations" value={String(destinationCount)} />
             </div>
           </div>
 
           {/* Phone: the map sits under the copy, full width, instead of trailing the page */}
-          <div className="relative -mx-4 h-[240px] sm:-mx-6 lg:hidden">
+          <div className="relative -mx-4 h-[300px] sm:-mx-6 lg:hidden">
             <HeroMap className="h-full w-full" />
             <div
               className="pointer-events-none absolute inset-0"
@@ -224,7 +224,7 @@ function Index() {
           />
           <div className="mt-8 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((c) => (
-              <CompoundCard key={c.slug} c={c} />
+              <FeaturedCompoundCard key={c.slug} c={c} />
             ))}
           </div>
         </div>

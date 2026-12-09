@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Tooltip } from "react-leaflet";
 import L from "leaflet";
+import { useNavigate } from "@tanstack/react-router";
 import { destinations } from "@/data/destinations";
 import { compounds } from "@/data/compounds";
 
-// A still, decorative map for the home hero: no zoom buttons, no layer switcher, no
-// attribution strip, no scale bar. It is a picture of where the atlas covers, and the
-// button above it goes to the real map.
+// A real map in the hero: it drags, pinches and double-click zooms, and every pin is a
+// live link to its project. It still has no map chrome: no zoom buttons, no layer
+// switcher, no attribution strip, no scale bar. Wheel zoom stays off until someone
+// clicks the map, so scrolling the home page is never trapped by the hero.
 const dotIcon = L.divIcon({
   html: '<span class="atlas-hero-dot"></span>',
   className: "atlas-hero-dot-wrap",
-  iconSize: [10, 10],
-  iconAnchor: [5, 5],
+  iconSize: [14, 14],
+  iconAnchor: [7, 7],
 });
 
 // The three destination labels the hero shows, read from the data rather than typed.
@@ -19,7 +21,20 @@ const labelled = ["ras-el-hekma", "hacienda-bay", "marassi"];
 
 export function HeroMap({ className }: { className?: string }) {
   const [ready, setReady] = useState(false);
+  const [wheelOn, setWheelOn] = useState(false);
+  const [map, setMap] = useState<L.Map | null>(null);
+  const navigate = useNavigate();
+
   useEffect(() => setReady(true), []);
+
+  useEffect(() => {
+    if (!map) return;
+    const arm = () => setWheelOn(true);
+    map.on("click", arm);
+    return () => {
+      map.off("click", arm);
+    };
+  }, [map]);
 
   const pins = compounds.filter(
     (c) =>
@@ -37,13 +52,17 @@ export function HeroMap({ className }: { className?: string }) {
       <style>{`
         .atlas-hero-dot {
           display: block;
-          width: 7px;
-          height: 7px;
+          width: 9px;
+          height: 9px;
           border-radius: 999px;
           background: #35d0c0;
-          box-shadow: 0 0 0 3px rgba(53, 208, 192, 0.18), 0 0 12px 5px rgba(53, 208, 192, 0.35);
+          box-shadow: 0 0 0 2px rgba(11, 34, 51, 0.85), 0 0 0 4px rgba(53, 208, 192, 0.22), 0 0 12px 4px rgba(53, 208, 192, 0.35);
         }
         .atlas-hero-dot-wrap { background: transparent; border: 0; }
+        .atlas-hero-dot-wrap:hover .atlas-hero-dot {
+          background: #ffffff;
+          box-shadow: 0 0 0 2px rgba(11, 34, 51, 0.85), 0 0 0 5px rgba(53, 208, 192, 0.45), 0 0 14px 6px rgba(53, 208, 192, 0.5);
+        }
         .atlas-hero-label {
           background: transparent;
           border: 0;
@@ -54,26 +73,49 @@ export function HeroMap({ className }: { className?: string }) {
           letter-spacing: 0.04em;
         }
         .atlas-hero-label::before { display: none; }
+        .atlas-hero-tip {
+          background: rgba(11, 34, 51, 0.94);
+          border: 1px solid rgba(53, 208, 192, 0.35);
+          border-radius: 6px;
+          color: #ffffff;
+          font-size: 11px;
+          font-weight: 600;
+          padding: 4px 8px;
+          box-shadow: none;
+        }
+        .atlas-hero-tip::before { display: none; }
         .leaflet-container { background: #0b2233; }
       `}</style>
       {ready && (
         <MapContainer
+          ref={setMap}
           center={[31.02, 28.6]}
           zoom={9}
           zoomControl={false}
           attributionControl={false}
-          dragging={false}
-          scrollWheelZoom={false}
-          doubleClickZoom={false}
-          touchZoom={false}
-          keyboard={false}
-          boxZoom={false}
-          zoomSnap={0}
+          dragging
+          scrollWheelZoom={wheelOn}
+          doubleClickZoom
+          touchZoom
+          keyboard
+          boxZoom
           style={{ height: "100%", width: "100%" }}
         >
           <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}" maxZoom={19} />
           {pins.map((c) => (
-            <Marker key={c.slug} position={[c.lat as number, c.lng as number]} icon={dotIcon} interactive={false} />
+            <Marker
+              key={c.slug}
+              position={[c.lat as number, c.lng as number]}
+              icon={dotIcon}
+              keyboard={false}
+              eventHandlers={{
+                click: () => navigate({ to: "/projects/$slug", params: { slug: c.slug } }),
+              }}
+            >
+              <Tooltip direction="top" offset={[0, -8]} className="atlas-hero-tip" opacity={1}>
+                {c.name}
+              </Tooltip>
+            </Marker>
           ))}
           {labels.map((d) => (
             <Marker key={d.slug} position={d.center} icon={dotIcon} interactive={false}>

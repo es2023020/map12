@@ -348,8 +348,19 @@ const structures: Record<string, string> = {
 // Anything else (placeholder services, favicon lookups, unverified third-party URLs)
 // falls back to the initials tile so a card never renders a blank white square.
 function verifiedLogo(slug: string): string {
-  const url = logoMap[slug];
-  return url && url.startsWith("/logos/") ? url : "";
+  const direct = logoMap[slug];
+  if (direct && direct.startsWith("/logos/")) return direct;
+  // A few developers are stored under a longer slug than their logo file uses, e.g.
+  // "al-ahly-sabbour-developments" against /logos/al-ahly-sabbour.png. Fall back to the
+  // same slug with the trailing "developments" dropped, and only ever to a real logo
+  // file: generated letter avatars are not logos and are never used here.
+  const stem = slug.replace(/-developments$/, "").replace(/-group$/, "");
+  for (const [key, url] of Object.entries(logoMap)) {
+    if (!url.startsWith("/logos/")) continue;
+    const keyStem = key.replace(/-developments$/, "").replace(/-group$/, "");
+    if (keyStem === stem) return url;
+  }
+  return "";
 }
 
 const map = new Map<string, { name: string; count: number }>();
