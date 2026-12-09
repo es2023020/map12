@@ -37,48 +37,37 @@ export function CompoundCard({ c }: { c: Compound }) {
             {/* Gradient Overlay for badge readability */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 transition-opacity duration-300" />
 
-            {/* Floating Badges */}
-            <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 z-10">
-              {c.beachfront && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sunset/90 backdrop-blur-xs px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs">
-                  <Waves className="h-2.5 w-2.5" /> Beachfront
-                </span>
-              )}
-              {c.status === "On-Hold" && (
-                <span className="inline-flex items-center rounded-full bg-amber-500/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-amber-300/30">
-                  On hold
-                </span>
-              )}
-              {c.updateSoon && (
-                <span className="inline-flex items-center rounded-full bg-sky-600/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-sky-300/30">
-                  Will be updated soon
-                </span>
-              )}
-              {c.soldOut && (
-                <span className="inline-flex items-center rounded-full bg-red-600/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-red-400/30">
+            {/* Two chips at most: the one status that matters, and where it is.
+                Anything else lives on the project page, because a chip that has to
+                truncate is worse than no chip at all. */}
+            <div className="absolute left-3 top-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-1.5">
+              {c.soldOut ? (
+                <span className="inline-flex items-center whitespace-nowrap rounded-full bg-red-600/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                   Sold out
                 </span>
-              )}
-              {showsProjectTypeBadge(c.type) && (
-                <span className="inline-flex items-center rounded-full bg-primary/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs border border-primary-foreground/15">
-                  {c.type}
+              ) : c.status === "On-Hold" ? (
+                <span className="inline-flex items-center whitespace-nowrap rounded-full bg-amber-500/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                  On hold
+                </span>
+              ) : (
+                <span
+                  className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
+                    hasRtm ? "bg-emerald-500/90 text-white" : "bg-primary/95 text-white"
+                  }`}
+                >
+                  {hasRtm && hasOffPlan ? "RTM & Off-plan" : hasRtm ? "Ready to move" : "Off-plan"}
                 </span>
               )}
-              <span
-                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider shadow-2xs border ${
-                  hasRtm && hasOffPlan
-                    ? "bg-gradient-to-r from-emerald-500/90 to-blue-600/90 text-white border-emerald-400/20"
-                    : hasRtm
-                    ? "bg-emerald-500/90 text-white border-emerald-400/20"
-                    : "bg-primary/95 text-white border-primary-foreground/15"
-                }`}
-              >
-                {hasRtm && hasOffPlan
-                  ? "RTM & Off-Plan"
-                  : hasRtm
-                  ? "Ready to Move"
-                  : "Off-Plan"}
-              </span>
+
+              {c.beachfront ? (
+                <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-sunset/90 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                  <Waves className="h-2.5 w-2.5" /> Beachfront
+                </span>
+              ) : showsProjectTypeBadge(c.type) ? (
+                <span className="inline-flex items-center whitespace-nowrap rounded-full bg-primary/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                  {c.type}
+                </span>
+              ) : null}
             </div>
 
             {c.km !== undefined && (

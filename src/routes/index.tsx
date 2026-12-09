@@ -72,8 +72,21 @@ function Index() {
         {/* Full-bleed map on the right: a picture of where the atlas covers, no map chrome */}
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[54%] lg:block">
           <HeroMap className="h-full w-full" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/30 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-primary/80 to-transparent" />
+          <div
+            className="absolute inset-0"
+            style={{
+              zIndex: 450,
+              background:
+                "linear-gradient(to right, var(--primary) 0%, color-mix(in oklab, var(--primary) 55%, transparent) 18%, transparent 55%)",
+            }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-24"
+            style={{
+              zIndex: 450,
+              background: "linear-gradient(to top, var(--primary) 0%, transparent 100%)",
+            }}
+          />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -134,7 +147,14 @@ function Index() {
           {/* Phone: the map sits under the copy, full width, instead of trailing the page */}
           <div className="relative -mx-4 h-[240px] sm:-mx-6 lg:hidden">
             <HeroMap className="h-full w-full" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-primary/60" />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                zIndex: 450,
+                background:
+                  "linear-gradient(to top, var(--primary) 0%, transparent 45%, color-mix(in oklab, var(--primary) 60%, transparent) 100%)",
+              }}
+            />
           </div>
         </div>
 

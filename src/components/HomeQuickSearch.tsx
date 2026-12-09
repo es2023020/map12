@@ -87,9 +87,9 @@ export function HomeQuickSearch() {
 
       <button
         type="submit"
-        aria-label="Search compounds"
-        className="flex h-12 w-full items-center justify-center rounded-[4px] bg-teal text-primary transition-colors hover:bg-teal/90 sm:h-auto sm:w-14 sm:shrink-0"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-teal px-4 text-sm font-semibold text-primary transition-colors hover:bg-teal/90 sm:h-auto sm:w-14 sm:shrink-0 sm:px-0"
       >
+        <span className="sm:hidden">Search</span>
         <ArrowRight className="h-4 w-4" />
       </button>
     </form>
