@@ -54,5 +54,10 @@ export const soldOutProjects: Record<string, string> = {
   "mountain-view-hyde-park": "Sold out",
   // Its only priced phase, Evora Greens, is sold out, so the from-price is a sold-out
   // price: the card has to carry the badge rather than read as something available.
-  "kayan-city": "Sold out"
+  "kayan-city": "Sold out",
+  // He confirmed these three as sold out on 10 December 2026. Prices stay visible, the same
+  // way eastown is handled: sold out outranks any hold note.
+  "uptown-cairo": "Sold out",
+  "mivida": "Sold out",
+  "marassi": "Sold out"
 };
