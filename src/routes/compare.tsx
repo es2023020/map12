@@ -2,10 +2,15 @@ import { toast } from "sonner";
 import { formatExactPrice } from "@/lib/currency";
 import { downloadComparePdf } from "@/lib/compare-pdf";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { compounds, compoundBySlug } from "@/data/compounds";
-import { availabilityBySlug } from "@/data/availability";
+import {
+  availabilityBySlug,
+  type ProjectAvailability,
+  type UnitBreakdown,
+} from "@/data/availability";
+import { cheapestBuyableUnitWithArea } from "@/data/starting-price";
 import { useStore } from "@/lib/store";
 import { formatDeliveryStatus } from "@/lib/delivery";
 import { Button } from "@/components/ui/button";
@@ -47,6 +52,36 @@ export const Route = createFileRoute("/compare")({
   component: ComparePage,
 });
 
+/** Min to max built-up area across the real unit rows in scope, or null when the data has none. */
+function buaRange(bd: UnitBreakdown | null, avail?: ProjectAvailability): string | null {
+  const sizes: number[] = [];
+  const push = (n: unknown) => {
+    const v = Number(n);
+    if (Number.isFinite(v) && v > 0) sizes.push(v);
+  };
+  if (bd) {
+    (bd.units ?? []).forEach((u) => push(u.areaSqm));
+    if (!sizes.length) {
+      push(bd.minSqm);
+      push(bd.maxSqm);
+    }
+  } else if (avail) {
+    avail.breakdown.forEach((b) => {
+      if (!b.typeLevel) (b.units ?? []).forEach((u) => push(u.areaSqm));
+    });
+    if (!sizes.length) {
+      avail.breakdown.forEach((b) => {
+        push(b.minSqm);
+        push(b.maxSqm);
+      });
+    }
+  }
+  if (!sizes.length) return null;
+  const lo = Math.round(Math.min(...sizes));
+  const hi = Math.round(Math.max(...sizes));
+  return lo === hi ? `${lo} m²` : `${lo}–${hi} m²`;
+}
+
 interface SelectedSlot {
   id: string;
   slug: string;
@@ -56,6 +91,21 @@ interface SelectedSlot {
 export function ComparePage() {
   const compareList = useStore((s) => s.compareList);
   const currency = useStore((s) => s.currency);
+
+  // Availability is a heavy file loaded on demand. The matrix cannot say anything about
+  // unit sizes or unit-level prices until it has landed.
+  const [availabilityReady, setAvailabilityReady] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    import("@/data/availability")
+      .then((mod) => mod.loadAvailabilityAsync())
+      .then(() => {
+        if (!cancelled) setAvailabilityReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Initialize slots with store items or 2 default flagship projects
   const [slots, setSlots] = useState<SelectedSlot[]>(() => {
@@ -72,9 +122,10 @@ export function ComparePage() {
         { id: `slot-1-${Date.now()}`, slug: "", selectedTypeIdx: "all" },
       ];
     }
+    // The page opens empty: nothing is compared that the visitor did not choose.
     return [
-      { id: `slot-0-${Date.now()}`, slug: "horizon-by-saada", selectedTypeIdx: "all" },
-      { id: `slot-1-${Date.now()}`, slug: "ever-new-cairo", selectedTypeIdx: "all" },
+      { id: `slot-0-${Date.now()}`, slug: "", selectedTypeIdx: "all" },
+      { id: `slot-1-${Date.now()}`, slug: "", selectedTypeIdx: "all" },
     ];
   });
 
@@ -164,28 +215,25 @@ export function ComparePage() {
         comp?.deliveryYear === 2026 ||
         bd?.deliveryNote?.toLowerCase().includes("ready");
 
+      // The unit's own price when a unit row is selected, the project's entry price otherwise.
       const priceEgpM = bd ? bd.minPriceM : comp?.priceFrom ?? 0;
       const priceEgpExact = priceEgpM * 1_000_000;
-      const areaSqmVal = bd ? bd.minSqm : 145;
-      const pricePerSqmEgp = areaSqmVal > 0 ? Math.round(priceEgpExact / areaSqmVal) : 0;
+
+      // Price per m² needs a real area: the unit row's own, or the area the cheapest
+      // buyable unit is sold at. With neither there is no honest figure, so the row is
+      // dropped rather than filled with a default size.
+      const cheapestUnit = availabilityReady ? cheapestBuyableUnitWithArea(slot.slug) : null;
+      const areaSqmVal = bd ? bd.minSqm || 0 : cheapestUnit?.areaSqm ?? 0;
+      const pricePerSqmEgp =
+        areaSqmVal > 0 && priceEgpExact > 0 ? Math.round(priceEgpExact / areaSqmVal) : 0;
 
       const delivery = formatDeliveryStatus(bd?.deliveryNote, comp?.deliveryYear, comp?.status).label;
 
       // Built-up area is the size of a home. The project's land size is a different
       // fact and used to be shown in this row ("128 Feddans" is not a BUA), so it now
       // has its own row.
-      const areaDisplay = bd
-        ? `${bd.minSqm} m²${bd.maxSqm > bd.minSqm ? `–${bd.maxSqm} m²` : ""} BUA (+ Terrace/Garden)`
-        : isAll && avail && avail.breakdown.length
-          ? (() => {
-              const mins = avail.breakdown.map((b) => b.minSqm).filter((n) => n > 0);
-              const maxs = avail.breakdown.map((b) => b.maxSqm).filter((n) => n > 0);
-              const lo = mins.length ? Math.min(...mins) : 0;
-              const hi = maxs.length ? Math.max(...maxs) : 0;
-              return lo > 0 ? `${lo} m²${hi > lo ? `–${hi} m²` : ""} BUA` : "—";
-            })()
-          : "—";
-      const landDisplay = comp?.areaSize || "—";
+      const areaDisplay = availabilityReady ? buaRange(bd, avail) : null;
+      const landDisplay = comp?.areaSize || null;
 
       const unitTypeDisplay = isAll
         ? comp?.types?.join(", ") || "Standalone Villa, Townhouse, Twin House"
@@ -196,7 +244,6 @@ export function ComparePage() {
       // The unit's own plan wins; otherwise the project's. Never a made-up default.
       const paymentPlanDisplay = bd?.paymentPlan || comp?.paymentPlan || "Not published";
 
-      const maintenanceFeeStr = isAll ? "8% Maintenance Deposit" : "8% Maintenance Deposit upon Delivery";
       const scopeLabel = isAll ? "Whole Project Masterplan" : `Unit Layout: ${bd?.type || "Specific Unit"}`;
 
       return {
@@ -212,7 +259,6 @@ export function ComparePage() {
           landDisplay,
           unitTypeDisplay,
           paymentPlanDisplay,
-          maintenanceFeeStr,
           finishing: bd?.finishing || "Project Standard",
           cluster: bd?.cluster || "All Phases",
           scopeLabel,
@@ -270,6 +316,8 @@ export function ComparePage() {
       text: string;
       badge?: string;
       isHighlight?: boolean;
+      /** One plan per line, when the value reads better as a list than a paragraph. */
+      lines?: string[];
     }
 
     interface TableRowItem {
@@ -278,6 +326,8 @@ export function ComparePage() {
       icon: any;
       isDifferent: boolean;
       values: TableValue[];
+      /** What a project with no data for this row says, when other projects do have it. */
+      emptyText?: string;
     }
 
     const scopeVals = validSlots.map((s) => s.specs.scopeLabel);
@@ -287,7 +337,7 @@ export function ComparePage() {
     const typeVals = validSlots.map((s) => s.specs.unitTypeDisplay);
     const clusterVals = validSlots.map((s) => s.specs.cluster);
     const finishingVals = validSlots.map((s) => s.specs.finishing);
-    const areaVals = validSlots.map((s) => s.specs.areaDisplay);
+    const areaVals = validSlots.map((s) => s.specs.areaDisplay ?? "");
     const priceVals = validSlots.map((s) => `${s.specs.priceEgpM}M`);
     const deliveryVals = validSlots.map((s) => s.specs.delivery);
     const payVals = validSlots.map((s) => s.specs.paymentPlanDisplay);
@@ -367,15 +417,16 @@ export function ComparePage() {
         category: "Layout & Specs",
         label: "Built-Up Area (BUA)",
         icon: ArrowUpDown,
+        emptyText: "No unit data",
         isDifferent: getRowIsDifferent(areaVals),
-        values: validSlots.map((s) => ({ text: s.specs.areaDisplay, isHighlight: false })),
+        values: validSlots.map((s) => ({ text: s.specs.areaDisplay ?? "", isHighlight: false })),
       },
       {
         category: "Layout & Specs",
         label: "Land / Project Size",
         icon: Layers,
-        isDifferent: getRowIsDifferent(validSlots.map((s) => s.specs.landDisplay)),
-        values: validSlots.map((s) => ({ text: s.specs.landDisplay, isHighlight: false })),
+        isDifferent: getRowIsDifferent(validSlots.map((s) => s.specs.landDisplay ?? "")),
+        values: validSlots.map((s) => ({ text: s.specs.landDisplay ?? "", isHighlight: false })),
       },
       {
         category: "Financials",
@@ -395,9 +446,13 @@ export function ComparePage() {
         category: "Financials",
         label: "Est. Price per m²",
         icon: Wallet,
+        emptyText: "No unit data",
         isDifferent: true,
         values: validSlots.map((s) => ({
-          text: s.specs.pricePerSqmEgp > 0 ? `${formatExactPrice(s.specs.pricePerSqmEgp, currency)} / m²` : "—",
+          text:
+            s.specs.pricePerSqmEgp > 0
+              ? `${formatExactPrice(s.specs.pricePerSqmEgp, currency)} / m²`
+              : "",
           isHighlight: false,
         })),
       },
@@ -429,13 +484,21 @@ export function ComparePage() {
         isDifferent: getRowIsDifferent(payVals),
         values: validSlots.map((s) => ({
           text: s.specs.paymentPlanDisplay,
+          lines:
+            s.specs.paymentPlanDisplay === "Not published"
+              ? undefined
+              : s.specs.paymentPlanDisplay
+                  .split(/\s*\|\s*/)
+                  .map((part) => part.trim())
+                  .filter(Boolean),
           badge: s.specs.paymentPlanDisplay.includes("0%") ? "0% Down Payment" : undefined,
           isHighlight: false,
         })),
       },
     ];
-    return rows;
-  }, [validSlots, minPriceVal, earliestYearVal, currency]);
+    // A row nobody has data for is dropped rather than printed as a column of dashes.
+    return rows.filter((r) => r.values.some((v) => v.text.trim() !== "" && v.text.trim() !== "—"));
+  }, [validSlots, minPriceVal, earliestYearVal, currency, availabilityReady]);
 
   const visibleRows = useMemo(() => {
     if (showDiffsOnly) {
@@ -748,6 +811,18 @@ export function ComparePage() {
             )}
           </div>
 
+          {validSlots.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center shadow-soft">
+              <Building2 className="mx-auto h-7 w-7 text-accent/60" />
+              <div className="mt-2 font-display text-lg font-bold text-foreground">
+                Nothing to compare yet
+              </div>
+              <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
+                Pick a compound in two of the slots above. The matrix fills in as soon as two
+                projects are selected.
+              </p>
+            </div>
+          ) : (
           <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-soft">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[700px]">
@@ -795,8 +870,20 @@ export function ComparePage() {
                                 : "text-foreground"
                             }`}
                           >
-                            <div className="space-y-1">
-                              <div>{valObj.text}</div>
+                            <div className="space-y-1 break-words">
+                              {!valObj.text.trim() ? (
+                                <div className="text-muted-foreground">
+                                  {row.emptyText ?? "Not available"}
+                                </div>
+                              ) : valObj.lines && valObj.lines.length > 1 ? (
+                                <ul className="space-y-1 leading-snug">
+                                  {valObj.lines.map((line, lIdx) => (
+                                    <li key={lIdx}>{line}</li>
+                                  ))}
+                                </ul>
+                              ) : (
+                                <div>{valObj.text}</div>
+                              )}
                               {valObj.badge && (
                                 <span className="inline-block rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent border border-accent/25">
                                   {valObj.badge}
@@ -812,6 +899,7 @@ export function ComparePage() {
               </table>
             </div>
           </div>
+          )}
         </div>
 
         {/* ─── FOOTER BRANDING CARD ─────────────────────────────── */}

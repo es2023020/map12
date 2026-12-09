@@ -17,6 +17,28 @@ export function cheapestBuyableUnitM(slug: string): number | null {
   return cheapest;
 }
 
+/** The cheapest buyable unit in a project with the area it is sold at, or null when the sheet has none. */
+export function cheapestBuyableUnitWithArea(
+  slug: string,
+): { priceEGP: number; areaSqm: number } | null {
+  const entry = realInventory.find((a) => a.slug === slug);
+  if (!entry?.breakdown?.length) return null;
+  let best: { priceEGP: number; areaSqm: number } | null = null;
+  for (const row of entry.breakdown) {
+    if (row.typeLevel) continue;
+    for (const unit of row.units ?? []) {
+      const price = Number(unit.priceEGP);
+      if (!Number.isFinite(price) || price <= 0) continue;
+      const status = String(unit.status ?? "").toLowerCase();
+      if (status && !BUYABLE_STATUSES.has(status)) continue;
+      if (!best || price < best.priceEGP) {
+        best = { priceEGP: price, areaSqm: Number(unit.areaSqm) || 0 };
+      }
+    }
+  }
+  return best;
+}
+
 /** How many priced, buyable units the sheet carries, and the cheapest of them. */
 function pricedUnits(slug: string): { count: number; cheapest: number | null } {
   const entry = realInventory.find((a) => a.slug === slug);
