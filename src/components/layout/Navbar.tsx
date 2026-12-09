@@ -168,7 +168,11 @@ export function Navbar() {
 
         {/* Right side */}
         <div className="ml-auto flex items-center gap-2">
-          <CurrencySelector />
+          {/* On a phone the currency pill does not fit beside the logo, the language
+              switch and the menu, so it moves inside the menu instead of clipping. */}
+          <div className="hidden sm:block">
+            <CurrencySelector />
+          </div>
           {user && (
             <Link
               to="/dashboard/favorites"
@@ -303,6 +307,11 @@ export function Navbar() {
                 </Link>
               );
             })}
+
+            <div className="flex items-center justify-between px-3 py-3 sm:hidden">
+              <span className="text-sm font-medium text-muted-foreground">{L("Currency")}</span>
+              <CurrencySelector />
+            </div>
 
             {user ? (
               <div className="pt-3 pb-2 space-y-2">
