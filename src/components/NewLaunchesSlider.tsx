@@ -100,12 +100,12 @@ export function NewLaunchesSlider() {
 
                     <div className="flex flex-1 flex-col p-4">
                       <div className="font-display text-xl font-semibold text-foreground">{c.name}</div>
-                      <div className="mt-1 truncate text-[13px] text-muted-foreground">
+                      <div className="mt-1 text-[13px] leading-snug text-muted-foreground">
                         {c.developer}
                         {c.status ? ` · ${c.status}` : ""}
                       </div>
 
-                      <div className="mt-4 flex items-end justify-between gap-3 border-t border-border pt-3">
+                      <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-3">
                         <div>
                           <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                             From

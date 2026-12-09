@@ -247,6 +247,9 @@ function Index() {
           <p className="mt-2.5 text-sm text-primary-foreground/70 sm:text-base">
             Save hours of searching across scattered PDFs, brochures and developer price lists.
           </p>
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+            <CheckCircle2 className="h-3.5 w-3.5" /> Free access for registered agents
+          </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -255,16 +258,19 @@ function Index() {
               icon: MapPin,
               title: "Map-First Intelligence",
               body: "Every single compound accurately pinned with GPS coordinates. Filter by destination, developer, price, delivery year, or beachfront status.",
+              proof: "One map instead of forty PDFs.",
             },
             {
               icon: Layers,
               title: "Compound Deep-Dives",
               body: "Complete unit layout breakdown, price ranges per sqm, payment plans, masterplans, and downloadable verified brochures.",
+              proof: "Payment plans read from the developer's own page.",
             },
             {
               icon: Users,
               title: "Broker Command Workspace",
               body: "Lead pipeline manager, client favorites, side-by-side compound comparison, and PDF brochure export directly for clients.",
+              proof: "A side-by-side comparison you can send a client.",
             },
           ].map((v) => (
             <div
@@ -276,8 +282,8 @@ function Index() {
               </div>
               <h3 className="font-display text-xl font-bold text-white">{v.title}</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-primary-foreground/70">{v.body}</p>
-              <div className="mt-5 flex items-center gap-1.5 text-xs font-bold text-accent">
-                <CheckCircle2 className="h-4 w-4" /> 100% Free Access for Registered Agents
+              <div className="mt-5 flex items-center gap-1.5 border-t border-white/10 pt-3 text-xs font-semibold text-accent">
+                <CheckCircle2 className="h-3.5 w-3.5" /> {v.proof}
               </div>
             </div>
           ))}

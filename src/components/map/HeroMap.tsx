@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MapContainer, TileLayer, Marker, Tooltip } from "react-leaflet";
 import L from "leaflet";
 import { useNavigate } from "@tanstack/react-router";
@@ -26,12 +26,21 @@ export function HeroMap({ className }: { className?: string }) {
   // lands on it still scrolls the page. One tap hands the map the gesture.
   const [coarse, setCoarse] = useState(false);
   const [armed, setArmed] = useState(false);
+  // The hero map is a narrow band on a phone, so it frames the pins itself instead of
+  // inheriting the desktop centre: nothing gets sliced at an edge and the pins are not
+  // jammed into a corner.
+  const [compact, setCompact] = useState(false);
   const [map, setMap] = useState<L.Map | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     setReady(true);
     setCoarse(typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
+    const mq = window.matchMedia("(max-width: 1023px)");
+    setCompact(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setCompact(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   useEffect(() => {
@@ -46,16 +55,29 @@ export function HeroMap({ className }: { className?: string }) {
     };
   }, [map]);
 
-  const pins = compounds.filter(
-    (c) =>
-      typeof c.lat === "number" &&
-      typeof c.lng === "number" &&
-      Number.isFinite(c.lat) &&
-      Number.isFinite(c.lng) &&
-      (c.destination === "ras-el-hekma" || c.destination === "sidi-abdelrahman"),
+  const pins = useMemo(
+    () =>
+      compounds.filter(
+        (c) =>
+          typeof c.lat === "number" &&
+          typeof c.lng === "number" &&
+          Number.isFinite(c.lat) &&
+          Number.isFinite(c.lng) &&
+          (c.destination === "ras-el-hekma" || c.destination === "sidi-abdelrahman"),
+      ),
+    [],
   );
 
   const labels = destinations.filter((d) => labelled.includes(d.slug));
+
+  useEffect(() => {
+    if (!map || !compact) return;
+    // A phone hero is a narrow band, so it gets its own framing: a step further out
+    // than the desktop view and centred on the pinned coast, so no destination label
+    // is sliced by the frame and the pins are not jammed into a corner.
+    map.invalidateSize();
+    map.setView([31.0, 28.45], 8, { animate: false });
+  }, [map, compact]);
 
   return (
     <div className={className}>
