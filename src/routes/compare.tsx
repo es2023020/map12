@@ -119,6 +119,37 @@ function buaRange(bd: UnitBreakdown | null, avail?: ProjectAvailability): string
   return lo === hi ? `${lo} m²` : `${lo}–${hi} m²`;
 }
 
+/** One cell of the matrix: the value, its badges, and what it says when there is no data. */
+function MatrixValue({
+  row,
+  value,
+}: {
+  row: { emptyText?: string };
+  value: { text: string; badge?: string; lines?: string[]; isHighlight?: boolean };
+}) {
+  if (!value.text.trim()) {
+    return <div className="text-muted-foreground">{row.emptyText ?? "Not available"}</div>;
+  }
+  return (
+    <div className="space-y-1 break-words">
+      {value.lines && value.lines.length > 1 ? (
+        <ul className="space-y-1 leading-snug">
+          {value.lines.map((line, lIdx) => (
+            <li key={lIdx}>{line}</li>
+          ))}
+        </ul>
+      ) : (
+        <div>{value.text}</div>
+      )}
+      {value.badge && (
+        <span className="inline-block rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent border border-accent/25">
+          {value.badge}
+        </span>
+      )}
+    </div>
+  );
+}
+
 interface SelectedSlot {
   id: string;
   slug: string;
@@ -959,7 +990,38 @@ export function ComparePage() {
               </p>
             </div>
           ) : (
-          <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-soft">
+          <>
+          {/* Phones: one card per project, so both projects read without pinching or
+              scrolling sideways. Ten projects stack the same way. */}
+          <div className="space-y-4 sm:hidden">
+            {validSlots.map((s, idx) => (
+              <div
+                key={s.slot.id}
+                className="rounded-2xl border border-border bg-card shadow-soft overflow-hidden"
+              >
+                <div className="bg-primary px-4 py-3 text-primary-foreground">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-accent">
+                    Project #{idx + 1}
+                  </div>
+                  <div className="font-display text-base font-bold text-white">{s.comp?.name}</div>
+                  <div className="text-[11px] text-primary-foreground/75">{s.comp?.developer}</div>
+                </div>
+                <dl className="divide-y divide-border">
+                  {visibleRows.map((row, rIdx) => (
+                    <div key={rIdx} className="flex gap-3 px-4 py-2.5">
+                      <dt className="w-24 shrink-0 text-[11px] font-semibold text-muted-foreground">
+                        {row.label}
+                      </dt>
+                      <dd className="min-w-0 flex-1 text-xs text-foreground">
+                        <MatrixValue row={row} value={row.values[idx]} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="hidden sm:block rounded-2xl border border-border bg-card overflow-hidden shadow-soft">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[700px]">
                 {/* Header Row */}
@@ -1006,26 +1068,7 @@ export function ComparePage() {
                                 : "text-foreground"
                             }`}
                           >
-                            <div className="space-y-1 break-words">
-                              {!valObj.text.trim() ? (
-                                <div className="text-muted-foreground">
-                                  {row.emptyText ?? "Not available"}
-                                </div>
-                              ) : valObj.lines && valObj.lines.length > 1 ? (
-                                <ul className="space-y-1 leading-snug">
-                                  {valObj.lines.map((line, lIdx) => (
-                                    <li key={lIdx}>{line}</li>
-                                  ))}
-                                </ul>
-                              ) : (
-                                <div>{valObj.text}</div>
-                              )}
-                              {valObj.badge && (
-                                <span className="inline-block rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent border border-accent/25">
-                                  {valObj.badge}
-                                </span>
-                              )}
-                            </div>
+                            <MatrixValue row={row} value={valObj} />
                           </td>
                         ))}
                       </tr>
@@ -1035,6 +1078,7 @@ export function ComparePage() {
               </table>
             </div>
           </div>
+          </>
           )}
         </div>
 
