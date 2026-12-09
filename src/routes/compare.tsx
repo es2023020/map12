@@ -20,8 +20,7 @@ import {
   type UnitBreakdown,
 } from "@/data/availability";
 import { buyableUnits, cheapestBuyableUnitWithArea } from "@/data/starting-price";
-import { defaultPlan, plansForProject } from "@/data/payment-plans";
-import { planNumbers } from "@/lib/plan-math";
+import { comparePlanFor } from "@/lib/compare-plan";
 import { useStore } from "@/lib/store";
 import { formatDeliveryStatus } from "@/lib/delivery";
 import { Button } from "@/components/ui/button";
@@ -382,67 +381,14 @@ export function ComparePage() {
       // The project's own plan, turned into money on the price this scope compares.
       const planBasisEgp = bd ? bd.minPriceM * 1_000_000 : priceEgpExact;
       const planBasisArea = bd ? bd.minSqm || 0 : cheapestUnit?.areaSqm ?? 0;
-      const plans = comp
-        ? plansForProject(
-            {
-              slug: comp.slug,
-              paymentPlan: comp.paymentPlan,
-              paymentPlans: (comp as { paymentPlans?: never }).paymentPlans,
-            } as never,
-            bd?.paymentPlan,
-          )
-        : [];
-      const chosenPlan = plans.length ? defaultPlan(plans) : null;
-      const planMoney =
-        chosenPlan && planBasisEgp > 0
-          ? planNumbers({
-              priceEgp: planBasisEgp,
-              downPaymentPct: chosenPlan.downPaymentPct,
-              years: chosenPlan.years,
-              month3Pct: chosenPlan.month3Pct,
-              month6Pct: chosenPlan.month6Pct,
-              deliveryPct: chosenPlan.deliveryPct,
-              cash: chosenPlan.kind === "cash",
-              cashDiscountPct: chosenPlan.cashDiscountPct,
-            })
-          : null;
-      const planSummary =
-        chosenPlan && planMoney
-          ? {
-              // A parsed plan's label can be the developer's whole paragraph. Keep the
-              // card readable by naming the plan from its own stated figures.
-              label:
-                chosenPlan.label.length <= 60
-                  ? chosenPlan.label
-                  : [
-                      chosenPlan.kind === "cash"
-                        ? "Cash"
-                        : typeof chosenPlan.downPaymentPct === "number"
-                          ? `${chosenPlan.downPaymentPct}% down`
-                          : null,
-                      chosenPlan.kind === "cash" || !chosenPlan.years
-                        ? null
-                        : `${chosenPlan.years} ${chosenPlan.years === 1 ? "year" : "years"}`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || chosenPlan.label.slice(0, 60).trimEnd(),
-              downPayment: planMoney.downPayment,
-              downPaymentPct: chosenPlan.downPaymentPct,
-              years: chosenPlan.years,
-              monthly: planMoney.monthly,
-              months: planMoney.months,
-              total:
-                planMoney.downPayment +
-                planMoney.month3 +
-                planMoney.month6 +
-                planMoney.delivery +
-                planMoney.remaining,
-              basis: planBasisEgp,
-              basisArea: planBasisArea,
-              basisLabel: bd ? `${bd.type} from the sheet` : "the project's starting price",
-              cash: chosenPlan.kind === "cash",
-            }
-          : null;
+      const planSummary = comp
+        ? comparePlanFor(comp, {
+            basisEgp: planBasisEgp,
+            basisArea: planBasisArea,
+            basisLabel: bd ? `${bd.type} from the sheet` : "the project's starting price",
+            unitPlanText: bd?.paymentPlan,
+          })
+        : null;
       const serviceChargeText = servicePct ? `${servicePct[1]}% of unit price` : null;
       const areaSqmVal = bd ? bd.minSqm || 0 : cheapestUnit?.areaSqm ?? 0;
       const pricePerSqmFromScope =
