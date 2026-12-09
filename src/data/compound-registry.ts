@@ -346,6 +346,13 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     areaSize: "1550 feddan",
     amenities: [
       "Private beach",
+      "100% lagoon-front units",
+      "Outdoor cinema",
+      "Infinity pool",
+      "Outdoor gym",
+      "Volleyball area",
+      "Splash water area",
+      "BBQ area",
       "Beach club",
       "Luxury hotels",
       "Swimming pools",
@@ -477,7 +484,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
       "Retail promenade",
       "24/7 security",
     ],
-    types: ["Chalet", "Townhouse", "Twin House", "Standalone Villa"],
+    types: ["Standalone Villa", "Twin House", "Town House"],
     highlights: ["Premium Ras El Hekma beach", "Lagoon-view residences", "Madaar quality delivery"],
   },
   "azha-sokhna": {
@@ -3783,13 +3790,14 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     developer: "Reedy Group",
     beachfront: true,
     type: "Resort",
-    priceFrom: 16.5,
-    deliveryYear: 2026,
+    priceFrom: 17.9,
+    deliveryYear: 2027,
     blurb:
-      "AZZAR Islands is a boutique luxury beachfront community by Reedy Group in Ras El Hekma designed around exclusive island-inspired neighborhoods, offering privacy and direct sea access with low-density 400-acre master plan (20% footprint).",
+      "Azzar Islands is a boutique beachfront community by Reedy Group on the 182 km Alexandria-Marsa Matruh road in Ras El Hekma, built on a 100-acre master plan of standalone villas, twin houses and townhouses, all lagoon-front.",
     paymentPlan:
-      "5% down payment, remaining balance over 8 yrs equal interest-free installments | 5% + 5% in 3 mos, 6–7 yrs",
-    areaSize: "400 feddan",
+      "10% down payment, balance over 7 years equal installments | 5% + 5% in 3 mos, 6-7 yrs",
+    areaSize: "100 acres",
+    unitSizes: "140-345 m2",
     amenities: [
       "Private beach",
       "Beach club",
@@ -5453,12 +5461,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     destination: "red-sea",
     lat: 27.049101,
     lng: 33.889205,
-  },
-  "azzar-island": {
-    name: "Azzar Island",
-    destination: "ras-el-hekma",
-    lat: 31.080819,
-    lng: 28.178952,
   },
   "il-monte-galala": {
     name: "IL Monte Galala",

@@ -191,12 +191,6 @@ export const projectLocations: Record<string, ProjectLocation> = {
     location: "Ain Sokhna, Red Sea Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/Azha+Ain+Sokhna/@29.720373,32.371918,17z",
   },
-  "azzar-island": {
-    name: "Azzar Island",
-    destination: "ras-el-hekma",
-    location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
-    mapsUrl: "https://www.google.com/maps/place/31.080819,28.178952/@31.080819,28.178952,17z",
-  },
   badya: {
     name: "Badya",
     destination: "6th-october",

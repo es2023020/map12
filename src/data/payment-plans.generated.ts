@@ -564,39 +564,6 @@ export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
     ],
     "text": "25% down · 7 years equal installments"
   },
-  "azzar-island": {
-    "verifiedAt": "2026-11-25",
-    "plans": [
-      {
-        "id": "azzar-island-1",
-        "label": "55% down · 5 years equal installments",
-        "kind": "resale",
-        "type": "installment",
-        "downPaymentPct": 55,
-        "years": 5,
-        "installmentType": "Equal",
-        "approximate": true
-      },
-      {
-        "id": "azzar-island-2",
-        "label": "60% down · 6 years equal installments",
-        "kind": "resale",
-        "type": "installment",
-        "downPaymentPct": 60,
-        "years": 6,
-        "installmentType": "Equal",
-        "approximate": true
-      },
-      {
-        "id": "azzar-island-3",
-        "label": "10% down · 7 years equal installments",
-        "kind": "launch",
-        "type": "installment",
-        "downPaymentPct": 10.0,
-        "years": 7
-      }
-    ]
-  },
   "badya": {
     "verifiedAt": "2026-11-25",
     "plans": [

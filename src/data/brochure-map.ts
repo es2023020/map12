@@ -89,7 +89,7 @@ export const brochureMap: Record<string, string> = {
   "the-waterway-north-coast": "The-Waterway-North-Coast-brochure.pdf",
 
   // ─── Ain Sokhna / Red Sea ────────────────────────────────────────────
-  "azzar-island": "AZZAR-Islands.pdf",
+  "azzar-islands": "AZZAR-Islands.pdf",
   "el-masyaf": "Masyaf-brochure.pdf",
   "telal-east": "Telal-East-Roya.pdf",
   "marassi-red-sea": "Marassi-Red-Sea-Brochure.pdf",

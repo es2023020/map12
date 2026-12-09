@@ -10902,57 +10902,6 @@ export const compoundsGenerated: Compound[] = [
     "masterPlanUrl": "/masterplans/il-monte-galala.svg"
   },
   {
-    "slug": "azzar-island",
-    "name": "Azzar Island",
-    "destination": "ras-el-hekma",
-    "lat": 31.079722,
-    "lng": 28.165556,
-    "developer": "Reedy Group",
-    "developerSlug": "reedy-group",
-    "priceFrom": 10,
-    "deliveryYear": 2027,
-    "status": "Off-Plan",
-    "beachfront": true,
-    "types": [
-      "Beachfront Villa",
-      "Standalone Villa",
-      "Twin House"
-    ],
-    "amenities": [
-      "Private Beach",
-      "Crystal Lagoon",
-      "Beach Bar",
-      "Gym & Spa",
-      "24/7 Security",
-      "Mosque",
-      "18-Hole Golf"
-    ],
-    "hero": "/projects/azzar-island/1.jpg",
-    "gallery": [
-      "/projects/azzar-island/1.jpg",
-      "/projects/azzar-island/2.jpg",
-      "/projects/azzar-island/3.jpg",
-      "/projects/azzar-island/4.jpg",
-      "/projects/azzar-island/5.jpg",
-      "/projects/azzar-island/6.jpg"
-    ],
-    "blurb": "Azzar Island by Reedy Group — a Resort community offering refined living with full amenities and strong location advantages.",
-    "paymentPlan": "10% down payment over 7 years equal installments",
-    "areaSize": "405 feddan",
-    "unitSizes": "140–345 m²",
-    "type": "Resort",
-    "city": "Ras El Hekma, North Coast (km 182), Matrouh Governorate, Egypt",
-    "highlights": [
-      "Prime Golden Square location in New Cairo's Fifth Settlement",
-      "5 to 10 mins from American University in Cairo (AUC) & Future University (FUE)",
-      "5 to 15 mins from Point 90 Mall, Concord Plaza, & Cairo Festival City (CFC)",
-      "Direct access to South Teseen Street, Middle Ring Road, & Suez Road",
-      "15 to 20 mins from Cairo International Airport"
-    ],
-    "km": 150,
-    "masterPlanUrl": "/masterplans/azzar-island.svg"
-  },
-  {
     "slug": "hacienda-red",
     "name": "Hacienda Red",
     "destination": "ras-el-hekma",

@@ -840,17 +840,6 @@ const extraRaw: Array<{
     type: "Resort",
   },
   {
-    name: "Azzar Island",
-    destination: "ras-el-hekma",
-    lat: 29.585,
-    lng: 32.342,
-    developer: "Reedy Group",
-    price: 10,
-    year: 2027,
-    beach: true,
-    type: "Resort",
-  },
-  {
     name: "Hacienda Red",
     destination: "ain-sokhna",
     lat: 29.608,
@@ -6358,6 +6347,8 @@ function applyOfficialData(c: Compound): Compound {
       ...(reg.paymentPlan ? { paymentPlan: reg.paymentPlan } : {}),
       ...(reg.amenities ? { amenities: reg.amenities } : {}),
       ...(reg.types ? { types: reg.types } : {}),
+      ...(reg.areaSize ? { areaSize: reg.areaSize } : {}),
+      ...(reg.unitSizes ? { unitSizes: reg.unitSizes } : {}),
       ...(reg.highlights ? { highlights: reg.highlights } : {}),
     };
   }
@@ -6673,7 +6664,14 @@ export const compounds: Compound[] = new Proxy(staticCompounds, {
     return Reflect.ownKeys(activeList);
   },
 });
-export const compoundBySlug = (slug: string) => compounds.find((c) => c.slug === slug);
+// Slugs that were removed as duplicates. A share link or a saved comparison may still
+// carry the old slug, so it resolves to the surviving project instead of a dead page.
+const slugAliases: Record<string, string> = {
+  "azzar-island": "azzar-islands",
+};
+
+export const compoundBySlug = (slug: string) =>
+  compounds.find((c) => c.slug === (slugAliases[slug] ?? slug));
 export const compoundsByDestination = (destination: string) => {
   const subDestSlugs = destinations
     .filter((d) => d.parentSlug === destination)
