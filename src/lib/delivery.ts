@@ -107,6 +107,9 @@ export function formatDeliveryStatus(
 
   // Check Off-Plan delivery year / note
   let targetYear = deliveryYear;
+  // A build time the developer states in half years ("1.5 Years") is kept as stated: the
+  // phase header on the project page says 1.5, so the comparison must not say 2.
+  let statedYears: number | undefined;
 
   if (!targetYear && deliveryNote) {
     const yearMatch = deliveryNote.match(/\b(202[6-9]|203[0-5])\b/);
@@ -115,15 +118,20 @@ export function formatDeliveryStatus(
     } else {
       const yearCountMatch = deliveryNote.match(/(\d+(\.\d+)?)\s*year/i);
       if (yearCountMatch) {
-        const numYears = Math.round(parseFloat(yearCountMatch[1]));
-        targetYear = CURRENT_YEAR + numYears;
+        statedYears = parseFloat(yearCountMatch[1]);
+        targetYear = CURRENT_YEAR + Math.ceil(statedYears);
       }
     }
   }
 
   if (targetYear && targetYear > CURRENT_YEAR) {
     const yearsRemaining = targetYear - CURRENT_YEAR;
-    const yearText = yearsRemaining === 1 ? "1 Year" : `${yearsRemaining} Years`;
+    const yearText =
+      statedYears !== undefined
+        ? `${statedYears} ${statedYears === 1 ? "Year" : "Years"}`
+        : yearsRemaining === 1
+          ? "1 Year"
+          : `${yearsRemaining} Years`;
     return {
       label: `Off-Plan (In ${yearText} / ${targetYear})`,
       category: "offplan",

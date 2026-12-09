@@ -56,6 +56,44 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
   const t = (en: string) => (ar ? arLabel(en) : en);
   const guardedEntryM = compoundBySlug(data.slug)?.priceFrom ?? 0;
   const entryPriceM = guardedEntryM > 0 ? guardedEntryM : totalMin;
+
+  // A project whose rows carry a phase is shown phase by phase: each phase keeps its own
+  // delivery, finishing and plan, so a reader never takes one phase's terms for another's.
+  const grouped = data.breakdown.some((r) => !!r.cluster);
+  const groups: {
+    name: string;
+    rows: UnitBreakdown[];
+    delivery?: string;
+    finishing?: string;
+    plan?: string;
+  }[] = [];
+  if (grouped) {
+    for (const row of data.breakdown) {
+      const name = row.cluster ?? "";
+      let g = groups.find((x) => x.name === name);
+      if (!g) {
+        g = { name, rows: [], delivery: row.deliveryNote, finishing: row.finishing, plan: row.paymentPlan };
+        groups.push(g);
+      }
+      g.rows.push(row);
+      if (!g.delivery && row.deliveryNote) g.delivery = row.deliveryNote;
+      if (!g.finishing && row.finishing) g.finishing = row.finishing;
+      if (!g.plan && row.paymentPlan) g.plan = row.paymentPlan;
+    }
+  } else {
+    groups.push({ name: "", rows: data.breakdown });
+  }
+  // A phase header speaks for every row under it, so it only names a delivery, a
+  // finishing or a plan when the phase's rows agree. Hillside mixes core & shell with
+  // finished, and a header saying "Finished" would be wrong for the villa beside it.
+  for (const g of groups) {
+    const deliveries = new Set(g.rows.map((r) => r.deliveryNote ?? ""));
+    const finishings = new Set(g.rows.map((r) => r.finishing ?? ""));
+    const plans = new Set(g.rows.map((r) => r.paymentPlan ?? ""));
+    if (deliveries.size > 1) g.delivery = undefined;
+    if (finishings.size > 1) g.finishing = undefined;
+    if (plans.size > 1) g.plan = undefined;
+  }
   const rangeLowM = entryPriceM;
   const rangeHighM = Math.max(totalMax, entryPriceM);
 
@@ -102,8 +140,31 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
         </p>
 
         {/* Unit breakdown grid - Simple, consistent, clean */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.breakdown.map((row, i) => {
+        {groups.map((group) => (
+          <div key={group.name} className="space-y-4">
+            {grouped && (
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl border border-border bg-secondary/25 px-4 py-2.5">
+                <div className="font-display text-sm font-bold text-primary">
+                  {group.name}
+                  <span className="ms-2 text-[11px] font-medium text-muted-foreground">
+                    {group.rows.length} {group.rows.length === 1 ? t("unit type") : t("unit types")}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-muted-foreground">
+                  <span>
+                    {rangeM(
+                      Math.min(...group.rows.map((r) => r.minPriceM)),
+                      Math.max(...group.rows.map((r) => r.maxPriceM)),
+                    )}
+                  </span>
+                  {group.delivery && <span>· {group.delivery}</span>}
+                  {group.finishing && <span>· {group.finishing}</span>}
+                  {group.plan && <span>· {group.plan}</span>}
+                </div>
+              </div>
+            )}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {group.rows.map((row, i) => {
             const avgPriceM = (row.minPriceM + row.maxPriceM) / 2;
             const label = `${row.type}${
               row.beds
@@ -217,9 +278,11 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                   </Link>
                 </div>
               </button>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
 
         {/* Stats row */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">

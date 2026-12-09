@@ -3,6 +3,29 @@
 import type { ProjectPaymentPlans } from "./payment-plans";
 
 export const paymentPlansGenerated: Record<string, ProjectPaymentPlans> = {
+  "o-west": {
+    "verifiedAt": "2026-12-07",
+    "plans": [
+      {
+        "id": "o-west-1",
+        "label": "15% down · 7 years equal installments",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 15,
+        "years": 7,
+        "installmentType": "Equal"
+      },
+      {
+        "id": "o-west-2",
+        "label": "5% down · 9 years equal installments",
+        "kind": "developer",
+        "type": "installment",
+        "downPaymentPct": 5,
+        "years": 9,
+        "installmentType": "Equal"
+      }
+    ]
+  },
   "eastvale": {
     "verifiedAt": "2026-12-09",
     "plans": [

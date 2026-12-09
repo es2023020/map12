@@ -2750,7 +2750,9 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     city: "6th of October City, Giza, Egypt",
     blurb:
       "O West is Orascom Development's flagship integrated city in West Cairo spanning approximately 1,000 acres, designed as a fully self-sustained community with residential neighborhoods, schools, sports facilities, retail, and business districts on Al Wahat Road.",
-    paymentPlan: "10% down, installments up to 8 years",
+    paymentPlan: "5% down · 9 years equal installments",
+    areaSize: "1,000 acres",
+    unitSizes: "68–405 m²",
     amenities: [
       "O West Club",
       "Sports facilities",
@@ -2765,7 +2767,19 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
       "Kids' areas",
       "24/7 security",
     ],
-    types: ["Apartment", "Duplex", "Penthouse", "Townhouse", "Twin House", "Standalone Villa"],
+    types: [
+      "Apartment",
+      "Penthouse",
+      "Duplex",
+      "Loft",
+      "Maisonette",
+      "Townhouse",
+      "Twin House",
+      "Standalone Villa",
+      "Side Villa",
+      "U-Villa",
+      "Single Storey",
+    ],
     highlights: [
       "1,000-acre integrated city",
       "Directly on Al Wahat Road",

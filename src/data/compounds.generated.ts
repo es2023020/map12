@@ -763,17 +763,22 @@ export const compoundsGenerated: Compound[] = [
     "lng": 30.99,
     "developer": "Orascom",
     "developerSlug": "orascom",
-    "priceFrom": 7.3,
+    "priceFrom": 7.685,
     "deliveryYear": 2028,
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
       "Apartment",
-      "Duplex",
       "Penthouse",
-      "Standalone Villa",
+      "Duplex",
+      "Loft",
+      "Maisonette",
       "Townhouse",
-      "Twin House"
+      "Twin House",
+      "Standalone Villa",
+      "Side Villa",
+      "U-Villa",
+      "Single Storey"
     ],
     "amenities": [
       "O West Club",
@@ -803,9 +808,9 @@ export const compoundsGenerated: Compound[] = [
       "/projects/o-west/IMG-20250509-WA0037.jpg"
     ],
     "blurb": "O West is Orascom Development's flagship integrated city in West Cairo spanning approximately 1,000 acres, designed as a fully self-sustained community with residential neighborhoods, schools, sports facilities, retail, and business districts on Al Wahat Road.",
-    "paymentPlan": "10% down, installments up to 8 years",
-    "areaSize": "100 feddan",
-    "unitSizes": "80–300 m²",
+    "paymentPlan": "5% down · 9 years equal installments",
+    "areaSize": "1,000 acres",
+    "unitSizes": "68–405 m²",
     "type": "Residential",
     "highlights": [
       "1,000-acre integrated city",
@@ -1215,9 +1220,9 @@ export const compoundsGenerated: Compound[] = [
       "/projects/hacienda-bay/3.jpg"
     ],
     "blurb": "Hacienda Bay is one of Palm Hills' flagship luxury coastal developments. Spanning approximately 593 acres, it features an 18-hole championship golf course, a private sandy beach, and premium residential neighborhoods. Delivered flagship resort community with golf course amenities and Lakeyard hub.",
-    "paymentPlan": "10% down, installments up to 8 years",
-    "areaSize": "100 feddan",
-    "unitSizes": "80–300 m²",
+    "paymentPlan": "15% down · 7 years (Tulwa, Club Residence, Hillside Villas) or 5% down · 9 years (all other phases)",
+    "areaSize": "1,000 acres",
+    "unitSizes": "68–405 m²",
     "type": "Resort",
     "highlights": [
       "18-hole championship golf course",

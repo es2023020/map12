@@ -426,11 +426,23 @@ function CompoundPage() {
     : [];
   // A unit row's plan wins. When no row carries one, the project's plan is what applies.
   const livePaymentPlans = typeRowPlans.length ? typeRowPlans : c.paymentPlan ? [c.paymentPlan] : [];
+  // The recommended plan has to belong to the unit the starting price beside it comes
+  // from. A phased project carries more than one plan (O West: 15% over 7 years in three
+  // phases, 5% over 9 years in the rest), so the first row's plan is only used when the
+  // whole project shares it. Otherwise the plan of the row priced at the project's
+  // starting price is the one quoted, and with no such row the project's own plan applies.
+  const entryRowPlan =
+    typeRowPlans.length === 1
+      ? typeRowPlans[0]
+      : (avail?.breakdown.find(
+          (b: { minPriceM: number; paymentPlan?: string }) =>
+            b.paymentPlan && Math.abs(b.minPriceM - c.priceFrom) < 0.005,
+        )?.paymentPlan as string | undefined);
   // Every plan the project carries, with the recommended one marked. Falls back to a
   // single indicative plan parsed from the project's payment text when no plan data exists.
   // Same order the calculator uses: the unit's own plan first, then the project's stated
   // plan, then the rest. The first one is marked Recommended.
-  const projectPlans = plansForProject(c, typeRowPlans[0]);
+  const projectPlans = plansForProject(c, entryRowPlan);
   const recommendedPlan = defaultPlan(projectPlans);
   // A project with no price and no plan must not show "EGP 0M" or an invented plan.
   const priceHeadline = c.priceFromPerSqm
