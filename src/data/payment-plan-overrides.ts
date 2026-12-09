@@ -40,29 +40,27 @@ export const paymentPlanOverrides: Record<string, ProjectPaymentPlans> = {
     ],
     text: "10% down over 3 months (2.5% + 2.5% + 5%), then 9 years: 17,000 monthly rising 10% a year, and a 150,000 annual bulk rising 100,000 a year until it stops. The last annual payment lands the schedule on the price. Modelled from the plan as given; confirm the schedule with the developer.",
   },
-  // Hacienda Blue (Palm Hills, El Dabaa km 165) — the developer's own page states
-  // "Payment 5% down payment 5% contract 10 YEARS ESCALATING", read on 9 December 2026
-  // (palmhills-eg.com/hacienda-blue). The generated record had the Hassan Allam plan text
-  // pasted onto it and a resale plan of "100% down · 8 years equal installments", which
-  // takes the whole price at signing and then asks for instalments of nothing, so it could
-  // not produce a schedule. Palm Hills does not publish the escalation rate, so the balance
-  // is spread in equal yearly instalments and the label says so rather than inventing one.
+  // Hacienda Blue (Palm Hills, El Dabaa km 165) — Sayed corrected this on 10 December 2026:
+  // 2.5% down payment over 12 years. That replaces the developer-page reading of "5% down
+  // payment 5% contract 10 YEARS ESCALATING" and the resale record before it, which said
+  // "100% down · 8 years equal installments" and could not produce a schedule at all.
+  // He gave no annual escalation, so the instalments are flat over the 12 years and no
+  // step-up is invented.
   "hacienda-blue": {
-    verifiedAt: "2026-12-09",
+    verifiedAt: "2026-12-10",
     plans: [
       {
         id: "hacienda-blue-palm-hills",
-        label:
-          "5% down + 5% on contract · 10 years (the developer's schedule escalates; rate not published, so instalments here are equal)",
+        label: "2.5% down payment · 12 years · equal instalments",
         kind: "developer",
         type: "installment",
-        downPaymentPct: 10,
-        years: 10,
+        downPaymentPct: 2.5,
+        years: 12,
         installmentType: "Equal",
-        approximate: true,
+        approximate: false,
       },
     ],
-    text: "10% paid at contract (5% at reservation, 5% at contract), then 10 years. Palm Hills' published plan escalates and the rate is not published, so the instalments here are equal. Source: palmhills-eg.com/hacienda-blue, read 9 December 2026.",
+    text: "2.5% down payment, then 12 years of equal instalments. Given by Sayed on 10 December 2026, with no annual escalation, so the instalments stay flat.",
   },
   "la-vista-city": {
     verifiedAt: "2026-12-08",

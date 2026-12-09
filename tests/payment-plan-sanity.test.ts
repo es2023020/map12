@@ -49,7 +49,7 @@ describe("every plan in the atlas can produce a schedule", () => {
   });
 });
 
-describe("Hacienda Blue carries Palm Hills' published plan", () => {
+describe("Hacienda Blue carries the plan Sayed gave", () => {
   const blue = compoundBySlug("hacienda-blue");
 
   it("is a Palm Hills project with a plan that leaves a balance", () => {
@@ -62,19 +62,25 @@ describe("Hacienda Blue carries Palm Hills' published plan", () => {
     }
   });
 
-  it("records the developer's own words and the date they were read", () => {
+  it("is 2.5% down over 12 years, as he corrected it on 10 December 2026", () => {
     const plans = (blue?.paymentPlans ?? []) as Plan[];
-    expect(plans[0]?.downPaymentPct).toBe(10);
-    expect(plans[0]?.years).toBe(10);
-    expect(blue?.paymentPlanSource).toContain("2026-12-09");
-    expect(blue?.paymentPlan ?? "").toContain("Palm Hills");
+    expect(plans[0]?.downPaymentPct).toBe(2.5);
+    expect(plans[0]?.years).toBe(12);
+    expect(blue?.paymentPlanSource).toContain("2026-12-10");
+    expect(blue?.paymentPlan ?? "").toContain("2.5%");
+  });
+
+  it("keeps the instalments flat, because he gave no escalation rate", () => {
+    const plans = (blue?.paymentPlans ?? []) as Plan[];
+    expect(plans[0]?.installmentType).toBe("Equal");
+    expect((plans[0] as Plan & { approximate?: boolean })?.approximate).toBe(false);
   });
 
   it("offers one plan, not two that disagree on the down payment", () => {
     const offers = plansForProject(blue!);
     expect(offers).toHaveLength(1);
-    expect(offers[0].downPaymentPct).toBe(10);
-    expect(offers[0].years).toBe(10);
+    expect(offers[0].downPaymentPct).toBe(2.5);
+    expect(offers[0].years).toBe(12);
   });
 
   it("drops the Hassan Allam terms that were pasted onto it", () => {
