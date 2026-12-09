@@ -18,6 +18,18 @@ function price(min?: number, max?: number, currency: any = "EGP") {
  * Price guide by unit type.
  * These are unit types, not individual units: no availability counts are shown.
  */
+/** A type the developer's sheet marks sold out. The price stays beside it: a sold-out
+ *  type that still shows what it sold for is more useful than a blank cell. */
+export function SoldOutBadge({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`inline-block shrink-0 whitespace-nowrap rounded-full bg-red-600/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-red-600 ${className}`}
+    >
+      Sold out
+    </span>
+  );
+}
+
 export function PriceGuideSection({ slug }: { slug: string }) {
   const currency = useStore((s) => s.currency);
   const data = getTypePricing(slug);
@@ -88,32 +100,24 @@ export function PriceGuideSection({ slug }: { slug: string }) {
                       const planPrice = r.planPrices?.find((x) => x.planId === p.id);
                       return (
                         <td key={p.id} className="py-2.5 pr-3 whitespace-nowrap font-semibold text-primary">
-                          {r.soldOut ? (
-                            <span className="rounded-full bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">
-                              Sold out
-                            </span>
-                          ) : planPrice ? (
-                            price(planPrice.priceM, undefined, currency)
-                          ) : (
-                            "—"
-                          )}
+                          <span className="inline-flex items-center gap-1.5">
+                            {planPrice ? price(planPrice.priceM, undefined, currency) : "—"}
+                            {r.soldOut && <SoldOutBadge />}
+                          </span>
                         </td>
                       );
                     })
                   ) : (
                     <td className="py-2.5 pr-3 whitespace-nowrap font-semibold text-primary">
-                      {r.soldOut ? (
-                        <span className="rounded-full bg-red-600/10 px-2 py-0.5 text-xs font-bold text-red-600">Sold out</span>
-                      ) : (
-                        <>
-                          {price(r.minPriceM, r.maxPriceM, currency)}
-                          {r.priceKind === "average" && (
-                            <span className="ml-1.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
-                              avg
-                            </span>
-                          )}
-                        </>
-                      )}
+                      <span className="inline-flex items-center gap-1.5">
+                        {price(r.minPriceM, r.maxPriceM, currency)}
+                        {r.priceKind === "average" && (
+                          <span className="text-[10px] font-semibold uppercase tracking-wide text-accent">
+                            avg
+                          </span>
+                        )}
+                        {r.soldOut && <SoldOutBadge />}
+                      </span>
                     </td>
                   )}
                   <td className="py-2.5 text-xs text-muted-foreground">{details.join(" · ")}</td>

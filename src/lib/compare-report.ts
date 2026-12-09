@@ -36,12 +36,14 @@ export interface PlanLines {
 export function planCardLines(
   plan: ComparePlanSummary | null,
   money: (v: number) => string,
+  soldOut = false,
 ): PlanLines | null {
   if (!plan) return null;
   const area = Math.round(plan.basisArea);
+  const availability = soldOut ? [{ label: "Availability", value: "Sold out" }] : [];
   return {
     title: plan.label,
-    rows: plan.cash
+    rows: availability.concat(plan.cash
       ? [
           { label: "Payment", value: "Cash" },
           { label: "Total", value: money(plan.total) },
@@ -51,7 +53,7 @@ export function planCardLines(
           { label: "Years", value: String(plan.years) },
           { label: "Monthly instalment", value: money(plan.monthly) },
           { label: "Total paid", value: money(plan.total) },
-        ],
+        ]),
     basis: `Computed on ${money(plan.basis)}${area > 0 ? ` · ${area} m²` : ""} · ${plan.basisLabel}`,
   };
 }

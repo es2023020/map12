@@ -26,6 +26,7 @@ import {
   Trees,
 } from "lucide-react";
 import { formatDeliveryStatus, isReadyToMove } from "@/lib/delivery";
+import { SoldOutBadge } from "@/components/PriceGuideSection";
 import { telLink } from "@/lib/contact";
 import { resolveUnitPlan } from "@/data/payment-plans";
 import { useCurrency } from "@/lib/use-currency";
@@ -66,6 +67,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
     delivery?: string;
     finishing?: string;
     plan?: string;
+    soldOut?: boolean;
   }[] = [];
   if (grouped) {
     for (const row of data.breakdown) {
@@ -87,6 +89,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
   // finishing or a plan when the phase's rows agree. Hillside mixes core & shell with
   // finished, and a header saying "Finished" would be wrong for the villa beside it.
   for (const g of groups) {
+    if (g.rows.length > 0 && g.rows.every((r) => r.soldOut)) g.soldOut = true;
     const deliveries = new Set(g.rows.map((r) => r.deliveryNote ?? ""));
     const finishings = new Set(g.rows.map((r) => r.finishing ?? ""));
     const plans = new Set(g.rows.map((r) => r.paymentPlan ?? ""));
@@ -146,6 +149,7 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl border border-border bg-secondary/25 px-4 py-2.5">
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                   <span className="font-display text-sm font-bold text-primary">{group.name}</span>
+                  {group.soldOut && <SoldOutBadge />}
                   <span className="text-[11px] font-medium text-muted-foreground">
                     {group.rows.length} {group.rows.length === 1 ? t("unit type") : t("unit types")}
                   </span>
@@ -230,6 +234,13 @@ export function AvailabilitySection({ data, projectSlug, projectPaymentPlan, onR
                   <div className="text-[10px] text-muted-foreground">
                     {t("Range")}: {rangeM(row.minPriceM, row.maxPriceM)}
                   </div>
+                  {/* Its own line: a badge inside the range line pushed the range onto a
+                      second row and left the badge floating beside a wrapped number. */}
+                  {row.soldOut && (
+                    <div className="mt-1.5">
+                      <SoldOutBadge />
+                    </div>
+                  )}
 
                   {/* Light Hover Popups. A type-level "from" price carries no plan terms,
                       so a 10%/8-year estimate here would be invented. */}

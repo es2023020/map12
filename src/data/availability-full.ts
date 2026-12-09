@@ -24,7 +24,8 @@ function typeSlug(type: string): string {
 function typeLevelBreakdown(slug: string, tp: TypePricing): UnitBreakdown[] {
   const rows: UnitBreakdown[] = [];
   for (const row of tp.rows) {
-    if (row.soldOut) continue;
+    // A sold-out type stays on the page with the price it sold for, marked sold out.
+    // Dropping it here is what used to leave a project's sold phase with no numbers.
     const minPriceM = typeof row.minPriceM === "number" ? row.minPriceM : undefined;
     if (!minPriceM || minPriceM <= 0) continue;
     const maxPriceM = typeof row.maxPriceM === "number" && row.maxPriceM > 0 ? row.maxPriceM : minPriceM;
@@ -43,6 +44,7 @@ function typeLevelBreakdown(slug: string, tp: TypePricing): UnitBreakdown[] {
       priceEGP: Math.round(minPriceM * 1_000_000),
       status: "Type-level",
       typeLevel: true,
+      ...(row.soldOut ? { soldOut: true } : {}),
       ...(cluster ? { cluster } : {}),
       ...(deliveryNote ? { deliveryNote } : {}),
       ...(paymentPlan ? { paymentPlan } : {}),
@@ -57,6 +59,7 @@ function typeLevelBreakdown(slug: string, tp: TypePricing): UnitBreakdown[] {
       minPriceM,
       maxPriceM,
       typeLevel: true,
+      ...(row.soldOut ? { soldOut: true } : {}),
       ...(cluster ? { cluster } : {}),
       ...(finishing ? { finishing } : {}),
       ...(deliveryNote ? { deliveryNote } : {}),

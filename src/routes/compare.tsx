@@ -10,6 +10,7 @@ import {
   encodeSelection,
 } from "@/lib/compare-selection";
 import { downloadComparePdf } from "@/lib/compare-pdf";
+import { SoldOutBadge } from "@/components/PriceGuideSection";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useEffect } from "react";
 import { Shell } from "@/components/layout/Shell";
@@ -480,11 +481,24 @@ export function ComparePage() {
             ? `One unit: ${bd?.type ?? "selected unit"}${bd?.cluster ? ` · ${bd.cluster}` : ""}`
             : `Unit Layout: ${bd?.type || "Specific Unit"}`;
 
+      // A scope whose every type the sheet marks sold out still shows its numbers, with a
+      // badge: what it sold for is the useful part.
+      const soldOutScope = (() => {
+        // A phase scope is summarised into a row that carries no sold-out flag, so the
+        // phase's own rows answer for it. A single type or unit answers for itself.
+        const rows = (avail?.breakdown ?? []).filter((r) =>
+          scopeToken.startsWith("c:") ? r.cluster === scopeToken.slice(2) : true,
+        );
+        if (bd && !scopeToken.startsWith("c:")) return bd.soldOut === true;
+        return rows.length > 0 && rows.every((r) => r.soldOut);
+      })();
+
       return {
         slot,
         comp,
         avail,
         specs: {
+          soldOutScope,
           priceEgpM,
           priceEgpExact,
           // One figure for price per m² on the whole page: the headline's, so the card
@@ -905,7 +919,7 @@ export function ComparePage() {
         delivery: s.specs.delivery,
         scope: scopeNote(s.specs.scopeLabel),
         perSqm: perSqmCardLines(s.specs.sqmCard, money),
-        plan: planCardLines(s.specs.planSummary, money),
+        plan: planCardLines(s.specs.planSummary, money, s.specs.soldOutScope),
       }));
       const rows = tableRows.map((r) => ({
         category: r.category,
@@ -1271,8 +1285,9 @@ export function ComparePage() {
                     key={s.slot.id}
                     className="rounded-2xl border border-border bg-card p-4 shadow-soft space-y-1"
                   >
-                    <div className="text-[10px] font-black uppercase tracking-wider text-accent">
-                      {s.comp?.name}
+                    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-accent">
+                      <span>{s.comp?.name}</span>
+                      {s.specs.soldOutScope && <SoldOutBadge />}
                     </div>
                     <div className="font-display text-2xl font-extrabold text-foreground">
                       {formatExactPrice(h.cheapest, currency)}
@@ -1310,8 +1325,9 @@ export function ComparePage() {
                     key={s.slot.id}
                     className="rounded-2xl border border-border bg-card p-4 shadow-soft space-y-2"
                   >
-                    <div className="text-[10px] font-black uppercase tracking-wider text-accent">
-                      {s.comp?.name}
+                    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-wider text-accent">
+                      <span>{s.comp?.name}</span>
+                      {s.specs.soldOutScope && <SoldOutBadge />}
                     </div>
                     <div className="text-xs font-bold text-foreground">{plan.label}</div>
                     <dl className="space-y-1 text-[11px]">

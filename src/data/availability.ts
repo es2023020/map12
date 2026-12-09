@@ -44,6 +44,8 @@ export interface UnitBreakdown {
   planPrices?: PlanPrice[];
   /** True when this row comes from type-level pricing rather than a real inventory sheet. */
   typeLevel?: boolean;
+  /** The developer's sheet marks this type sold out. The price stays: it is what it sold for. */
+  soldOut?: boolean;
   units?: UnitListing[];
 }
 
