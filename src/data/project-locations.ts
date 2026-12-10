@@ -566,8 +566,10 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "la-vista-cascada": {
     name: "La Vista Cascada",
-    destination: "sidi-abdelrahman",
-    location: "North Coast (Sidi Abdel Rahman), Matrouh Governorate, Egypt",
+    // Km 130 on the Alexandria-Marsa Matrouh road, in El Alamein. The pin is the one that
+    // falls on km 130 and matches the place Google resolves for this project.
+    destination: "new-alamein",
+    location: "Km 130, Alexandria - Marsa Matrouh Road, El Alamein, Marsa Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/30.990769,28.719552/@30.990769,28.719552,17z",
   },
   "la-vista-city": {
@@ -1411,9 +1413,10 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "zahw-assuit": {
     name: "Zahw Assiut",
-    destination: "new-cairo",
-    location: "Zahw Assiut, New Cairo, Egypt",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Zahw+Assiut+-+Madinet+Masr&query_place_id=ChIJh-xZEIepRRQRgHWKcLUVcdw",
+    // West Assiut, not New Cairo. The pin is the one the project record carries.
+    destination: "assiut",
+    location: "West Assiut, Assiut Governorate, Egypt",
+    mapsUrl: "https://www.google.com/maps/place/27.079604,31.065418/@27.079604,31.065418,17z",
   },
   "ville-avenue": {
     name: "Ville Avenue",

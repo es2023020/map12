@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { compoundRegistry } from "@/data/compound-registry";
 import { compounds } from "@/data/compounds";
 import { destinations } from "@/data/destinations";
+import { projectLocations } from "@/data/project-locations";
 
 const R = 6371;
 function km(a: [number, number], b: [number, number]) {
@@ -49,5 +50,36 @@ describe("La Vista Cascada and Kynd Residence", () => {
     expect(reg.lng).toBeCloseTo(28.081628, 5);
     const c = compounds.find((x) => x.slug === "kynd-residence-gaia")!;
     expect(c.destination).toBe("ras-el-hekma");
+  });
+});
+
+describe("the second location map stays in step", () => {
+  const loc = (slug: string) => (projectLocations as any)[slug];
+
+  it("has La Vista Cascada at km 130 El Alamein in both records", () => {
+    const c = compounds.find((x) => x.slug === "la-vista-cascada")!;
+    expect(c.destination).toBe("new-alamein");
+    expect(c.km).toBe(130);
+    expect(c.city).toMatch(/El Alamein/);
+    expect(loc("la-vista-cascada").destination).toBe("new-alamein");
+    expect(loc("la-vista-cascada").location).toMatch(/El Alamein/);
+    // Nothing a buyer reads may still sell it as Ras El Hekma.
+    expect(c.blurb).not.toMatch(/Ras El Hekma/i);
+    expect(c.highlights ?? []).not.toContain("km 204 Ras El Hekma prime location");
+  });
+
+  it("has Zahw Assiut in Assiut in both records", () => {
+    const c = compounds.find((x) => x.slug === "zahw-assuit")!;
+    expect(c.destination).toBe("assiut");
+    expect(c.city).toMatch(/Assiut/);
+    expect(c.city).not.toMatch(/New Cairo/i);
+    expect(loc("zahw-assuit").destination).toBe("assiut");
+    expect(loc("zahw-assuit").location).toMatch(/Assiut/);
+    expect(loc("zahw-assuit").location).not.toMatch(/New Cairo/i);
+  });
+
+  it("keeps the real coordinates in both", () => {
+    expect(loc("la-vista-cascada").mapsUrl).toContain("30.990769,28.719552");
+    expect(loc("zahw-assuit").mapsUrl).toContain("27.079604,31.065418");
   });
 });

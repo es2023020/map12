@@ -4287,7 +4287,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     beachfront: true,
     type: "Resort",
     blurb:
-      "La Vista Cascada is a premium luxury beachfront community in Ras El Hekma offering modern residences with panoramic sea views, cascading terraces, landscaped gardens, and resort-style amenities designed to maximize Mediterranean views.",
+      "La Vista Cascada is a premium beachfront community at km 130 on the Alexandria-Marsa Matrouh road in El Alamein, offering modern residences with panoramic sea views, cascading terraces, landscaped gardens, and resort-style amenities.",
     paymentPlan: "35% down, installments as per launched phase",
     amenities: [
       "Private beach",
@@ -5014,6 +5014,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     destination: "assiut",
     lat: 27.079604,
     lng: 31.065418,
+    city: "West Assiut, Assiut Governorate, Egypt",
   },
   "ville-avenue": {
     name: "Ville Avenue",
