@@ -2557,9 +2557,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
   },
   "mountain-view-crystal": {
-    destination: "ain-sokhna",
-    lat: 29.984922,
-    lng: 31.080041,
+    destination: "sidi-abdelrahman",
     developer: "Mountain View",
     city: "Sidi Abdel Rahman, North Coast, Matrouh Governorate, Egypt",
     beachfront: true,
