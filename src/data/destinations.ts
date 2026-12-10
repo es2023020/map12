@@ -8,6 +8,8 @@ export type Destination = {
   blurb: string;
   /** How you actually reach it from Cairo, when the templated copy would be wrong. */
   cairoAccess?: string;
+  /** Attribution shown with the hero photo when the image is not ours. */
+  heroCredit?: string;
   hero: string;
   center: [number, number];
   zoom: number;

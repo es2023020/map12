@@ -167,6 +167,12 @@ function AreaPage() {
       <div className="relative h-[320px] md:h-[380px] overflow-hidden">
         <img src={a.hero} alt={a.name} className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent" />
+        {a.heroCredit && (
+          /* A photo we do not own carries its licence line where the photo is. */
+          <span className="absolute right-3 top-3 rounded-full bg-primary/70 px-2.5 py-1 text-[10px] font-medium text-primary-foreground/90">
+            {a.heroCredit}
+          </span>
+        )}
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-8 text-primary-foreground lg:px-8">
           <div className="flex items-center gap-2 text-sm text-primary-foreground/70">
             <Link to="/destinations" className="hover:text-accent transition-colors inline-flex items-center gap-1">
@@ -235,7 +241,7 @@ function AreaPage() {
             <StatBar
               icon={Calendar}
               label="RTM / Handover"
-              value={`${rtmCount} projects`}
+              value={`${rtmCount} ${rtmCount === 1 ? "project" : "projects"}`}
               color={a.color}
               className="hidden md:flex"
             />
@@ -323,14 +329,19 @@ function AreaPage() {
                 <p className="text-muted-foreground leading-relaxed">
                   {minPrice > 0 ? (
                     <>
-                      Entry-level pricing in {a.name} starts around {moneyM(minPrice)}, with premium
-                      beachfront or standalone villa compounds reaching {moneyM(maxPrice)}+. Average
-                      pricing across the {list.length} tracked projects stands at {moneyM(avgPrice)}.
+                      Entry-level pricing in {a.name} starts around {moneyM(minPrice)}, with the{" "}
+                      {beachProjects.length > 0 ? "premium beachfront or standalone villa compounds" : "largest standalone villa compounds"}{" "}
+                      reaching {moneyM(maxPrice)}+. Average pricing across the {list.length} tracked{" "}
+                      {list.length === 1 ? "project" : "projects"} stands at {moneyM(avgPrice)}.
                     </>
                   ) : (
                     <>
-                      {list.length} projects are tracked in {a.name}, from beachfront compounds to
-                      standalone villas. Ask us for current pricing on any of them.
+                      {list.length} {list.length === 1 ? "project is" : "projects are"} tracked in {a.name},
+                      from{" "}
+                      {beachProjects.length > 0
+                        ? "beachfront compounds to standalone villas"
+                        : "apartments to standalone villas"}
+                      . Ask us for current pricing on any of them.
                     </>
                   )}
                 </p>
