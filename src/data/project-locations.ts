@@ -22,7 +22,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "hacienda-west": {
     name: "Hacienda West",
-    destination: "ras-el-hekma",
+    destination: "north-coast",
     location: "Km 200, Ras El Hekma, North Coast, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.092141,27.953231/@31.092141,27.953231,17z",
   },
@@ -76,7 +76,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   keeva: {
     name: "Keeva",
-    destination: "eastern-expansion",
+    destination: "6th-of-october-city",
     location: "Waslet Dahshour Road, 6th of October City, Giza, Egypt",
     mapsUrl: "https://www.google.com/maps/place/29.995575,31.000022/@29.995575,31.000022,17z",
   },
@@ -138,7 +138,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   aeon: {
     name: "Aeon",
-    destination: "sheikh-zayed",
+    destination: "6th-october",
     location: "Sheikh Zayed, Giza Governorate, Egypt",
     mapsUrl:
       "https://www.google.com/maps/place/AEON+Courtyards+by+Marakez/@30.003935,30.9666388,15z",
@@ -163,7 +163,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "almaza-bay": {
     name: "Almaza Bay",
-    destination: "sidi-heneish",
+    destination: "marsa-matrouh",
     location: "Sidi Heneish, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.197758,27.559965/@31.197758,27.559965,17z",
   },
@@ -181,7 +181,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "at-east": {
     name: "At East",
-    destination: "new-administrative-capital",
+    destination: "mostakbal-city",
     location: "Mostakbal City, New Administrative Capital, Cairo Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/30.064240,31.634373/@30.064240,31.634373,17z",
   },
@@ -308,19 +308,19 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "crescent-walk": {
     name: "Crescent Walk",
-    destination: "6th-settlement",
+    destination: "new-cairo",
     location: "Sixth Settlement, New Cairo, Egypt",
     mapsUrl: "https://www.google.com/maps/place/29.951930,31.566588/@29.951930,31.566588,17z",
   },
   "d-bay": {
     name: "D-Bay",
-    destination: "ras-el-hekma",
+    destination: "al-dabaa",
     location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.082474,28.389385/@31.082474,28.389385,17z",
   },
   "d-o-s-e": {
     name: "D.O.S.E",
-    destination: "ras-el-hekma",
+    destination: "al-dabaa",
     location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.069928,28.339347/@31.069928,28.339347,17z",
   },
@@ -362,7 +362,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "el-gouna": {
     name: "El Gouna",
-    destination: "red-sea",
+    destination: "hurghada",
     location: "Hurghada, Red Sea Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=El+Gouna&query_place_id=ChIJaTUkdntmUhQRowG-3jpVKc0",
   },
@@ -392,7 +392,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   gaia: {
     name: "Gaia",
-    destination: "sidi-abdelrahman",
+    destination: "ras-el-hekma",
     location: "North Coast (Sidi Abdel Rahman), Matrouh",
     mapsUrl: "https://www.google.com/maps/place/31.081612,28.081861/@31.081612,28.081861,17z",
   },
@@ -548,19 +548,19 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "la-verde": {
     name: "La Verde",
-    destination: "sheikh-zayed",
+    destination: "new-administrative-capital",
     location: "Sheikh Zayed, Giza Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=La+Verde+Casette&query_place_id=ChIJkU-GyCzzVxQR1_IiV5spvsg",
   },
   "la-vista-bay": {
     name: "La Vista Bay",
-    destination: "ras-el-hekma",
+    destination: "sidi-abdelrahman",
     location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.070398,28.359449/@31.070398,28.359449,17z",
   },
   "la-vista-bay-east": {
     name: "La Vista Bay East",
-    destination: "ras-el-hekma",
+    destination: "al-dabaa",
     location: "North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.077474,28.366080/@31.077474,28.366080,17z",
   },
@@ -598,7 +598,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "lasirena-sahel": {
     name: "Lasirena Sahel",
-    destination: "ras-el-hekma",
+    destination: "al-dabaa",
     location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/La+Sirena+North+Coast/@31.0765708,28.3789422,17z",
   },
@@ -688,7 +688,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "mountain-view-chillout": {
     name: "Mountain View Chillout",
-    destination: "6th-october",
+    destination: "6th-of-october-city",
     location: "6th of October City, Giza Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/29.988864,30.885651/@29.988864,30.885651,17z",
   },
@@ -726,7 +726,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "mountain-view-kingsway": {
     name: "Mountain View Kingsway",
-    destination: "6th-october",
+    destination: "6th-of-october-city",
     location: "6th of October City, Giza Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mountain+view-KingsWay+%D9%85%D8%A7%D9%88%D9%86%D8%AA%D9%86+%D9%81%D9%8A%D9%88-%D9%83%D9%8A%D9%86%D8%AC%D8%B3+%D9%88%D8%A7%D9%8A&query_place_id=ChIJN5t8319bWBQR3trQevy1Fuc",
   },
@@ -776,7 +776,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "o-west": {
     name: "O West",
-    destination: "6th-october",
+    destination: "6th-of-october-city",
     location: "6th of October City, Giza Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=O+West&query_place_id=ChIJx2_GdwBXWBQRtlAkH2Tsfow",
   },
@@ -830,7 +830,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   seazen: {
     name: "Seazen",
-    destination: "ras-el-hekma",
+    destination: "al-dabaa",
     location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.072840,28.350379/@31.072840,28.350379,17z",
   },
@@ -866,7 +866,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "sodic-the-estates": {
     name: "SODIC The Estates",
-    destination: "new-zayed",
+    destination: "sheikh-zayed",
     location: "Sheikh Zayed, Giza Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/30.081720,30.878458/@30.081720,30.878458,17z",
   },
@@ -902,7 +902,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "south-med": {
     name: "South Med",
-    destination: "ras-el-hekma",
+    destination: "al-dabaa",
     location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.086447,28.407106/@31.086447,28.407106,17z",
   },
@@ -940,7 +940,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "swan-lake": {
     name: "Swan Lake",
-    destination: "sheikh-zayed",
+    destination: "ras-el-hekma",
     location: "Sheikh Zayed, Giza Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=SwanLake+North+Coast&query_place_id=ChIJ67d7JAAxYBQRCi2QGB465_k",
   },
@@ -1024,7 +1024,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "the-waterway": {
     name: "The Waterway",
-    destination: "ras-el-hekma",
+    destination: "al-dabaa",
     location: "Ras El Hekma, North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=WaterWay+Mall&query_place_id=ChIJA-VHK5ojWBQRkzt2gPQYiSQ",
   },
@@ -1220,7 +1220,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   zahra: {
     name: "Zahra",
-    destination: "ras-el-hekma",
+    destination: "new-alamein",
     location: "North Coast, Matrouh Governorate, Egypt",
     mapsUrl: "https://maps.google.com/?q=Zahra+North+Coast+Egypt",
   },
@@ -1250,7 +1250,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   zoya: {
     name: "Zoya",
-    destination: "sidi-abdelrahman",
+    destination: "ghazala-bay",
     location: "Ghazala Bay, North Coast (Sidi Abdel Rahman), Matrouh Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.025648,28.597605/@31.025648,28.597605,17z",
   },

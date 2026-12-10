@@ -22,6 +22,7 @@ import { buildDestinationSchema, buildBreadcrumbSchema, getCanonicalUrl } from "
 
 import { getDestinationSEO } from "@/lib/seo-templates";
 import { useCurrency } from "@/lib/use-currency";
+import { plansForProject } from "@/data/payment-plans";
 
 export const Route = createFileRoute("/destinations/$slug")({
   loader: ({ params }) => {
@@ -118,6 +119,19 @@ function AreaPage() {
   // Kilometer stats & sorting
   const kmCompounds = filteredList.filter((c) => c.km !== undefined);
   const hasKmData = kmCompounds.length > 0;
+
+  // The "why buy" bullets are read off the projects actually tracked here, so a destination
+  // never claims developers or beach features it does not have.
+  const destDevelopers = Array.from(
+    new Set(list.map((c) => c.developer).filter((d): d is string => !!d && d.trim().length > 0)),
+  );
+  const beachProjects = list.filter((c) => !!c.beachfront);
+  const destPlanYears = Math.max(
+    0,
+    ...list.map((c) =>
+      Math.max(0, ...plansForProject(c).map((p) => (typeof p.years === "number" ? p.years : 0))),
+    ),
+  );
   const minKm = hasKmData ? Math.min(...kmCompounds.map((c) => c.km!)) : null;
   const maxKm = hasKmData ? Math.max(...kmCompounds.map((c) => c.km!)) : null;
 
@@ -333,27 +347,38 @@ function AreaPage() {
                     demand drives consistent capital appreciation.
                   </span>
                 </li>
-                <li className="flex items-start gap-2 bg-secondary/40 p-3 rounded-xl border border-border/50">
-                  <span className="h-2 w-2 rounded-full bg-accent mt-1.5 shrink-0" />
-                  <span>
-                    <strong>Top-Tier Developers:</strong> Home to master plans by Palm Hills, Ora,
-                    Sodic, Misr Italia, and Arabella.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2 bg-secondary/40 p-3 rounded-xl border border-border/50">
-                  <span className="h-2 w-2 rounded-full bg-accent mt-1.5 shrink-0" />
-                  <span>
-                    <strong>Flexible Payment Terms:</strong> Extended off-plan payment schedules up
-                    to 8 years with 5–10% down payments.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2 bg-secondary/40 p-3 rounded-xl border border-border/50">
-                  <span className="h-2 w-2 rounded-full bg-accent mt-1.5 shrink-0" />
-                  <span>
-                    <strong>Integrated Lifestyle:</strong> Gated security, swimmable lagoons, beach
-                    clubs, and commercial strips.
-                  </span>
-                </li>
+                {destDevelopers.length > 0 && (
+                  <li className="flex items-start gap-2 bg-secondary/40 p-3 rounded-xl border border-border/50">
+                    <span className="h-2 w-2 rounded-full bg-accent mt-1.5 shrink-0" />
+                    <span>
+                      <strong>Who builds here:</strong> {destDevelopers.slice(0, 5).join(", ")}
+                      {destDevelopers.length > 5
+                        ? ` and ${destDevelopers.length - 5} more`
+                        : ""}
+                      .
+                    </span>
+                  </li>
+                )}
+                {destPlanYears > 0 && (
+                  <li className="flex items-start gap-2 bg-secondary/40 p-3 rounded-xl border border-border/50">
+                    <span className="h-2 w-2 rounded-full bg-accent mt-1.5 shrink-0" />
+                    <span>
+                      <strong>Payment terms:</strong> The longest schedule published by a developer
+                      here runs {destPlanYears} years. Ask us for the terms on the project you are
+                      considering.
+                    </span>
+                  </li>
+                )}
+                {beachProjects.length > 0 && (
+                  <li className="flex items-start gap-2 bg-secondary/40 p-3 rounded-xl border border-border/50">
+                    <span className="h-2 w-2 rounded-full bg-accent mt-1.5 shrink-0" />
+                    <span>
+                      <strong>On the water:</strong> {beachProjects.length} of the {list.length}{" "}
+                      projects tracked here are beachfront, and the beach is why most buyers look
+                      at {a.name}.
+                    </span>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
