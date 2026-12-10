@@ -14,6 +14,7 @@ import { downloadComparePdf } from "@/lib/compare-pdf";
 import { copyText } from "@/lib/copy-text";
 import { SoldOutBadge } from "@/components/PriceGuideSection";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { availablePresets } from "@/data/compare-presets";
 import { useState, useMemo, useEffect } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { compounds, compoundBySlug } from "@/data/compounds";
@@ -341,26 +342,6 @@ export function ComparePage() {
   const handleSelectUnitType = (slotId: string, value: string) => {
     setSlots((prev) => prev.map((s) => (s.id === slotId ? { ...s, selectedTypeIdx: value } : s)));
   };
-
-  // Curated presets tailored to Egyptian luxury markets
-  const QUICK_PRESETS = [
-    {
-      label: "Saada vs Ever New Cairo",
-      slugs: ["horizon-by-saada", "ever-new-cairo"],
-    },
-    {
-      label: "New Cairo: Saada vs Badya vs Solana",
-      slugs: ["horizon-by-saada", "badya", "solana"],
-    },
-    {
-      label: "West Cairo: Nyoum October vs Creekview vs Direction White",
-      slugs: ["nyoum-october", "creekview", "direction-white"],
-    },
-    {
-      label: "North Coast: Marassi vs Solare vs Ogami",
-      slugs: ["marassi", "solare", "ogami"],
-    },
-  ];
 
   const handleApplyPreset = (slugs: string[]) => {
     setSlots(
@@ -1047,7 +1028,7 @@ export function ComparePage() {
             <span className="font-semibold text-primary-foreground/60 uppercase tracking-wider text-[11px] mr-1">
               Popular Comparisons:
             </span>
-            {QUICK_PRESETS.map((p, i) => (
+            {availablePresets().map((p, i) => (
               <button
                 key={i}
                 onClick={() => handleApplyPreset(p.slugs)}
