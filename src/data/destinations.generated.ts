@@ -388,6 +388,7 @@ export const destinationsGenerated: Destination[] = [
     "color": "#7C3AED",
     "city": "Assiut",
     "blurb": "Upper Egypt's largest city on the Nile, 375 km south of Cairo. Madinet Masr's Zahw is the first master-planned community in West Assiut.",
+    "cairoAccess": "Assiut sits 375 km south of Cairo on the Eastern Desert road, about four and a half hours by car, with Assiut International Airport and the Nile corridor serving the city. It is not a Cairo suburb, so the drive, not a ring road, is what gets you there.",
     "hero": "/destinations/new-cairo.jpg",
     "center": [
       27.1809,

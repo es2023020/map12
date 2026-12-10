@@ -6,6 +6,8 @@ export type Destination = {
   city?: string;
   kmRange?: string;
   blurb: string;
+  /** How you actually reach it from Cairo, when the templated copy would be wrong. */
+  cairoAccess?: string;
   hero: string;
   center: [number, number];
   zoom: number;

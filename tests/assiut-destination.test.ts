@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { compounds } from "@/data/compounds";
 import { destinations, destinationLocationString } from "@/data/destinations";
 import { destinationCount } from "@/lib/atlas-counts";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 describe("Assiut destination", () => {
   it("exists once, in Upper Egypt, with a governorate in its address", () => {
@@ -17,6 +19,19 @@ describe("Assiut destination", () => {
       "fayoum",
     ]);
     expect(destinationLocationString("assiut")).toBe("Assiut, Assiut Governorate, Egypt");
+  });
+
+  it("describes its own drive from Cairo instead of the city template", () => {
+    const a = destinations.find((d) => d.slug === "assiut")!;
+    expect(a.cairoAccess).toBeTruthy();
+    expect(a.cairoAccess).toContain("375 km");
+    // The templated line for a non-coast destination claims 20-30 minutes from Cairo.
+    expect(a.cairoAccess).not.toMatch(/20-30 minutes/);
+    const route = readFileSync(
+      fileURLToPath(new URL("../src/routes/destinations.$slug.tsx", import.meta.url)),
+      "utf8",
+    );
+    expect(route).toContain("a.cairoAccess");
   });
 
   it("counts as one destination everywhere the site prints the number", () => {

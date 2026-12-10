@@ -294,9 +294,11 @@ function AreaPage() {
                   <MapPin className="h-4 w-4 text-accent" /> Location & Accessibility from Cairo
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
-                  {a.region === "north-coast"
-                    ? `${a.name} is situated along the Mediterranean coastline (${a.kmRange || "North Coast"}). Conveniently accessible via the Fouka Highway and Dabaa Corridor, driving time from Central Cairo averages 2.5 to 3.5 hours.`
-                    : `${a.name} offers direct arterial access via major ring roads and corridors, placing it within 20-30 minutes of major financial districts, international schools, and commercial hubs.`}
+                  {a.cairoAccess
+                    ? a.cairoAccess
+                    : a.region === "north-coast"
+                      ? `${a.name} is situated along the Mediterranean coastline (${a.kmRange || "North Coast"}). Conveniently accessible via the Fouka Highway and Dabaa Corridor, driving time from Central Cairo averages 2.5 to 3.5 hours.`
+                      : `${a.name} offers direct arterial access via major ring roads and corridors, placing it within 20-30 minutes of major financial districts, international schools, and commercial hubs.`}
                 </p>
               </div>
 
