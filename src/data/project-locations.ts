@@ -1864,8 +1864,8 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "elm-tree-new-zayed": {
     name: "Elm Tree New Zayed",
-    destination: "northern-expansion",
-    location: "Elm Tree New Zayed, Northern Expansion, Egypt",
+    destination: "new-zayed",
+    location: "New Zayed, Giza Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=%C3%A9lm+Tree&query_place_id=ChIJF8z7BztXWBQRHdviliRnJjg",
   },
   "belle-vie-new-zayed": {

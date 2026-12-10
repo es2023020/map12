@@ -11610,7 +11610,7 @@ export const compoundsGenerated: Compound[] = [
   {
     "slug": "elm-tree-new-zayed",
     "name": "Elm Tree New Zayed",
-    "destination": "northern-expansion",
+    "destination": "new-zayed",
     "lat": 30.074609,
     "lng": 30.8948206,
     "developer": "Westway Developments",
