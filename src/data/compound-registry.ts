@@ -1451,14 +1451,22 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     city: "Azha, ain-sokhna",
   },
   "elm-tree-park": {
-    destination: "northern-expansion",
+    // Sarai, not Northern Expansion. Elm Tree Park is a phase inside Sarai by
+    // Madinet Masr on the Cairo-Suez Road (madinetmasr.com, Sarai / Elm Tree
+    // Park), and its maps link sits in the Sarai cluster at 30.105101,
+    // 31.693155 with the other Sarai projects. The copy this entry used to
+    // carry described Westway's separate Elm Tree in New Zayed.
+    destination: "sarai",
     lat: 30.105101,
     lng: 31.693155,
-    developer: "Westway Developments",
-    city: "New Zayed City, West Cairo, Egypt",
+    developer: "Madinet Masr",
+    city: "Sarai, Cairo-Suez Road, New Cairo, Cairo Governorate, Egypt",
     blurb:
-      "Elm Tree is a boutique residential compound by Westway Developments in New Zayed, offering low-density living with contemporary architecture, landscaped open spaces, and a family-oriented environment near Al Dabaa Axis.",
-    paymentPlan: "5% down, installments up to 10 years",
+      "Elm Tree Park is a phase inside Sarai by Madinet Masr on the Cairo-Suez Road: a self-contained neighbourhood built around a central lagoon, with apartments, townhouses and villas.",
+    highlights: [
+      "Inside the Sarai masterplan",
+      "Built around a central lagoon",
+    ],
     amenities: [
       "Clubhouse",
       "Swimming pools",
@@ -1471,12 +1479,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
       "24/7 security",
     ],
     types: ["Apartment", "Duplex", "Townhouse", "Twin House", "Standalone Villa"],
-    highlights: [
-            "114 available units",
-"Boutique low-density community",
-      "New Zayed prime location",
-      "Close to Sphinx Airport & Belle Vie",
-    ],
   },
   "esse-residence": {
     destination: "sarai",
@@ -2589,8 +2591,11 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   },
   "mountain-view-grand-valley": {
     destination: "new-administrative-capital",
-    lat: 29.979583,
-    lng: 31.074988,
+    // Position of Grand Valleys inside Kayan City, on the South Teseen axis.
+    // Two sources agree: the project site's own maps link (29.959279,31.64318)
+    // and on-wan.com's listing (29.9593,31.6432).
+    lat: 29.95928,
+    lng: 31.64318,
     developer: "Mountain View",
     city: "New Administrative Capital, Egypt",
     blurb:

@@ -21,3 +21,27 @@ describe("the second location map agrees with the main record", () => {
     expect((projectLocations as any)["zahw-assuit"].destination).toBe("assiut");
   });
 });
+
+describe("the two corrections from this batch", () => {
+  const bySlug = (slug: string) => compounds.find((c) => c.slug === slug)!;
+
+  it("puts Elm Tree Park in Sarai, with its pin in the Sarai cluster", () => {
+    const c = bySlug("elm-tree-park");
+    expect(c.destination).toBe("sarai");
+    expect((projectLocations as any)["elm-tree-park"].destination).toBe("sarai");
+    // The Sarai project's own pin, and the Elm Tree Park pin, are in one cluster.
+    const sarai = bySlug("sarai");
+    const dLat = Math.abs(c.lat - sarai.lat);
+    const dLng = Math.abs(c.lng - sarai.lng);
+    expect(dLat).toBeLessThan(0.05);
+    expect(dLng).toBeLessThan(0.05);
+    expect(c.developer).toBe("Madinet Masr");
+  });
+
+  it("puts Mountain View Grand Valley at the position its own maps link gives", () => {
+    const c = bySlug("mountain-view-grand-valley");
+    expect(c.lat).toBeCloseTo(29.95928, 5);
+    expect(c.lng).toBeCloseTo(31.64318, 5);
+    expect((projectLocations as any)["mountain-view-grand-valley"].mapsUrl).toContain("29.95928,31.64318");
+  });
+});

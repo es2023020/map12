@@ -374,8 +374,8 @@ export const projectLocations: Record<string, ProjectLocation> = {
   },
   "elm-tree-park": {
     name: "ELM TREE PARK",
-    destination: "northern-expansion",
-    location: "New Cairo, Cairo Governorate, Egypt",
+    destination: "sarai",
+    location: "Sarai, New Cairo East, Cairo Governorate, Egypt",
     mapsUrl: "https://www.google.com/maps/place/30.105101,31.693155/@30.105101,31.693155,17z",
   },
   "esse-residence": {
@@ -1944,7 +1944,7 @@ export const projectLocations: Record<string, ProjectLocation> = {
     name: "Mountain View Grand Valley",
     destination: "new-administrative-capital",
     location: "Mountain View Grand Valley, New Administrative Capital, Egypt",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mountain+view+October+park&query_place_id=ChIJRREQ9IlRWBQR5jknJMMp_hs",
+    mapsUrl: "https://www.google.com/maps/place/29.95928,31.64318/@29.95928,31.64318,17z",
   },
   "palm-hills-one": {
     name: "Palm Hills One",
