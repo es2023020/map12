@@ -1,5 +1,8 @@
 // Projects removed from the app on the user's instruction (25 Nov 2026): includes all Roya Developments projects.
 export const removedProjectSlugs: ReadonlySet<string> = new Set([
+  // Duplicate of elm-tree-park: "Elm Tree" is one phase inside Sarai, and this
+  // record carried a Westway / New Zayed identity that no source supports.
+  "elm-tree-new-zayed",
   "blumar",
   "blumar-sokhna",
   "zayed-2000",

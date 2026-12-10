@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { compounds } from "@/data/compounds";
+import { compounds, compoundBySlug } from "@/data/compounds";
+import { destinations } from "@/data/destinations";
 import { projectLocations } from "@/data/project-locations";
 
 describe("the second location map agrees with the main record", () => {
@@ -67,30 +68,39 @@ describe("Elm Tree Park carries its own facts, not another project's", () => {
     expect(text).toMatch(/Sarai/);
   });
 
-  it("leaves Westway copy only on Westway's own project", () => {
+  it("leaves no Westway copy in the atlas at all", () => {
+    // The only record that carried it was the duplicate Elm Tree, now removed.
     const westway = compounds.filter((x) => /Westway/i.test([x.blurb, x.city, x.developer].join(" "))).map((x) => x.slug);
-    expect(westway).toEqual(["elm-tree-new-zayed"]);
+    expect(westway).toEqual([]);
   });
 });
 
-describe("Elm Tree New Zayed is left as it was, pending the owner's answer", () => {
-  const c = compounds.find((x) => x.slug === "elm-tree-new-zayed")!;
-
-  it("stays coherent with the pin it already carried", () => {
-    // Unresolved: name and developer say Westway in New Zayed, the pin and maps
-    // link say elm Developments' elm Tree in the Northern Expansions. Nothing
-    // here changes until that is settled.
-    expect(c.destination).toBe("northern-expansion");
-    expect((projectLocations as any)["elm-tree-new-zayed"].destination).toBe("northern-expansion");
-    expect(c.developer).toBe("Westway Developments");
-    expect((projectLocations as any)["elm-tree-new-zayed"].mapsUrl).toContain("query_place_id=ChIJF8z7BztXWBQRHdviliRnJjg");
+describe("Elm Tree is one project, inside Sarai", () => {
+  it("is gone as a separate record", () => {
+    expect(compounds.some((c) => c.slug === "elm-tree-new-zayed")).toBe(false);
+    expect((projectLocations as any)["elm-tree-new-zayed"]).toBeUndefined();
   });
 
-  it("keeps its pin where it was, because no source gives a New Zayed position", () => {
-    // Deliberately unchanged: this coordinate belongs to elm Developments' elm
-    // Tree in the Northern Expansions, and moving it without a source would be
-    // a guess. If a real position turns up, change this test with it.
-    expect(c.lat).toBeCloseTo(30.011195, 6);
-    expect(c.lng).toBeCloseTo(30.924748, 6);
+  it("still answers an old share link, pointing at the Sarai record", () => {
+    expect(compoundBySlug("elm-tree-new-zayed")!.slug).toBe("elm-tree-park");
+    expect(compoundBySlug("elm-tree-new-zayed")!.destination).toBe("sarai");
+  });
+
+  it("leaves exactly one Elm Tree in the atlas, and it is Madinet Masr's phase in Sarai", () => {
+    const elms = compounds.filter((c) => /elm\s*tree/i.test(c.name));
+    expect(elms.map((c) => c.slug)).toEqual(["elm-tree-park"]);
+    expect(elms[0].destination).toBe("sarai");
+    expect(elms[0].developer).toBe("Madinet Masr");
+  });
+
+  it("keeps the destination counts adding up", () => {
+    const inTable = new Set(destinations.map((d) => d.slug));
+    const counted = compounds.filter((c) => inTable.has(c.destination)).length;
+    const perDestination = destinations.reduce(
+      (sum, d) => sum + compounds.filter((c) => c.destination === d.slug).length,
+      0,
+    );
+    expect(perDestination).toBe(counted);
+    expect(compounds.length).toBe(368);
   });
 });

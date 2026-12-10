@@ -5415,21 +5415,6 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     lat: 31.081681,
     lng: 28.169785,
   },
-  "elm-tree-new-zayed": {
-    name: "Elm Tree New Zayed",
-    // Unresolved: the name and developer say Westway in New Zayed, the pin and
-    // maps link say elm Developments' elm Tree in the Northern Expansions. Left
-    // coherent with the pin until the owner says which project this is.
-    destination: "northern-expansion",
-    // The pin is left where it was on purpose. It is not a destination-centre
-    // offset: it is a hand-entered coordinate that lands on elm Developments'
-    // elm Tree on the Boulevard axis in the Northern Expansions of 6th of
-    // October, and the maps link on this record queries the same place. No
-    // source gives a position for a Westway Elm Tree in New Zayed, so moving it
-    // would be a guess.
-    lat: 30.011195,
-    lng: 30.924748,
-  },
   "belle-vie-new-zayed": {
     name: "Belle Vie New Zayed",
     destination: "new-zayed",

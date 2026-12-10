@@ -1862,12 +1862,6 @@ export const projectLocations: Record<string, ProjectLocation> = {
     location: "Salt Marina, Ras El Hekma, Egypt",
     mapsUrl: "https://www.google.com/maps/place/31.081681,28.169785/@31.081681,28.169785,17z",
   },
-  "elm-tree-new-zayed": {
-    name: "Elm Tree New Zayed",
-    destination: "northern-expansion",
-    location: "Elm Tree New Zayed, Northern Expansion, Egypt",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=%C3%A9lm+Tree&query_place_id=ChIJF8z7BztXWBQRHdviliRnJjg",
-  },
   "belle-vie-new-zayed": {
     name: "Belle Vie New Zayed",
     destination: "new-zayed",

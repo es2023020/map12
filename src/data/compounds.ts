@@ -6701,6 +6701,7 @@ export const compounds: Compound[] = new Proxy(staticCompounds, {
 // carry the old slug, so it resolves to the surviving project instead of a dead page.
 const slugAliases: Record<string, string> = {
   "azzar-island": "azzar-islands",
+  "elm-tree-new-zayed": "elm-tree-park",
 };
 
 export const compoundBySlug = (slug: string) =>
