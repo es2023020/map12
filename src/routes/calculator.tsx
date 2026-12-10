@@ -5,6 +5,7 @@ import { useStore } from "@/lib/store";
 import { formatCurrency, formatExactPrice, toCurrency, toEgp, type CurrencyCode } from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
 import { planNumbers } from "@/lib/plan-math";
+import { growingMonthlyFor, type GrowingMonthly } from "@/lib/budget-monthly";
 import {
   Calculator,
   ChevronDown,
@@ -520,6 +521,8 @@ function CalculatorPage() {
       paymentPlan: string;
       deliveryNote: string;
       unitId: string;
+      /** Set when the unit's plan grows, so the list shows the plan's first-year instalment. */
+      growingMonthly: GrowingMonthly | null;
     }> = [];
 
     availabilityList.forEach((p) => {
@@ -558,6 +561,11 @@ function CalculatorPage() {
               paymentPlan: u.paymentPlan || b.paymentPlan || comp.paymentPlan,
               deliveryNote: deliveryNote,
               unitId: u.id,
+              growingMonthly: growingMonthlyFor(
+                comp,
+                u.paymentPlan || b.paymentPlan || comp.paymentPlan,
+                u.priceEGP,
+              ),
             });
           }
         });
@@ -763,9 +771,12 @@ function CalculatorPage() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {suitableUnits.slice(0, visibleUnitsLimit).map((u, i) => {
-              const uDp = u.priceEGP * (dpPct / 100);
+              const gm = u.growingMonthly;
+              const uDp = gm ? gm.downPaymentEgp : u.priceEGP * (dpPct / 100);
               const uRem = isCashPlan ? 0 : u.priceEGP * (1 - dpPct / 100 - lumpPct / 100);
-              const uMonthly = uRem / (duration * 12);
+              // A growing plan has no flat monthly, so the list shows the first-year instalment
+              // rather than an average the buyer would never pay.
+              const uMonthly = gm ? gm.amountEgp : uRem / (duration * 12);
               return (
                 <div
                   key={i}
@@ -796,7 +807,7 @@ function CalculatorPage() {
                     <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-border/40 text-[10px]">
                       <div className="rounded-lg bg-accent/10 border border-accent/25 p-1.5 text-center">
                         <div className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">
-                          💡 {dpPct}% Down Payment
+                          💡 {gm ? gm.downPaymentEgp > 0 ? Math.round((gm.downPaymentEgp / u.priceEGP) * 100) : 0 : dpPct}% Down Payment
                         </div>
                         <div className="font-bold text-accent truncate">
                           {fmtEGP(uDp)}
@@ -804,11 +815,16 @@ function CalculatorPage() {
                       </div>
                       <div className="rounded-lg bg-primary/10 border border-primary/20 p-1.5 text-center">
                         <div className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">
-                          📅 Monthly ({duration}Y)
+                          📅 {gm ? `Monthly · year 1 of ${gm.years}` : `Monthly (${duration}Y)`}
                         </div>
                         <div className="font-bold text-primary truncate">
                           {fmtEGP(uMonthly)}/mo
                         </div>
+                        {gm && (
+                          <div className="text-[8px] text-muted-foreground">
+                            then +{gm.growthPct}% a year
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
