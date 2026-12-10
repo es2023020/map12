@@ -1454,32 +1454,13 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     // Sarai, not Northern Expansion. Elm Tree Park is a phase inside Sarai by
     // Madinet Masr on the Cairo-Suez Road (madinetmasr.com, Sarai / Elm Tree
     // Park), and its maps link sits in the Sarai cluster at 30.105101,
-    // 31.693155 with the other Sarai projects. The copy this entry used to
+    // 31.693155 with the other Sarai projects. The copy this record used to
     // carry described Westway's separate Elm Tree in New Zayed.
     destination: "sarai",
     lat: 30.105101,
     lng: 31.693155,
-    developer: "Madinet Masr",
-    city: "Sarai, Cairo-Suez Road, New Cairo, Cairo Governorate, Egypt",
-    blurb:
-      "Elm Tree Park is a phase inside Sarai by Madinet Masr on the Cairo-Suez Road: a self-contained neighbourhood built around a central lagoon, with apartments, townhouses and villas.",
-    highlights: [
-      "Inside the Sarai masterplan",
-      "Built around a central lagoon",
-    ],
-    amenities: [
-      "Clubhouse",
-      "Swimming pools",
-      "Landscaped parks",
-      "Gym",
-      "Jogging tracks",
-      "Kids' play areas",
-      "Commercial area",
-      "Restaurants & cafés",
-      "24/7 security",
-    ],
-    types: ["Apartment", "Duplex", "Townhouse", "Twin House", "Standalone Villa"],
   },
+
   "esse-residence": {
     destination: "sarai",
     lat: 30.096142,

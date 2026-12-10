@@ -4808,8 +4808,8 @@ export const compoundsGenerated: Compound[] = [
     "lng": 31.693155,
     "developer": "Madinet Masr",
     "developerSlug": "madinet-masr",
-    "priceFrom": 18.2,
-    "deliveryYear": 2028,
+    "priceFrom": 4.18,
+    "deliveryYear": 2030,
     "status": "Off-Plan",
     "beachfront": false,
     "types": [
@@ -4831,17 +4831,16 @@ export const compoundsGenerated: Compound[] = [
       "/projects/elm-tree-park/5.jpg",
       "/projects/elm-tree-park/6.jpg"
     ],
-    "blurb": "Elm Tree is a boutique residential compound by Westway Developments in New Zayed, offering low-density living with contemporary architecture, landscaped open spaces, and a family-oriented environment near Al Dabaa Axis.",
+    "blurb": "Elm Tree Park is a phase inside Sarai by Madinet Masr on the Cairo-Suez Road: a self-contained neighbourhood built around a central lagoon, with apartments, townhouses and villas.",
     "paymentPlan": "1.5% - 12Y Backloaded",
     "areaSize": "113 feddan",
-    "unitSizes": "50–239 m²",
+    "unitSizes": "36–239 m²",
     "type": "Residential",
     "highlights": [
-      "Boutique low-density community",
-      "New Zayed prime location",
-      "Close to Sphinx Airport & Belle Vie"
+      "Inside the Sarai masterplan",
+      "Built around a central lagoon"
     ],
-    "city": "New Zayed City, West Cairo, Egypt",
+    "city": "Sarai, Cairo-Suez Road, New Cairo, Cairo Governorate, Egypt",
     "masterPlanUrl": "/masterplans/elm-tree-park.svg"
   },
   {

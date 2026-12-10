@@ -45,3 +45,30 @@ describe("the two corrections from this batch", () => {
     expect((projectLocations as any)["mountain-view-grand-valley"].mapsUrl).toContain("29.95928,31.64318");
   });
 });
+
+describe("Elm Tree Park carries its own facts, not another project's", () => {
+  const c = compounds.find((x) => x.slug === "elm-tree-park")!;
+  const text = [c.blurb, c.city, (c.highlights || []).join(" ")].join(" ");
+
+  it("quotes the developer's own price, sizes and plan", () => {
+    // Lowest unit still available in the developer's own availability sheet,
+    // which is also what Nawy lists (4,184,637 EGP). Madinet Masr advertises a
+    // 2,830,000 EGP headline start, and sizes are 36-239 m2 over 12 years.
+    expect(c.priceFrom).toBeCloseTo(4.18, 2);
+    expect(c.unitSizes).toBe("36–239 m²");
+    expect(c.developer).toBe("Madinet Masr");
+  });
+
+  it("keeps no Westway or New Zayed copy on the record", () => {
+    expect(text).not.toMatch(/Westway/i);
+    expect(text).not.toMatch(/New Zayed/i);
+    expect(text).not.toMatch(/Dabaa/i);
+    expect(text).not.toMatch(/Belle Vie/i);
+    expect(text).toMatch(/Sarai/);
+  });
+
+  it("leaves Westway copy only on Westway's own project", () => {
+    const westway = compounds.filter((x) => /Westway/i.test([x.blurb, x.city, x.developer].join(" "))).map((x) => x.slug);
+    expect(westway).toEqual(["elm-tree-new-zayed"]);
+  });
+});
