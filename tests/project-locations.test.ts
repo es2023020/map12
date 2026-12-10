@@ -73,13 +73,17 @@ describe("Elm Tree Park carries its own facts, not another project's", () => {
   });
 });
 
-describe("Elm Tree New Zayed sits in New Zayed", () => {
+describe("Elm Tree New Zayed is left as it was, pending the owner's answer", () => {
   const c = compounds.find((x) => x.slug === "elm-tree-new-zayed")!;
 
-  it("has the new-zayed destination everywhere it is recorded", () => {
-    expect(c.destination).toBe("new-zayed");
-    expect((projectLocations as any)["elm-tree-new-zayed"].destination).toBe("new-zayed");
-    expect(c.city).toMatch(/New Zayed/i);
+  it("stays coherent with the pin it already carried", () => {
+    // Unresolved: name and developer say Westway in New Zayed, the pin and maps
+    // link say elm Developments' elm Tree in the Northern Expansions. Nothing
+    // here changes until that is settled.
+    expect(c.destination).toBe("northern-expansion");
+    expect((projectLocations as any)["elm-tree-new-zayed"].destination).toBe("northern-expansion");
+    expect(c.developer).toBe("Westway Developments");
+    expect((projectLocations as any)["elm-tree-new-zayed"].mapsUrl).toContain("query_place_id=ChIJF8z7BztXWBQRHdviliRnJjg");
   });
 
   it("keeps its pin where it was, because no source gives a New Zayed position", () => {

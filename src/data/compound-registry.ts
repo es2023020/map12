@@ -5417,7 +5417,10 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   },
   "elm-tree-new-zayed": {
     name: "Elm Tree New Zayed",
-    destination: "new-zayed",
+    // Unresolved: the name and developer say Westway in New Zayed, the pin and
+    // maps link say elm Developments' elm Tree in the Northern Expansions. Left
+    // coherent with the pin until the owner says which project this is.
+    destination: "northern-expansion",
     // The pin is left where it was on purpose. It is not a destination-centre
     // offset: it is a hand-entered coordinate that lands on elm Developments'
     // elm Tree on the Boulevard axis in the Northern Expansions of 6th of
