@@ -2186,8 +2186,8 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     ],
   },
   "kynd-residence-gaia": {
-    lat: 30.92912,
-    lng: 28.73467,
+    lat: 31.081416,
+    lng: 28.081628,
     developer: "Al Ahly Sabbour",
     city: "Gaia, north-coast-sidi-abdel-rahman",
   },
@@ -4278,9 +4278,9 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
   },
 
   "la-vista-cascada": {
-    destination: "ras-el-hekma",
-    km: 204,
-    city: "Ras El Hekma, North Coast (km 204), Matrouh Governorate, Egypt",
+    destination: "new-alamein",
+    km: 130,
+    city: "El Alamein, North Coast (km 130), Matrouh Governorate, Egypt",
     lat: 30.990769,
     lng: 28.719552,
     developer: "La Vista Developments",
@@ -4304,7 +4304,7 @@ export const compoundRegistry: Record<string, CompoundRegistryEntry> = {
     types: ["Apartment", "Chalet", "Penthouse"],
     highlights: [
       "Cascading terraces with panoramic sea views",
-      "km 204 Ras El Hekma prime location",
+      "km 130 on the Alexandria-Marsa Matrouh road",
       "Hotel & spa integrated resort",
     ],
   },

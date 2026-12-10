@@ -31,3 +31,23 @@ describe("Mountain View Crystal", () => {
     expect(km([c.lat, c.lng], centre)).toBeLessThan(25);
   });
 });
+
+describe("La Vista Cascada and Kynd Residence", () => {
+  it("puts La Vista Cascada at km 130 in New Alamein, keeping the pin that already sits there", () => {
+    const reg = (compoundRegistry as any)["la-vista-cascada"];
+    expect(reg.destination).toBe("new-alamein");
+    expect(reg.km).toBe(130);
+    // Google's place name is km 130 on the Alexandria-Marsa Matrouh road, and this pin is the
+    // one that already falls on it; the destination and the km field were the wrong side.
+    expect(reg.lat).toBeCloseTo(30.990769, 5);
+    expect(reg.lng).toBeCloseTo(28.719552, 5);
+  });
+
+  it("sets Kynd's pin to the coordinates his Google place link resolves to", () => {
+    const reg = (compoundRegistry as any)["kynd-residence-gaia"];
+    expect(reg.lat).toBeCloseTo(31.081416, 5);
+    expect(reg.lng).toBeCloseTo(28.081628, 5);
+    const c = compounds.find((x) => x.slug === "kynd-residence-gaia")!;
+    expect(c.destination).toBe("ras-el-hekma");
+  });
+});
