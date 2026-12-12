@@ -127,7 +127,10 @@ export async function buildOfferPdf(snapshot: OfferSnapshot, hero?: OfferHero | 
         snapshot.basis === "starting" ? "Developer list, starting price" : "Developer list",
       ],
     ] as Array<[string, string | undefined]>
-  ).filter((entry): entry is [string, string] => Boolean(entry[1]?.trim()));
+  ).filter((entry): entry is [string, string] => {
+    const value = entry[1]?.trim();
+    return Boolean(value) && value !== "Not listed" && value !== "—";
+  });
   const cardGap = 8;
   const perRow = 3;
   const cardW = (contentW - cardGap * (perRow - 1)) / perRow;
