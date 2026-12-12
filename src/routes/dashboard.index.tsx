@@ -466,9 +466,9 @@ function DashboardOverview() {
               .map((match) => (
                 <div
                   key={match.slug}
-                  className="rounded-xl border border-border bg-card p-4 flex flex-col justify-between h-36 hover:border-accent/40 transition-colors"
+                  className="rounded-xl border border-border bg-card p-4 flex min-w-0 flex-col hover:border-accent/40 transition-colors"
                 >
-                  <div>
+                  <div className="mb-3 min-w-0 break-words">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold text-muted-foreground uppercase">
                         {match.developer}
@@ -492,7 +492,7 @@ function DashboardOverview() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-border/40 pt-2.5 mt-2">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-border/40 pt-2.5">
                     <span className="font-bold text-primary text-xs">{match.priceFrom > 0 ? `From EGP ${match.priceFrom}M` : "Price not stated"}</span>
                     <div className="flex gap-2">
                       <Link
