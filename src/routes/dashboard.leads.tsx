@@ -23,13 +23,10 @@ import {
   Link as LinkIcon,
   Check,
   Target,
-  Calendar,
   NotebookPen,
   History,
   Info,
-  ExternalLink,
   Flame,
-  Copy,
 } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard/leads")({
@@ -65,7 +62,6 @@ const stages: Array<{ id: LeadStage; label: string; color: string; border: strin
 ];
 
 function LeadsPage() {
-
   // Bulk CSV Import Modal State
   const [importOpen, setImportOpen] = useState(false);
   const [csvText, setCsvText] = useState("");
@@ -73,7 +69,16 @@ function LeadsPage() {
   // Handle Export Leads to CSV
   const handleExportCSV = () => {
     if (!leads || leads.length === 0) return;
-    const headers = ["ID", "Name", "Phone", "Budget_EGP_M", "Stage", "Interest", "Notes", "Last_Contacted"];
+    const headers = [
+      "ID",
+      "Name",
+      "Phone",
+      "Budget_EGP_M",
+      "Stage",
+      "Interest",
+      "Notes",
+      "Last_Contacted",
+    ];
     const rows = leads.map((l) => [
       l.id,
       `"${l.name.replace(/"/g, '""')}"`,
@@ -142,7 +147,6 @@ function LeadsPage() {
   const updateLeadPriority = useStore((s) => s.updateLeadPriority);
   const updateLeadDetails = useStore((s) => s.updateLeadDetails);
   const incrementWhatsAppSends = useStore((s) => s.incrementWhatsAppSends);
-
   const user = useStore((s) => s.user);
 
   const [open, setOpen] = useState(false);
@@ -155,12 +159,6 @@ function LeadsPage() {
 
   // Custom manual note logger input state
   const [newNoteText, setNewNoteText] = useState("");
-
-  // Google Calendar Scheduler form state
-  const [meetingTitle, setMeetingTitle] = useState("");
-  const [meetingDateTime, setMeetingDateTime] = useState("");
-  const [meetingType, setMeetingType] = useState<"Google Meet" | "Site Visit">("Google Meet");
-  const [inviteText, setInviteText] = useState("");
 
   // Search state for compound assignment inside modal
   const [assignSearch, setAssignSearch] = useState("");
@@ -291,62 +289,6 @@ function LeadsPage() {
     setNewNoteText("");
   };
 
-  // Google Calendar Integration Handler
-  const handleScheduleMeeting = (lead: Lead) => {
-    if (!meetingDateTime || !meetingTitle) return;
-
-    const dateObj = new Date(meetingDateTime);
-    const formatISO = (d: Date) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-    const startStr = formatISO(dateObj);
-    const endStr = formatISO(new Date(dateObj.getTime() + 60 * 60 * 1000)); // Default 1 hour
-
-    const locationStr =
-      meetingType === "Google Meet" ? "Google Meet Link (Auto)" : "Compound Project Site Location";
-
-    // Personalize calendar invite with connected Gmail details
-    const organizerName = user ? user.name : "Property Atlas Broker";
-    const organizerEmail = user ? user.email : "";
-    const detailsStr = `Organizer: ${organizerName} (${organizerEmail})\n\nViewing presentation compiled via Property Atlas workspace.\nClient name: ${lead.name}\nClient budget: EGP ${lead.budget}M.\nClient interest: ${lead.interest || "General"}.`;
-
-    // Construct URL for Google Calendar with attendee/src parameters
-    let calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(meetingTitle)}&dates=${startStr}/${endStr}&details=${encodeURIComponent(detailsStr)}&location=${encodeURIComponent(locationStr)}`;
-    if (organizerEmail) {
-      calendarUrl += `&add=${encodeURIComponent(organizerEmail)}`;
-    }
-
-    // Log meeting to lead history
-    const logMsg = `Scheduled appointment: "${meetingTitle}" on ${dateObj.toLocaleDateString()} at ${dateObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} (${meetingType})`;
-    addLeadActivity(lead.id, "meeting", logMsg);
-
-    // Refresh details modal
-    if (selectedLead && selectedLead.id === lead.id) {
-      setSelectedLead((prev) =>
-        prev
-          ? {
-              ...prev,
-              activityLog: [
-                {
-                  id: Math.random().toString(),
-                  type: "meeting",
-                  text: logMsg,
-                  timestamp: Date.now(),
-                },
-                ...(prev.activityLog || []),
-              ],
-            }
-          : null,
-      );
-    }
-
-    // Set copyable WhatsApp text
-    setInviteText(
-      `Hello ${lead.name},\n\nLooking forward to our scheduled session: *${meetingTitle}*.\n📅 Date: ${dateObj.toLocaleDateString()}\n⏰ Time: ${dateObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}\n📍 Location: ${meetingType === "Google Meet" ? "Google Meet Video Call" : "Compound Showroom Area"}.\n\nOrganizer: ${organizerName} (${organizerEmail})\n\nLet me know if you would like me to adjust the details!\n\nBest regards,\n${organizerName}`,
-    );
-
-    // Open Calendar invite page
-    window.open(calendarUrl, "_blank");
-  };
-
   // Filter compounds based on assign query
   const matchedCompounds = compounds
     .filter(
@@ -372,8 +314,7 @@ function LeadsPage() {
         <div>
           <h2 className="font-display text-2xl font-bold text-primary">CRM Lead Pipeline</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Manage client cards, assign compound sheets, log call histories, and dispatch calendar
-            slots.
+            Manage client cards, assign compound sheets, and log calls.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -415,13 +356,15 @@ function LeadsPage() {
         </div>
       </div>
 
-      
       {/* Import CSV Contacts Modal */}
       {importOpen && (
         <div className="rounded-2xl border border-border bg-card p-5 shadow-soft max-w-2xl animate-in fade-in duration-200">
-          <h3 className="text-sm font-semibold text-primary mb-1">Import Contacts from CSV Spreadsheet</h3>
+          <h3 className="text-sm font-semibold text-primary mb-1">
+            Import Contacts from CSV Spreadsheet
+          </h3>
           <p className="text-xs text-muted-foreground mb-3">
-            Paste CSV formatted text (columns: Name, Phone, Budget, Interest, Notes) or paste from Excel:
+            Paste CSV formatted text (columns: Name, Phone, Budget, Interest, Notes) or paste from
+            Excel:
           </p>
           <textarea
             rows={5}
@@ -434,9 +377,7 @@ function LeadsPage() {
             <Button variant="ghost" onClick={() => setImportOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={handleImportCSV}>
-              Import Contacts
-            </Button>
+            <Button onClick={handleImportCSV}>Import Contacts</Button>
           </div>
         </div>
       )}
@@ -520,7 +461,6 @@ function LeadsPage() {
                         className="min-w-0 cursor-pointer flex-1"
                         onClick={() => {
                           setSelectedLead(l);
-                          setMeetingTitle(`Viewing with ${l.name}`);
                         }}
                       >
                         <div className="font-semibold text-primary truncate hover:text-accent flex items-center gap-1.5">
@@ -593,7 +533,6 @@ function LeadsPage() {
                       <button
                         onClick={() => {
                           setSelectedLead(l);
-                          setMeetingTitle(`Viewing with ${l.name}`);
                         }}
                         className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-secondary text-primary hover:bg-secondary/80 transition-all py-1.5 text-xs font-semibold"
                       >
@@ -654,8 +593,6 @@ function LeadsPage() {
                 <button
                   onClick={() => {
                     setSelectedLead(null);
-                    setInviteText("");
-                    setMeetingDateTime("");
                   }}
                   className="rounded-lg p-1.5 hover:bg-secondary/85 text-muted-foreground transition-colors"
                 >
@@ -873,102 +810,6 @@ function LeadsPage() {
                 </div>
               </div>
 
-              {/* Google Calendar Scheduler Widget */}
-              <div className="border-t border-border/40 pt-5 space-y-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-primary flex items-center justify-between gap-1.5 w-full">
-                  <span className="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-accent" /> Google Calendar scheduler
-                  </span>
-                  {user && (
-                    <span className="text-[10px] text-blue-500 font-semibold lowercase">
-                      Connected: {user.email}
-                    </span>
-                  )}
-                </div>
-
-                <div className="bg-secondary/10 p-4 rounded-xl border border-border/40 space-y-3">
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className="text-[9px] font-bold text-muted-foreground uppercase">
-                        Appointment Title
-                      </label>
-                      <input
-                        type="text"
-                        value={meetingTitle}
-                        onChange={(e) => setMeetingTitle(e.target.value)}
-                        className="w-full mt-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-primary focus:border-accent focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[9px] font-bold text-muted-foreground uppercase">
-                        Date & Time
-                      </label>
-                      <input
-                        type="datetime-local"
-                        value={meetingDateTime}
-                        onChange={(e) => setMeetingDateTime(e.target.value)}
-                        className="w-full mt-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-primary focus:border-accent focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <label className="text-[9px] font-bold text-muted-foreground uppercase">
-                        Meeting Type
-                      </label>
-                      <div className="flex gap-2 mt-1">
-                        {(["Google Meet", "Site Visit"] as const).map((t) => (
-                          <button
-                            key={t}
-                            type="button"
-                            onClick={() => setMeetingType(t)}
-                            className={`rounded-lg px-2.5 py-1 text-[10px] font-bold border transition-all ${
-                              meetingType === t
-                                ? "border-accent bg-accent/10 text-accent"
-                                : "border-border bg-background text-muted-foreground"
-                            }`}
-                          >
-                            {t}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleScheduleMeeting(selectedLead)}
-                      disabled={!meetingDateTime}
-                      className="rounded-lg bg-accent text-accent-foreground hover:bg-accent/90 px-3 py-1.5 text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-1.5"
-                    >
-                      Schedule Invite <ExternalLink className="h-3 w-3" />
-                    </button>
-                  </div>
-
-                  {/* Invites link pre-filled display */}
-                  {inviteText && (
-                    <div className="mt-3 bg-card p-3 rounded-lg border border-border/60 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-bold text-green-500 uppercase flex items-center gap-1">
-                          <MessageSquare className="h-3 w-3" /> Copy WhatsApp Confirmation
-                        </span>
-                        <button
-                          onClick={() => {
-                            navigator.clipboard.writeText(inviteText);
-                          }}
-                          className="text-muted-foreground hover:text-accent transition-colors flex items-center gap-1 text-[9px] font-bold"
-                        >
-                          <Copy className="h-3 w-3" /> Copy Text
-                        </button>
-                      </div>
-                      <p className="text-[10px] text-foreground/80 leading-relaxed italic bg-secondary/25 p-2 rounded whitespace-pre-line">
-                        {inviteText}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
               {/* Client Timeline Feed */}
               <div className="border-t border-border/40 pt-5 space-y-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
@@ -1035,8 +876,6 @@ function LeadsPage() {
                 className="w-full rounded-xl"
                 onClick={() => {
                   setSelectedLead(null);
-                  setInviteText("");
-                  setMeetingDateTime("");
                 }}
               >
                 Close Profile

@@ -85,7 +85,7 @@ function DashboardLayout() {
   useEffect(() => {
     if (user?.role === "developer") {
       navigate({
-        to: (`/developer-portal${user.developerSlug ? `?dev=${user.developerSlug}` : ""}` as any),
+        to: `/developer-portal${user.developerSlug ? `?dev=${user.developerSlug}` : ""}` as any,
       });
     }
   }, [user, navigate]);
@@ -214,7 +214,7 @@ function DashboardLayout() {
 
           <div>
             <span className="px-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
-              Connectors &amp; Map
+              External links &amp; Map
             </span>
             <div className="mt-2 space-y-1">
               {connectors.map((c) => (

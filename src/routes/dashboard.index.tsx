@@ -25,7 +25,6 @@ import {
   FileVideo,
   Image as ImageIcon,
   ExternalLink,
-  Laptop,
   Share2,
   Eye,
   Flame,
@@ -390,22 +389,8 @@ function DashboardOverview() {
           </p>
         </div>
 
-        {/* Google / Gmail Account Status & Connectors */}
+        {/* External app shortcuts */}
         <div className="flex flex-wrap items-center gap-3">
-          {user ? (
-            <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 px-3 py-1.5 text-xs flex items-center gap-2">
-              <Laptop className="h-4 w-4 text-blue-500" />
-              <div className="text-left">
-                <div className="font-semibold text-primary">Google Sync Active</div>
-                <div className="text-[10px] text-muted-foreground">{user.email}</div>
-              </div>
-            </div>
-          ) : (
-            <div className="rounded-xl border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
-              Google Account Disconnected
-            </div>
-          )}
-
           <div className="flex items-center gap-2 rounded-xl bg-card border border-border/60 p-1.5 shadow-sm">
             <a
               href="https://calendar.google.com"

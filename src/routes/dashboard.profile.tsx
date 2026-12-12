@@ -10,7 +10,6 @@ import {
   Building2,
   CheckCircle2,
   LogOut,
-  CreditCard,
   Mail,
   UserCheck,
 } from "lucide-react";
@@ -56,33 +55,6 @@ function ProfilePage() {
     router.navigate({ to: "/auth" });
   };
 
-  const invoices = [
-    {
-      id: "INV-2026-004",
-      date: "June 28, 2026",
-      amount:
-        user?.tier === "BrokerageAdmin" ? "EGP 1,499" : user?.tier === "Pro" ? "EGP 499" : "EGP 0",
-      status: "Paid via ADIB",
-      method: "Bank Transfer",
-    },
-    {
-      id: "INV-2026-003",
-      date: "May 28, 2026",
-      amount:
-        user?.tier === "BrokerageAdmin" ? "EGP 1,499" : user?.tier === "Pro" ? "EGP 499" : "EGP 0",
-      status: "Paid via ADIB",
-      method: "Bank Transfer",
-    },
-    {
-      id: "INV-2026-002",
-      date: "April 28, 2026",
-      amount:
-        user?.tier === "BrokerageAdmin" ? "EGP 1,499" : user?.tier === "Pro" ? "EGP 499" : "EGP 0",
-      status: "Paid via ADIB",
-      method: "Bank Transfer",
-    },
-  ];
-
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-5 duration-300">
       <div className="border-b border-border/40 pb-4">
@@ -90,8 +62,7 @@ function ProfilePage() {
           <User className="h-6 w-6 text-accent" /> My Profile & Workspace Settings
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Manage your broker credentials, check account subscription status, and view transaction
-          history.
+          Manage your broker profile and workspace settings.
         </p>
       </div>
 
@@ -228,42 +199,6 @@ function ProfilePage() {
               </div>
             </form>
           </div>
-
-          <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
-            <h3 className="font-display font-bold text-primary flex items-center gap-2 mb-4">
-              <CreditCard className="h-5 w-5 text-accent" /> Payment History (ADIB Bank)
-            </h3>
-
-            <div className="overflow-x-auto rounded-xl border border-border">
-              <table className="w-full text-xs text-left">
-                <thead>
-                  <tr className="border-b border-border bg-secondary/50 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    <th className="p-3">Invoice ID</th>
-                    <th className="p-3">Billing Date</th>
-                    <th className="p-3">Amount</th>
-                    <th className="p-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {invoices.map((inv) => (
-                    <tr
-                      key={inv.id}
-                      className="border-b border-border/50 last:border-0 hover:bg-secondary/20 transition-all"
-                    >
-                      <td className="p-3 font-mono font-bold text-primary">{inv.id}</td>
-                      <td className="p-3 text-muted-foreground">{inv.date}</td>
-                      <td className="p-3 font-semibold text-primary">{inv.amount}</td>
-                      <td className="p-3">
-                        <span className="inline-flex rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold text-emerald-600 uppercase tracking-wider">
-                          {inv.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
 
         <div className="space-y-6">
@@ -276,23 +211,6 @@ function ProfilePage() {
               <div className="text-xs text-muted-foreground">Current Plan Level</div>
               <div className="font-display text-2xl font-black text-accent uppercase tracking-wider">
                 {user?.tier || "Starter"}
-              </div>
-            </div>
-
-            <div className="border-t border-border/40 pt-3 space-y-2.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Workspace Status</span>
-                <span className="font-bold text-emerald-600 flex items-center gap-1">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Verified Active
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Renewal Date</span>
-                <span className="font-bold text-primary">July 28, 2026</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Payment Processor</span>
-                <span className="font-bold text-primary">ADIB Transfer</span>
               </div>
             </div>
 
@@ -311,24 +229,10 @@ function ProfilePage() {
               <Building2 className="h-5 w-5 text-accent" /> Connector Integrations
             </h3>
 
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                <span className="text-muted-foreground">Google Calendar Connect</span>
-                <span className="font-semibold text-emerald-600">Active</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-border/40 pb-2">
-                <span className="text-muted-foreground">WhatsApp Web Link</span>
-                <span className="font-semibold text-emerald-600">Active</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">AI Matchmaker alerts</span>
-                <span
-                  className={`font-semibold ${user?.tier === "Starter" ? "text-muted-foreground/60" : "text-emerald-600"}`}
-                >
-                  {user?.tier === "Starter" ? "Unavailable (Upgrade)" : "Active"}
-                </span>
-              </div>
-            </div>
+            <p className="text-sm text-muted-foreground">
+              Google Calendar and WhatsApp are not connected. Workspace links open those services
+              separately.
+            </p>
           </div>
 
           <div className="rounded-3xl border border-border bg-card p-6 shadow-sm text-center space-y-3">
