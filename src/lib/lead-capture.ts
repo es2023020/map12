@@ -33,6 +33,7 @@ export type InsertLeadResult = { error: { message?: string } | null };
 export interface SaveLeadDeps {
   /** Null when no database is configured. A null here means we cannot save. */
   insertLead: ((row: LeadRow) => Promise<InsertLeadResult>) | null;
+  allowPrivateContact?: boolean;
   resolveProject?: (slug: string) => LeadProjectInfo | undefined;
   rateLimit?: RateLimiter;
   clientKey?: string;
@@ -40,7 +41,15 @@ export interface SaveLeadDeps {
   log?: (message: string, error?: unknown) => void;
 }
 
-const MAX = { name: 100, phone: 35, email: 120, notes: 1000, budget: 60, slug: 100, projectName: 120 };
+const MAX = {
+  name: 100,
+  phone: 35,
+  email: 120,
+  notes: 1000,
+  budget: 60,
+  slug: 100,
+  projectName: 120,
+};
 
 function sanitizeString(value: unknown, maxLength: number): string {
   if (typeof value !== "string") return "";
@@ -81,11 +90,9 @@ export async function handleSaveLead(request: Request, deps: SaveLeadDeps): Prom
   if (deps.rateLimit) {
     const verdict = deps.rateLimit.check(deps.clientKey || "unknown");
     if (!verdict.allowed) {
-      return json(
-        { error: "Too many requests. Please try again in a few minutes." },
-        429,
-        { "Retry-After": String(verdict.retryAfterSeconds) },
-      );
+      return json({ error: "Too many requests. Please try again in a few minutes." }, 429, {
+        "Retry-After": String(verdict.retryAfterSeconds),
+      });
     }
   }
 
@@ -96,8 +103,18 @@ export async function handleSaveLead(request: Request, deps: SaveLeadDeps): Prom
     return json({ error: "Please provide a valid name and phone number." }, 400);
   }
 
-  const projectSlug = sanitizeString(payload.projectSlug || payload.project || payload.interest, MAX.slug);
-  const resolved = projectSlug && deps.resolveProject ? deps.resolveProject(projectSlug) : undefined;
+  const privateContact = payload.source === "contact";
+  if (privateContact && !deps.allowPrivateContact) {
+    return json({ error: "Contact form is temporarily unavailable. Please use WhatsApp." }, 503);
+  }
+  const projectSlug = privateContact
+    ? "atlas-contact-inbox"
+    : sanitizeString(payload.projectSlug || payload.project || payload.interest, MAX.slug);
+  if (!privateContact && projectSlug === "atlas-contact-inbox") {
+    return json({ error: "Invalid lead source." }, 400);
+  }
+  const resolved =
+    projectSlug && deps.resolveProject ? deps.resolveProject(projectSlug) : undefined;
 
   const row: LeadRow = {
     id: sanitizeString(payload.id, 64) || `lead-${now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -105,8 +122,12 @@ export async function handleSaveLead(request: Request, deps: SaveLeadDeps): Prom
     phone,
     email: sanitizeString(payload.email, MAX.email),
     projectSlug,
-    projectName: sanitizeString(payload.projectName, MAX.projectName) || resolved?.projectName || "",
-    developerSlug: sanitizeString(payload.developerSlug, MAX.slug) || resolved?.developerSlug || "",
+    projectName: privateContact
+      ? "Contact form"
+      : sanitizeString(payload.projectName, MAX.projectName) || resolved?.projectName || "",
+    developerSlug: privateContact
+      ? ""
+      : sanitizeString(payload.developerSlug, MAX.slug) || resolved?.developerSlug || "",
     destination: sanitizeString(payload.destination, MAX.slug) || resolved?.destination || "",
     budget: sanitizeString(payload.budget, MAX.budget),
     notes: sanitizeString(payload.notes || payload.message, MAX.notes),
@@ -119,7 +140,10 @@ export async function handleSaveLead(request: Request, deps: SaveLeadDeps): Prom
       projectSlug: row.projectSlug,
     });
     return json(
-      { error: "Lead capture is temporarily unavailable. Please try again later or contact us directly." },
+      {
+        error:
+          "Lead capture is temporarily unavailable. Please try again later or contact us directly.",
+      },
       503,
     );
   }

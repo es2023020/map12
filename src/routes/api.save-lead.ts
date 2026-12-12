@@ -31,10 +31,14 @@ export const Route = createFileRoute("/api/save-lead")({
     handlers: {
       POST: async (event: any) => {
         const request: Request = event.request;
-        const supabase = getSupabaseAdminClient() || getSupabaseClient();
+        const adminClient = getSupabaseAdminClient();
+        const supabase = adminClient || getSupabaseClient();
 
         return handleSaveLead(request, {
           rateLimit: leadLimiter,
+          allowPrivateContact: Boolean(
+            adminClient && process.env.ATLAS_PRIVATE_CONTACT_READY === "true",
+          ),
           clientKey: clientKeyFrom(request),
           resolveProject,
           insertLead: supabase

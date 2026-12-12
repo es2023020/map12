@@ -32,6 +32,7 @@ import { Route as SitemapDestinationsDotxmlRouteImport } from './routes/sitemap-
 import { Route as SitemapDevelopersDotxmlRouteImport } from './routes/sitemap-developers[.]xml'
 import { Route as SitemapProjectsDotxmlRouteImport } from './routes/sitemap-projects[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ApiAdminContactInboxRouteImport } from './routes/api.admin-contact-inbox'
 import { Route as ApiBrochuresMatchRouteImport } from './routes/api.brochures-match'
 import { Route as ApiSaveDatabaseRouteImport } from './routes/api.save-database'
 import { Route as ApiSaveLeadRouteImport } from './routes/api.save-lead'
@@ -180,6 +181,11 @@ const SitemapProjectsDotxmlRoute = SitemapProjectsDotxmlRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminContactInboxRoute = ApiAdminContactInboxRouteImport.update({
+  id: '/api/admin-contact-inbox',
+  path: '/api/admin-contact-inbox',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiBrochuresMatchRoute = ApiBrochuresMatchRouteImport.update({
@@ -374,6 +380,7 @@ export interface FileRoutesByFullPath {
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
   '/sitemap-projects.xml': typeof SitemapProjectsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/admin-contact-inbox': typeof ApiAdminContactInboxRoute
   '/api/brochures-match': typeof ApiBrochuresMatchRoute
   '/api/save-database': typeof ApiSaveDatabaseRoute
   '/api/save-lead': typeof ApiSaveLeadRoute
@@ -428,6 +435,7 @@ export interface FileRoutesByTo {
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
   '/sitemap-projects.xml': typeof SitemapProjectsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/admin-contact-inbox': typeof ApiAdminContactInboxRoute
   '/api/brochures-match': typeof ApiBrochuresMatchRoute
   '/api/save-database': typeof ApiSaveDatabaseRoute
   '/api/save-lead': typeof ApiSaveLeadRoute
@@ -487,6 +495,7 @@ export interface FileRoutesById {
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
   '/sitemap-projects.xml': typeof SitemapProjectsDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/admin-contact-inbox': typeof ApiAdminContactInboxRoute
   '/api/brochures-match': typeof ApiBrochuresMatchRoute
   '/api/save-database': typeof ApiSaveDatabaseRoute
   '/api/save-lead': typeof ApiSaveLeadRoute
@@ -547,6 +556,7 @@ export interface FileRouteTypes {
     | '/sitemap-developers.xml'
     | '/sitemap-projects.xml'
     | '/sitemap.xml'
+    | '/api/admin-contact-inbox'
     | '/api/brochures-match'
     | '/api/save-database'
     | '/api/save-lead'
@@ -601,6 +611,7 @@ export interface FileRouteTypes {
     | '/sitemap-developers.xml'
     | '/sitemap-projects.xml'
     | '/sitemap.xml'
+    | '/api/admin-contact-inbox'
     | '/api/brochures-match'
     | '/api/save-database'
     | '/api/save-lead'
@@ -659,6 +670,7 @@ export interface FileRouteTypes {
     | '/sitemap-developers.xml'
     | '/sitemap-projects.xml'
     | '/sitemap.xml'
+    | '/api/admin-contact-inbox'
     | '/api/brochures-match'
     | '/api/save-database'
     | '/api/save-lead'
@@ -718,6 +730,7 @@ export interface RootRouteChildren {
   SitemapDevelopersDotxmlRoute: typeof SitemapDevelopersDotxmlRoute
   SitemapProjectsDotxmlRoute: typeof SitemapProjectsDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiAdminContactInboxRoute: typeof ApiAdminContactInboxRoute
   ApiBrochuresMatchRoute: typeof ApiBrochuresMatchRoute
   ApiSaveDatabaseRoute: typeof ApiSaveDatabaseRoute
   ApiSaveLeadRoute: typeof ApiSaveLeadRoute
@@ -895,6 +908,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin-contact-inbox': {
+      id: '/api/admin-contact-inbox'
+      path: '/api/admin-contact-inbox'
+      fullPath: '/api/admin-contact-inbox'
+      preLoaderRoute: typeof ApiAdminContactInboxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/brochures-match': {
@@ -1260,6 +1280,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDevelopersDotxmlRoute: SitemapDevelopersDotxmlRoute,
   SitemapProjectsDotxmlRoute: SitemapProjectsDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiAdminContactInboxRoute: ApiAdminContactInboxRoute,
   ApiBrochuresMatchRoute: ApiBrochuresMatchRoute,
   ApiSaveDatabaseRoute: ApiSaveDatabaseRoute,
   ApiSaveLeadRoute: ApiSaveLeadRoute,
@@ -1278,7 +1299,6 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
 import type { getRouter } from './router.tsx'
 import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {

@@ -1,3 +1,4 @@
+import { ContactInbox } from "@/components/admin/ContactInbox";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo, useEffect, Fragment } from "react";
 import { Shell } from "@/components/layout/Shell";
@@ -4145,6 +4146,7 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
 
                     return (
                       <div className="space-y-6">
+                        <ContactInbox />
                         {/* Summary Cards */}
                         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                           <div className="rounded-2xl border border-border bg-card p-4 shadow-xs">

@@ -9,7 +9,12 @@ function request(body: unknown): Request {
   });
 }
 
-const validLead = { name: "Mona Adel", phone: "+201000000000", interest: "scenes", notes: "Evening" };
+const validLead = {
+  name: "Mona Adel",
+  phone: "+201000000000",
+  interest: "scenes",
+  notes: "Evening",
+};
 
 function deps(overrides: Partial<SaveLeadDeps> = {}): SaveLeadDeps {
   return {
@@ -72,7 +77,11 @@ describe("handleSaveLead", () => {
   it("does not leak internal error text to the visitor", async () => {
     const res = await handleSaveLead(
       request(validLead),
-      deps({ insertLead: async () => ({ error: { message: "duplicate key value violates unique constraint leads_pkey" } }) }),
+      deps({
+        insertLead: async () => ({
+          error: { message: "duplicate key value violates unique constraint leads_pkey" },
+        }),
+      }),
     );
     const text = await res.text();
 
@@ -109,9 +118,18 @@ describe("handleSaveLead", () => {
     const { createRateLimiter } = await import("../src/lib/rate-limit");
     const rateLimit = createRateLimiter({ limit: 2, windowMs: 60_000, now: () => t });
 
-    const first = await handleSaveLead(request(validLead), deps({ rateLimit, clientKey: "1.2.3.4" }));
-    const second = await handleSaveLead(request(validLead), deps({ rateLimit, clientKey: "1.2.3.4" }));
-    const third = await handleSaveLead(request(validLead), deps({ rateLimit, clientKey: "1.2.3.4" }));
+    const first = await handleSaveLead(
+      request(validLead),
+      deps({ rateLimit, clientKey: "1.2.3.4" }),
+    );
+    const second = await handleSaveLead(
+      request(validLead),
+      deps({ rateLimit, clientKey: "1.2.3.4" }),
+    );
+    const third = await handleSaveLead(
+      request(validLead),
+      deps({ rateLimit, clientKey: "1.2.3.4" }),
+    );
 
     expect(first.status).toBe(200);
     expect(second.status).toBe(200);
@@ -119,7 +137,10 @@ describe("handleSaveLead", () => {
     expect(third.headers.get("Retry-After")).toBeTruthy();
 
     t += 61_000;
-    const afterWindow = await handleSaveLead(request(validLead), deps({ rateLimit, clientKey: "1.2.3.4" }));
+    const afterWindow = await handleSaveLead(
+      request(validLead),
+      deps({ rateLimit, clientKey: "1.2.3.4" }),
+    );
     expect(afterWindow.status).toBe(200);
   });
 
@@ -131,7 +152,11 @@ describe("handleSaveLead", () => {
         insertLead,
         resolveProject: (slug) =>
           slug === "scenes"
-            ? { projectName: "Scenes", developerSlug: "tatweer-misr", destination: "mostakbal-city" }
+            ? {
+                projectName: "Scenes",
+                developerSlug: "tatweer-misr",
+                destination: "mostakbal-city",
+              }
             : undefined,
       }),
     );
@@ -140,5 +165,34 @@ describe("handleSaveLead", () => {
     expect(row.projectName).toBe("Scenes");
     expect(row.developerSlug).toBe("tatweer-misr");
     expect(row.destination).toBe("mostakbal-city");
+  });
+});
+
+describe("private contact form", () => {
+  const contact = {
+    source: "contact",
+    name: "Synthetic",
+    phone: "+201000000000",
+    message: "Test only",
+  };
+  it("does not write or claim success before the private inbox is enabled", async () => {
+    const insertLead = vi.fn(async () => ({ error: null }));
+    const res = await handleSaveLead(request(contact), deps({ insertLead }));
+    expect(res.status).toBe(503);
+    expect(insertLead).not.toHaveBeenCalled();
+    expect((await res.json()).success).toBeUndefined();
+  });
+  it("stores enabled contact forms in the private inbox namespace", async () => {
+    const insertLead = vi.fn(async (_row: LeadRow) => ({ error: null }));
+    const res = await handleSaveLead(
+      request(contact),
+      deps({ insertLead, allowPrivateContact: true }),
+    );
+    expect(res.status).toBe(200);
+    expect(insertLead.mock.calls[0][0]).toMatchObject({
+      projectSlug: "atlas-contact-inbox",
+      developerSlug: "",
+      notes: "Test only",
+    });
   });
 });
