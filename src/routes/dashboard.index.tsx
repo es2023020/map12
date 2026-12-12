@@ -1,3 +1,4 @@
+import { findWorkspaceProjects } from "@/lib/workspace-project-search";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useStore } from "@/lib/store";
 import { useDebounce } from "@/lib/useDebounce";
@@ -135,6 +136,7 @@ function DashboardOverview() {
   const [activeTab, setActiveTab] = useState("Documents");
   const [globalSearch, setGlobalSearch] = useState("");
   const debouncedGlobalSearch = useDebounce(globalSearch, 250);
+  const searchResults = useMemo(() => findWorkspaceProjects(compounds, debouncedGlobalSearch), [debouncedGlobalSearch]);
 
   // Media search state
   const [selectedMediaProject, setSelectedMediaProject] = useState("");
@@ -428,7 +430,7 @@ function DashboardOverview() {
         <Search className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
         <input
           type="text"
-          placeholder="Global Search Engine — type any unit type, project, price, or developer (e.g. Marassi chalet, Sodic, 12M)..."
+          placeholder="Search projects, unit types, developers, or a maximum budget (e.g. Marassi chalet, SODIC, 12M)"
           value={globalSearch}
           onChange={(e) => {
             setGlobalSearch(e.target.value);
@@ -460,18 +462,7 @@ function DashboardOverview() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {compounds
-              .filter((c) => {
-                const q = debouncedGlobalSearch.toLowerCase();
-                return (
-                  c.name.toLowerCase().includes(q) ||
-                  c.developer.toLowerCase().includes(q) ||
-                  c.destination.toLowerCase().includes(q) ||
-                  c.types.some((t) => t.toLowerCase().includes(q)) ||
-                  (c.priceFrom && String(c.priceFrom).includes(q))
-                );
-              })
-              .slice(0, 6)
+            {searchResults
               .map((match) => (
                 <div
                   key={match.slug}
@@ -502,7 +493,7 @@ function DashboardOverview() {
                   </div>
 
                   <div className="flex items-center justify-between border-t border-border/40 pt-2.5 mt-2">
-                    <span className="font-bold text-primary text-xs">EGP {match.priceFrom}M+</span>
+                    <span className="font-bold text-primary text-xs">{match.priceFrom > 0 ? `From EGP ${match.priceFrom}M` : "Price not stated"}</span>
                     <div className="flex gap-2">
                       <Link
                         to="/projects/$slug"
@@ -515,16 +506,7 @@ function DashboardOverview() {
                   </div>
                 </div>
               ))}
-            {compounds.filter((c) => {
-              const q = debouncedGlobalSearch.toLowerCase();
-              return (
-                c.name.toLowerCase().includes(q) ||
-                c.developer.toLowerCase().includes(q) ||
-                c.destination.toLowerCase().includes(q) ||
-                c.types.some((t) => t.toLowerCase().includes(q)) ||
-                (c.priceFrom && String(c.priceFrom).includes(q))
-              );
-            }).length === 0 && (
+            {searchResults.length === 0 && (
               <div className="col-span-full py-6 text-center text-xs text-muted-foreground italic">
                 No matching projects or units found.
               </div>

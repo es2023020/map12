@@ -1,3 +1,5 @@
+import { summarizeFinishing } from "@/lib/project-finishing";
+import { statusFromDelivery } from "@/lib/status";
 import { toast } from "sonner";
 import { formatExactPrice } from "@/lib/currency";
 import { BASE_SITE_URL } from "@/lib/seo";
@@ -373,11 +375,12 @@ export function ComparePage() {
       // A row that states its own delivery decides readiness too: The Lakes delivers in
       // 2030 even though the project record it sits inside is marked ready.
       const rowYear = bd?.deliveryNote?.match(/\b(202[6-9]|203[0-5])\b/)?.[1];
+      const hasScopedStatus = Boolean(rowYear || (bd?.deliveryNote && /\b(?:rtm|ready to move|immediate|delivered)\b/i.test(bd.deliveryNote)));
       const isRtm = rowYear
-        ? Number(rowYear) <= 2026
-        : comp?.status === "RTM" ||
-          comp?.deliveryYear === 2026 ||
-          bd?.deliveryNote?.toLowerCase().includes("ready");
+        ? statusFromDelivery({ deliveryYear: Number(rowYear) }) === "RTM"
+        : bd?.deliveryNote && /\b(?:rtm|ready to move|immediate|delivered)\b/i.test(bd.deliveryNote)
+          ? true
+          : comp?.status === "RTM";
 
       // The unit's own price when a unit row is selected, the project's entry price otherwise.
       const priceEgpM = bd ? bd.minPriceM : comp?.priceFrom ?? 0;
@@ -496,7 +499,7 @@ export function ComparePage() {
           planSummary,
           maintenanceText,
           serviceChargeText,
-          finishing: bd?.finishing || "Project Standard",
+          finishing: summarizeFinishing(bd ? [bd] : avail?.breakdown),
           cluster: bd?.cluster || "All Phases",
           scopeLabel,
           isSpecificUnit: scopeToken.startsWith("u:"),
@@ -513,6 +516,7 @@ export function ComparePage() {
             return bd?.beds ? String(bd.beds) : "";
           })(),
           isRtm,
+          hasScopedStatus,
         },
       };
     });
@@ -663,7 +667,7 @@ export function ComparePage() {
         icon: ShieldCheck,
         isDifferent: getRowIsDifferent(statusVals),
         values: validSlots.map((s) => ({
-          text: s.specs.isRtm ? "Ready to Move (RTM)" : s.comp?.status || "Under Construction",
+          text: s.specs.isRtm ? "Ready to Move (RTM)" : s.specs.hasScopedStatus ? "Off-Plan" : s.comp?.status || "Not stated",
           badge: s.specs.isRtm ? "Ready to Move" : undefined,
           isHighlight: s.specs.isRtm,
         })),

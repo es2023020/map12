@@ -136,8 +136,6 @@ function ArabicCompoundPage() {
 
   const [availabilityLoaded, setAvailabilityLoaded] = useState(false);
 
-  const user = useStore((s) => s.user);
-  const addLead = useStore((s) => s.addLead);
 
   const [interestModalOpen, setInterestModalOpen] = useState(false);
   const [leadName, setLeadName] = useState("");
@@ -149,15 +147,15 @@ function ArabicCompoundPage() {
 
   useEffect(() => {
     if (interestModalOpen) {
-      setLeadName(user?.name || "");
-      setLeadPhone((user as any)?.phone || "");
+      setLeadName("");
+      setLeadPhone("");
       if (!leadUnit) {
         setLeadUnit(c.types?.[0] || "Apartment");
       }
       setLeadInterestType("Buying");
       setLeadTime("Any Time");
     }
-  }, [interestModalOpen, user, c.types]);
+  }, [interestModalOpen, c.slug]);
 
   const handleRegisterInterest = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -181,12 +179,11 @@ function ArabicCompoundPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) {
+      if (!res.ok || (await res.json().catch(() => null))?.success !== true) {
         toast.error("لم نتمكن من حفظ طلبك. يرجى المحاولة مرة أخرى أو التواصل معنا على واتساب.");
         return;
       }
 
-      addLead(payload);
       toast.success("تم تسجيل اهتمامك بنجاح! سيتصل بك أحد وكلائنا قريباً.");
       setInterestModalOpen(false);
     } catch (err) {

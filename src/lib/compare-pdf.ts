@@ -339,7 +339,7 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
   doc.setTextColor(...MUTED);
   doc.text(
     doc.splitTextToSize(
-      "Prices and payment terms are taken from each developer's latest published price lists and availability sheets. " +
+      "Prices and payment terms reflect the listings used in this comparison. " +
         "Availability changes daily; confirm with the developer before committing.",
       contentW - 14,
     ),

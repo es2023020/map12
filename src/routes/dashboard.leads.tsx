@@ -474,7 +474,10 @@ function LeadsPage() {
                         </div>
                       </div>
                       <button
-                        onClick={() => removeLead(l.id)}
+                        aria-label={`Delete lead for ${l.name}`}
+                        onClick={() => {
+                          if (window.confirm(`Permanently delete the lead for ${l.name}?`)) removeLead(l.id);
+                        }}
                         className="text-muted-foreground hover:text-destructive transition-colors"
                       >
                         <Trash2 className="h-3.5 w-3.5" />

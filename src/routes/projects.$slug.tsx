@@ -358,8 +358,6 @@ function CompoundPage() {
   const trackEvent = useStore((s) => s.trackEvent);
   const [availabilityLoaded, setAvailabilityLoaded] = useState(false);
 
-  const user = useStore((s) => s.user);
-  const addLead = useStore((s) => s.addLead);
 
   const [interestModalOpen, setInterestModalOpen] = useState(false);
   const [leadName, setLeadName] = useState("");
@@ -371,15 +369,15 @@ function CompoundPage() {
 
   useEffect(() => {
     if (interestModalOpen) {
-      setLeadName(user?.name || "");
-      setLeadPhone((user as any)?.phone || "");
+      setLeadName("");
+      setLeadPhone("");
       if (!leadUnit) {
         setLeadUnit(c.types?.[0] || "Apartment");
       }
       setLeadInterestType("Buying");
       setLeadTime("Any Time");
     }
-  }, [interestModalOpen, user, c.types]);
+  }, [interestModalOpen, c.slug]);
 
   const handleRegisterInterest = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -403,12 +401,11 @@ function CompoundPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) {
+      if (!res.ok || (await res.json().catch(() => null))?.success !== true) {
         toast.error("We could not save your request. Please try again, or message us on WhatsApp.");
         return;
       }
 
-      addLead(payload);
       toast.success("Interest registered successfully! Our agent will call you shortly.");
       setInterestModalOpen(false);
     } catch (err) {

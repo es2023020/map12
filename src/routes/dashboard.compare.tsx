@@ -1,7 +1,11 @@
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { downloadComparePdf } from "@/lib/compare-pdf";
+import { summarizeFinishing } from "@/lib/project-finishing";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useStore } from "@/lib/store";
 import { compoundBySlug } from "@/data/compounds";
-import { availabilityBySlug } from "@/data/availability";
+import { availabilityBySlug, loadAvailabilityAsync } from "@/data/availability";
 import { GitCompareArrows, X, Download } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard/compare")({
@@ -9,6 +13,19 @@ export const Route = createFileRoute("/dashboard/compare")({
 });
 
 function ComparePage() {
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [availabilityLoaded, setAvailabilityLoaded] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadAvailabilityAsync()
+      .then(() => {
+        if (active) setAvailabilityLoaded(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const items = useStore((s) => s.compareList);
   const remove = useStore((s) => s.toggleCompare);
   const list = items.map(compoundBySlug).filter(Boolean) as NonNullable<
@@ -58,24 +75,18 @@ function ComparePage() {
     },
     {
       label: "Status",
-      get: (c) => (c.deliveryYear <= 2027 || c.status === "RTM" ? "Ready to Move (RTM)" : "Off-Plan"),
+      get: (c) => (c.status === "RTM" ? "Ready to Move (RTM)" : c.status),
     },
-    { label: "Delivery Year", get: (c) => `${c.deliveryYear} (${c.deliveryYear <= 2027 ? "RTM" : "Off-Plan"})` },
+    {
+      label: "Delivery Year",
+      get: (c) => (c.deliveryYear ? String(c.deliveryYear) : "Not stated"),
+    },
     {
       label: "Finishing Specs",
-      get: (c) => {
-        const avail = availabilityBySlug(c.slug);
-        if (avail && avail.breakdown && avail.breakdown.length > 0) {
-          const finishings = Array.from(
-            new Set(avail.breakdown.map((b) => b.finishing).filter(Boolean)),
-          );
-          if (finishings.length > 0) return finishings.join(" · ");
-        }
-        if (/core\s*&\s*shell/i.test(c.blurb)) return "Core & Shell";
-        if (/semi[- ]finished/i.test(c.blurb)) return "Semi Finished";
-        if (/fully[- ]finished|finished/i.test(c.blurb)) return "Fully Finished";
-        return "Fully Finished";
-      },
+      get: (c) =>
+        availabilityLoaded
+          ? summarizeFinishing(availabilityBySlug(c.slug)?.breakdown)
+          : "Not loaded",
     },
     {
       label: "Key Amenities",
@@ -96,27 +107,31 @@ function ComparePage() {
     { label: "Payment plan", get: (c) => c.paymentPlan },
   ];
 
-  const handleDownloadPDF = () => {
-    const originalTitle = document.title;
-    document.title = `Property Atlas Agent Report — ${list.map((c) => c.name).join(" vs ")}`;
-    const style = document.createElement("style");
-    style.id = "print-only-style";
-    style.innerHTML = `
-      @media print {
-        header, footer, nav, aside, .no-print, button { display: none !important; }
-        body { background: white !important; color: black !important; }
-        #agent-compare-report { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
-        .shadow-soft, .shadow-sm, .shadow-2xl { box-shadow: none !important; border: 1px solid #ddd !important; }
-        tr { page-break-inside: avoid !important; }
-      }
-    `;
-    document.head.appendChild(style);
-    window.print();
-    document.title = originalTitle;
-    setTimeout(() => {
-      const s = document.getElementById("print-only-style");
-      if (s) s.remove();
-    }, 1000);
+  const handleDownloadPDF = async () => {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    try {
+      await downloadComparePdf({
+        projects: list.map((project) => ({
+          name: project.name,
+          developer: project.developer,
+          destination: project.destination.replace(/-/g, " "),
+          priceEgpM: project.priceFrom || 0,
+          delivery: project.deliveryYear ? String(project.deliveryYear) : "Not stated",
+        })),
+        rows: rows.map((row) => ({
+          category: "Project details",
+          label: row.label,
+          values: list.map((project) => ({ text: row.get(project) })),
+        })),
+        currency: "EGP",
+      });
+      toast.success("Comparison PDF downloaded.");
+    } catch {
+      toast.error("Could not build the comparison PDF. Please try again.");
+    } finally {
+      setPdfBusy(false);
+    }
   };
 
   return (
@@ -132,10 +147,11 @@ function ComparePage() {
         </div>
         <button
           onClick={handleDownloadPDF}
+          disabled={pdfBusy}
           className="no-print inline-flex items-center gap-1.5 rounded-xl bg-accent text-accent-foreground px-4 py-2 text-xs font-bold transition-all hover:bg-accent/80 shadow-sm"
         >
           <Download className="h-3.5 w-3.5" />
-          Download PDF
+          {pdfBusy ? "Building PDF…" : "Download PDF"}
         </button>
       </div>
 
@@ -192,6 +208,7 @@ function ComparePage() {
       <div className="no-print flex justify-center pt-6">
         <button
           onClick={handleDownloadPDF}
+          disabled={pdfBusy}
           className="inline-flex items-center gap-2 rounded-xl bg-accent text-accent-foreground px-6 py-3 font-bold text-xs hover:bg-accent/90 transition-all shadow-md"
         >
           <Download className="h-4 w-4" />
