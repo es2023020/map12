@@ -204,7 +204,11 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
               ? "grid-cols-2"
               : imgs.length === 3
                 ? "grid-cols-3"
-                : "grid-cols-2 md:grid-cols-4"
+                : imgs.length === 4
+                  ? // Four photos: the main shot plus one column of two tiles. A fourth
+                    // column would leave its bottom cell empty.
+                    "grid-cols-2 md:grid-cols-3"
+                  : "grid-cols-2 md:grid-cols-4"
         }`}
       >
         {/* Main image */}
@@ -223,18 +227,30 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
           </div>
         </div>
         {/* Secondary images */}
-        {imgs.slice(1, imgs.length >= 4 ? 4 : imgs.length).map((img, i) => {
+        {imgs.slice(1, imgs.length >= 5 ? 5 : imgs.length).map((img, i) => {
           const index = i + 1;
+          // The grid has to fill every cell it draws. The main shot takes a 2x2 block,
+          // so the tiles beside it must add up to 2, 4 or 6 cells. Desktop gets a fourth
+          // tile (5 photos fill the 2x2 block exactly); phone keeps three, because there
+          // the grid is two columns wide and the main shot takes a single cell.
+          const visibility =
+            imgs.length === 4 && i === 2
+              ? "md:hidden"
+              : i === 3 && imgs.length >= 5
+                ? "hidden md:block"
+                : "";
+          const overflowOnPhone = i === 2 && imgs.length > 4;
+          const overflowOnDesktop = i === 3 && imgs.length > 5;
           return (
             <div
               key={i}
-              className="relative overflow-hidden rounded-xl bg-secondary cursor-pointer"
+              className={`relative overflow-hidden rounded-xl bg-secondary cursor-pointer ${visibility}`}
               style={{ aspectRatio: "4/3" }}
               onClick={() => setLightbox(index)}
             >
               {renderImageOrFallback(img, index)}
-              {i === 2 && imgs.length > 4 && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-xs text-white">
+              {overflowOnPhone && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-xs text-white md:hidden">
                   <span className="font-display text-2xl font-black text-white">
                     +{imgs.length - 4}
                   </span>
@@ -243,7 +259,17 @@ function Gallery({ images, name }: { images: string[]; name: string }) {
                   </span>
                 </div>
               )}
-              {!(i === 2 && imgs.length > 4) && (
+              {overflowOnDesktop && (
+                <div className="absolute inset-0 hidden flex-col items-center justify-center bg-black/60 backdrop-blur-xs text-white md:flex">
+                  <span className="font-display text-2xl font-black text-white">
+                    +{imgs.length - 5}
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-white/80 mt-1">
+                    Photos
+                  </span>
+                </div>
+              )}
+              {!overflowOnPhone && !overflowOnDesktop && (
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
                   <span className="text-white text-[10px] font-semibold backdrop-blur-md bg-black/30 px-2 py-1 rounded-full flex items-center gap-0.5">
                     <ZoomIn className="h-2.5 w-2.5" /> Zoom

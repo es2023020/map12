@@ -483,7 +483,7 @@ function MapPage() {
                 onClick={() => setAreaSlug(null)}
                 className={`rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors ${destinationSlug === null ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-primary"}`}
               >
-                All · {compounds.length}
+                All · {mainCompounds.length}
               </button>
               {destinations.filter((a) => !a.parentSlug && (areaCounts.get(a.slug) ?? 0) > 0).map((a) => {
                 const isActive = destinationSlug === a.slug;
@@ -518,7 +518,7 @@ function MapPage() {
           {/* Result count */}
           <div className="flex items-center justify-between border-b border-border/60 px-4 py-1.5 text-xs text-muted-foreground shrink-0">
             <span>
-              <strong className="text-primary">{filtered.length}</strong> of {compounds.length}{" "}
+              <strong className="text-primary">{filtered.length}</strong> of {mainCompounds.length}{" "}
               projects
             </span>
           </div>

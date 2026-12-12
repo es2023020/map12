@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { developers } from "@/data/developers";
 import { developersWithProfiles } from "@/data/profiles.generated";
+import { topLevelCompoundCount } from "@/lib/atlas-counts";
 import { Search, Building2, TrendingUp, Globe, ArrowUpRight, FileText } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
@@ -96,7 +97,7 @@ function DevelopersPage() {
               </div>
               <div>
                 <div className="font-display text-3xl font-semibold text-primary">
-                  {developers.reduce((s, d) => s + d.count, 0)}
+                  {topLevelCompoundCount}
                 </div>
                 <div className="text-xs uppercase tracking-wider text-muted-foreground">
                   Projects
