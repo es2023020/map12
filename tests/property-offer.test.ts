@@ -66,7 +66,7 @@ function snapshotFor(
     details: {
       type: unit.type,
       area: `${unit.areaSqm} sqm`,
-      beds: unit.beds ? `${unit.beds} bedrooms` : "Not listed",
+      beds: unit.beds ? `${unit.beds} bedrooms` : undefined,
       cluster: unit.cluster || undefined,
       delivery: unit.deliveryNote || undefined,
     },

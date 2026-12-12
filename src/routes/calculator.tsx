@@ -364,7 +364,7 @@ function CalculatorPage() {
                 ? `${b.minSqm} sqm`
                 : `${b.minSqm}–${b.maxSqm} sqm`
               : undefined,
-          beds: b.beds ? `${b.beds} bedrooms` : "Not listed",
+          beds: b.beds ? `${b.beds} bedrooms` : undefined,
           cluster: b.cluster || undefined,
           delivery: b.deliveryNote || undefined,
         },
@@ -382,7 +382,7 @@ function CalculatorPage() {
           offerDetails: {
             type: b.type,
             area: u.areaSqm ? `${u.areaSqm} sqm` : undefined,
-            beds: u.beds ? `${u.beds} bedrooms` : "Not listed",
+            beds: u.beds ? `${u.beds} bedrooms` : undefined,
             cluster: u.cluster || b.cluster || undefined,
             delivery: u.deliveryNote || b.deliveryNote || undefined,
           },

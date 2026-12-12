@@ -114,22 +114,27 @@ export async function buildOfferPdf(snapshot: OfferSnapshot, hero?: OfferHero | 
   sectionLabel("The unit");
 
   const d = snapshot.details;
-  const cards: Array<[string, string]> = [
-    ["Type", d?.type ?? "—"],
-    ["Area", d?.area ?? "—"],
-    ["Bedrooms", d?.beds ?? "—"],
-    ["Cluster", d?.cluster ?? "—"],
-    ["Delivery", d?.delivery ?? "—"],
-    ["Price basis", snapshot.basis === "starting" ? "Unit type, starting price" : "Listed unit"],
-  ];
+  // A card only prints when there is something to print: a blank card reads as a gap.
+  const cards: Array<[string, string]> = (
+    [
+      ["Type", d?.type],
+      ["Area", d?.area],
+      ["Bedrooms", d?.beds],
+      ["Cluster", d?.cluster],
+      ["Delivery", d?.delivery],
+      [
+        "Source",
+        snapshot.basis === "starting" ? "Developer list, starting price" : "Developer list",
+      ],
+    ] as Array<[string, string | undefined]>
+  ).filter((entry): entry is [string, string] => Boolean(entry[1]?.trim()));
   const cardGap = 8;
-  const cardW = (contentW - cardGap * 2) / 3;
+  const perRow = 3;
+  const cardW = (contentW - cardGap * (perRow - 1)) / perRow;
   const cardH = 44;
   cards.forEach(([label, value], i) => {
-    const col = i % 3;
-    const row = Math.floor(i / 3);
-    const x = margin + col * (cardW + cardGap);
-    const cy = y + row * (cardH + cardGap);
+    const x = margin + (i % perRow) * (cardW + cardGap);
+    const cy = y + Math.floor(i / perRow) * (cardH + cardGap);
     doc.setFillColor(...SAND);
     doc.roundedRect(x, cy, cardW, cardH, 5, 5, "F");
     doc.setFont("helvetica", "bold");
@@ -141,7 +146,7 @@ export async function buildOfferPdf(snapshot: OfferSnapshot, hero?: OfferHero | 
     doc.setTextColor(...INK);
     doc.text(doc.splitTextToSize(value, cardW - 20).slice(0, 2), x + 10, cy + 31);
   });
-  y += cardH * 2 + cardGap + (compact ? 20 : 24);
+  y += Math.ceil(cards.length / perRow) * (cardH + cardGap) - cardGap + (compact ? 20 : 24);
 
   // ── Schedule table ───────────────────────────────────────────────────────
   sectionLabel("Payment schedule");
