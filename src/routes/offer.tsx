@@ -12,10 +12,7 @@ import {
 
 export const Route = createFileRoute("/offer")({
   validateSearch: (search: Record<string, unknown>) => ({
-    estimate:
-      typeof search.estimate === "string" && search.estimate.startsWith("v1:")
-        ? search.estimate.slice(3)
-        : "",
+    estimate: typeof search.estimate === "string" ? search.estimate : "",
   }),
   head: () => ({
     meta: [

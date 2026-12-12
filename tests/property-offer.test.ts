@@ -6,6 +6,7 @@ import { plansForProject, type PaymentPlan } from "../src/data/payment-plans";
 import { planNumbers, type PlanInput } from "../src/lib/plan-math";
 import {
   calculateOffer,
+  encodeOffer,
   offerTerms,
   offerPdfOptions,
   readOfferSnapshot,
@@ -53,7 +54,7 @@ function snapshotFor(slug: string, unitId: string, planId: string, date = "2026-
     date,
     input: { ...input, priceEgp: Math.round(input.priceEgp) },
   };
-  const read = readOfferSnapshot(JSON.stringify(snapshot));
+  const read = readOfferSnapshot(encodeOffer(snapshot));
   expect(read, "snapshot validates").not.toBeNull();
   return read!;
 }
@@ -123,7 +124,7 @@ describe("client offer from real catalog rows", () => {
       unit: "Chalet · 120 sqm", basis: "starting", terms: offerTerms(input), custom: false,
       date: "2026-12-13", input,
     };
-    const read = readOfferSnapshot(JSON.stringify(snapshot))!;
+    const read = readOfferSnapshot(encodeOffer(snapshot))!;
     expect(read).not.toBeNull();
     expect(read!.terms).toBe(
       "10% down over 3 months (2.5 + 2.5 + 5%) · 9 years · monthly EGP 17,000 rising 10% a year · annual EGP 150,000 rising EGP 100,000 a year",
@@ -148,13 +149,15 @@ describe("client offer from real catalog rows", () => {
     ];
     for (const [slug, unit, plan] of cases) {
       const s = snapshotFor(slug, unit, plan);
+      const encoded = encodeOffer(s);
       const url = new URL("https://propertyatlas.vercel.app/offer");
-      url.searchParams.set("estimate", `v1:${JSON.stringify(s)}`);
+      url.searchParams.set("estimate", encoded);
       expect(url.toString().length).toBeLessThan(2000);
       const raw = new URL(url.toString()).searchParams.get("estimate")!;
-      // The router JSON-parses search values; a leading marker keeps this a plain string.
-      expect(raw.startsWith("v1:")).toBe(true);
-      const back = readOfferSnapshot(raw.slice(3))!;
+      // The router JSON-parses search values that look like JSON; this value never does.
+      expect(() => JSON.parse(raw)).toThrow();
+      expect(raw).toMatch(/^o1_[A-Za-z0-9_-]+$/);
+      const back = readOfferSnapshot(raw)!;
       expect(back).toEqual(s);
       expect(calculateOffer(back).total).toBe(calculateOffer(s).total);
       expect(calculateOffer(back).lines).toEqual(calculateOffer(s).lines);
@@ -166,7 +169,7 @@ describe("client offer from real catalog rows", () => {
     const bad = (mutate: (s: any) => void) => {
       const copy = JSON.parse(JSON.stringify(base));
       mutate(copy);
-      return readOfferSnapshot(JSON.stringify(copy));
+      return readOfferSnapshot(encodeOffer(copy));
     };
     expect(bad((s) => { s.v = 2; })).toBeNull();
     expect(bad((s) => { s.input.priceEgp = 30_653_000.5; })).toBeNull();
@@ -176,7 +179,8 @@ describe("client offer from real catalog rows", () => {
     expect(bad((s) => { s.date = "2026-02-30"; })).toBeNull();
     expect(bad((s) => { s.slug = "../../admin"; })).toBeNull();
     expect(readOfferSnapshot("not json")).toBeNull();
-    expect(readOfferSnapshot(JSON.stringify({ ...base, input: { ...base.input, years: 0 } }))).toBeNull();
+    expect(readOfferSnapshot(JSON.stringify(base))).toBeNull(); // a raw JSON value is not a share link
+    expect(readOfferSnapshot(encodeOffer({ ...base, input: { ...base.input, years: 0 } }))).toBeNull();
   });
 
   test("the PDF is built from the same rows the page shows", async () => {

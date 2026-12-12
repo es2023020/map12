@@ -554,15 +554,15 @@ function CalculatorPage() {
       date,
       input: { ...planInput, priceEgp: Math.round(planInput.priceEgp) },
     };
-    const serialized = JSON.stringify(snapshot);
-    if (!readOfferSnapshot(serialized)) {
+    const encoded = encodeOffer(snapshot);
+    if (!readOfferSnapshot(encoded)) {
       setOfferStatus(
         "These terms do not reconcile to the listed price. Choose another plan or check the inputs.",
       );
       return;
     }
     const share = new URL("/offer", window.location.origin);
-    share.searchParams.set("estimate", `v1:${serialized}`);
+    share.searchParams.set("estimate", encoded);
     setOfferLink(share.toString());
     if (download) {
       setOfferBusy(true);

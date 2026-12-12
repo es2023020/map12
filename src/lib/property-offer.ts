@@ -73,11 +73,52 @@ const text = (value: unknown, max: number): value is string =>
   !/[\u0000-\u001f\u007f]/u.test(value);
 const number = (value: unknown, min: number, max: number): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+const BASE64_PREFIX = "o1_";
+
+/**
+ * A share link is a URL, so the snapshot travels base64url-encoded. A JSON-looking value
+ * gets parsed back into an object by the router's search parser; an opaque string does not.
+ */
+export function encodeOffer(snapshot: OfferSnapshot): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  const base64 =
+    typeof btoa === "function"
+      ? btoa(binary)
+      : (
+          globalThis as {
+            Buffer?: { from: (b: Uint8Array) => { toString: (e: string) => string } };
+          }
+        )
+          .Buffer!.from(bytes)
+          .toString("base64");
+  return BASE64_PREFIX + base64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodeOffer(encoded: string): string {
+  const base64 = encoded.slice(BASE64_PREFIX.length).replace(/-/g, "+").replace(/_/g, "/");
+  const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+  const binary =
+    typeof atob === "function"
+      ? atob(padded)
+      : (
+          globalThis as {
+            Buffer?: { from: (s: string, e: string) => { toString: (e: string) => string } };
+          }
+        )
+          .Buffer!.from(padded, "base64")
+          .toString("binary");
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
 export function readOfferSnapshot(encoded: unknown): OfferSnapshot | null {
-  if (typeof encoded !== "string" || encoded.length > 5000) return null;
+  if (typeof encoded !== "string" || !encoded.startsWith(BASE64_PREFIX) || encoded.length > 5000)
+    return null;
   try {
     // A share URL is explicitly an editable estimate, not an authenticated developer quote.
-    const snapshot = JSON.parse(encoded) as OfferSnapshot;
+    const snapshot = JSON.parse(decodeOffer(encoded)) as OfferSnapshot;
     if (
       snapshot.v !== 1 ||
       !text(snapshot.project, 120) ||
