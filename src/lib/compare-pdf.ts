@@ -10,6 +10,8 @@ export interface ComparePdfProject {
   destination: string;
   priceEgpM: number;
   delivery: string;
+  /** The price line exactly as it should print, when the project's millions figure is not enough. */
+  priceText?: string;
   /** What this side compares, when it is not the whole project. Empty otherwise. */
   scope?: string;
   perSqm?: PerSqmLines | null;
@@ -35,6 +37,10 @@ export interface ComparePdfOptions {
   generatedAt?: Date;
   currency?: string;
   fileName?: string;
+  documentTitle?: string;
+  /** A one-project offer reads better down a portrait page; comparisons stay landscape. */
+  orientation?: "landscape" | "portrait";
+  disclaimer?: string;
   /** Said in the document itself when the plans are not like-for-like. */
   planNote?: string | null;
 }
@@ -49,7 +55,12 @@ const LINE: [number, number, number] = [220, 224, 228];
 
 export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4", compress: true });
+  const doc = new jsPDF({
+    orientation: opts.orientation ?? "landscape",
+    unit: "pt",
+    format: "a4",
+    compress: true,
+  });
 
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
@@ -81,17 +92,24 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.setTextColor(...ACCENT);
-    doc.text("Project Comparison Report", margin, 52);
+    doc.text(opts.documentTitle ?? "Project Comparison Report", margin, 52);
 
     doc.setTextColor(220, 226, 232);
     doc.setFontSize(8.5);
     doc.text(
-      `${opts.projects.length} project${opts.projects.length === 1 ? "" : "s"} · generated ${dateStr}`,
+      opts.documentTitle
+        ? `Prepared ${dateStr}`
+        : `${opts.projects.length} project${opts.projects.length === 1 ? "" : "s"} · generated ${dateStr}`,
       pageW - margin,
       34,
       { align: "right" },
     );
-    doc.text("propertyatlas.info", pageW - margin, 50, { align: "right" });
+    doc.text(
+      opts.documentTitle ? "propertyatlas.vercel.app" : "propertyatlas.info",
+      pageW - margin,
+      50,
+      { align: "right" },
+    );
     y = 96;
   }
 
@@ -154,17 +172,13 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
       doc.setFont("helvetica", "bold");
       doc.setFontSize(7.6);
       doc.setTextColor(...ACCENT);
-      doc.text(
-        doc.splitTextToSize(`Comparing: ${p.scope}`, colW - 14).slice(0, 2),
-        x + 7,
-        y + 45,
-      );
+      doc.text(doc.splitTextToSize(`Comparing: ${p.scope}`, colW - 14).slice(0, 2), x + 7, y + 45);
     }
     doc.setTextColor(...ACCENT);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.text(
-      `${p.scope ? "" : "from "}EGP ${p.priceEgpM}M`,
+      p.priceText ?? `${p.scope ? "" : "from "}EGP ${p.priceEgpM}M`,
       x + 7,
       y + (hasScope ? 62 : 50),
     );
@@ -174,7 +188,7 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
   doc.setTextColor(...MUTED);
   doc.text("PROJECT", margin + 7, y + 24);
   doc.setFont("helvetica", "normal");
-  doc.text("side-by-side", margin + 7, y + 38);
+  doc.text(opts.documentTitle ? "offer basis" : "side-by-side", margin + 7, y + 38);
   y += cardH + 10;
 
   // Category + rows
@@ -193,11 +207,19 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
     }
 
     const cellTexts = row.values.map((v) => doc.splitTextToSize(String(v.text ?? "—"), colW - 14));
-    const maxLines = Math.max(...cellTexts.map((t: string[]) => t.length), 1);
-    const rowH = Math.max(22, maxLines * 9 + rowPad * 2 + (row.values.some((v) => v.badge) ? 10 : 0));
+    const labelLines = doc.splitTextToSize(row.label, labelW - 12);
+    const maxLines = Math.max(labelLines.length, ...cellTexts.map((t: string[]) => t.length), 1);
+    const rowH = Math.max(
+      22,
+      maxLines * 9 + rowPad * 2 + (row.values.some((v) => v.badge) ? 10 : 0),
+    );
     ensure(rowH);
 
-    doc.setFillColor(row.isDifferent ? 250 : 255, row.isDifferent ? 250 : 255, row.isDifferent ? 250 : 255);
+    doc.setFillColor(
+      row.isDifferent ? 250 : 255,
+      row.isDifferent ? 250 : 255,
+      row.isDifferent ? 250 : 255,
+    );
     doc.rect(margin, y, contentW, rowH, "F");
     doc.setDrawColor(...LINE);
     doc.setLineWidth(0.5);
@@ -206,7 +228,7 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.2);
     doc.setTextColor(...INK);
-    doc.text(doc.splitTextToSize(row.label, labelW - 12), margin + 7, y + rowPad + 7);
+    doc.text(labelLines, margin + 7, y + rowPad + 7);
 
     row.values.forEach((v, i) => {
       const x = margin + labelW + colW * i;
@@ -218,7 +240,11 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
         doc.setFont("helvetica", "bold");
         doc.setFontSize(6.6);
         doc.setTextColor(...ACCENT);
-        doc.text(String(v.badge).toUpperCase(), x + 7, y + rowPad + 7 + cellTexts[i].length * 9 + 3);
+        doc.text(
+          String(v.badge).toUpperCase(),
+          x + 7,
+          y + rowPad + 7 + cellTexts[i].length * 9 + 3,
+        );
       }
     });
     y += rowH;
@@ -339,8 +365,9 @@ export async function buildComparePdf(opts: ComparePdfOptions): Promise<any> {
   doc.setTextColor(...MUTED);
   doc.text(
     doc.splitTextToSize(
-      "Prices and payment terms reflect the listings used in this comparison. " +
-        "Availability changes daily; confirm with the developer before committing.",
+      opts.disclaimer ??
+        "Prices and payment terms reflect the listings used in this comparison. " +
+          "Availability changes daily; confirm with the developer before committing.",
       contentW - 14,
     ),
     margin + 7,

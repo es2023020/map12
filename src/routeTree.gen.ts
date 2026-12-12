@@ -25,6 +25,7 @@ import { Route as DeveloperPortalRouteImport } from './routes/developer-portal'
 import { Route as DevelopersRouteImport } from './routes/developers'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as NewLaunchesRouteImport } from './routes/new-launches'
+import { Route as OfferRouteImport } from './routes/offer'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
 import { Route as SitemapDestinationsDotxmlRouteImport } from './routes/sitemap-destinations[.]xml'
@@ -143,6 +144,11 @@ const MapRoute = MapRouteImport.update({
 const NewLaunchesRoute = NewLaunchesRouteImport.update({
   id: '/new-launches',
   path: '/new-launches',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfferRoute = OfferRouteImport.update({
+  id: '/offer',
+  path: '/offer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -361,6 +367,7 @@ export interface FileRoutesByFullPath {
   '/developers': typeof DevelopersRouteWithChildren
   '/map': typeof MapRoute
   '/new-launches': typeof NewLaunchesRoute
+  '/offer': typeof OfferRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
@@ -415,6 +422,7 @@ export interface FileRoutesByTo {
   '/developer-portal': typeof DeveloperPortalRoute
   '/map': typeof MapRoute
   '/new-launches': typeof NewLaunchesRoute
+  '/offer': typeof OfferRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
@@ -472,6 +480,7 @@ export interface FileRoutesById {
   '/developers': typeof DevelopersRouteWithChildren
   '/map': typeof MapRoute
   '/new-launches': typeof NewLaunchesRoute
+  '/offer': typeof OfferRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
@@ -531,6 +540,7 @@ export interface FileRouteTypes {
     | '/developers'
     | '/map'
     | '/new-launches'
+    | '/offer'
     | '/projects'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
@@ -585,6 +595,7 @@ export interface FileRouteTypes {
     | '/developer-portal'
     | '/map'
     | '/new-launches'
+    | '/offer'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
     | '/sitemap-developers.xml'
@@ -641,6 +652,7 @@ export interface FileRouteTypes {
     | '/developers'
     | '/map'
     | '/new-launches'
+    | '/offer'
     | '/projects'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
@@ -699,6 +711,7 @@ export interface RootRouteChildren {
   DevelopersRoute: typeof DevelopersRouteWithChildren
   MapRoute: typeof MapRoute
   NewLaunchesRoute: typeof NewLaunchesRoute
+  OfferRoute: typeof OfferRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
   SitemapDestinationsDotxmlRoute: typeof SitemapDestinationsDotxmlRoute
@@ -834,6 +847,13 @@ declare module '@tanstack/react-router' {
       path: '/new-launches'
       fullPath: '/new-launches'
       preLoaderRoute: typeof NewLaunchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offer': {
+      id: '/offer'
+      path: '/offer'
+      fullPath: '/offer'
+      preLoaderRoute: typeof OfferRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -1232,6 +1252,7 @@ const rootRouteChildren: RootRouteChildren = {
   DevelopersRoute: DevelopersRouteWithChildren,
   MapRoute: MapRoute,
   NewLaunchesRoute: NewLaunchesRoute,
+  OfferRoute: OfferRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,
   SitemapDestinationsDotxmlRoute: SitemapDestinationsDotxmlRoute,

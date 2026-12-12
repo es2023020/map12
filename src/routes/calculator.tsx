@@ -1,10 +1,23 @@
+import { downloadComparePdf } from "@/lib/compare-pdf";
+import {
+  offerPdfOptions,
+  offerTerms,
+  readOfferSnapshot,
+  type OfferSnapshot,
+} from "@/lib/property-offer";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Shell } from "@/components/layout/Shell";
 import { useStore } from "@/lib/store";
-import { formatCurrency, formatExactPrice, toCurrency, toEgp, type CurrencyCode } from "@/lib/currency";
+import {
+  formatCurrency,
+  formatExactPrice,
+  toCurrency,
+  toEgp,
+  type CurrencyCode,
+} from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
-import { planNumbers } from "@/lib/plan-math";
+import { planNumbers, type PlanInput } from "@/lib/plan-math";
 import { growingMonthlyFor, type GrowingMonthly } from "@/lib/budget-monthly";
 import {
   Calculator,
@@ -30,7 +43,9 @@ import { placeName } from "@/lib/place-name";
 import { formatArea } from "@/lib/format-area";
 
 export const Route = createFileRoute("/calculator")({
-  validateSearch: (search: Record<string, unknown>): { project?: string; unitId?: string; unitType?: string; price?: string | number } => ({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { project?: string; unitId?: string; unitType?: string; price?: string | number } => ({
     project: typeof search.project === "string" ? search.project : "",
     unitId: typeof search.unitId === "string" ? search.unitId : "",
     unitType: typeof search.unitType === "string" ? search.unitType : "",
@@ -61,6 +76,14 @@ export const Route = createFileRoute("/calculator")({
 });
 
 const DURATIONS = [5, 7, 8, 10, 12, 15];
+const OFFERABLE_UNIT_STATUSES = new Set(["available", "last unit", "last units"]);
+/** The importer only lists buyable rows, but a row without a status still means buyable. */
+const isOfferableUnit = (status: unknown) => {
+  const s = String(status ?? "")
+    .trim()
+    .toLowerCase();
+  return s === "" || OFFERABLE_UNIT_STATUSES.has(s);
+};
 const DP_OPTIONS = [2.5, 5, 10, 15, 20, 25, 30, 40, 50];
 
 function fmt(n: number, decimals = 2) {
@@ -87,7 +110,6 @@ function parseBudgetInput(input: string): number {
   return n;
 }
 
-
 function matchDestination(compDest: string, filterVal: string | string[]): boolean {
   if (!filterVal || (Array.isArray(filterVal) && filterVal.length === 0)) return true;
   const filters = Array.isArray(filterVal) ? filterVal : [filterVal];
@@ -109,12 +131,7 @@ function matchDestination(compDest: string, filterVal: string | string[]): boole
       return eastCairoSlugs.includes(compDest);
     }
     if (f === "macro-west-cairo") {
-      const westCairoSlugs = [
-        "sheikh-zayed",
-        "new-zayed",
-        "6th-october",
-        "northern-expansion",
-      ];
+      const westCairoSlugs = ["sheikh-zayed", "new-zayed", "6th-october", "northern-expansion"];
       return westCairoSlugs.includes(compDest);
     }
     if (f === "macro-north-coast") {
@@ -230,9 +247,14 @@ function CalculatorPage() {
     });
   }, [allCompounds, availabilityList]);
 
-  const { project: projectParam, unitId: unitIdParam, unitType: unitTypeParam, price: priceParam } = Route.useSearch();
+  const {
+    project: projectParam,
+    unitId: unitIdParam,
+    unitType: unitTypeParam,
+    price: priceParam,
+  } = Route.useSearch();
   const [mode, setMode] = useState<"project" | "budget">(
-    (projectParam || unitTypeParam || unitIdParam) ? "project" : "budget"
+    projectParam || unitTypeParam || unitIdParam ? "project" : "budget",
   );
 
   const initialProjectSlug = useMemo(() => {
@@ -291,6 +313,9 @@ function CalculatorPage() {
   );
   const [dpPct, setDpPct] = useState(10);
   const [duration, setDuration] = useState(8);
+  const [offerLink, setOfferLink] = useState("");
+  const [offerStatus, setOfferStatus] = useState("");
+  const [offerBusy, setOfferBusy] = useState(false);
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
   const [unitType, setUnitType] = useState("");
   const [tab, setTab] = useState<"monthly" | "quarterly" | "annual">("monthly");
@@ -318,6 +343,8 @@ function CalculatorPage() {
     const list: Array<{
       id: string;
       label: string;
+      offerUnit: string;
+      offerEligible: boolean;
       priceM: number;
       paymentPlan?: string;
       planPrices?: Array<{ planId: string; priceM: number }>;
@@ -326,6 +353,8 @@ function CalculatorPage() {
       // Add the unit type group
       list.push({
         id: `type-${bIdx}`,
+        offerUnit: `${b.type}${b.beds ? ` (${b.beds} BR)` : ""}${b.minSqm && b.maxSqm ? ` · ${b.minSqm}–${b.maxSqm} sqm` : ""}`,
+        offerEligible: b.soldOut !== true && Number(b.minPriceM) > 0,
         label: `${b.type}${b.beds ? ` (${b.beds} BR)` : ""} · ${formatCurrency(b.minPriceM, currency)}+ (Starting)`,
         priceM: b.minPriceM,
         paymentPlan: b.paymentPlan,
@@ -335,6 +364,8 @@ function CalculatorPage() {
       (b.units ?? []).forEach((u: any) => {
         list.push({
           id: `unit-${u.id}`,
+          offerUnit: `${b.type}${u.beds ? ` (${u.beds} BR)` : ""}${u.areaSqm ? ` · ${u.areaSqm} sqm` : ""}${u.unitNo ? ` · Unit ${u.unitNo}` : ""}`,
+          offerEligible: isOfferableUnit(u.status),
           label: `  ↳ Unit ${u.unitNo || "U-Row"} · ${b.type} · ${u.beds} BR · ${u.areaSqm} sqm · ${formatCurrency(u.priceEGP / 1_000_000, currency)} (${u.status})`,
           priceM: u.priceEGP / 1_000_000,
           paymentPlan: u.paymentPlan || b.paymentPlan,
@@ -349,7 +380,9 @@ function CalculatorPage() {
   useEffect(() => {
     if (selectableItems.length === 0) return;
     if (unitIdParam) {
-      const match = selectableItems.find((item) => item.id === `unit-${unitIdParam}` || item.id === unitIdParam);
+      const match = selectableItems.find(
+        (item) => item.id === `unit-${unitIdParam}` || item.id === unitIdParam,
+      );
       if (match) {
         setSelectedUnitId(match.id);
         return;
@@ -370,7 +403,9 @@ function CalculatorPage() {
       const priceNum = parseFloat(String(priceParam).replace(/[^0-9.]/g, ""));
       if (!isNaN(priceNum) && priceNum > 0) {
         const priceM = priceNum > 1000 ? priceNum / 1_000_000 : priceNum;
-        const closest = [...selectableItems].sort((a, b) => Math.abs(a.priceM - priceM) - Math.abs(b.priceM - priceM))[0];
+        const closest = [...selectableItems].sort(
+          (a, b) => Math.abs(a.priceM - priceM) - Math.abs(b.priceM - priceM),
+        )[0];
         if (closest) {
           setSelectedUnitId(closest.id);
         }
@@ -414,9 +449,12 @@ function CalculatorPage() {
     (isCashPlan ||
       (dpPct === selectedPlan.downPaymentPct &&
         duration === Math.min(Math.max(selectedPlan.years, 1), Math.max(...DURATIONS))));
-  const lumpPct = planMatches && !isCashPlan
-    ? (selectedPlan!.month3Pct ?? 0) + (selectedPlan!.month6Pct ?? 0) + (selectedPlan!.deliveryPct ?? 0)
-    : 0;
+  const lumpPct =
+    planMatches && !isCashPlan
+      ? (selectedPlan!.month3Pct ?? 0) +
+        (selectedPlan!.month6Pct ?? 0) +
+        (selectedPlan!.deliveryPct ?? 0)
+      : 0;
 
   const pickPlan = (p: PaymentPlan) => {
     setSelectedPlanId(p.id);
@@ -455,9 +493,10 @@ function CalculatorPage() {
 
   // When the sheet prices the unit under the selected plan (e.g. its 5-year price), that price
   // is the one the calculator uses. With no plan-tied price the single price stands.
-  const planTiedPriceM = selectedPlan
-    ? activeUnitItem?.planPrices?.find((p) => p.planId === `${selectedPlan.years}y`)?.priceM
-    : undefined;
+  const planTiedPriceM =
+    selectedPlan && planMatches
+      ? activeUnitItem?.planPrices?.find((p) => p.planId === `${selectedPlan.years}y`)?.priceM
+      : undefined;
   const basePrice =
     mode === "project"
       ? (planTiedPriceM ??
@@ -475,7 +514,7 @@ function CalculatorPage() {
       ? `Cash${cashDiscount ? ` (${cashDiscount}% discount)` : ""}`
       : `${dpPct}% down · ${duration} year${duration === 1 ? "" : "s"}`;
   // One calculation, shared with the project page's plan cards: see lib/plan-math.
-  const planMath = planNumbers({
+  const planInput: PlanInput = {
     priceEgp: basePrice * 1_000_000,
     downPaymentPct: isCashPlan ? 100 : dpPct,
     years: duration,
@@ -485,7 +524,66 @@ function CalculatorPage() {
     cash: isCashPlan,
     cashDiscountPct: isCashPlan ? selectedPlan!.cashDiscountPct : 0,
     scheduleSpec: planMatches && !isCashPlan ? selectedPlan!.scheduleSpec : undefined,
-  });
+  };
+  const planMath = planNumbers(planInput);
+  const canOffer =
+    mode === "project" && !!selectedProject && !!activeUnitItem?.offerEligible && basePrice > 0;
+  useEffect(() => {
+    setOfferLink("");
+    setOfferStatus("");
+  }, [projectSlug, selectedUnitId, selectedPlanId, dpPct, duration, basePrice]);
+
+  const makeOffer = async (download: boolean) => {
+    if (!canOffer || !selectedProject || !activeUnitItem || offerBusy) return;
+    setOfferStatus("");
+    const date = new Intl.DateTimeFormat("en-CA", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      timeZone: "Africa/Cairo",
+    }).format(new Date());
+    const snapshot: OfferSnapshot = {
+      v: 1,
+      project: selectedProject.name,
+      developer: selectedProject.developer,
+      slug: selectedProject.slug,
+      unit: activeUnitItem.offerUnit,
+      basis: activeUnitItem.id.startsWith("unit-") ? "listing" : "starting",
+      terms: offerTerms(planInput),
+      custom: !planMatches || !selectedPlan || !isVerified(selectedPlan),
+      date,
+      input: { ...planInput, priceEgp: Math.round(planInput.priceEgp) },
+    };
+    const serialized = JSON.stringify(snapshot);
+    if (!readOfferSnapshot(serialized)) {
+      setOfferStatus(
+        "These terms do not reconcile to the listed price. Choose another plan or check the inputs.",
+      );
+      return;
+    }
+    const share = new URL("/offer", window.location.origin);
+    share.searchParams.set("estimate", `v1:${serialized}`);
+    setOfferLink(share.toString());
+    if (download) {
+      setOfferBusy(true);
+      try {
+        await downloadComparePdf(offerPdfOptions(snapshot));
+        setOfferStatus("Offer PDF downloaded.");
+      } catch {
+        setOfferStatus("Could not build the PDF. The offer link is still available.");
+      } finally {
+        setOfferBusy(false);
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(share.toString());
+        setOfferStatus("Offer link copied.");
+      } catch {
+        setOfferStatus("Copy the offer link below.");
+      }
+    }
+  };
+
   // plan-math works in EGP; the rest of this page works in millions, so convert once.
   const M = 1_000_000;
   const downPayment = planMath.downPayment / M;
@@ -530,7 +628,12 @@ function CalculatorPage() {
       if (!comp) return;
       const hasRealUnits = typeof p.totalAvailable === "number" && p.totalAvailable > 0;
       const hasTypeLevel = typeof p.typeLevelTotal === "number" && p.typeLevelTotal > 0;
-      if ((!hasRealUnits && !hasTypeLevel) || !Array.isArray(p.breakdown) || p.breakdown.length === 0) return;
+      if (
+        (!hasRealUnits && !hasTypeLevel) ||
+        !Array.isArray(p.breakdown) ||
+        p.breakdown.length === 0
+      )
+        return;
 
       // Filter by destination
       if (!matchDestination(comp.destination, budgetDestFilters)) return;
@@ -607,12 +710,18 @@ function CalculatorPage() {
         const offPlan = hasOffPlanUnits(c, avail);
 
         const matchStatus =
-          budgetStatusFilter === "all" ||
-          (budgetStatusFilter === "RTM" ? rtm : offPlan);
+          budgetStatusFilter === "all" || (budgetStatusFilter === "RTM" ? rtm : offPlan);
         return matchPrice && matchDest && matchType && matchStatus;
       })
       .sort((a, b) => b.priceFrom - a.priceFrom);
-  }, [basePrice, budgetDestFilters, budgetTypeFilter, budgetStatusFilter, mainCompounds, availabilityList]);
+  }, [
+    basePrice,
+    budgetDestFilters,
+    budgetTypeFilter,
+    budgetStatusFilter,
+    mainCompounds,
+    availabilityList,
+  ]);
 
   const projectTypes = selectedProject?.types ?? [];
 
@@ -626,8 +735,8 @@ function CalculatorPage() {
             Budget
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Live units and starting compounds priced at or under your budget, in the currency
-            you are browsing.
+            Live units and starting compounds priced at or under your budget, in the currency you
+            are browsing.
           </p>
         </div>
 
@@ -765,7 +874,8 @@ function CalculatorPage() {
             </h4>
             {suitableUnits.length > 8 && (
               <span className="text-[10px] text-muted-foreground font-medium">
-                Showing {Math.min(visibleUnitsLimit, suitableUnits.length)} of {suitableUnits.length}
+                Showing {Math.min(visibleUnitsLimit, suitableUnits.length)} of{" "}
+                {suitableUnits.length}
               </span>
             )}
           </div>
@@ -793,7 +903,11 @@ function CalculatorPage() {
                     </div>
                     <div className="text-[10px] text-muted-foreground">{u.developer}</div>
                     <div className="text-xs text-primary mt-2 font-medium">
-                      {[u.type, u.beds > 0 ? `${u.beds} ${u.beds === 1 ? "Bed" : "Beds"}` : "", u.areaSqm > 0 ? `${formatArea(u.areaSqm)} sqm` : ""]
+                      {[
+                        u.type,
+                        u.beds > 0 ? `${u.beds} ${u.beds === 1 ? "Bed" : "Beds"}` : "",
+                        u.areaSqm > 0 ? `${formatArea(u.areaSqm)} sqm` : "",
+                      ]
                         .filter(Boolean)
                         .join(" · ")}
                     </div>
@@ -807,19 +921,21 @@ function CalculatorPage() {
                     <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-border/40 text-[10px]">
                       <div className="rounded-lg bg-accent/10 border border-accent/25 p-1.5 text-center">
                         <div className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">
-                          💡 {gm ? gm.downPaymentEgp > 0 ? Math.round((gm.downPaymentEgp / u.priceEGP) * 100) : 0 : dpPct}% Down Payment
+                          💡{" "}
+                          {gm
+                            ? gm.downPaymentEgp > 0
+                              ? Math.round((gm.downPaymentEgp / u.priceEGP) * 100)
+                              : 0
+                            : dpPct}
+                          % Down Payment
                         </div>
-                        <div className="font-bold text-accent truncate">
-                          {fmtEGP(uDp)}
-                        </div>
+                        <div className="font-bold text-accent truncate">{fmtEGP(uDp)}</div>
                       </div>
                       <div className="rounded-lg bg-primary/10 border border-primary/20 p-1.5 text-center">
                         <div className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold">
                           📅 {gm ? `Monthly · year 1 of ${gm.years}` : `Monthly (${duration}Y)`}
                         </div>
-                        <div className="font-bold text-primary truncate">
-                          {fmtEGP(uMonthly)}/mo
-                        </div>
+                        <div className="font-bold text-primary truncate">{fmtEGP(uMonthly)}/mo</div>
                         {gm && (
                           <div className="text-[8px] text-muted-foreground">
                             then +{gm.growthPct}% a year
@@ -883,7 +999,8 @@ function CalculatorPage() {
           </h4>
           {suitableProjects.length > 6 && (
             <span className="text-[10px] text-muted-foreground font-medium">
-              Showing {Math.min(visibleProjectsLimit, suitableProjects.length)} of {suitableProjects.length}
+              Showing {Math.min(visibleProjectsLimit, suitableProjects.length)} of{" "}
+              {suitableProjects.length}
             </span>
           )}
         </div>
@@ -903,7 +1020,9 @@ function CalculatorPage() {
                 <span className="text-muted-foreground font-semibold truncate max-w-[100px]">
                   {formatDeliveryStatus(p.blurb, p.deliveryYear, p.status).shortLabel}
                 </span>
-                <span className="text-[10px] font-bold text-primary">From {moneyM(p.priceFrom)}</span>
+                <span className="text-[10px] font-bold text-primary">
+                  From {moneyM(p.priceFrom)}
+                </span>
               </div>
             </Link>
           ))}
@@ -1082,8 +1201,7 @@ function CalculatorPage() {
                   )}
                   {selectedProject?.soldOut && (
                     <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-700">
-                      This project is shown as sold out.
-                      Prices here are indicative only.
+                      This project is shown as sold out. Prices here are indicative only.
                     </div>
                   )}
                   {selectedProject && (
@@ -1116,18 +1234,18 @@ function CalculatorPage() {
                       <div className="flex justify-between items-center">
                         <span className="text-muted-foreground">Delivery</span>
                         <span className="font-medium text-primary text-xs text-right">
-                          {formatDeliveryStatus(
-                            selectedProject.blurb,
-                            selectedProject.deliveryYear,
-                            selectedProject.status
-                          ).label}
+                          {
+                            formatDeliveryStatus(
+                              selectedProject.blurb,
+                              selectedProject.deliveryYear,
+                              selectedProject.status,
+                            ).label
+                          }
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Calculated Plan</span>
-                        <span className="font-medium text-accent">
-                          {activePlanLabel}
-                        </span>
+                        <span className="font-medium text-accent">{activePlanLabel}</span>
                       </div>
                       <div className="pt-2 border-t border-border/40 mt-2 flex justify-end">
                         <Link
@@ -1177,7 +1295,9 @@ function CalculatorPage() {
                           key={val}
                           onClick={() =>
                             setBudgetText(
-                              Math.round(toCurrency(val * 1_000_000, currency)).toLocaleString("en-US"),
+                              Math.round(toCurrency(val * 1_000_000, currency)).toLocaleString(
+                                "en-US",
+                              ),
                             )
                           }
                           className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition-all hover:bg-accent/5 hover:border-accent ${
@@ -1204,7 +1324,9 @@ function CalculatorPage() {
                       value={parsedPrice || 15}
                       onChange={(e) => {
                         const val = Number(e.target.value);
-                        setBudgetText(Math.round(toCurrency(val * 1_000_000, currency)).toLocaleString("en-US"));
+                        setBudgetText(
+                          Math.round(toCurrency(val * 1_000_000, currency)).toLocaleString("en-US"),
+                        );
                       }}
                       className="w-full accent-accent"
                     />
@@ -1332,8 +1454,6 @@ function CalculatorPage() {
               </div>
             </div>
 
-
-
             <a
               href={telLink()}
               className="flex items-center justify-center gap-2 w-full rounded-2xl bg-primary py-4 text-sm font-semibold text-primary-foreground shadow hover:bg-primary/90 transition-colors"
@@ -1346,6 +1466,49 @@ function CalculatorPage() {
           <div className="space-y-6">
             {/* In Budget Mode, display Suitable Properties on TOP */}
             {mode === "budget" && renderSuitableProperties()}
+
+            {mode === "project" && (
+              <section className="space-y-3 rounded-2xl border border-accent/30 bg-card p-5">
+                <h2 className="font-display text-lg font-bold text-primary">Client offer</h2>
+                <p className="text-sm text-muted-foreground">
+                  Choose a unit type or a listed unit, then pick the terms. The PDF and link show
+                  the same dated estimate in EGP.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={!canOffer || offerBusy}
+                    onClick={() => void makeOffer(true)}
+                    className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
+                  >
+                    {offerBusy ? "Building PDF…" : "Download offer PDF"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!canOffer || offerBusy}
+                    onClick={() => void makeOffer(false)}
+                    className="rounded-xl border border-border px-4 py-2 text-sm font-medium disabled:opacity-50"
+                  >
+                    Copy offer link
+                  </button>
+                </div>
+                {offerStatus && (
+                  <p role="status" className="text-sm">
+                    {offerStatus}
+                  </p>
+                )}
+                {offerLink && (
+                  <a
+                    href={offerLink}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-block text-sm text-primary underline"
+                  >
+                    Open client offer
+                  </a>
+                )}
+              </section>
+            )}
 
             {/* Summary cards */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -1500,12 +1663,15 @@ function CalculatorPage() {
                 <div className="border-b border-border px-4 py-3">
                   <div className="text-sm font-semibold text-primary">Year by year</div>
                   <div className="mt-0.5 text-xs text-muted-foreground">
-                    Down payment {planMath.schedule.downPayments.map((d) => fmtEGP(d)).join(" + ")} over{" "}
-                    {planMath.schedule.downPayments.length} months. The monthly instalment grows{" "}
-                    {selectedPlan?.scheduleSpec?.monthlyGrowthPct ?? 0}% a year through the term
-                    {planMath.schedule.monthlyStopYear ? ` and holds from year ${planMath.schedule.monthlyStopYear}` : ""}; the
-                    annual bulk grows until year {planMath.schedule.annualStopYear}. The last annual payment closes the
-                    schedule at {fmtEGP(planMath.schedule.total)}.
+                    Down payment {planMath.schedule.downPayments.map((d) => fmtEGP(d)).join(" + ")}{" "}
+                    over {planMath.schedule.downPayments.length} months. The monthly instalment
+                    grows {selectedPlan?.scheduleSpec?.monthlyGrowthPct ?? 0}% a year through the
+                    term
+                    {planMath.schedule.monthlyStopYear
+                      ? ` and holds from year ${planMath.schedule.monthlyStopYear}`
+                      : ""}
+                    ; the annual bulk grows until year {planMath.schedule.annualStopYear}. The last
+                    annual payment closes the schedule at {fmtEGP(planMath.schedule.total)}.
                   </div>
                 </div>
                 <div className="overflow-x-auto p-4">
@@ -1537,25 +1703,33 @@ function CalculatorPage() {
                         <tr key={row.year}>
                           <td className="py-2 pl-2 text-primary">Year {row.year}</td>
                           <td className="py-2 text-right">{fmtEGP(row.monthly)}</td>
-                          <td className="py-2 text-right text-muted-foreground">{row.monthlyCount}</td>
+                          <td className="py-2 text-right text-muted-foreground">
+                            {row.monthlyCount}
+                          </td>
                           <td className="py-2 text-right">
                             {fmtEGP(row.annualBulk)}
                             {row.closingAdjustment !== undefined && (
-                              <span className="ml-1 text-[10px] font-bold text-accent" title="This payment balances the schedule">
+                              <span
+                                className="ml-1 text-[10px] font-bold text-accent"
+                                title="This payment balances the schedule"
+                              >
                                 †
                               </span>
                             )}
                           </td>
                           <td className="py-2 text-right font-semibold">{fmtEGP(row.yearTotal)}</td>
-                          <td className="py-2 pr-2 text-right text-muted-foreground">{fmtEGP(row.runningTotal)}</td>
+                          <td className="py-2 pr-2 text-right text-muted-foreground">
+                            {fmtEGP(row.runningTotal)}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                   <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
-                    † The last annual payment is set to balance the schedule to the price less the down
-                    payment, so it differs from the amount the annual bulk holds at. The schedule is
-                    modelled from the plan as given, not the developer's published sheet.
+                    † The last annual payment is set to balance the schedule to the price less the
+                    down payment, so it differs from the amount the annual bulk holds at. The
+                    schedule is modelled from the plan as given, not the developer's published
+                    sheet.
                   </p>
                 </div>
               </div>
@@ -1570,18 +1744,35 @@ function CalculatorPage() {
                 {[
                   { label: "Unit price", value: fmtEGP(basePrice * 1_000_000) },
                   {
-                    label: isCashPlan ? `Cash price (${cashDiscount}% discount)` : `Down payment (${dpPct}%)`,
+                    label: isCashPlan
+                      ? `Cash price (${cashDiscount}% discount)`
+                      : `Down payment (${dpPct}%)`,
                     value: fmtEGP(downPayment * 1_000_000),
                     accent: true,
                   },
                   ...(month3Amt > 0
-                    ? [{ label: `At 3 months (${selectedPlan?.month3Pct}%)`, value: fmtEGP(month3Amt * 1_000_000) }]
+                    ? [
+                        {
+                          label: `At 3 months (${selectedPlan?.month3Pct}%)`,
+                          value: fmtEGP(month3Amt * 1_000_000),
+                        },
+                      ]
                     : []),
                   ...(month6Amt > 0
-                    ? [{ label: `At 6 months (${selectedPlan?.month6Pct}%)`, value: fmtEGP(month6Amt * 1_000_000) }]
+                    ? [
+                        {
+                          label: `At 6 months (${selectedPlan?.month6Pct}%)`,
+                          value: fmtEGP(month6Amt * 1_000_000),
+                        },
+                      ]
                     : []),
                   ...(deliveryAmt > 0
-                    ? [{ label: `On delivery (${selectedPlan?.deliveryPct}%)`, value: fmtEGP(deliveryAmt * 1_000_000) }]
+                    ? [
+                        {
+                          label: `On delivery (${selectedPlan?.deliveryPct}%)`,
+                          value: fmtEGP(deliveryAmt * 1_000_000),
+                        },
+                      ]
                     : []),
                   { label: "Remaining balance", value: fmtEGP(remaining * 1_000_000) },
                   {

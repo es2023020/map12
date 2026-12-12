@@ -1401,7 +1401,7 @@ function CompoundPage() {
                 search={{ project: c.slug }}
                 className="inline-flex items-center gap-2 rounded-full border border-accent bg-card px-5 py-2.5 text-sm font-semibold text-accent hover:bg-accent/5 transition-colors"
               >
-                <Calculator className="h-4 w-4" /> Calculate installments
+                <Calculator className="h-4 w-4" /> Calculate installments & build offer
               </Link>
             </div>
           </Section>
@@ -1627,7 +1627,7 @@ function CompoundPage() {
                   size="lg"
                 >
                   <Calculator className="mr-2 h-4 w-4" />
-                  Installment Calculator
+                  Calculator & Client Offer
                 </Button>
               </Link>
             </div>
