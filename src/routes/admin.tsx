@@ -80,7 +80,6 @@ type TabType =
   | "tools"
   | "people"
   | "crm"
-  | "ai"
   | "campaigns"
   | "audit"
   | "brochures"
@@ -1925,7 +1924,6 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
     { id: "tools", label: "Engine Tools", icon: Calculator },
     { id: "people", label: "Agents & RBAC", icon: Users },
     { id: "crm", label: "Leads", icon: Users },
-    { id: "ai", label: "AI Grounding", icon: Bot },
     { id: "campaigns", label: "Broadcast Templates", icon: Send },
     { id: "audit", label: "System Audit Logs", icon: FileText },
     { id: "brochures", label: "Fuzzy brochures Linker", icon: FileText },
@@ -4332,40 +4330,6 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
                       </div>
                     );
                   })()}
-
-                {/* ai */}
-                {activeTab === "ai" && (
-                  <div className="rounded-2xl border border-border bg-card p-6 shadow-soft space-y-4">
-                    <div>
-                      <h2 className="font-display text-lg font-bold text-primary flex items-center gap-2">
-                        <Bot className="h-5 w-5 text-accent" /> AI Broker Assistant training
-                        Grounding
-                      </h2>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Control the prompts and documents the assistant references.
-                      </p>
-                    </div>
-
-                    <div className="space-y-4 text-xs font-medium">
-                      <div>
-                        <label className="block font-bold text-primary mb-1.5">
-                          System Prompt &amp; Behavioral Rules
-                        </label>
-                        <textarea
-                          rows={5}
-                          className="w-full rounded-xl border border-border bg-secondary/10 p-3 font-mono focus:outline-none"
-                          defaultValue="You are Antigravity, a professional real estate broker assistant designed for Egypt. Ground your facts inside the provided compounds and availability database. Never quote unverified prices."
-                        />
-                      </div>
-                      <button
-                        onClick={() => alert("AI assistant grounding updated.")}
-                        className="px-4 py-2.5 bg-accent text-white font-bold rounded-xl hover:bg-accent/90 transition-colors shadow-soft"
-                      >
-                        Save AI Grounding
-                      </button>
-                    </div>
-                  </div>
-                )}
 
                 {/* campaigns */}
                 {activeTab === "campaigns" && (

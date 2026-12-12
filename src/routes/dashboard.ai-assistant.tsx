@@ -22,14 +22,14 @@ import {
 export const Route = createFileRoute("/dashboard/ai-assistant")({
   head: () => ({
     meta: [
-      { title: "AI Lead Matcher & Client Assistant — Dashboard" },
-      { name: "description", content: "Smart portfolio matching and priority lead intelligence for real estate brokers." },
+      { title: "Lead Criteria Match | Property Atlas" },
+      { name: "description", content: "Find projects by a lead’s budget and stated interests." },
     ],
   }),
-  component: AIAssistantPage,
+  component: LeadCriteriaMatchPage,
 });
 
-function AIAssistantPage() {
+function LeadCriteriaMatchPage() {
   const leads = useStore((s) => s.leads);
   const user = useStore((s) => s.user);
   const updatePriority = useStore((s) => s.updateLeadPriority);
@@ -125,11 +125,10 @@ function AIAssistantPage() {
       {/* Header */}
       <div className="border-b border-border/40 pb-4">
         <h2 className="font-display text-2xl font-bold text-primary flex items-center gap-2">
-          <BrainCircuit className="h-7 w-7 text-accent" /> Offline AI Broker Assistant
+          <BrainCircuit className="h-7 w-7 text-accent" /> Lead Criteria Match
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Built-in broker co-pilot analyzing lead pipeline priorities, generating smart reminders,
-          and matchmaking budgets to active compounds.
+          Find projects using your lead’s budget and stated interests. Follow-up reminders use the last contact date.
         </p>
       </div>
 
@@ -137,7 +136,7 @@ function AIAssistantPage() {
         {/* Left column: Action Reminders */}
         <div className="rounded-2xl border border-border bg-card p-5 shadow-sm space-y-4">
           <h3 className="text-sm font-bold uppercase tracking-wider text-primary flex items-center gap-2">
-            <Sparkle className="h-4 w-4 text-accent" /> Smart Daily Alerts ({reminders.length})
+            <Sparkle className="h-4 w-4 text-accent" /> Follow-up Reminders ({reminders.length})
           </h3>
 
           <div className="space-y-3">
@@ -236,7 +235,7 @@ function AIAssistantPage() {
                     </div>
                   </div>
 
-                  {/* AI Recommended Matching Compounds */}
+                  {/* Matching Projects */}
                   <div className="space-y-1.5 pt-1">
                     <span className="text-[9px] font-bold text-muted-foreground uppercase flex items-center gap-1 text-accent">
                       <Sparkles className="h-3 w-3" /> Matching Project Suggestions

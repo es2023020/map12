@@ -234,13 +234,13 @@ function AuthPage() {
             <div className="flex items-center gap-2.5">
               <UserCheck className="h-4.5 w-4.5 text-accent shrink-0" />
               <span>
-                <strong>Agents:</strong> Real-time unit search, client CRM & AI lead matcher
+                <strong>Agents:</strong> Real-time unit search, client CRM & lead criteria matching
               </span>
             </div>
             <div className="flex items-center gap-2.5">
               <Briefcase className="h-4.5 w-4.5 text-accent shrink-0" />
               <span>
-                <strong>Brokers:</strong> Team seats, agency pipelines & WhatsApp campaigns
+                <strong>Brokers:</strong> Team workspace and lead tracking
               </span>
             </div>
             <div className="flex items-center gap-2.5">
