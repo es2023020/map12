@@ -1,5 +1,4 @@
 import { planNumbers, type PlanInput } from "./plan-math";
-import type { ComparePdfOptions } from "./compare-pdf";
 
 export type OfferSnapshot = {
   v: 1;
@@ -12,6 +11,8 @@ export type OfferSnapshot = {
   custom: boolean;
   date: string;
   input: PlanInput;
+  /** Shown as cards on the offer. Optional: an older link simply shows dashes. */
+  details?: { type?: string; area?: string; beds?: string; cluster?: string; delivery?: string };
 };
 
 type OfferLine = { label: string; amount: number; count?: number; subtotal?: number };
@@ -134,6 +135,14 @@ export function readOfferSnapshot(encoded: unknown): OfferSnapshot | null {
       new Date(snapshot.date).toISOString().slice(0, 10) !== snapshot.date
     )
       return null;
+    const d = snapshot.details;
+    if (d !== undefined) {
+      if (typeof d !== "object" || d === null || Array.isArray(d)) return null;
+      const values = Object.values(d);
+      if (values.length > 5 || values.some((v) => v !== undefined && !text(v, 80))) return null;
+      if (Object.keys(d).some((k) => !["type", "area", "beds", "cluster", "delivery"].includes(k)))
+        return null;
+    }
     const i = snapshot.input;
     if (
       !i ||
@@ -214,52 +223,3 @@ export function offerTerms(input: PlanInput): string {
 
 export const OFFER_NOTICE =
   "Indicative estimate, not a reservation or a developer-issued quote. Confirm current unit availability, price, terms and any additional fees before committing. Whole-pound instalments may be adjusted in the final payment.";
-
-export function offerPdfOptions(s: OfferSnapshot): ComparePdfOptions {
-  const { price, total, lines } = calculateOffer(s);
-  const row = (category: string, label: string, value: string) => ({
-    category,
-    label,
-    values: [{ text: value }],
-  });
-  return {
-    documentTitle: "Property Offer Estimate",
-    orientation: "portrait",
-    projects: [
-      {
-        name: s.project,
-        developer: s.developer,
-        destination: "",
-        priceEgpM: price / 1_000_000,
-        priceText: s.basis === "starting" ? `${money(price)} · starting price` : money(price),
-        delivery: "",
-      },
-    ],
-    rows: [
-      row(
-        "Offer details",
-        "Unit / basis",
-        `${s.unit} (${s.basis === "starting" ? "starting price" : "listed unit"})`,
-      ),
-      row(
-        "Offer details",
-        "Terms",
-        `${s.custom ? "Custom estimate: " : "Catalog plan: "}${s.terms}`,
-      ),
-      row("Offer details", "Listed price", money(price)),
-      row("Offer details", "Total due", money(total)),
-      ...lines.map((line) =>
-        row(
-          "Payment schedule",
-          line.label,
-          line.count && line.count > 1
-            ? `${money(line.amount)} x ${line.count} = ${money(line.subtotal ?? 0)}`
-            : money(line.amount),
-        ),
-      ),
-    ],
-    generatedAt: new Date(`${s.date}T12:00:00Z`),
-    disclaimer: OFFER_NOTICE,
-    fileName: `property-atlas-offer-${s.slug}-${s.date}.pdf`,
-  };
-}

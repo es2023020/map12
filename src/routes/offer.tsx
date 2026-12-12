@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Shell } from "@/components/layout/Shell";
-import { downloadComparePdf } from "@/lib/compare-pdf";
+import { downloadOfferPdf } from "@/lib/offer-pdf";
 import {
   calculateOffer,
   OFFER_NOTICE,
   offerMoney,
-  offerPdfOptions,
   readOfferSnapshot,
 } from "@/lib/property-offer";
 
@@ -101,7 +100,7 @@ function OfferPage() {
             setBusy(true);
             setStatus("");
             try {
-              await downloadComparePdf(offerPdfOptions(snapshot));
+              await downloadOfferPdf(snapshot);
               setStatus("Offer PDF downloaded.");
             } catch {
               setStatus("Could not download the PDF. Please try again.");

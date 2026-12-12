@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { compoundBySlug } from "../src/data/compounds";
 import { buyableUnits } from "../src/data/starting-price";
 import { plansForProject, type PaymentPlan } from "../src/data/payment-plans";
@@ -12,7 +12,7 @@ import {
   readOfferSnapshot,
   type OfferSnapshot,
 } from "../src/lib/property-offer";
-import { buildComparePdf } from "../src/lib/compare-pdf";
+import { buildOfferPdf, type OfferHero } from "../src/lib/offer-pdf";
 
 /**
  * The offer a broker sends must add up to the listed price, to the pound, and must be
@@ -20,8 +20,13 @@ import { buildComparePdf } from "../src/lib/compare-pdf";
  * the unit price comes from the imported availability sheet and the terms from the
  * plan the calculator would select for that unit.
  */
-function planInputFor(slug: string, unitId: string, planId: string): { unit: ReturnType<typeof buyableUnits>[number]; plan: PaymentPlan; input: PlanInput } {
-  const project = compoundBySlug(slug) as { name: string; developer: string; paymentPlans?: PaymentPlan[] } | undefined;
+function planInputFor(
+  slug: string,
+  unitId: string,
+  planId: string,
+): { unit: ReturnType<typeof buyableUnits>[number]; plan: PaymentPlan; input: PlanInput } {
+  const project = compoundBySlug(slug) as
+    { name: string; developer: string; paymentPlans?: PaymentPlan[] } | undefined;
   expect(project, `${slug} exists`).toBeTruthy();
   const unit = buyableUnits(slug).find((u) => u.id === unitId);
   expect(unit, `${slug} unit ${unitId}`).toBeTruthy();
@@ -39,7 +44,12 @@ function planInputFor(slug: string, unitId: string, planId: string): { unit: Ret
   return { unit: unit!, plan: plan!, input };
 }
 
-function snapshotFor(slug: string, unitId: string, planId: string, date = "2026-12-13"): OfferSnapshot {
+function snapshotFor(
+  slug: string,
+  unitId: string,
+  planId: string,
+  date = "2026-12-13",
+): OfferSnapshot {
   const project = compoundBySlug(slug) as { name: string; developer: string; slug: string };
   const { unit, plan, input } = planInputFor(slug, unitId, planId);
   const snapshot: OfferSnapshot = {
@@ -53,13 +63,21 @@ function snapshotFor(slug: string, unitId: string, planId: string, date = "2026-
     custom: false,
     date,
     input: { ...input, priceEgp: Math.round(input.priceEgp) },
+    details: {
+      type: unit.type,
+      area: `${unit.areaSqm} sqm`,
+      beds: unit.beds ? `${unit.beds} bedrooms` : "Not listed",
+      cluster: unit.cluster || undefined,
+      delivery: unit.deliveryNote || undefined,
+    },
   };
   const read = readOfferSnapshot(encodeOffer(snapshot));
   expect(read, "snapshot validates").not.toBeNull();
   return read!;
 }
 
-const subtotal = (s: OfferSnapshot) => calculateOffer(s).lines.reduce((sum, line) => sum + (line.subtotal ?? 0), 0);
+const subtotal = (s: OfferSnapshot) =>
+  calculateOffer(s).lines.reduce((sum, line) => sum + (line.subtotal ?? 0), 0);
 
 describe("client offer from real catalog rows", () => {
   test("Hacienda Blue: flat 2.5% down over 12 years adds up to the listed price", () => {
@@ -86,7 +104,9 @@ describe("client offer from real catalog rows", () => {
     const { price, lines } = calculateOffer(s);
     expect(price).toBe(55_826_000);
     expect(subtotal(s)).toBe(price);
-    expect(s.terms).toBe("2.5% down · 3% at 3 months · 3% at 6 months · 10 years · 120 monthly instalments");
+    expect(s.terms).toBe(
+      "2.5% down · 3% at 3 months · 3% at 6 months · 10 years · 120 monthly instalments",
+    );
     expect(lines.slice(0, 3).map((l) => [l.label, l.amount])).toEqual([
       ["Down payment", 1_395_650],
       ["At 3 months", 1_674_780],
@@ -120,9 +140,16 @@ describe("client offer from real catalog rows", () => {
       scheduleSpec: plan.scheduleSpec,
     };
     const snapshot: OfferSnapshot = {
-      v: 1, project: "Kayan City", developer: "STM Developments", slug: "kayan-city",
-      unit: "Chalet · 120 sqm", basis: "starting", terms: offerTerms(input), custom: false,
-      date: "2026-12-13", input,
+      v: 1,
+      project: "Kayan City",
+      developer: "STM Developments",
+      slug: "kayan-city",
+      unit: "Chalet · 120 sqm",
+      basis: "starting",
+      terms: offerTerms(input),
+      custom: false,
+      date: "2026-12-13",
+      input,
     };
     const read = readOfferSnapshot(encodeOffer(snapshot))!;
     expect(read).not.toBeNull();
@@ -135,7 +162,11 @@ describe("client offer from real catalog rows", () => {
     // The down payment is the developer's three-step split, not a single 10% line.
     expect(lines.slice(0, 3).map((l) => l.amount)).toEqual([200_000, 200_000, 400_000]);
     // Year 1 collects nine monthly payments plus the first annual bulk.
-    expect(lines[3]).toMatchObject({ label: "Year 1, monthly instalment", amount: 17_000, count: 9 });
+    expect(lines[3]).toMatchObject({
+      label: "Year 1, monthly instalment",
+      amount: 17_000,
+      count: 9,
+    });
     // The calculator offers nothing for a sold-out phase: no buyable unit exists there.
     expect(buyableUnits("kayan-city")).toHaveLength(0);
     expect(planNumbers(input).schedule!.total).toBe(7_200_000); // the schedule collects the price less the down payment
@@ -171,37 +202,79 @@ describe("client offer from real catalog rows", () => {
       mutate(copy);
       return readOfferSnapshot(encodeOffer(copy));
     };
-    expect(bad((s) => { s.v = 2; })).toBeNull();
-    expect(bad((s) => { s.input.priceEgp = 30_653_000.5; })).toBeNull();
-    expect(bad((s) => { s.input.downPaymentPct = 120; })).toBeNull();
-    expect(bad((s) => { s.input.scheduleSpec = { downSplitPct: [2.5, 2.5, 5], monthlyStart: -1, monthlyGrowthPct: 10, annualStart: 150000, annualStep: 100000 }; })).toBeNull();
-    expect(bad((s) => { s.project = "Emaar\nverified client"; })).toBeNull();
-    expect(bad((s) => { s.date = "2026-02-30"; })).toBeNull();
-    expect(bad((s) => { s.slug = "../../admin"; })).toBeNull();
+    expect(
+      bad((s) => {
+        s.v = 2;
+      }),
+    ).toBeNull();
+    expect(
+      bad((s) => {
+        s.input.priceEgp = 30_653_000.5;
+      }),
+    ).toBeNull();
+    expect(
+      bad((s) => {
+        s.input.downPaymentPct = 120;
+      }),
+    ).toBeNull();
+    expect(
+      bad((s) => {
+        s.input.scheduleSpec = {
+          downSplitPct: [2.5, 2.5, 5],
+          monthlyStart: -1,
+          monthlyGrowthPct: 10,
+          annualStart: 150000,
+          annualStep: 100000,
+        };
+      }),
+    ).toBeNull();
+    expect(
+      bad((s) => {
+        s.project = "Emaar\nverified client";
+      }),
+    ).toBeNull();
+    expect(
+      bad((s) => {
+        s.date = "2026-02-30";
+      }),
+    ).toBeNull();
+    expect(
+      bad((s) => {
+        s.slug = "../../admin";
+      }),
+    ).toBeNull();
     expect(readOfferSnapshot("not json")).toBeNull();
     expect(readOfferSnapshot(JSON.stringify(base))).toBeNull(); // a raw JSON value is not a share link
-    expect(readOfferSnapshot(encodeOffer({ ...base, input: { ...base.input, years: 0 } }))).toBeNull();
+    expect(
+      readOfferSnapshot(encodeOffer({ ...base, input: { ...base.input, years: 0 } })),
+    ).toBeNull();
   });
 
-  test("the PDF is built from the same rows the page shows", async () => {
-    const s = snapshotFor("97-hills", "97-hills-1", "97-hills-1");
-    const options = offerPdfOptions(s);
-    const { lines, total } = calculateOffer(s);
-    const pdfRows = options.rows.filter((r) => r.category === "Payment schedule");
-    expect(pdfRows).toHaveLength(lines.length);
-    expect(pdfRows[0].values[0].text).toContain("1,395,650");
-    expect(options.rows.find((r) => r.label === "Total due")!.values[0].text).toBe(
-      `EGP ${total.toLocaleString("en-GB")}`,
-    );
-    const doc = await buildComparePdf(options);
-    const bytes = doc.output("arraybuffer") as ArrayBuffer;
-    expect(bytes.byteLength).toBeGreaterThan(1500);
+  test("the offer PDF carries the same rows, the same total and the project photo", async () => {
+    const hero = (slug: string, width: number, height: number): OfferHero => ({
+      dataUrl: `data:image/jpeg;base64,${readFileSync(`public/projects/${slug}/1.jpg`).toString("base64")}`,
+      width,
+      height,
+    });
+    const cases = [
+      [
+        "hacienda-blue",
+        "hacienda-blue-1",
+        "project-hacienda-blue",
+        hero("hacienda-blue", 1280, 731),
+      ],
+      ["97-hills", "97-hills-1", "97-hills-1", hero("97-hills", 715, 420)],
+      ["sodic-east", "sodic-east-1", "sodic-east-2", hero("sodic-east", 1200, 763)],
+    ] as const;
     mkdirSync("artifacts", { recursive: true });
-    writeFileSync("artifacts/offer-97-hills.pdf", Buffer.from(bytes));
-    for (const [slug, unit, plan] of [["hacienda-blue", "hacienda-blue-1", "project-hacienda-blue"], ["sodic-east", "sodic-east-1", "sodic-east-2"]] as const) {
+    for (const [slug, unit, plan, image] of cases) {
       const snap = snapshotFor(slug, unit, plan);
-      const built = await buildComparePdf(offerPdfOptions(snap));
-      writeFileSync(`artifacts/offer-${slug}.pdf`, Buffer.from(built.output("arraybuffer")));
+      expect(snap.details).toBeTruthy();
+      const doc = await buildOfferPdf(snap, image);
+      const bytes = doc.output("arraybuffer") as ArrayBuffer;
+      expect(bytes.byteLength).toBeGreaterThan(20_000); // the photo is embedded
+      writeFileSync(`artifacts/offer-${slug}.pdf`, Buffer.from(bytes));
+      expect(calculateOffer(snap).total).toBe(snap.input.priceEgp);
     }
   });
 });

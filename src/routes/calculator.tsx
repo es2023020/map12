@@ -1,10 +1,10 @@
-import { downloadComparePdf } from "@/lib/compare-pdf";
 import {
-  offerPdfOptions,
+  encodeOffer,
   offerTerms,
   readOfferSnapshot,
   type OfferSnapshot,
 } from "@/lib/property-offer";
+import { downloadOfferPdf } from "@/lib/offer-pdf";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { Shell } from "@/components/layout/Shell";
@@ -345,6 +345,7 @@ function CalculatorPage() {
       label: string;
       offerUnit: string;
       offerEligible: boolean;
+      offerDetails: NonNullable<OfferSnapshot["details"]>;
       priceM: number;
       paymentPlan?: string;
       planPrices?: Array<{ planId: string; priceM: number }>;
@@ -355,6 +356,18 @@ function CalculatorPage() {
         id: `type-${bIdx}`,
         offerUnit: `${b.type}${b.beds ? ` (${b.beds} BR)` : ""}${b.minSqm && b.maxSqm ? ` · ${b.minSqm}–${b.maxSqm} sqm` : ""}`,
         offerEligible: b.soldOut !== true && Number(b.minPriceM) > 0,
+        offerDetails: {
+          type: b.type,
+          area:
+            b.minSqm && b.maxSqm
+              ? b.minSqm === b.maxSqm
+                ? `${b.minSqm} sqm`
+                : `${b.minSqm}–${b.maxSqm} sqm`
+              : undefined,
+          beds: b.beds ? `${b.beds} bedrooms` : "Not listed",
+          cluster: b.cluster || undefined,
+          delivery: b.deliveryNote || undefined,
+        },
         label: `${b.type}${b.beds ? ` (${b.beds} BR)` : ""} · ${formatCurrency(b.minPriceM, currency)}+ (Starting)`,
         priceM: b.minPriceM,
         paymentPlan: b.paymentPlan,
@@ -366,6 +379,13 @@ function CalculatorPage() {
           id: `unit-${u.id}`,
           offerUnit: `${b.type}${u.beds ? ` (${u.beds} BR)` : ""}${u.areaSqm ? ` · ${u.areaSqm} sqm` : ""}${u.unitNo ? ` · Unit ${u.unitNo}` : ""}`,
           offerEligible: isOfferableUnit(u.status),
+          offerDetails: {
+            type: b.type,
+            area: u.areaSqm ? `${u.areaSqm} sqm` : undefined,
+            beds: u.beds ? `${u.beds} bedrooms` : "Not listed",
+            cluster: u.cluster || b.cluster || undefined,
+            delivery: u.deliveryNote || b.deliveryNote || undefined,
+          },
           label: `  ↳ Unit ${u.unitNo || "U-Row"} · ${b.type} · ${u.beds} BR · ${u.areaSqm} sqm · ${formatCurrency(u.priceEGP / 1_000_000, currency)} (${u.status})`,
           priceM: u.priceEGP / 1_000_000,
           paymentPlan: u.paymentPlan || b.paymentPlan,
@@ -553,6 +573,7 @@ function CalculatorPage() {
       custom: !planMatches || !selectedPlan || !isVerified(selectedPlan),
       date,
       input: { ...planInput, priceEgp: Math.round(planInput.priceEgp) },
+      details: activeUnitItem.offerDetails,
     };
     const encoded = encodeOffer(snapshot);
     if (!readOfferSnapshot(encoded)) {
@@ -567,7 +588,7 @@ function CalculatorPage() {
     if (download) {
       setOfferBusy(true);
       try {
-        await downloadComparePdf(offerPdfOptions(snapshot));
+        await downloadOfferPdf(snapshot);
         setOfferStatus("Offer PDF downloaded.");
       } catch {
         setOfferStatus("Could not build the PDF. The offer link is still available.");
