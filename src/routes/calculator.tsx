@@ -1474,6 +1474,15 @@ function CalculatorPage() {
                   Choose a unit type or a listed unit, then pick the terms. The PDF and link show
                   the same dated estimate in EGP.
                 </p>
+                {!canOffer && (
+                  <p className="text-sm font-medium text-foreground/80">
+                    {selectableItems.length === 0
+                      ? "This project has no listed units, so an offer cannot be built from a listed price."
+                      : !activeUnitItem
+                        ? "Pick a unit type or a listed unit above to build an offer."
+                        : "The selected row is not available, so no offer can be built from it."}
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
