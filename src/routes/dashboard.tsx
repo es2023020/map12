@@ -19,7 +19,6 @@ import {
   Calculator,
   Megaphone,
   Sparkles,
-  CreditCard,
   Plus,
   Trash2,
   X,
@@ -152,11 +151,11 @@ function DashboardLayout() {
               <p className="text-xs text-muted-foreground">
                 {user
                   ? user.role === "agent"
-                    ? `${user.tier} Agent`
+                    ? "Real Estate Agent"
                     : user.role === "admin"
                       ? "System Administrator"
-                      : `${user.tier} Broker`
-                  : "Standard Plan"}
+                      : "Broker"
+                  : "Workspace"}
               </p>
             </div>
           </div>
@@ -309,20 +308,6 @@ function DashboardLayout() {
         </div>
       </div>
 
-      {/* Upgrade & Billing Footer bar */}
-      <div className="mt-6 border-t border-border/60 pt-5">
-        <Link
-          to="/dashboard/billing"
-          onClick={() => setMobileNavOpen(false)}
-          className="flex items-center gap-3 rounded-xl border border-accent/20 bg-accent/5 p-3 hover:bg-accent/10 transition-all"
-        >
-          <CreditCard className="h-5 w-5 text-accent shrink-0" />
-          <div>
-            <div className="text-xs font-bold text-primary">Upgrade Workspace</div>
-            <div className="text-[10px] text-muted-foreground mt-0.5">Payment via ADIB Bank</div>
-          </div>
-        </Link>
-      </div>
     </div>
   );
 
@@ -472,13 +457,6 @@ function DashboardLayout() {
               <Button variant="ghost" className="rounded-xl text-xs" onClick={clearLimitHitError}>
                 Close Alert
               </Button>
-              <Link
-                to="/dashboard/billing"
-                onClick={clearLimitHitError}
-                className="inline-flex items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-4 py-2 transition-all shadow"
-              >
-                Upgrade Plan
-              </Link>
             </div>
           </div>
         </div>

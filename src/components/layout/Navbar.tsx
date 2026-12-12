@@ -17,7 +17,6 @@ const publicLinks = [
 const moreLinks = [
   { to: "/developer-announcements" as const, label: "Announcements" },
   { to: "/developers" as const, label: "Developers" },
-  { to: "/pricing" as const, label: "Pricing" },
   { to: "/about" as const, label: "About" },
   { to: "/contact" as const, label: "Contact" },
 ];
@@ -331,7 +330,7 @@ export function Navbar() {
                     <div>
                       <div className="text-xs font-bold text-primary">{user.name}</div>
                       <div className="text-[10px] text-muted-foreground">
-                        {user.role === "agent" ? "Agent Workspace" : user.role === "developer" ? "Developer Account" : `${user.tier} Broker`}
+                        {user.role === "agent" ? "Agent Workspace" : user.role === "developer" ? "Developer Account" : "Broker Workspace"}
                       </div>
                     </div>
                   </div>

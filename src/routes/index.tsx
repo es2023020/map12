@@ -250,9 +250,6 @@ function Index() {
           <p className="mt-2.5 text-sm text-primary-foreground/70 sm:text-base">
             Save hours of searching across scattered PDFs, brochures and developer price lists.
           </p>
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
-            <CheckCircle2 className="h-3.5 w-3.5" /> Free access for registered agents
-          </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
@@ -318,7 +315,7 @@ function Index() {
                   size="lg"
                   className="h-12 w-full rounded-full bg-teal px-8 text-sm font-semibold text-primary transition-colors hover:bg-teal/90"
                 >
-                  Get started free
+                  Get started
                 </Button>
               </Link>
               <Link to="/map" search={{ destination: "", dev: "", q: "" }} className="w-full">

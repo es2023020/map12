@@ -50,7 +50,6 @@ export type Lead = {
   activityLog: ActivityLogItem[];
 };
 
-import { PRICING_CONFIG } from "@/data/pricing-config";
 
 export type SubscriptionTier = "Explorer" | "Starter" | "Pro" | "BrokerageSeat" | "BrokerageAdmin";
 
@@ -285,10 +284,6 @@ type State = {
     msg?: string;
   };
   incrementWhatsAppSends: () => boolean;
-  upgradeTier: (
-    newTier: "Starter" | "Pro" | "BrokerageAdmin",
-    seats?: number,
-  ) => { success: boolean; cost: number; prorationMsg: string };
   downgradeTier: (newTier: "Explorer" | "Starter" | "Pro") => {
     success: boolean;
     effectiveDate: string;
@@ -753,45 +748,6 @@ export const useStore = create<State>()(
           }));
           syncUsersToServer(newUsersDatabase);
 
-          // Create base billing history if it is a paid tier
-          if (chosenTier !== "Explorer") {
-            const price =
-              chosenTier === "Starter"
-                ? PRICING_CONFIG.starterPrice
-                : chosenTier === "Pro"
-                  ? PRICING_CONFIG.proPrice
-                  : PRICING_CONFIG.brokerageSeatPrice * 5;
-
-            const initialInvoice: BillingHistoryItem = {
-              id: "inv_" + Math.random().toString(36).slice(2, 9),
-              date: todayStr,
-              amount: price,
-              description: `Initial subscription setup for ${chosenTier}`,
-            };
-
-            originalSet((s) => ({
-              userData: {
-                ...s.userData,
-                [email.toLowerCase()]: {
-                  favorites: [],
-                  compareList: [],
-                  leads: [],
-                  recentlyViewed: [],
-                  agentNotes: "### Agent Scratchpad\n",
-                  agentTasks: [],
-                  customShortcuts: [],
-                  customBrochures: [],
-                  customProfiles: [],
-                  salesTarget: 0,
-                  analyticsEvents: [],
-                  billingHistory: [initialInvoice],
-                  brokerageSeats: [],
-                  projectAccessList: [],
-                },
-              },
-            }));
-          }
-
           // Auto sign-in after signup
           const success = get().signIn(email, password);
           return success;
@@ -1189,7 +1145,7 @@ export const useStore = create<State>()(
                 allowed: false,
                 limit: limits.crmLimit,
                 nextTier,
-                msg: `CRM contact limit reached. Your ${user.tier} plan supports up to ${limits.crmLimit} contacts. Upgrade to ${nextTier} for higher limits.`,
+                msg: `CRM contact limit reached (${limits.crmLimit} contacts).`,
               };
             }
           }
@@ -1206,7 +1162,7 @@ export const useStore = create<State>()(
                 allowed: false,
                 limit: limits.whatsappLimit,
                 nextTier,
-                msg: `WhatsApp monthly sharing limit reached. Your ${user.tier} plan supports up to ${limits.whatsappLimit} shares per billing cycle. Upgrade to ${nextTier} for higher limits.`,
+                msg: `WhatsApp sharing limit reached (${limits.whatsappLimit} shares this month).`,
               };
             }
           }
@@ -1223,7 +1179,7 @@ export const useStore = create<State>()(
                 allowed: false,
                 limit: limits.favoritesLimit,
                 nextTier,
-                msg: `Favorites limit reached. Your ${user.tier} plan supports up to ${limits.favoritesLimit} saved projects. Upgrade to ${nextTier} for unlimited favorites.`,
+                msg: `Favorites limit reached (${limits.favoritesLimit} saved projects).`,
               };
             }
           }
@@ -1273,93 +1229,6 @@ export const useStore = create<State>()(
             };
           });
           return true;
-        },
-
-        upgradeTier: (newTier, seats) => {
-          const user = get().user;
-          if (!user) return { success: false, cost: 0, prorationMsg: "No active user logged in." };
-
-          const oldTier = user.tier;
-          const todayStr = new Date().toISOString().split("T")[0];
-
-          // Calculate pricing difference
-          let oldPrice = 0;
-          if (oldTier === "Starter") oldPrice = PRICING_CONFIG.starterPrice;
-          else if (oldTier === "Pro") oldPrice = PRICING_CONFIG.proPrice;
-          else if (oldTier === "BrokerageAdmin")
-            oldPrice = PRICING_CONFIG.brokerageSeatPrice * (user.seatsCount || 5);
-
-          let newPrice = 0;
-          if (newTier === "Starter") newPrice = PRICING_CONFIG.starterPrice;
-          else if (newTier === "Pro") newPrice = PRICING_CONFIG.proPrice;
-          else if (newTier === "BrokerageAdmin")
-            newPrice = PRICING_CONFIG.brokerageSeatPrice * (seats || 5);
-
-          // Find days remaining in current month billing cycle (simplified 30 days)
-          const billingDateParts = user.billingDate.split("-");
-          const billingDay = parseInt(billingDateParts[2]) || new Date().getDate();
-
-          const now = new Date();
-          const currentYear = now.getFullYear();
-          const currentMonth = now.getMonth();
-
-          let resetDate = new Date(currentYear, currentMonth, billingDay);
-          if (resetDate < now) {
-            resetDate = new Date(currentYear, currentMonth + 1, billingDay);
-          }
-
-          const msRemaining = resetDate.getTime() - now.getTime();
-          const daysRemaining = Math.max(1, Math.ceil(msRemaining / (1000 * 60 * 60 * 24)));
-          const prorationFraction = Math.min(1, Math.max(0, daysRemaining / 30));
-
-          const priceDiff = Math.max(0, newPrice - oldPrice);
-          const prorationCharge = Math.round(priceDiff * prorationFraction);
-
-          const newInvoice: BillingHistoryItem = {
-            id: "inv_" + Math.random().toString(36).slice(2, 9),
-            date: todayStr,
-            amount: prorationCharge,
-            description: `Prorated upgrade from ${oldTier} to ${newTier} (${daysRemaining} days remaining in current cycle).`,
-          };
-
-          const updatedHistory = [newInvoice, ...get().billingHistory];
-
-          set((s) => {
-            if (!s.user) return {};
-
-            const usersDatabase = s.usersDatabase.map((u) =>
-              u.email.toLowerCase() === s.user?.email.toLowerCase()
-                ? {
-                    ...u,
-                    tier: newTier,
-                    seatsCount: newTier === "BrokerageAdmin" ? seats || 5 : undefined,
-                    pendingDowngrade: undefined,
-                  }
-                : u,
-            );
-
-            return {
-              user: {
-                ...s.user,
-                tier: newTier,
-                seatsCount: newTier === "BrokerageAdmin" ? seats || 5 : undefined,
-                pendingDowngrade: undefined,
-              },
-              billingHistory: updatedHistory,
-              usersDatabase,
-            };
-          });
-
-          get().trackEvent({
-            type: "conversion" as any,
-            meta: { from: oldTier, to: newTier, prorationCharge },
-          });
-
-          return {
-            success: true,
-            cost: prorationCharge,
-            prorationMsg: `Successfully upgraded to ${newTier}. A prorated charge of EGP ${prorationCharge} has been processed for the remaining ${daysRemaining} days of your cycle.`,
-          };
         },
 
         downgradeTier: (newTier) => {

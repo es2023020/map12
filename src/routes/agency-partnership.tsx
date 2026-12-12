@@ -17,7 +17,7 @@ const agencyBenefits = [
   {
     icon: Users,
     title: "Multi-Seat Team Access",
-    desc: "Give every broker in your agency their own Property Atlas account under a single agency subscription, with shared lead pools and documents.",
+    desc: "Give every broker in your agency their own Property Atlas account under a team workspace.",
   },
   {
     icon: BarChart2,
@@ -46,54 +46,6 @@ const agencyBenefits = [
   },
 ];
 
-const agencyTiers = [
-  {
-    name: "Agency Starter",
-    price: "EGP 1,299",
-    period: "/month",
-    seats: "Up to 3 broker seats",
-    features: [
-      "3 broker seat licenses",
-      "Shared lead pool",
-      "Team analytics dashboard",
-      "Shared document library",
-      "Agency admin panel",
-      "Email support",
-    ],
-  },
-  {
-    name: "Agency Pro",
-    price: "EGP 2,999",
-    period: "/month",
-    seats: "Up to 10 broker seats",
-    highlight: true,
-    features: [
-      "10 broker seat licenses",
-      "Priority developer listings",
-      "Bulk WhatsApp campaign engine",
-      "Lead assignment & transfer tools",
-      "Full commission tracker",
-      "Dedicated account manager",
-      "Priority support",
-    ],
-  },
-  {
-    name: "Agency Enterprise",
-    price: "Custom",
-    period: "pricing",
-    seats: "Unlimited broker seats",
-    features: [
-      "Unlimited broker licenses",
-      "White-label option available",
-      "API integration with your CRM",
-      "Custom analytics & reporting",
-      "Co-branded marketing materials",
-      "Onboarding & training sessions",
-      "SLA & dedicated success team",
-    ],
-  },
-];
-
 const howItWorks = [
   {
     step: "01",
@@ -113,7 +65,7 @@ const howItWorks = [
   {
     step: "04",
     title: "Scale as you grow",
-    desc: "Add or remove seats at any time. Upgrade your plan as your team grows — no long-term lock-in.",
+    desc: "Manage which brokers have workspace access.",
   },
 ];
 
@@ -137,15 +89,7 @@ function AgencyPartnershipPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/contact">
               <Button className="rounded-full bg-white text-primary hover:bg-white/90 font-semibold">
-                Get agency pricing <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
-            </Link>
-            <Link to="/pricing">
-              <Button
-                variant="outline"
-                className="rounded-full border-white/30 text-white hover:bg-white/10"
-              >
-                View all plans
+                Contact Property Atlas <ArrowRight className="ml-1 h-4 w-4" />
               </Button>
             </Link>
           </div>
@@ -166,63 +110,6 @@ function AgencyPartnershipPage() {
                 </div>
                 <h3 className="font-semibold text-primary">{b.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Agency Tiers */}
-        <section>
-          <h2 className="font-display text-3xl font-bold text-primary text-center mb-3">
-            Agency Plans
-          </h2>
-          <p className="text-center text-muted-foreground mb-10">
-            Multi-seat pricing for agencies of all sizes.
-          </p>
-          <div className="grid gap-6 md:grid-cols-3">
-            {agencyTiers.map((tier) => (
-              <div
-                key={tier.name}
-                className={`rounded-3xl border p-7 flex flex-col shadow-sm ${
-                  tier.highlight
-                    ? "border-blue-500/50 bg-blue-500/5 ring-2 ring-blue-500/30 scale-[1.01]"
-                    : "border-border bg-card"
-                }`}
-              >
-                {tier.highlight && (
-                  <div className="inline-block rounded-full bg-blue-500 px-3 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider mb-3 self-start">
-                    Most Popular
-                  </div>
-                )}
-                <h3 className="font-display text-xl font-bold text-primary">{tier.name}</h3>
-                <div className="mt-2 flex items-baseline gap-1">
-                  <span className="font-display text-3xl font-extrabold text-primary">
-                    {tier.price}
-                  </span>
-                  <span className="text-sm text-muted-foreground">{tier.period}</span>
-                </div>
-                <p className="mt-1 text-xs font-semibold text-blue-500">{tier.seats}</p>
-                <ul className="mt-5 space-y-2 flex-1">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-foreground/80">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6">
-                  <Link to="/contact">
-                    <Button
-                      className={`w-full rounded-full ${
-                        tier.highlight
-                          ? "bg-blue-500 text-white hover:bg-blue-600"
-                          : "bg-secondary text-primary hover:bg-secondary/80"
-                      }`}
-                    >
-                      {tier.price === "Custom" ? "Contact sales" : "Get started"}
-                    </Button>
-                  </Link>
-                </div>
               </div>
             ))}
           </div>
@@ -252,12 +139,11 @@ function AgencyPartnershipPage() {
             Ready to power your whole agency?
           </h2>
           <p className="text-primary-foreground/80 text-sm mb-6 max-w-md mx-auto">
-            Contact our agency team to discuss seats, pricing, and onboarding your entire brokerage
-            onto Property Atlas.
+            Contact Property Atlas to discuss your brokerage.
           </p>
           <Link to="/contact">
             <Button className="rounded-full bg-white text-primary hover:bg-white/90 font-semibold">
-              Talk to agency sales <ArrowRight className="ml-1 h-4 w-4" />
+              Contact Property Atlas <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
           </Link>
         </section>

@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { useStore, type SubscriptionTier } from "@/lib/store";
+import { useStore } from "@/lib/store";
 import { Shell } from "@/components/layout/Shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,7 +51,6 @@ function AuthPage() {
   // Signup fields
   const [signupRole, setSignupRole] = useState<"agent" | "broker">("broker");
   const [name, setName] = useState("");
-  const [tier, setTier] = useState<SubscriptionTier>("Pro");
 
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -198,7 +197,7 @@ function AuthPage() {
         return;
       }
 
-      const success = signUp(id, name.trim(), pw, tier, signupRole);
+      const success = signUp(id, name.trim(), pw, undefined, signupRole);
       if (success) {
         const destTitle = signupRole === "agent" ? "Agent" : "Broker";
         setSuccessMsg(
@@ -308,13 +307,13 @@ function AuthPage() {
                   {user.role === "agent" && (
                     <>
                       <UserCheck className="h-3.5 w-3.5" />
-                      <span>Real Estate Agent ({user.tier})</span>
+                      <span>Real Estate Agent</span>
                     </>
                   )}
                   {user.role === "broker" && (
                     <>
                       <Briefcase className="h-3.5 w-3.5" />
-                      <span>Broker / Agency ({user.tier})</span>
+                      <span>Broker / Agency</span>
                     </>
                   )}
                   {user.role === "admin" && (
@@ -377,7 +376,6 @@ function AuthPage() {
                         type="button"
                         onClick={() => {
                           setSignupRole("agent");
-                          if (tier === "BrokerageAdmin") setTier("Starter");
                         }}
                         className={`rounded-xl border p-2.5 text-center transition-all ${
                           signupRole === "agent"
@@ -393,7 +391,6 @@ function AuthPage() {
                         type="button"
                         onClick={() => {
                           setSignupRole("broker");
-                          if (tier === "Starter") setTier("Pro");
                         }}
                         className={`rounded-xl border p-2.5 text-center transition-all ${
                           signupRole === "broker"
@@ -422,29 +419,6 @@ function AuthPage() {
                     />
                   </div>
 
-                  {/* Plan Tier Selection */}
-                  <div>
-                    <Label className="text-xs font-semibold">Workspace Plan</Label>
-                    <div className="grid grid-cols-3 gap-2 mt-1.5">
-                      {(["Starter", "Pro", "BrokerageAdmin"] as const).map((t) => (
-                        <button
-                          key={t}
-                          type="button"
-                          onClick={() => setTier(t)}
-                          className={`rounded-xl border p-2 text-center transition-all ${
-                            tier === t
-                              ? "border-accent bg-accent/10 text-accent font-bold"
-                              : "border-border/80 bg-background text-muted-foreground hover:border-border"
-                          }`}
-                        >
-                          <div className="text-xs">{t === "BrokerageAdmin" ? "Agency" : t}</div>
-                          <div className="text-[10px] opacity-75 mt-0.5">
-                            {t === "Starter" ? "299/mo" : t === "Pro" ? "499/mo" : "1,499/mo"}
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               )}
 

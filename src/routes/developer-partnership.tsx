@@ -37,48 +37,6 @@ const benefits = [
   },
 ];
 
-const listingTiers = [
-  {
-    name: "Developer Listing",
-    price: "EGP 2,500",
-    period: "/ project / month",
-    features: [
-      "Project page with full details & photos",
-      "Verified map pin placement",
-      "Unit type & pricing display",
-      "Standard search visibility",
-      "Monthly broker view report",
-    ],
-  },
-  {
-    name: "Developer Partner",
-    price: "EGP 5,000",
-    period: "/ month",
-    highlight: true,
-    features: [
-      "Everything in Developer Listing",
-      "Featured placement in search results",
-      "Priority new launch announcements",
-      "WhatsApp broadcast to broker network",
-      "Detailed broker engagement analytics",
-      "Dedicated Property Atlas account manager",
-    ],
-  },
-  {
-    name: "Developer Enterprise",
-    price: "Custom",
-    period: "pricing",
-    features: [
-      "Everything in Developer Partner",
-      "White-label broker tool suite",
-      "API integration with your CRM",
-      "Co-branded marketing materials",
-      "Exclusive category sponsorship",
-      "Full dedicated team support",
-    ],
-  },
-];
-
 const developers = [
   { name: "SODIC", logo: "🏗️" },
   { name: "Emaar Misr", logo: "🏙️" },
@@ -131,58 +89,6 @@ function DeveloperPartnershipPage() {
                 <div>
                   <h3 className="font-semibold text-primary">{b.title}</h3>
                   <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{b.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Listing Tiers */}
-        <section>
-          <h2 className="font-display text-3xl font-bold text-primary text-center mb-3">
-            Listing Packages
-          </h2>
-          <p className="text-center text-muted-foreground mb-10">
-            Choose the visibility level that matches your project goals.
-          </p>
-          <div className="grid gap-6 md:grid-cols-3">
-            {listingTiers.map((tier) => (
-              <div
-                key={tier.name}
-                className={`rounded-3xl border p-7 flex flex-col shadow-sm ${
-                  tier.highlight
-                    ? "border-emerald-500/50 bg-emerald-500/5 ring-2 ring-emerald-500/30 scale-[1.01]"
-                    : "border-border bg-card"
-                }`}
-              >
-                {tier.highlight && (
-                  <div className="inline-block rounded-full bg-emerald-500 px-3 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider mb-3 self-start">
-                    Most Popular
-                  </div>
-                )}
-                <h3 className="font-display text-xl font-bold text-primary">{tier.name}</h3>
-                <div className="mt-2 flex items-baseline gap-1">
-                  <span className="font-display text-3xl font-extrabold text-primary">
-                    {tier.price}
-                  </span>
-                  <span className="text-sm text-muted-foreground">{tier.period}</span>
-                </div>
-                <ul className="mt-5 space-y-2 flex-1">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-foreground/80">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6">
-                  <Link to="/contact">
-                    <Button
-                      className={`w-full rounded-full ${tier.highlight ? "bg-emerald-500 text-white hover:bg-emerald-600" : "bg-secondary text-primary hover:bg-secondary/80"}`}
-                    >
-                      Get started
-                    </Button>
-                  </Link>
                 </div>
               </div>
             ))}

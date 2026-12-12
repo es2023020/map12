@@ -6,7 +6,6 @@ import {
   Users,
   Settings2,
   TrendingUp,
-  FileText,
   Plus,
   Trash2,
   ShieldCheck,
@@ -15,7 +14,6 @@ import {
   Percent,
   Clock,
   ArrowUpRight,
-  Download,
 } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard/team")({
@@ -42,11 +40,10 @@ function TeamWorkspacePage() {
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center p-6 border border-slate-200 dark:border-slate-800 rounded-3xl bg-card">
         <Users className="h-12 w-12 text-slate-400 mb-4" />
         <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-          Requires Brokerage Team Plan
+          Team Access Required
         </h2>
         <p className="text-sm text-slate-500 max-w-sm mt-2">
-          This dashboard is only available to registered Brokerage Workspace Administrators. Please
-          upgrade your plan in the Billing tab.
+          This workspace is available to authorized brokerage administrators.
         </p>
       </div>
     );
@@ -82,8 +79,7 @@ function TeamWorkspacePage() {
             <Users className="h-7 w-7 text-indigo-500" /> Team Workspace
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Manage your team seats, review performance analytics, toggle project brochures, and
-            access itemized invoices.
+            Manage team access, view activity, and manage project brochures.
           </p>
         </div>
       </div>
@@ -98,7 +94,6 @@ function TeamWorkspacePage() {
           <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
             {activeSeatsCount} <span className="text-sm font-normal text-slate-500">active</span>
           </p>
-          <p className="text-[10px] text-muted-foreground mt-1">EGP 199 per active seat/month</p>
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-card p-5 shadow-sm">
@@ -123,7 +118,7 @@ function TeamWorkspacePage() {
           </div>
           <p className="text-3xl font-bold text-slate-900 dark:text-white mt-2">{totalSends}</p>
           <p className="text-[10px] text-muted-foreground mt-1">
-            Team messages broadcast this billing cycle
+            Team messages recorded in this workspace
           </p>
         </div>
       </div>
@@ -138,7 +133,7 @@ function TeamWorkspacePage() {
                 Seat Allocation Management
               </h2>
               <p className="text-xs text-slate-500 mt-1">
-                Add brokers to your subscription plan. Removed brokers will instantly lose their
+                Add brokers to your workspace. Removed brokers will lose their
                 workspace seat.
               </p>
             </div>
@@ -268,53 +263,7 @@ function TeamWorkspacePage() {
             </div>
           </div>
 
-          {/* Itemized Invoicing */}
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-card p-5 space-y-4">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <FileText className="h-4 w-4 text-emerald-500" /> Itemized Invoice
-            </h2>
 
-            <div className="text-xs space-y-2.5 bg-slate-50 dark:bg-slate-900/40 p-3.5 border border-slate-100 dark:border-slate-800 rounded-xl">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Billing Cycle:</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-300">Monthly</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Base Seats Required:</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-300">
-                  5 Seats (Min)
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Active Allocated:</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-300">
-                  {activeSeatsCount} seats
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Rate per seat:</span>
-                <span className="font-semibold text-slate-700 dark:text-slate-300">EGP 199</span>
-              </div>
-
-              <hr className="border-slate-200 dark:border-slate-800" />
-
-              <div className="flex justify-between text-sm">
-                <span className="font-bold text-slate-800 dark:text-slate-200">Total Monthly:</span>
-                <span className="font-extrabold text-indigo-500">
-                  EGP {Math.max(5, activeSeatsCount) * 199}
-                </span>
-              </div>
-            </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full text-xs rounded-xl"
-              onClick={() => alert("Invoice downloaded (mock)")}
-            >
-              <Download className="h-3 w-3 mr-1.5" /> Download Itemized Invoice
-            </Button>
-          </div>
         </div>
       </div>
     </div>

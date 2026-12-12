@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   User,
-  Shield,
   KeyRound,
   Building2,
   CheckCircle2,
@@ -202,28 +201,6 @@ function ProfilePage() {
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-3xl border border-accent/20 bg-accent/5 p-6 shadow-sm space-y-4">
-            <h3 className="font-display font-extrabold text-primary flex items-center gap-2">
-              <Shield className="h-5 w-5 text-accent" /> Workspace Subscription
-            </h3>
-
-            <div className="space-y-1.5">
-              <div className="text-xs text-muted-foreground">Current Plan Level</div>
-              <div className="font-display text-2xl font-black text-accent uppercase tracking-wider">
-                {user?.tier || "Starter"}
-              </div>
-            </div>
-
-            <div className="border-t border-border/40 pt-3">
-              <button
-                onClick={() => router.navigate({ to: "/dashboard/billing" })}
-                className="w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold py-2"
-              >
-                Upgrade or Change Plan
-              </button>
-            </div>
-          </div>
-
           <div className="rounded-3xl border border-border bg-card p-6 shadow-sm space-y-4">
             <h3 className="font-display font-bold text-primary flex items-center gap-2">
               <Building2 className="h-5 w-5 text-accent" /> Connector Integrations

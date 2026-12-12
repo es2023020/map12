@@ -25,7 +25,6 @@ import { Route as DeveloperPortalRouteImport } from './routes/developer-portal'
 import { Route as DevelopersRouteImport } from './routes/developers'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as NewLaunchesRouteImport } from './routes/new-launches'
-import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
 import { Route as SitemapDestinationsDotxmlRouteImport } from './routes/sitemap-destinations[.]xml'
@@ -45,7 +44,6 @@ import { Route as ComparePairRouteImport } from './routes/compare.$pair'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as DashboardAiAssistantRouteImport } from './routes/dashboard.ai-assistant'
 import { Route as DashboardAnnouncementsRouteImport } from './routes/dashboard.announcements'
-import { Route as DashboardBillingRouteImport } from './routes/dashboard.billing'
 import { Route as DashboardCampaignsRouteImport } from './routes/dashboard.campaigns'
 import { Route as DashboardCompareRouteImport } from './routes/dashboard.compare'
 import { Route as DashboardFavoritesRouteImport } from './routes/dashboard.favorites'
@@ -147,11 +145,6 @@ const NewLaunchesRoute = NewLaunchesRouteImport.update({
   path: '/new-launches',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -246,11 +239,6 @@ const DashboardAiAssistantRoute = DashboardAiAssistantRouteImport.update({
 const DashboardAnnouncementsRoute = DashboardAnnouncementsRouteImport.update({
   id: '/announcements',
   path: '/announcements',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardBillingRoute = DashboardBillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardCampaignsRoute = DashboardCampaignsRouteImport.update({
@@ -373,7 +361,6 @@ export interface FileRoutesByFullPath {
   '/developers': typeof DevelopersRouteWithChildren
   '/map': typeof MapRoute
   '/new-launches': typeof NewLaunchesRoute
-  '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
@@ -390,7 +377,6 @@ export interface FileRoutesByFullPath {
   '/compare/$pair': typeof ComparePairRoute
   '/dashboard/ai-assistant': typeof DashboardAiAssistantRoute
   '/dashboard/announcements': typeof DashboardAnnouncementsRoute
-  '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/campaigns': typeof DashboardCampaignsRoute
   '/dashboard/compare': typeof DashboardCompareRoute
   '/dashboard/favorites': typeof DashboardFavoritesRoute
@@ -429,7 +415,6 @@ export interface FileRoutesByTo {
   '/developer-portal': typeof DeveloperPortalRoute
   '/map': typeof MapRoute
   '/new-launches': typeof NewLaunchesRoute
-  '/pricing': typeof PricingRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
@@ -445,7 +430,6 @@ export interface FileRoutesByTo {
   '/compare/$pair': typeof ComparePairRoute
   '/dashboard/ai-assistant': typeof DashboardAiAssistantRoute
   '/dashboard/announcements': typeof DashboardAnnouncementsRoute
-  '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/campaigns': typeof DashboardCampaignsRoute
   '/dashboard/compare': typeof DashboardCompareRoute
   '/dashboard/favorites': typeof DashboardFavoritesRoute
@@ -488,7 +472,6 @@ export interface FileRoutesById {
   '/developers': typeof DevelopersRouteWithChildren
   '/map': typeof MapRoute
   '/new-launches': typeof NewLaunchesRoute
-  '/pricing': typeof PricingRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
@@ -505,7 +488,6 @@ export interface FileRoutesById {
   '/compare/$pair': typeof ComparePairRoute
   '/dashboard/ai-assistant': typeof DashboardAiAssistantRoute
   '/dashboard/announcements': typeof DashboardAnnouncementsRoute
-  '/dashboard/billing': typeof DashboardBillingRoute
   '/dashboard/campaigns': typeof DashboardCampaignsRoute
   '/dashboard/compare': typeof DashboardCompareRoute
   '/dashboard/favorites': typeof DashboardFavoritesRoute
@@ -549,7 +531,6 @@ export interface FileRouteTypes {
     | '/developers'
     | '/map'
     | '/new-launches'
-    | '/pricing'
     | '/projects'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
@@ -566,7 +547,6 @@ export interface FileRouteTypes {
     | '/compare/$pair'
     | '/dashboard/ai-assistant'
     | '/dashboard/announcements'
-    | '/dashboard/billing'
     | '/dashboard/campaigns'
     | '/dashboard/compare'
     | '/dashboard/favorites'
@@ -605,7 +585,6 @@ export interface FileRouteTypes {
     | '/developer-portal'
     | '/map'
     | '/new-launches'
-    | '/pricing'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
     | '/sitemap-developers.xml'
@@ -621,7 +600,6 @@ export interface FileRouteTypes {
     | '/compare/$pair'
     | '/dashboard/ai-assistant'
     | '/dashboard/announcements'
-    | '/dashboard/billing'
     | '/dashboard/campaigns'
     | '/dashboard/compare'
     | '/dashboard/favorites'
@@ -663,7 +641,6 @@ export interface FileRouteTypes {
     | '/developers'
     | '/map'
     | '/new-launches'
-    | '/pricing'
     | '/projects'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
@@ -680,7 +657,6 @@ export interface FileRouteTypes {
     | '/compare/$pair'
     | '/dashboard/ai-assistant'
     | '/dashboard/announcements'
-    | '/dashboard/billing'
     | '/dashboard/campaigns'
     | '/dashboard/compare'
     | '/dashboard/favorites'
@@ -723,7 +699,6 @@ export interface RootRouteChildren {
   DevelopersRoute: typeof DevelopersRouteWithChildren
   MapRoute: typeof MapRoute
   NewLaunchesRoute: typeof NewLaunchesRoute
-  PricingRoute: typeof PricingRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
   SitemapDestinationsDotxmlRoute: typeof SitemapDestinationsDotxmlRoute
@@ -861,13 +836,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewLaunchesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -999,13 +967,6 @@ declare module '@tanstack/react-router' {
       path: '/announcements'
       fullPath: '/dashboard/announcements'
       preLoaderRoute: typeof DashboardAnnouncementsRouteImport
-      parentRoute: typeof DashboardRoute
-    }
-    '/dashboard/billing': {
-      id: '/dashboard/billing'
-      path: '/billing'
-      fullPath: '/dashboard/billing'
-      preLoaderRoute: typeof DashboardBillingRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/campaigns': {
@@ -1165,7 +1126,6 @@ const CompareRouteWithChildren =
 interface DashboardRouteChildren {
   DashboardAiAssistantRoute: typeof DashboardAiAssistantRoute
   DashboardAnnouncementsRoute: typeof DashboardAnnouncementsRoute
-  DashboardBillingRoute: typeof DashboardBillingRoute
   DashboardCampaignsRoute: typeof DashboardCampaignsRoute
   DashboardCompareRoute: typeof DashboardCompareRoute
   DashboardFavoritesRoute: typeof DashboardFavoritesRoute
@@ -1178,7 +1138,6 @@ interface DashboardRouteChildren {
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardAiAssistantRoute: DashboardAiAssistantRoute,
   DashboardAnnouncementsRoute: DashboardAnnouncementsRoute,
-  DashboardBillingRoute: DashboardBillingRoute,
   DashboardCampaignsRoute: DashboardCampaignsRoute,
   DashboardCompareRoute: DashboardCompareRoute,
   DashboardFavoritesRoute: DashboardFavoritesRoute,
@@ -1273,7 +1232,6 @@ const rootRouteChildren: RootRouteChildren = {
   DevelopersRoute: DevelopersRouteWithChildren,
   MapRoute: MapRoute,
   NewLaunchesRoute: NewLaunchesRoute,
-  PricingRoute: PricingRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,
   SitemapDestinationsDotxmlRoute: SitemapDestinationsDotxmlRoute,

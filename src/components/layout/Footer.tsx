@@ -62,7 +62,6 @@ export function Footer() {
         <FooterCol
           title="Company"
           links={[
-            { to: "/pricing", label: "Pricing" },
             { to: "/about", label: "About" },
             { to: "/contact", label: "Contact" },
             { to: "/agency-partnership", label: "For Agencies" },

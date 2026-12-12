@@ -3220,11 +3220,6 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
                                 {d.name}
                               </td>
                               <td className="p-3 text-muted-foreground">{d.legalName}</td>
-                              <td className="p-3">
-                                <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-blue-600 border border-blue-500/20 font-bold">
-                                  {d.tier}
-                                </span>
-                              </td>
                               <td className="p-3 text-emerald-600 font-bold">{d.status}</td>
                               <td className="p-3 text-muted-foreground">
                                 {compoundsList.filter((c) => c.developer === d.name).length}{" "}
@@ -4080,7 +4075,6 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
                           <tr className="border-b border-border bg-secondary/50 font-bold text-[10px] uppercase text-muted-foreground tracking-wider">
                             <th className="p-3">Name</th>
                             <th className="p-3">Email Address</th>
-                            <th className="p-3">Subscription Tier</th>
                             <th className="p-3">Last Login Time</th>
                             <th className="p-3">Time Spent</th>
                             <th className="p-3 text-right">Status</th>
@@ -4101,7 +4095,6 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
                               <tr key={i} className="hover:bg-secondary/15 transition-colors">
                                 <td className="p-3 font-semibold text-primary">{u.name}</td>
                                 <td className="p-3 text-muted-foreground font-mono">{u.email}</td>
-                                <td className="p-3 text-primary font-bold">{u.tier}</td>
                                 <td className="p-3 text-accent font-mono text-[10px]">
                                   {u.lastLoginAt
                                     ? new Date(u.lastLoginAt).toLocaleString("en-US", {
