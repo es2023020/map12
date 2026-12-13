@@ -144,7 +144,6 @@ export type BrokerageSeatAgent = {
 export type RegisteredUser = {
   email: string;
   name: string;
-  password?: string;
   role?: "admin" | "broker" | "agent" | "developer" | "client";
   developerSlug?: string;
   developerName?: string;
@@ -229,8 +228,8 @@ type State = {
   pendingUploadsList: any[];
 
   // Actions
-  signIn: (email: string, password?: string) => boolean;
-  signUp: (email: string, name: string, password?: string, tier?: SubscriptionTier, role?: "broker" | "agent") => boolean;
+  signIn: (email: string) => Promise<boolean>;
+  signUp: (email: string, name: string) => Promise<boolean>;
   setDeveloperSession: (session: {
     email: string;
     name: string;
@@ -465,6 +464,7 @@ import { usersGenerated } from "@/data/users.generated";
 const seedUsers: RegisteredUser[] = usersGenerated;
 
 import { supabase } from "@/lib/supabase";
+import { evaluateSignIn } from "@/lib/broker-session";
 
 const syncUsersToServer = async (usersList: RegisteredUser[]) => {
   try {
@@ -591,11 +591,44 @@ export const useStore = create<State>()(
           },
         ],
 
-        signIn: (email, password) => {
-          const user = get().usersDatabase.find(
-            (u) => u.email.toLowerCase() === email.toLowerCase(),
+        // No password is compared here, and none can be: the browser holds no
+        // hash. Supabase Auth has already verified the password on the server,
+        // and this only accepts a session that belongs to the email being
+        // signed in. An account with no password set produces no session, so it
+        // is refused exactly like a wrong password.
+        signIn: async (email) => {
+          const claimedEmail = email.trim().toLowerCase();
+
+          let sessionEmail: string | null = null;
+          if (supabase) {
+            try {
+              const { data } = await supabase.auth.getSession();
+              sessionEmail = data?.session?.user?.email ?? null;
+            } catch {
+              sessionEmail = null;
+            }
+          }
+
+          if (!evaluateSignIn({ sessionEmail, claimedEmail }).ok) {
+            return false;
+          }
+
+          const existing = get().usersDatabase.find(
+            (u) => u.email.toLowerCase() === claimedEmail,
           );
-          if (user && (!user.password || user.password === password)) {
+          // A verified session with no local profile row still signs in: the
+          // identity is real, the row is only preferences and tier.
+          const user: RegisteredUser =
+            existing ||
+            ({
+              email: claimedEmail,
+              name: claimedEmail.split("@")[0],
+              tier: "Explorer",
+              role: "broker",
+            } as RegisteredUser);
+
+          {
+            const email = claimedEmail;
             const updatedUsersDatabase = get().usersDatabase.map((u) =>
               u.email.toLowerCase() === email.toLowerCase() ? { ...u, lastLoginAt: Date.now() } : u,
             );
@@ -714,40 +747,10 @@ export const useStore = create<State>()(
           return false;
         },
 
-        signUp: (email, name, password, tier, role) => {
-          const exists = get().usersDatabase.some(
-            (u) => u.email.toLowerCase() === email.toLowerCase(),
-          );
-          if (exists) return false;
-
-          const todayStr = new Date().toISOString().split("T")[0];
-          const chosenTier = tier || "Explorer";
-          const chosenRole = role || (chosenTier === "Starter" ? "agent" : "broker");
-
-          const newUser: RegisteredUser = {
-            email,
-            name,
-            password,
-            tier: chosenTier,
-            role: chosenRole,
-            billingDate: todayStr,
-            lastCounterResetDate: todayStr,
-            whatsappSendsCount: 0,
-            seatsCount: chosenTier === "BrokerageAdmin" ? 5 : undefined,
-            lastLoginAt: Date.now(),
-            timeSpent: 0,
-          };
-
-          const newUsersDatabase = [...get().usersDatabase, newUser];
-          originalSet(() => ({
-            usersDatabase: newUsersDatabase,
-          }));
-          syncUsersToServer(newUsersDatabase);
-
-          // Auto sign-in after signup
-          const success = get().signIn(email, password);
-          return success;
-        },
+        // Signup is closed. It used to keep the typed password in the account
+        // list, which is a file in a public repository, so it could never have
+        // been safe. Accounts are created by invitation instead.
+        signUp: async () => false,
 
         // Stores the developer identity the server confirmed. It carries no
         // credential and grants nothing: every portal read and write is
@@ -1279,7 +1282,6 @@ export const useStore = create<State>()(
               const newAgent: RegisteredUser = {
                 email,
                 name,
-                password: "Agent" + Math.random().toString(36).slice(2, 6),
                 tier: "BrokerageSeat",
                 parentBrokerageId: user.email,
                 billingDate: user.billingDate,

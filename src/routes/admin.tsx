@@ -146,10 +146,10 @@ function AdminPage() {
           return;
         }
 
-        signIn(email, passwordInput);
+        await signIn(email);
         setLoginError("");
       } else {
-        const success = signIn(email, passwordInput);
+        const success = await signIn(email);
         if (!success) {
           setLoginError("Invalid Administrator credentials.");
         }
