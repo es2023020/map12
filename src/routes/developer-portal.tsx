@@ -4,7 +4,6 @@ import { useStore } from "@/lib/store";
 import { Shell } from "@/components/layout/Shell";
 import { developers } from "@/data/developers";
 import { compounds } from "@/data/compounds";
-import { developerAccounts } from "@/data/developer-accounts";
 import { availability } from "@/data/availability";
 import { supabase } from "@/lib/supabase";
 import {
@@ -58,158 +57,100 @@ export const Route = createFileRoute("/developer-portal")({
   component: DeveloperPortalPage,
 });
 
+interface PortalSession {
+  email: string;
+  role: string | null;
+  isAdmin: boolean;
+  developerSlug: string | null;
+  developerName: string | null;
+  canChooseDeveloper: boolean;
+}
+
+interface PortalLead {
+  id: string;
+  name: string;
+  phone: string;
+  email?: string | null;
+  projectName?: string | null;
+  projectSlug?: string | null;
+  developerSlug?: string | null;
+  destination?: string | null;
+  budget?: string | null;
+  notes?: string | null;
+  status?: string | null;
+  createdAt?: string | null;
+}
+
+interface PortalAnnouncement {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  content: string;
+  badge?: string | null;
+}
+
+interface PortalError {
+  code?: string;
+  error?: string;
+  requestedDeveloper?: string;
+  yourDeveloper?: string;
+}
+
+async function portalRequest<T>(
+  path: string,
+  token: string,
+  init?: RequestInit,
+): Promise<{ ok: boolean; status: number; data: T | null; error: PortalError | null }> {
+  try {
+    const response = await fetch(path, {
+      ...init,
+      headers: {
+        ...(init?.body ? { "Content-Type": "application/json" } : {}),
+        Authorization: `Bearer ${token}`,
+        ...(init?.headers || {}),
+      },
+    });
+    const payload = await response.json().catch(() => null);
+    if (!response.ok) {
+      return { ok: false, status: response.status, data: null, error: (payload as PortalError) || null };
+    }
+    return { ok: true, status: response.status, data: payload as T, error: null };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      data: null,
+      error: { code: "network", error: "Could not reach the portal. Check your connection and try again." },
+    };
+  }
+}
+
+function formatAnnouncementDate(value?: string | null): string {
+  if (!value) return "Just now";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Just now";
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
 export default function DeveloperPortalPage() {
   const { dev: devParam } = Route.useSearch();
-  const user = useStore((s) => s.user);
-  const signOut = useStore((s) => s.signOut);
-  const loginAsDeveloper = useStore((s) => s.loginAsDeveloper);
-  const leads = useStore((s) => s.leads) || [];
+  const storeSignOut = useStore((s) => s.signOut);
 
-  const isAdmin =
-    user?.email?.toLowerCase() === "elsayedshoeip70@gmail.com" ||
-    user?.email?.toLowerCase() === "admin@propertyatlas.com" ||
-    user?.role === "admin";
+  const [token, setToken] = useState<string | null>(null);
+  const [session, setSession] = useState<PortalSession | null>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [denied, setDenied] = useState<PortalError | null>(null);
+  const [gateError, setGateError] = useState("");
 
-  const isDeveloperUser = user?.role === "developer";
+  const [gateEmail, setGateEmail] = useState("");
+  const [gatePassword, setGatePassword] = useState("");
+  const [gateBusy, setGateBusy] = useState(false);
 
-  // Active developer slug resolution:
-  // 1. If admin, can pick via devParam or default to first
-  // 2. If logged in developer, use user's developerSlug
-  // 3. Fallback
-  const [selectedDevSlug, setSelectedDevSlug] = useState<string>(
-    user?.developerSlug || devParam || "palm-hills-developments",
-  );
-
-  useEffect(() => {
-    if (user?.developerSlug && !isAdmin) {
-      setSelectedDevSlug(user.developerSlug);
-    } else if (devParam) {
-      setSelectedDevSlug(devParam);
-    }
-  }, [user, devParam, isAdmin]);
-
-  // Active Developer Profile
-  const activeDev = useMemo(() => {
-    return developers.find((d) => d.slug === selectedDevSlug) || developers[0];
-  }, [selectedDevSlug]);
-
-  const activeAccount = useMemo(() => {
-    return developerAccounts.find((d) => d.slug === selectedDevSlug);
-  }, [selectedDevSlug]);
-
-  // Developer Compounds
-  const devCompounds = useMemo(() => {
-    return compounds.filter((c) => c.developerSlug === selectedDevSlug && !c.parentSlug);
-  }, [selectedDevSlug]);
-
-  // Live Supabase Leads Sync
-  const [supabaseLeads, setSupabaseLeads] = useState<any[]>([]);
-
-  useEffect(() => {
-    if (!supabase || !selectedDevSlug) return;
-    let isMounted = true;
-    supabase
-      .from("leads")
-      .select("*")
-      .eq("developer_slug", selectedDevSlug)
-      .order("created_at", { ascending: false })
-      .then(({ data, error }) => {
-        if (!error && data && isMounted) {
-          const mapped = data.map((d: any) => ({
-            id: d.id,
-            name: d.name,
-            phone: d.phone,
-            email: d.email,
-            projectName: d.project_name,
-            projectSlug: d.project_slug,
-            developerSlug: d.developer_slug,
-            destination: d.destination,
-            budget: d.budget,
-            notes: d.notes,
-            status: d.status,
-            timestamp: d.created_at,
-          }));
-          setSupabaseLeads(mapped);
-        }
-      });
-    return () => {
-      isMounted = false;
-    };
-  }, [selectedDevSlug]);
-
-  const devLeads = useMemo(() => {
-    const localFiltered = leads.filter(
-      (l) =>
-        (l.developerSlug && l.developerSlug === selectedDevSlug) ||
-        (l.projectName && devCompounds.some((c) => c.name.toLowerCase().includes(l.projectName.toLowerCase()))),
-    );
-    const seenIds = new Set(localFiltered.map((l) => l.id));
-    const uniqueSb = supabaseLeads.filter((l) => !seenIds.has(l.id));
-    return [...uniqueSb, ...localFiltered];
-  }, [leads, selectedDevSlug, devCompounds, supabaseLeads]);
-
-  // Announcements State with Supabase sync
-  const [announcements, setAnnouncements] = useState<
-    Array<{
-      id: string;
-      title: string;
-      category: string;
-      date: string;
-      content: string;
-      badge?: string;
-    }>
-  >([
-    {
-      id: "a1",
-      title: `${activeDev.name} Q4 Special Payment Terms Announced`,
-      category: "pricing",
-      date: "Nov 2026",
-      content: "Updated installment schedules released across all coastal and Cairo phases.",
-      badge: "Official",
-    },
-    {
-      id: "a2",
-      title: "New Luxury Phase Launch Briefing Available",
-      category: "launch",
-      date: "Oct 2026",
-      content: "Brokers and advisors can now download the high-res technical catalog and floorplans.",
-      badge: "New Phase",
-    },
-  ]);
-
-  useEffect(() => {
-    if (!supabase || !selectedDevSlug) return;
-    let isMounted = true;
-    supabase
-      .from("developer_announcements")
-      .select("*")
-      .eq("developer_slug", selectedDevSlug)
-      .order("created_at", { ascending: false })
-      .then(({ data, error }) => {
-        if (!error && data && data.length > 0 && isMounted) {
-          const mapped = data.map((d: any) => ({
-            id: d.id,
-            title: d.title,
-            category: d.category,
-            date: new Date(d.created_at).toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-            }),
-            content: d.content,
-            badge: d.badge || (d.category === "launch" ? "New Launch" : "Bulletin"),
-          }));
-          setAnnouncements((prev) => {
-            const existingIds = new Set(mapped.map((m: any) => m.id));
-            const retained = prev.filter((p) => !existingIds.has(p.id));
-            return [...mapped, ...retained];
-          });
-        }
-      });
-    return () => {
-      isMounted = false;
-    };
-  }, [selectedDevSlug]);
+  const [selectedDevSlug, setSelectedDevSlug] = useState<string>("");
+  const [devLeads, setDevLeads] = useState<PortalLead[]>([]);
+  const [announcements, setAnnouncements] = useState<PortalAnnouncement[]>([]);
+  const [dataError, setDataError] = useState("");
 
   const [newTitle, setNewTitle] = useState("");
   const [newContent, setNewContent] = useState("");
@@ -217,25 +158,125 @@ export default function DeveloperPortalPage() {
   const [showAnnouncementModal, setShowAnnouncementModal] = useState(false);
   const [searchProjectQuery, setSearchProjectQuery] = useState("");
 
-  // In-portal Quick Login for unauthenticated users
-  const [passcodeIdentifier, setPasscodeIdentifier] = useState("");
-  const [loginError, setLoginError] = useState("");
+  const isAdmin = session?.isAdmin ?? false;
+  const accountEmail = session?.email ?? "";
 
-  const handlePortalLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoginError("");
-    if (!passcodeIdentifier) {
-      setLoginError("Please enter your developer passcode or company name.");
-      return;
+  // The server decides who you are. This asks it once per sign-in and then
+  // keeps the token for the data calls; the browser never decides a role.
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadSession() {
+      if (!supabase) {
+        if (!cancelled) {
+          setGateError("Sign-in is not configured for this build.");
+          setCheckingSession(false);
+        }
+        return;
+      }
+
+      const { data } = await supabase.auth.getSession();
+      const accessToken = data?.session?.access_token ?? null;
+      if (cancelled) return;
+
+      if (!accessToken) {
+        setToken(null);
+        setSession(null);
+        setCheckingSession(false);
+        return;
+      }
+
+      setToken(accessToken);
+      const result = await portalRequest<PortalSession>("/api/developer/session", accessToken);
+      if (cancelled) return;
+
+      if (result.ok && result.data) {
+        setSession(result.data);
+        setDenied(null);
+        setSelectedDevSlug((current) => {
+          if (result.data?.canChooseDeveloper) return current || devParam || result.data.developerSlug || "";
+          return result.data?.developerSlug || "";
+        });
+      } else if (result.status === 403) {
+        setSession(null);
+        setDenied(result.error);
+      } else {
+        setSession(null);
+        setGateError(result.error?.error || "Sign in again.");
+      }
+      setCheckingSession(false);
     }
-    const res = loginAsDeveloper(passcodeIdentifier);
-    if (res.success && res.developer) {
-      setSelectedDevSlug(res.developer.slug);
-      setPasscodeIdentifier("");
-    } else {
-      setLoginError(res.error || "Invalid developer passcode.");
+
+    void loadSession();
+    return () => {
+      cancelled = true;
+    };
+  }, [devParam]);
+
+  // Portal data comes from the API, which resolves the developer from the
+  // session and refuses anything else before a single row is read.
+  useEffect(() => {
+    if (!token || !selectedDevSlug) return;
+    let cancelled = false;
+    const query = `?dev=${encodeURIComponent(selectedDevSlug)}`;
+
+    async function loadPortalData() {
+      const [leadResult, announcementResult] = await Promise.all([
+        portalRequest<{ leads: PortalLead[] }>(`/api/developer/leads${query}`, token as string),
+        portalRequest<{ announcements: PortalAnnouncement[] }>(
+          `/api/developer/announcements${query}`,
+          token as string,
+        ),
+      ]);
+      if (cancelled) return;
+
+      if (leadResult.status === 403 || announcementResult.status === 403) {
+        setDenied(leadResult.error || announcementResult.error);
+        setDevLeads([]);
+        setAnnouncements([]);
+        return;
+      }
+
+      setDenied(null);
+      if (leadResult.ok && leadResult.data) {
+        setDevLeads(leadResult.data.leads || []);
+      } else if (leadResult.error?.error) {
+        setDataError(leadResult.error.error);
+      }
+
+      if (announcementResult.ok && announcementResult.data) {
+        setAnnouncements(
+          (announcementResult.data.announcements || []).map((row) => ({
+            id: row.id,
+            title: row.title,
+            category: row.category,
+            date: formatAnnouncementDate(
+              (row as unknown as { createdAt?: string | null }).createdAt,
+            ),
+            content: row.content,
+            badge: row.badge || (row.category === "launch" ? "New Launch" : "Bulletin"),
+          })),
+        );
+      }
     }
-  };
+
+    void loadPortalData();
+    return () => {
+      cancelled = true;
+    };
+  }, [token, selectedDevSlug]);
+
+  const activeDev = useMemo(() => {
+    return (
+      developers.find((d) => d.slug === selectedDevSlug) ||
+      developers.find((d) => d.slug === session?.developerSlug) ||
+      developers[0]
+    );
+  }, [selectedDevSlug, session]);
+
+  const devCompounds = useMemo(() => {
+    return compounds.filter((c) => c.developerSlug === selectedDevSlug && !c.parentSlug);
+  }, [selectedDevSlug]);
 
   const filteredDevCompounds = useMemo(() => {
     if (!searchProjectQuery) return devCompounds;
@@ -255,40 +296,158 @@ export default function DeveloperPortalPage() {
     }, 0);
   }, [devCompounds]);
 
+  const handleSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setGateError("");
+    setDenied(null);
+    if (!gateEmail.trim() || !gatePassword) {
+      setGateError("Enter the email and password you set when you accepted your invite.");
+      return;
+    }
+    if (!supabase) {
+      setGateError("Sign-in is not configured for this build.");
+      return;
+    }
+
+    setGateBusy(true);
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: gateEmail.trim().toLowerCase(),
+        password: gatePassword,
+      });
+      if (error) {
+        setGateError("That email and password did not match. Ask Property Atlas for a new invite if you have never signed in.");
+        return;
+      }
+
+      setGatePassword("");
+      setCheckingSession(true);
+      const { data } = await supabase.auth.getSession();
+      const accessToken = data?.session?.access_token ?? null;
+      if (!accessToken) {
+        setGateError("Signed in, but no session came back. Try again.");
+        return;
+      }
+
+      setToken(accessToken);
+      const result = await portalRequest<PortalSession>("/api/developer/session", accessToken);
+      if (result.ok && result.data) {
+        setSession(result.data);
+        setSelectedDevSlug(result.data.developerSlug || devParam || "");
+        setGateError("");
+      } else if (result.status === 403) {
+        setSession(null);
+        setDenied(result.error);
+      } else {
+        setGateError(result.error?.error || "Could not open the portal.");
+      }
+    } finally {
+      setGateBusy(false);
+      setCheckingSession(false);
+    }
+  };
+
+  const signOut = async () => {
+    try {
+      await supabase?.auth.signOut();
+    } catch {
+      /* signing out locally still has to happen */
+    }
+    storeSignOut();
+    setSession(null);
+    setToken(null);
+    setDevLeads([]);
+    setAnnouncements([]);
+    setDenied(null);
+    setGateError("");
+  };
+
   const handlePostAnnouncement = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newTitle.trim() || !newContent.trim()) return;
-    const item = {
-      id: `ann-${Date.now()}`,
-      title: newTitle.trim(),
-      content: newContent.trim(),
-      category: newCategory,
-      date: "Just now",
-      badge: newCategory === "launch" ? "New Launch" : "Bulletin",
-    };
-    setAnnouncements([item, ...announcements]);
+    if (!newTitle.trim() || !newContent.trim() || !token) return;
+
+    const result = await portalRequest<{ announcement: PortalAnnouncement }>(
+      "/api/developer/announcements",
+      token,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          developerSlug: selectedDevSlug,
+          title: newTitle.trim(),
+          content: newContent.trim(),
+          category: newCategory,
+        }),
+      },
+    );
+
+    if (!result.ok) {
+      setDataError(result.error?.error || "Could not publish the bulletin.");
+      return;
+    }
+
+    setDataError("");
     setNewTitle("");
     setNewContent("");
     setShowAnnouncementModal(false);
 
-    if (supabase) {
-      try {
-        await supabase.from("developer_announcements").insert({
-          developer_slug: selectedDevSlug,
-          developer_name: activeDev.name,
-          title: item.title,
-          content: item.content,
-          category: item.category,
-          badge: item.badge,
-        });
-      } catch (err) {
-        console.warn("Could not sync announcement to Supabase:", err);
-      }
+    const refreshed = await portalRequest<{ announcements: PortalAnnouncement[] }>(
+      `/api/developer/announcements?dev=${encodeURIComponent(selectedDevSlug)}`,
+      token,
+    );
+    if (refreshed.ok && refreshed.data) {
+      setAnnouncements(
+        (refreshed.data.announcements || []).map((row) => ({
+          id: row.id,
+          title: row.title,
+          category: row.category,
+          date: formatAnnouncementDate((row as unknown as { createdAt?: string | null }).createdAt),
+          content: row.content,
+          badge: row.badge || (row.category === "launch" ? "New Launch" : "Bulletin"),
+        })),
+      );
     }
   };
 
-  // If user is not authenticated as developer and not admin, show clean Developer Access Gate
-  if (!user || (!isDeveloperUser && !isAdmin)) {
+  // Signed in, but not a developer and not an admin: the server already said
+  // so, and this shows exactly what it said.
+  if (denied && !session) {
+    return (
+      <Shell>
+        <div className="mx-auto max-w-xl px-4 py-16">
+          <div className="rounded-3xl border border-destructive/30 bg-card p-8 shadow-soft-xl text-center space-y-4">
+            <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+              <ShieldCheck className="h-8 w-8" />
+            </div>
+            <h1 className="font-display text-2xl font-extrabold text-primary">Access refused</h1>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {denied.error || "Your account is not a member of this developer's portal."}
+            </p>
+            {denied.code && (
+              <p className="font-mono text-[11px] text-muted-foreground">
+                {denied.code}
+                {denied.yourDeveloper ? ` · your developer: ${denied.yourDeveloper}` : ""}
+                {denied.requestedDeveloper ? ` · requested: ${denied.requestedDeveloper}` : ""}
+              </p>
+            )}
+            <div className="flex items-center justify-center gap-2 pt-2">
+              <Button variant="outline" onClick={signOut} className="rounded-xl text-xs">
+                Sign out
+              </Button>
+              <Link
+                to="/contact"
+                className="inline-flex items-center rounded-xl bg-accent px-3 py-2 text-xs font-bold text-accent-foreground"
+              >
+                Contact Property Atlas
+              </Link>
+            </div>
+          </div>
+        </div>
+      </Shell>
+    );
+  }
+
+  // Not signed in yet, or the session check is still running.
+  if (!session) {
     return (
       <Shell>
         <div className="mx-auto max-w-xl px-4 py-16 animate-in fade-in duration-300">
@@ -305,56 +464,81 @@ export default function DeveloperPortalPage() {
                 Developer Portfolio Access
               </h1>
               <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-                Developer accounts are pre-created and provisioned by Property Atlas. Enter your company passcode to access your private portfolio, inquiries feed, and launch bulletins.
+                Sign in with the account Property Atlas set up for your company. Your invite link
+                is the only way to create that account, and it is tied to your company alone.
               </p>
             </div>
 
-            <form onSubmit={handlePortalLogin} className="space-y-4 text-left max-w-sm mx-auto">
-              {loginError && (
-                <div className="rounded-xl bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4 shrink-0" />
-                  <span>{loginError}</span>
-                </div>
-              )}
+            {checkingSession ? (
+              <p className="text-xs text-muted-foreground">Checking your session…</p>
+            ) : (
+              <form onSubmit={handleSignIn} className="space-y-4 text-left max-w-sm mx-auto">
+                {gateError && (
+                  <div className="rounded-xl bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive flex items-center gap-2">
+                    <AlertCircle className="h-4 w-4 shrink-0" />
+                    <span>{gateError}</span>
+                  </div>
+                )}
 
-              <div>
-                <Label htmlFor="gate-passcode" className="text-xs font-semibold">
-                  Developer Passcode or Company Selection
-                </Label>
-                <div className="relative mt-1.5">
-                  <KeyRound className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                <div>
+                  <Label htmlFor="gate-email" className="text-xs font-semibold">
+                    Work email
+                  </Label>
                   <Input
-                    id="gate-passcode"
-                    type="password"
-                    value={passcodeIdentifier}
-                    onChange={(e) => setPasscodeIdentifier(e.target.value)}
-                    placeholder="Enter your confidential passcode"
-                    className="pl-9 rounded-xl font-mono text-xs uppercase"
-                    autoFocus
+                    id="gate-email"
+                    type="email"
+                    autoComplete="username"
+                    value={gateEmail}
+                    onChange={(e) => setGateEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="mt-1.5 rounded-xl text-sm"
+                    required
                   />
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-1">
-                  Sent to you by the Property Atlas team. Ask your account manager if you need it
-                  again.
-                </p>
-              </div>
 
-              <Button
-                type="submit"
-                className="w-full rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 py-2.5 font-bold"
-              >
-                Access Developer Portal <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Button>
+                <div>
+                  <Label htmlFor="gate-password" className="text-xs font-semibold">
+                    Password
+                  </Label>
+                  <div className="relative mt-1.5">
+                    <KeyRound className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="gate-password"
+                      type="password"
+                      autoComplete="current-password"
+                      value={gatePassword}
+                      onChange={(e) => setGatePassword(e.target.value)}
+                      placeholder="Your password"
+                      className="pl-9 rounded-xl text-sm"
+                      required
+                    />
+                  </div>
+                </div>
 
-              <div className="text-center pt-2">
-                <Link
-                  to="/auth"
-                  className="text-xs text-muted-foreground hover:text-foreground font-medium underline underline-offset-4"
+                <Button
+                  type="submit"
+                  disabled={gateBusy}
+                  className="w-full rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 py-2.5 font-bold"
                 >
-                  Are you a real estate broker? Open Broker Sign In
-                </Link>
-              </div>
-            </form>
+                  {gateBusy ? "Signing in…" : "Sign in to your portal"}{" "}
+                  <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Button>
+
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  No account yet? Property Atlas sends a single-use invite link to your company
+                  contact. Open it to set your password. It expires after seven days.
+                </p>
+
+                <div className="text-center pt-2">
+                  <Link
+                    to="/auth"
+                    className="text-xs text-muted-foreground hover:text-foreground font-medium underline underline-offset-4"
+                  >
+                    Are you a real estate broker? Open Broker Sign In
+                  </Link>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </Shell>
@@ -402,6 +586,13 @@ export default function DeveloperPortalPage() {
             </Button>
           </div>
         </div>
+
+        {dataError && (
+          <div className="rounded-2xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{dataError}</span>
+          </div>
+        )}
 
         {/* Admin Quick Switcher Bar (Admins Only) */}
         {isAdmin && (
@@ -457,17 +648,17 @@ export default function DeveloperPortalPage() {
                   <h2 className="font-display text-2xl font-black text-foreground">
                     {activeDev.name}
                   </h2>
-                  {activeAccount && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-bold font-mono text-accent">
-                      <KeyRound className="h-3 w-3" /> {activeAccount.accessCode}
+                  {session.developerSlug && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-bold text-accent">
+                      <ShieldCheck className="h-3 w-3" /> Signed in
                     </span>
                   )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                  {activeAccount?.email && (
+                  {accountEmail && (
                     <span className="flex items-center gap-1 text-primary">
-                      <Mail className="h-3.5 w-3.5 text-accent" /> {activeAccount.email}
+                      <Mail className="h-3.5 w-3.5 text-accent" /> {accountEmail}
                     </span>
                   )}
                   {activeDev.foundingYear && (

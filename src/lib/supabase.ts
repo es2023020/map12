@@ -36,7 +36,6 @@ export interface DeveloperAccount {
   logo?: string;
   website?: string;
   phone?: string;
-  accessCode: string;
   status: "active" | "invited" | "pending";
   createdAt: string;
 }

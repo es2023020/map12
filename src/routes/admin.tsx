@@ -1,4 +1,5 @@
 import { ContactInbox } from "@/components/admin/ContactInbox";
+import { DeveloperAccessTab } from "@/components/admin/DeveloperAccessTab";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo, useEffect, Fragment } from "react";
 import { Shell } from "@/components/layout/Shell";
@@ -83,6 +84,7 @@ type TabType =
   | "campaigns"
   | "audit"
   | "brochures"
+  | "developer-access"
   | "review"
   | "payments";
 
@@ -1927,6 +1929,7 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
     { id: "campaigns", label: "Broadcast Templates", icon: Send },
     { id: "audit", label: "System Audit Logs", icon: FileText },
     { id: "brochures", label: "Fuzzy brochures Linker", icon: FileText },
+    { id: "developer-access", label: "Developer Portal Access", icon: ShieldCheck },
   ];
 
   return (
@@ -4417,6 +4420,10 @@ function AdminDashboardPanel({ onLogout }: { onLogout: () => void }) {
                       </table>
                     </div>
                   </div>
+                )}
+
+                {activeTab === "developer-access" && (
+                  <DeveloperAccessTab />
                 )}
 
                 {activeTab === "brochures" && (
