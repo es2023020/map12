@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { Shell } from "@/components/layout/Shell";
@@ -19,6 +19,7 @@ import {
   FileText,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { SIGN_IN_REFUSED_MESSAGE, SIGNUP_CLOSED_MESSAGE } from "@/lib/broker-session";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -117,7 +118,7 @@ function AuthPage() {
 
               // Agent in Supabase
               if (meta.role === "agent") {
-                signIn(id, pw);
+                await signIn(id);
                 useStore.setState((state) => ({
                   user: state.user
                     ? {
@@ -136,7 +137,7 @@ function AuthPage() {
 
               // Broker or Admin in Supabase
               const role = meta.role || "broker";
-              signIn(id, pw);
+              await signIn(id);
               useStore.setState((state) => ({
                 user: state.user
                   ? {
@@ -158,28 +159,10 @@ function AuthPage() {
           }
         }
 
-        // 3. Fallback to Local Store Authentication
-        const success = signIn(id, pw);
-        if (success) {
-          const loggedUser = useStore.getState().user;
-          if (loggedUser?.role === "agent") {
-            setSuccessMsg(
-              `Welcome back, Agent ${loggedUser.name}! Opening Agent Dashboard...`,
-            );
-            setTimeout(() => navigate({ to: "/dashboard" }), 600);
-          } else {
-            const roleLabel =
-              loggedUser?.role === "admin" ? "Administrator" : "Broker";
-            setSuccessMsg(
-              `Welcome back, ${roleLabel} ${loggedUser?.name || ""}! Opening ${roleLabel} Dashboard...`,
-            );
-            setTimeout(() => navigate({ to: "/dashboard" }), 600);
-          }
-        } else {
-          setErrorMsg(
-            "Invalid credentials. Please verify your email and password.",
-          );
-        }
+        // No local fallback exists any more: the browser holds no password and
+        // no hash, so there is nothing it could safely compare. Supabase Auth
+        // already refused, so this is the refusal.
+        setErrorMsg(SIGN_IN_REFUSED_MESSAGE);
       } catch (err: any) {
         setErrorMsg(err?.message || "Authentication error occurred.");
       } finally {
@@ -193,7 +176,12 @@ function AuthPage() {
         return;
       }
 
-      const success = signUp(id, name.trim(), pw, undefined, signupRole);
+      const success = await signUp(id, name.trim());
+      if (!success) {
+        setErrorMsg(SIGNUP_CLOSED_MESSAGE);
+        setIsLoading(false);
+        return;
+      }
       if (success) {
         const destTitle = signupRole === "agent" ? "Agent" : "Broker";
         setSuccessMsg(
@@ -457,6 +445,17 @@ function AuthPage() {
                   />
                 </div>
               </div>
+
+              {mode === "signin" && (
+                <div className="text-right">
+                  <Link
+                    to="/reset-password"
+                    className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-4"
+                  >
+                    Set or reset your password
+                  </Link>
+                </div>
+              )}
 
               <Button
                 type="submit"

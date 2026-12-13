@@ -28,6 +28,7 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as NewLaunchesRouteImport } from './routes/new-launches'
 import { Route as OfferRouteImport } from './routes/offer'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapBlogDotxmlRouteImport } from './routes/sitemap-blog[.]xml'
 import { Route as SitemapDestinationsDotxmlRouteImport } from './routes/sitemap-destinations[.]xml'
 import { Route as SitemapDevelopersDotxmlRouteImport } from './routes/sitemap-developers[.]xml'
@@ -165,6 +166,11 @@ const OfferRoute = OfferRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapBlogDotxmlRoute = SitemapBlogDotxmlRouteImport.update({
@@ -408,6 +414,7 @@ export interface FileRoutesByFullPath {
   '/new-launches': typeof NewLaunchesRoute
   '/offer': typeof OfferRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
@@ -468,6 +475,7 @@ export interface FileRoutesByTo {
   '/map': typeof MapRoute
   '/new-launches': typeof NewLaunchesRoute
   '/offer': typeof OfferRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
@@ -533,6 +541,7 @@ export interface FileRoutesById {
   '/new-launches': typeof NewLaunchesRoute
   '/offer': typeof OfferRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap-blog.xml': typeof SitemapBlogDotxmlRoute
   '/sitemap-destinations.xml': typeof SitemapDestinationsDotxmlRoute
   '/sitemap-developers.xml': typeof SitemapDevelopersDotxmlRoute
@@ -599,6 +608,7 @@ export interface FileRouteTypes {
     | '/new-launches'
     | '/offer'
     | '/projects'
+    | '/reset-password'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
     | '/sitemap-developers.xml'
@@ -659,6 +669,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/new-launches'
     | '/offer'
+    | '/reset-password'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
     | '/sitemap-developers.xml'
@@ -723,6 +734,7 @@ export interface FileRouteTypes {
     | '/new-launches'
     | '/offer'
     | '/projects'
+    | '/reset-password'
     | '/sitemap-blog.xml'
     | '/sitemap-destinations.xml'
     | '/sitemap-developers.xml'
@@ -788,6 +800,7 @@ export interface RootRouteChildren {
   NewLaunchesRoute: typeof NewLaunchesRoute
   OfferRoute: typeof OfferRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapBlogDotxmlRoute: typeof SitemapBlogDotxmlRoute
   SitemapDestinationsDotxmlRoute: typeof SitemapDestinationsDotxmlRoute
   SitemapDevelopersDotxmlRoute: typeof SitemapDevelopersDotxmlRoute
@@ -947,6 +960,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-blog.xml': {
@@ -1387,6 +1407,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewLaunchesRoute: NewLaunchesRoute,
   OfferRoute: OfferRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
   SitemapBlogDotxmlRoute: SitemapBlogDotxmlRoute,
   SitemapDestinationsDotxmlRoute: SitemapDestinationsDotxmlRoute,
   SitemapDevelopersDotxmlRoute: SitemapDevelopersDotxmlRoute,
