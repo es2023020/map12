@@ -185,6 +185,9 @@ CREATE POLICY "Advisors and Developers can update assigned leads"
 -- policy notices, and they are another developer's data, so the same rule as
 -- leads applies: your own rows, or admin.
 DROP POLICY IF EXISTS "Public can view announcements" ON public.developer_announcements;
+-- The new name is dropped too, so this file can be re-run without the
+-- CREATE colliding with the policy the previous run created.
+DROP POLICY IF EXISTS "Members and admins can view announcements" ON public.developer_announcements;
 CREATE POLICY "Members and admins can view announcements"
   ON public.developer_announcements
   FOR SELECT TO authenticated
