@@ -18,7 +18,6 @@ import {
   Layers,
   FileText,
 } from "lucide-react";
-import { validateDeveloperAccess } from "@/data/developer-accounts";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/auth")({
@@ -39,7 +38,7 @@ function AuthPage() {
   const navigate = useNavigate();
   const signIn = useStore((s) => s.signIn);
   const signUp = useStore((s) => s.signUp);
-  const loginAsDeveloper = useStore((s) => s.loginAsDeveloper);
+  const setDeveloperSession = useStore((s) => s.setDeveloperSession);
   const signOut = useStore((s) => s.signOut);
   const user = useStore((s) => s.user);
 
@@ -73,18 +72,7 @@ function AuthPage() {
 
     if (mode === "signin") {
       try {
-        // 1. Check if credentials match a Master Developer Account (by email, slug, or confidential passcode)
-        const dev = validateDeveloperAccess(id, pw);
-        if (dev) {
-          loginAsDeveloper(dev.slug, pw);
-          setSuccessMsg(`Welcome, ${dev.name}! Opening Developer Portal...`);
-          setTimeout(() => {
-            navigate({ to: (`/developer-portal?dev=${dev.slug}` as any) });
-          }, 600);
-          return;
-        }
-
-        // 2. Check Supabase Auth if online
+        // 1. Supabase Auth is the only way in.
         if (supabase) {
           try {
             const { data: authData, error: authErr } =
@@ -96,18 +84,35 @@ function AuthPage() {
             if (!authErr && authData?.user) {
               const meta = authData.user.user_metadata || {};
 
-              // Developer in Supabase
-              if (meta.role === "developer" && meta.developer_slug) {
-                loginAsDeveloper(meta.developer_slug, pw);
-                setSuccessMsg(
-                  `Welcome, ${meta.developer_name || "Developer"}! Opening Developer Portal...`,
-                );
-                setTimeout(() => {
-                  navigate({
-                    to: (`/developer-portal?dev=${meta.developer_slug}` as any),
+              // Developer portal accounts: the server decides from the
+              // profiles row. user_metadata is writable by the signed-in user,
+              // so it is never the authority on which developer you are.
+              const portalResponse = await fetch("/api/developer/session", {
+                headers: { Authorization: `Bearer ${authData.session?.access_token || ""}` },
+              });
+              if (portalResponse.ok) {
+                const portal = (await portalResponse.json()) as {
+                  developerSlug: string | null;
+                  developerName: string | null;
+                  isAdmin: boolean;
+                };
+                if (portal.developerSlug && !portal.isAdmin) {
+                  setDeveloperSession({
+                    email: id.toLowerCase(),
+                    name: portal.developerName || meta.full_name || "Developer",
+                    developerSlug: portal.developerSlug,
+                    developerName: portal.developerName || undefined,
                   });
-                }, 600);
-                return;
+                  setSuccessMsg(
+                    `Welcome, ${portal.developerName || "Developer"}! Opening Developer Portal...`,
+                  );
+                  setTimeout(() => {
+                    navigate({
+                      to: (`/developer-portal?dev=${portal.developerSlug}` as any),
+                    });
+                  }, 600);
+                  return;
+                }
               }
 
               // Agent in Supabase
@@ -157,16 +162,7 @@ function AuthPage() {
         const success = signIn(id, pw);
         if (success) {
           const loggedUser = useStore.getState().user;
-          if (loggedUser?.role === "developer") {
-            setSuccessMsg(
-              `Welcome, ${loggedUser.developerName || loggedUser.name}! Opening Developer Portal...`,
-            );
-            setTimeout(() => {
-              navigate({
-                to: (`/developer-portal?dev=${loggedUser.developerSlug || ""}` as any),
-              });
-            }, 600);
-          } else if (loggedUser?.role === "agent") {
+          if (loggedUser?.role === "agent") {
             setSuccessMsg(
               `Welcome back, Agent ${loggedUser.name}! Opening Agent Dashboard...`,
             );
@@ -427,7 +423,7 @@ function AuthPage() {
                 <div>
                   <Label htmlFor="auth-identifier" className="text-xs font-semibold">
                     {mode === "signin"
-                      ? "Email or Developer Passcode"
+                      ? "Email"
                       : "Work Email"}
                   </Label>
                   <Input
@@ -437,7 +433,7 @@ function AuthPage() {
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder={
                       mode === "signin"
-                        ? "agent@company.com or DEV_[SLUG]_2026"
+                        ? "you@company.com"
                         : "name@brokerage.eg"
                     }
                     className="mt-1.5 rounded-xl text-sm"

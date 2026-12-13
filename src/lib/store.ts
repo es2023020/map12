@@ -8,7 +8,6 @@ import { availabilityFull as generatedAvailability } from "@/data/availability-f
 import { destinations, staticDestinations } from "@/data/destinations";
 import { brochureMap } from "@/data/brochure-map";
 import type { AnalyticsEvent } from "@/lib/analytics";
-import { validateDeveloperAccess } from "@/data/developer-accounts";
 
 // Session-scoped login: on every page load we check if a browser session is still active.
 // sessionStorage is cleared when the browser tab/window is fully closed, so this
@@ -232,7 +231,13 @@ type State = {
   // Actions
   signIn: (email: string, password?: string) => boolean;
   signUp: (email: string, name: string, password?: string, tier?: SubscriptionTier, role?: "broker" | "agent") => boolean;
-  loginAsDeveloper: (identifier: string, passcode?: string) => { success: boolean; developer?: any; error?: string };
+  setDeveloperSession: (session: {
+    email: string;
+    name: string;
+    developerSlug: string;
+    developerName?: string;
+    avatar?: string;
+  }) => void;
   signOut: () => void;
   toggleFavorite: (slug: string) => void;
   toggleCompare: (slug: string) => void;
@@ -587,15 +592,6 @@ export const useStore = create<State>()(
         ],
 
         signIn: (email, password) => {
-          // 1. Check if identifier/credentials match a developer account
-          const dev = validateDeveloperAccess(email, password);
-          if (dev) {
-            const devRes = get().loginAsDeveloper(dev.slug, password);
-            if (devRes.success) {
-              return true;
-            }
-          }
-
           const user = get().usersDatabase.find(
             (u) => u.email.toLowerCase() === email.toLowerCase(),
           );
@@ -753,27 +749,25 @@ export const useStore = create<State>()(
           return success;
         },
 
-        loginAsDeveloper: (identifier: string, passcode?: string) => {
-          const dev = validateDeveloperAccess(identifier, passcode);
-          if (!dev) {
-            return { success: false, error: "Invalid developer access code. Access denied." };
-          }
+        // Stores the developer identity the server confirmed. It carries no
+        // credential and grants nothing: every portal read and write is
+        // re-checked against the caller's Supabase token on the server.
+        setDeveloperSession: (session) => {
           markSessionActive();
           const devUser: BrokerUser = {
-            email: dev.email,
-            name: dev.name,
+            email: session.email,
+            name: session.name,
             tier: "BrokerageAdmin",
             role: "developer",
-            developerSlug: dev.slug,
-            developerName: dev.name,
-            avatar: dev.logo,
+            developerSlug: session.developerSlug,
+            developerName: session.developerName || session.name,
+            avatar: session.avatar,
             billingDate: "2026-01-01",
             whatsappSendsCount: 0,
           };
           originalSet({
             user: devUser,
           });
-          return { success: true, developer: dev };
         },
 
         signOut: () => {

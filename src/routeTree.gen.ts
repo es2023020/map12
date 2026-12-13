@@ -20,6 +20,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DestinationsRouteImport } from './routes/destinations'
 import { Route as DeveloperAnnouncementsRouteImport } from './routes/developer-announcements'
+import { Route as DeveloperInviteRouteImport } from './routes/developer-invite'
 import { Route as DeveloperPartnershipRouteImport } from './routes/developer-partnership'
 import { Route as DeveloperPortalRouteImport } from './routes/developer-portal'
 import { Route as DevelopersRouteImport } from './routes/developers'
@@ -58,12 +59,17 @@ import { Route as DevelopersSlugRouteImport } from './routes/developers.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as SeoSlugRouteImport } from './routes/seo.$slug'
+import { Route as ApiDeveloperAnnouncementsRouteImport } from './routes/api.developer.announcements'
+import { Route as ApiDeveloperInvitesRouteImport } from './routes/api.developer.invites'
+import { Route as ApiDeveloperLeadsRouteImport } from './routes/api.developer.leads'
+import { Route as ApiDeveloperSessionRouteImport } from './routes/api.developer.session'
 import { Route as ArComparePairRouteImport } from './routes/ar.compare.$pair'
 import { Route as ArDestinationsSlugRouteImport } from './routes/ar.destinations.$slug'
 import { Route as ArDevelopersSlugRouteImport } from './routes/ar.developers.$slug'
 import { Route as ArProjectsSlugRouteImport } from './routes/ar.projects.$slug'
 import { Route as DestinationsSlugFilterRouteImport } from './routes/destinations.$slug.$filter'
 import { Route as UnitsProjectSlugTypeSlugRouteImport } from './routes/units.$projectSlug.$typeSlug'
+import { Route as ApiDeveloperInvitesAcceptRouteImport } from './routes/api.developer.invites.accept'
 import { Route as ArDestinationsSlugFilterRouteImport } from './routes/ar.destinations.$slug.$filter'
 
 const IndexRoute = IndexRouteImport.update({
@@ -119,6 +125,11 @@ const DestinationsRoute = DestinationsRouteImport.update({
 const DeveloperAnnouncementsRoute = DeveloperAnnouncementsRouteImport.update({
   id: '/developer-announcements',
   path: '/developer-announcements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeveloperInviteRoute = DeveloperInviteRouteImport.update({
+  id: '/developer-invite',
+  path: '/developer-invite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeveloperPartnershipRoute = DeveloperPartnershipRouteImport.update({
@@ -312,6 +323,27 @@ const SeoSlugRoute = SeoSlugRouteImport.update({
   path: '/seo/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDeveloperAnnouncementsRoute =
+  ApiDeveloperAnnouncementsRouteImport.update({
+    id: '/api/developer/announcements',
+    path: '/api/developer/announcements',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiDeveloperInvitesRoute = ApiDeveloperInvitesRouteImport.update({
+  id: '/api/developer/invites',
+  path: '/api/developer/invites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDeveloperLeadsRoute = ApiDeveloperLeadsRouteImport.update({
+  id: '/api/developer/leads',
+  path: '/api/developer/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDeveloperSessionRoute = ApiDeveloperSessionRouteImport.update({
+  id: '/api/developer/session',
+  path: '/api/developer/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArComparePairRoute = ArComparePairRouteImport.update({
   id: '/ar/compare/$pair',
   path: '/ar/compare/$pair',
@@ -343,6 +375,12 @@ const UnitsProjectSlugTypeSlugRoute =
     path: '/units/$projectSlug/$typeSlug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiDeveloperInvitesAcceptRoute =
+  ApiDeveloperInvitesAcceptRouteImport.update({
+    id: '/accept',
+    path: '/accept',
+    getParentRoute: () => ApiDeveloperInvitesRoute,
+  } as any)
 const ArDestinationsSlugFilterRoute =
   ArDestinationsSlugFilterRouteImport.update({
     id: '/$filter',
@@ -362,6 +400,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRouteWithChildren
   '/destinations': typeof DestinationsRouteWithChildren
   '/developer-announcements': typeof DeveloperAnnouncementsRoute
+  '/developer-invite': typeof DeveloperInviteRoute
   '/developer-partnership': typeof DeveloperPartnershipRoute
   '/developer-portal': typeof DeveloperPortalRoute
   '/developers': typeof DevelopersRouteWithChildren
@@ -400,12 +439,17 @@ export interface FileRoutesByFullPath {
   '/destinations/': typeof DestinationsIndexRoute
   '/developers/': typeof DevelopersIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/api/developer/announcements': typeof ApiDeveloperAnnouncementsRoute
+  '/api/developer/invites': typeof ApiDeveloperInvitesRouteWithChildren
+  '/api/developer/leads': typeof ApiDeveloperLeadsRoute
+  '/api/developer/session': typeof ApiDeveloperSessionRoute
   '/ar/compare/$pair': typeof ArComparePairRoute
   '/ar/destinations/$slug': typeof ArDestinationsSlugRouteWithChildren
   '/ar/developers/$slug': typeof ArDevelopersSlugRoute
   '/ar/projects/$slug': typeof ArProjectsSlugRoute
   '/destinations/$slug/$filter': typeof DestinationsSlugFilterRoute
   '/units/$projectSlug/$typeSlug': typeof UnitsProjectSlugTypeSlugRoute
+  '/api/developer/invites/accept': typeof ApiDeveloperInvitesAcceptRoute
   '/ar/destinations/$slug/$filter': typeof ArDestinationsSlugFilterRoute
 }
 export interface FileRoutesByTo {
@@ -418,6 +462,7 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareRouteWithChildren
   '/contact': typeof ContactRoute
   '/developer-announcements': typeof DeveloperAnnouncementsRoute
+  '/developer-invite': typeof DeveloperInviteRoute
   '/developer-partnership': typeof DeveloperPartnershipRoute
   '/developer-portal': typeof DeveloperPortalRoute
   '/map': typeof MapRoute
@@ -454,12 +499,17 @@ export interface FileRoutesByTo {
   '/destinations': typeof DestinationsIndexRoute
   '/developers': typeof DevelopersIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/api/developer/announcements': typeof ApiDeveloperAnnouncementsRoute
+  '/api/developer/invites': typeof ApiDeveloperInvitesRouteWithChildren
+  '/api/developer/leads': typeof ApiDeveloperLeadsRoute
+  '/api/developer/session': typeof ApiDeveloperSessionRoute
   '/ar/compare/$pair': typeof ArComparePairRoute
   '/ar/destinations/$slug': typeof ArDestinationsSlugRouteWithChildren
   '/ar/developers/$slug': typeof ArDevelopersSlugRoute
   '/ar/projects/$slug': typeof ArProjectsSlugRoute
   '/destinations/$slug/$filter': typeof DestinationsSlugFilterRoute
   '/units/$projectSlug/$typeSlug': typeof UnitsProjectSlugTypeSlugRoute
+  '/api/developer/invites/accept': typeof ApiDeveloperInvitesAcceptRoute
   '/ar/destinations/$slug/$filter': typeof ArDestinationsSlugFilterRoute
 }
 export interface FileRoutesById {
@@ -475,6 +525,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRouteWithChildren
   '/destinations': typeof DestinationsRouteWithChildren
   '/developer-announcements': typeof DeveloperAnnouncementsRoute
+  '/developer-invite': typeof DeveloperInviteRoute
   '/developer-partnership': typeof DeveloperPartnershipRoute
   '/developer-portal': typeof DeveloperPortalRoute
   '/developers': typeof DevelopersRouteWithChildren
@@ -513,12 +564,17 @@ export interface FileRoutesById {
   '/destinations/': typeof DestinationsIndexRoute
   '/developers/': typeof DevelopersIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/api/developer/announcements': typeof ApiDeveloperAnnouncementsRoute
+  '/api/developer/invites': typeof ApiDeveloperInvitesRouteWithChildren
+  '/api/developer/leads': typeof ApiDeveloperLeadsRoute
+  '/api/developer/session': typeof ApiDeveloperSessionRoute
   '/ar/compare/$pair': typeof ArComparePairRoute
   '/ar/destinations/$slug': typeof ArDestinationsSlugRouteWithChildren
   '/ar/developers/$slug': typeof ArDevelopersSlugRoute
   '/ar/projects/$slug': typeof ArProjectsSlugRoute
   '/destinations/$slug/$filter': typeof DestinationsSlugFilterRoute
   '/units/$projectSlug/$typeSlug': typeof UnitsProjectSlugTypeSlugRoute
+  '/api/developer/invites/accept': typeof ApiDeveloperInvitesAcceptRoute
   '/ar/destinations/$slug/$filter': typeof ArDestinationsSlugFilterRoute
 }
 export interface FileRouteTypes {
@@ -535,6 +591,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/destinations'
     | '/developer-announcements'
+    | '/developer-invite'
     | '/developer-partnership'
     | '/developer-portal'
     | '/developers'
@@ -573,12 +630,17 @@ export interface FileRouteTypes {
     | '/destinations/'
     | '/developers/'
     | '/projects/'
+    | '/api/developer/announcements'
+    | '/api/developer/invites'
+    | '/api/developer/leads'
+    | '/api/developer/session'
     | '/ar/compare/$pair'
     | '/ar/destinations/$slug'
     | '/ar/developers/$slug'
     | '/ar/projects/$slug'
     | '/destinations/$slug/$filter'
     | '/units/$projectSlug/$typeSlug'
+    | '/api/developer/invites/accept'
     | '/ar/destinations/$slug/$filter'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -591,6 +653,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/contact'
     | '/developer-announcements'
+    | '/developer-invite'
     | '/developer-partnership'
     | '/developer-portal'
     | '/map'
@@ -627,12 +690,17 @@ export interface FileRouteTypes {
     | '/destinations'
     | '/developers'
     | '/projects'
+    | '/api/developer/announcements'
+    | '/api/developer/invites'
+    | '/api/developer/leads'
+    | '/api/developer/session'
     | '/ar/compare/$pair'
     | '/ar/destinations/$slug'
     | '/ar/developers/$slug'
     | '/ar/projects/$slug'
     | '/destinations/$slug/$filter'
     | '/units/$projectSlug/$typeSlug'
+    | '/api/developer/invites/accept'
     | '/ar/destinations/$slug/$filter'
   id:
     | '__root__'
@@ -647,6 +715,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/destinations'
     | '/developer-announcements'
+    | '/developer-invite'
     | '/developer-partnership'
     | '/developer-portal'
     | '/developers'
@@ -685,12 +754,17 @@ export interface FileRouteTypes {
     | '/destinations/'
     | '/developers/'
     | '/projects/'
+    | '/api/developer/announcements'
+    | '/api/developer/invites'
+    | '/api/developer/leads'
+    | '/api/developer/session'
     | '/ar/compare/$pair'
     | '/ar/destinations/$slug'
     | '/ar/developers/$slug'
     | '/ar/projects/$slug'
     | '/destinations/$slug/$filter'
     | '/units/$projectSlug/$typeSlug'
+    | '/api/developer/invites/accept'
     | '/ar/destinations/$slug/$filter'
   fileRoutesById: FileRoutesById
 }
@@ -706,6 +780,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren
   DestinationsRoute: typeof DestinationsRouteWithChildren
   DeveloperAnnouncementsRoute: typeof DeveloperAnnouncementsRoute
+  DeveloperInviteRoute: typeof DeveloperInviteRoute
   DeveloperPartnershipRoute: typeof DeveloperPartnershipRoute
   DeveloperPortalRoute: typeof DeveloperPortalRoute
   DevelopersRoute: typeof DevelopersRouteWithChildren
@@ -728,6 +803,10 @@ export interface RootRouteChildren {
   SeoSlugRoute: typeof SeoSlugRoute
   ArIndexRoute: typeof ArIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ApiDeveloperAnnouncementsRoute: typeof ApiDeveloperAnnouncementsRoute
+  ApiDeveloperInvitesRoute: typeof ApiDeveloperInvitesRouteWithChildren
+  ApiDeveloperLeadsRoute: typeof ApiDeveloperLeadsRoute
+  ApiDeveloperSessionRoute: typeof ApiDeveloperSessionRoute
   ArComparePairRoute: typeof ArComparePairRoute
   ArDestinationsSlugRoute: typeof ArDestinationsSlugRouteWithChildren
   ArDevelopersSlugRoute: typeof ArDevelopersSlugRoute
@@ -812,6 +891,13 @@ declare module '@tanstack/react-router' {
       path: '/developer-announcements'
       fullPath: '/developer-announcements'
       preLoaderRoute: typeof DeveloperAnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/developer-invite': {
+      id: '/developer-invite'
+      path: '/developer-invite'
+      fullPath: '/developer-invite'
+      preLoaderRoute: typeof DeveloperInviteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/developer-partnership': {
@@ -1080,6 +1166,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/developer/announcements': {
+      id: '/api/developer/announcements'
+      path: '/api/developer/announcements'
+      fullPath: '/api/developer/announcements'
+      preLoaderRoute: typeof ApiDeveloperAnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/developer/invites': {
+      id: '/api/developer/invites'
+      path: '/api/developer/invites'
+      fullPath: '/api/developer/invites'
+      preLoaderRoute: typeof ApiDeveloperInvitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/developer/leads': {
+      id: '/api/developer/leads'
+      path: '/api/developer/leads'
+      fullPath: '/api/developer/leads'
+      preLoaderRoute: typeof ApiDeveloperLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/developer/session': {
+      id: '/api/developer/session'
+      path: '/api/developer/session'
+      fullPath: '/api/developer/session'
+      preLoaderRoute: typeof ApiDeveloperSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ar/compare/$pair': {
       id: '/ar/compare/$pair'
       path: '/ar/compare/$pair'
@@ -1121,6 +1235,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/units/$projectSlug/$typeSlug'
       preLoaderRoute: typeof UnitsProjectSlugTypeSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/developer/invites/accept': {
+      id: '/api/developer/invites/accept'
+      path: '/accept'
+      fullPath: '/api/developer/invites/accept'
+      preLoaderRoute: typeof ApiDeveloperInvitesAcceptRouteImport
+      parentRoute: typeof ApiDeveloperInvitesRoute
     }
     '/ar/destinations/$slug/$filter': {
       id: '/ar/destinations/$slug/$filter'
@@ -1224,6 +1345,17 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
   ProjectsRouteChildren,
 )
 
+interface ApiDeveloperInvitesRouteChildren {
+  ApiDeveloperInvitesAcceptRoute: typeof ApiDeveloperInvitesAcceptRoute
+}
+
+const ApiDeveloperInvitesRouteChildren: ApiDeveloperInvitesRouteChildren = {
+  ApiDeveloperInvitesAcceptRoute: ApiDeveloperInvitesAcceptRoute,
+}
+
+const ApiDeveloperInvitesRouteWithChildren =
+  ApiDeveloperInvitesRoute._addFileChildren(ApiDeveloperInvitesRouteChildren)
+
 interface ArDestinationsSlugRouteChildren {
   ArDestinationsSlugFilterRoute: typeof ArDestinationsSlugFilterRoute
 }
@@ -1247,6 +1379,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
   DestinationsRoute: DestinationsRouteWithChildren,
   DeveloperAnnouncementsRoute: DeveloperAnnouncementsRoute,
+  DeveloperInviteRoute: DeveloperInviteRoute,
   DeveloperPartnershipRoute: DeveloperPartnershipRoute,
   DeveloperPortalRoute: DeveloperPortalRoute,
   DevelopersRoute: DevelopersRouteWithChildren,
@@ -1269,6 +1402,10 @@ const rootRouteChildren: RootRouteChildren = {
   SeoSlugRoute: SeoSlugRoute,
   ArIndexRoute: ArIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ApiDeveloperAnnouncementsRoute: ApiDeveloperAnnouncementsRoute,
+  ApiDeveloperInvitesRoute: ApiDeveloperInvitesRouteWithChildren,
+  ApiDeveloperLeadsRoute: ApiDeveloperLeadsRoute,
+  ApiDeveloperSessionRoute: ApiDeveloperSessionRoute,
   ArComparePairRoute: ArComparePairRoute,
   ArDestinationsSlugRoute: ArDestinationsSlugRouteWithChildren,
   ArDevelopersSlugRoute: ArDevelopersSlugRoute,
@@ -1278,6 +1415,7 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
 import type { getRouter } from './router.tsx'
 import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
